@@ -1,6 +1,7 @@
 import uuid
 
 from django.db import models
+from django.utils import timezone
 
 
 class CareerPath(models.Model):
@@ -185,16 +186,121 @@ class Opportunity(models.Model):
 
 
 class Scholarship(models.Model):
+    """A scholarship or funding opportunity listed in the Scholarship Hub.
+
+    Only facts confirmed on the provider's official pages belong here.
+    Unknown values stay empty (shown as "not currently published") rather
+    than guessed. Open/closing-soon/closed status is *not* stored — it's
+    derived from the dates on every read (see careers/scholarship_status.py)
+    so a listing can never stay "open" after its deadline passes, even with
+    no scheduler running. `status_override` exists only for an admin to close
+    an opportunity early on official notice.
+    """
+
+    class StudyLevel(models.TextChoices):
+        JHS = 'jhs', 'JHS'
+        SHS = 'shs', 'SHS'
+        TVET = 'tvet', 'TVET'
+        DIPLOMA = 'diploma', 'Diploma'
+        HND = 'hnd', 'HND'
+        UNDERGRADUATE = 'undergraduate', 'Undergraduate'
+        MASTERS = 'masters', "Master's"
+        PHD = 'phd', 'PhD'
+
+    class Field(models.TextChoices):
+        ANY = 'any', 'Any field'
+        COMPUTER_SCIENCE = 'computer_science', 'Computer Science'
+        ENGINEERING = 'engineering', 'Engineering'
+        MEDICINE = 'medicine', 'Medicine'
+        NURSING = 'nursing', 'Nursing'
+        EDUCATION = 'education', 'Education'
+        BUSINESS = 'business', 'Business'
+        AGRICULTURE = 'agriculture', 'Agriculture'
+        LAW = 'law', 'Law'
+        ARTS = 'arts', 'Arts'
+        SOCIAL_SCIENCES = 'social_sciences', 'Social Sciences'
+        STEM = 'stem', 'STEM'
+        OTHER = 'other', 'Other'
+
+    class Destination(models.TextChoices):
+        GHANA = 'ghana', 'Ghana'
+        AFRICA = 'africa', 'Africa'
+        UK = 'uk', 'UK'
+        USA = 'usa', 'USA'
+        CANADA = 'canada', 'Canada'
+        EUROPE = 'europe', 'Europe'
+        ASIA = 'asia', 'Asia'
+        OTHER = 'other', 'Other'
+
+    class FundingType(models.TextChoices):
+        FULL = 'full', 'Fully funded'
+        PARTIAL = 'partial', 'Partially funded'
+        TUITION = 'tuition', 'Tuition only'
+        STIPEND = 'stipend', 'Stipend'
+        OTHER = 'other', 'Other'
+        NOT_SPECIFIED = 'not_specified', 'Not specified'
+
+    class StatusOverride(models.TextChoices):
+        AUTO = '', 'Automatic (from dates)'
+        CLOSED = 'closed', 'Closed early (official notice)'
+
+    class VerificationStatus(models.TextChoices):
+        VERIFIED = 'verified', 'Verified'
+        NEEDS_VERIFICATION = 'needs_verification', 'Needs verification'
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     title = models.CharField(max_length=255)
     provider = models.CharField(max_length=255, blank=True, null=True)
+    description = models.TextField(blank=True, default='')
+    # Legacy free-text level, kept for existing API consumers; study_levels
+    # is the structured version the Scholarship Hub filters on.
     education_level = models.CharField(max_length=100, blank=True, null=True)
-    deadline = models.DateField(blank=True, null=True)
+    study_levels = models.JSONField(default=list, blank=True)
+    fields_of_study = models.JSONField(default=list, blank=True)
+    provider_country = models.CharField(max_length=100, blank=True, default='')
+    destination = models.CharField(max_length=20, choices=Destination.choices, blank=True, default='')
+    destination_detail = models.CharField(max_length=255, blank=True, default='')
+    eligible_nationality = models.CharField(max_length=255, blank=True, default='')
     eligibility_criteria = models.TextField(blank=True, null=True)
+    eligibility = models.JSONField(default=list, blank=True)
+    funding_type = models.CharField(
+        max_length=20, choices=FundingType.choices, default=FundingType.NOT_SPECIFIED
+    )
+    benefits = models.JSONField(default=list, blank=True)
+    opening_date = models.DateField(blank=True, null=True)
+    deadline = models.DateField(blank=True, null=True)
+    deadline_note = models.CharField(max_length=255, blank=True, default='')
+    # Multiple official rounds, e.g. [{"label": "Early decision", "date": "2026-10-15"}].
+    deadline_rounds = models.JSONField(default=list, blank=True)
+    is_rolling = models.BooleanField(default=False)
+    # Other officially published dates, e.g. [{"label": "Interviews", "when": "March–April 2027"}].
+    important_dates = models.JSONField(default=list, blank=True)
+    application_steps = models.JSONField(default=list, blank=True)
+    application_url = models.URLField(max_length=500, blank=True, default='')
+    official_website = models.URLField(max_length=500, blank=True, default='')
     source_url = models.URLField(max_length=500, blank=True, null=True)
+    source_name = models.CharField(max_length=255, blank=True, default='')
+    status_override = models.CharField(
+        max_length=20, choices=StatusOverride.choices, blank=True, default=StatusOverride.AUTO
+    )
+    verification_status = models.CharField(
+        max_length=20, choices=VerificationStatus.choices, default=VerificationStatus.NEEDS_VERIFICATION
+    )
+    last_verified_at = models.DateField(blank=True, null=True)
+    is_featured = models.BooleanField(default=False)
+    # Set by the check_scholarship_sources command when an official link
+    # breaks or an official page changes — flags for human review, never
+    # rewrites the listing itself.
+    needs_review = models.BooleanField(default=False)
+    review_note = models.TextField(blank=True, default='')
+    link_status = models.CharField(max_length=20, blank=True, default='')
+    link_checked_at = models.DateTimeField(blank=True, null=True)
+    source_content_hash = models.CharField(max_length=64, blank=True, default='')
     career_path = models.ForeignKey(
         CareerPath, on_delete=models.SET_NULL, blank=True, null=True, related_name='scholarships'
     )
+    created_at = models.DateTimeField(default=timezone.now, editable=False)
+    updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
         db_table = 'scholarships'

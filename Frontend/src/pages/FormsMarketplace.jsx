@@ -3,6 +3,31 @@ import { Link } from 'react-router-dom'
 import Icon from '../components/ui/Icon'
 import { apiGet } from '../services/apiClient'
 
+function InstitutionLogo({ institution }) {
+  const [failed, setFailed] = useState(false)
+  const logoUrl = institution?.logo_url
+
+  if (!logoUrl || failed) {
+    return (
+      <div className="w-14 h-14 rounded-xl bg-secondary-container flex items-center justify-center shrink-0">
+        <Icon name="account_balance" className="text-on-secondary-container text-[26px]" />
+      </div>
+    )
+  }
+
+  return (
+    <div className="w-14 h-14 rounded-xl bg-white border border-outline-variant/40 flex items-center justify-center shrink-0 p-1.5">
+      <img
+        src={logoUrl}
+        alt={`${institution.name} logo`}
+        loading="lazy"
+        className="max-w-full max-h-full object-contain"
+        onError={() => setFailed(true)}
+      />
+    </div>
+  )
+}
+
 function FormCard({ form }) {
   const hasPrice = form.price_ghs !== null && form.price_ghs !== undefined
   const officialUrl = form.institution?.application_url
@@ -10,9 +35,7 @@ function FormCard({ form }) {
   return (
     <div className="bg-surface-container-lowest rounded-2xl border border-outline-variant/40 shadow-[0px_2px_12px_rgba(13,31,8,0.04)] hover:shadow-[0px_8px_28px_rgba(13,31,8,0.09)] hover:-translate-y-0.5 transition-all duration-300 flex flex-col h-full overflow-hidden">
       <div className="p-md pb-0 flex items-start justify-between gap-3">
-        <div className="w-14 h-14 rounded-xl bg-secondary-container flex items-center justify-center shrink-0">
-          <Icon name="account_balance" className="text-on-secondary-container text-[26px]" />
-        </div>
+        <InstitutionLogo institution={form.institution} />
         {form.institution?.type && (
           <span className="bg-surface-container-high text-on-surface-variant px-3 py-1 rounded-full text-label-sm font-semibold capitalize whitespace-nowrap">
             {form.institution.type.replace(/_/g, ' ')}

@@ -9,7 +9,7 @@ from .models import CounselorProfile, District, DonorProfile, Institution, Notif
 class InstitutionSerializer(serializers.ModelSerializer):
     class Meta:
         model = Institution
-        fields = ['id', 'name', 'type', 'region', 'application_url', 'created_at']
+        fields = ['id', 'name', 'type', 'region', 'application_url', 'logo_url', 'created_at']
 
 
 class DistrictSerializer(serializers.ModelSerializer):

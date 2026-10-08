@@ -64,27 +64,40 @@ export default function CareerQuiz() {
         ? JHS_PROGRAMME_RESULTS[topTrait]
         : SHS_TERTIARY_RESULTS[topTrait]
 
-  // Backend recommendation for whichever trait the client-side quiz landed
+  // Backend recommendations for whichever trait the client-side quiz landed
   // on — fetched only once results show, and only for the SHS/Tertiary
-  // track (real tertiary institutions via CareerPath). JHS shows the fixed
-  // top-performing-SHS list below (no fetch needed); Primary shows guidance
-  // only — no institution data exists for that level yet, and this app
-  // never shows unverified/guessed data.
-  const [careerPath, setCareerPath] = useState(null)
+  // track (real tertiary institutions via CareerPath). A trait covers
+  // several career fields (e.g. PRACTICAL → engineering, architecture &
+  // planning, natural resources), so every matching field is offered, not
+  // just one. JHS shows the fixed top-performing-SHS list below (no fetch
+  // needed); Primary shows guidance only — no institution data exists for
+  // that level yet, and this app never shows unverified/guessed data.
+  const [careerPaths, setCareerPaths] = useState([])
+  const [selectedPathId, setSelectedPathId] = useState(null)
   const [recLoading, setRecLoading] = useState(false)
 
   useEffect(() => {
     if (!isComplete || track !== 'SHS_TERTIARY') {
-      setCareerPath(null)
+      setCareerPaths([])
+      setSelectedPathId(null)
       return
     }
 
     setRecLoading(true)
     apiGet(`/career-paths/?trait=${topTrait}`)
-      .then((data) => setCareerPath((data.results ?? data)[0] ?? null))
-      .catch(() => setCareerPath(null))
+      .then((data) => {
+        const paths = data.results ?? data
+        setCareerPaths(paths)
+        setSelectedPathId(paths[0]?.id ?? null)
+      })
+      .catch(() => {
+        setCareerPaths([])
+        setSelectedPathId(null)
+      })
       .finally(() => setRecLoading(false))
   }, [isComplete, track, topTrait])
+
+  const selectedPath = careerPaths.find((path) => path.id === selectedPathId) ?? null
 
   const selectOption = (optIndex) => {
     setAnswers((prev) => ({ ...prev, [step]: optIndex }))
@@ -314,9 +327,47 @@ export default function CareerQuiz() {
                   </ul>
                 </div>
               </div>
-            ) : careerPath ? (
+            ) : selectedPath ? (
               <div className="mt-xl">
-                <CareerFieldResults careerPath={careerPath} />
+                <div className="text-left max-w-5xl mx-auto mb-6">
+                  <h4 className="font-headline-sm text-headline-sm text-lg text-on-surface mb-2 flex items-center gap-2">
+                    <Icon name="explore" className="text-primary text-2xl" />
+                    Career fields to explore
+                  </h4>
+                  {careerPaths.length > 1 && (
+                    <>
+                      <p className="text-body-md text-on-surface-variant mb-4">
+                        Your answers point to {careerPaths.length} fields. Choose one to see its careers, courses,
+                        and institutions.
+                      </p>
+                      <div className="flex flex-wrap gap-2 mb-5" role="group" aria-label="Career fields">
+                        {careerPaths.map((path) => {
+                          const active = path.id === selectedPathId
+                          return (
+                            <button
+                              key={path.id}
+                              type="button"
+                              onClick={() => setSelectedPathId(path.id)}
+                              aria-pressed={active}
+                              className={`px-4 py-2 rounded-full border-2 font-label-md text-label-md transition-colors ${
+                                active
+                                  ? 'border-primary bg-primary text-on-primary'
+                                  : 'border-outline-variant/40 text-on-surface hover:border-primary hover:text-primary'
+                              }`}
+                            >
+                              {path.title}
+                            </button>
+                          )
+                        })}
+                      </div>
+                    </>
+                  )}
+                  <p className="font-label-lg text-on-surface">{selectedPath.title}</p>
+                  {selectedPath.description && (
+                    <p className="text-body-md text-on-surface-variant mt-1">{selectedPath.description}</p>
+                  )}
+                </div>
+                <CareerFieldResults careerPath={selectedPath} />
               </div>
             ) : null}
           </div>

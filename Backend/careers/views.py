@@ -108,10 +108,14 @@ class CourseViewSet(viewsets.ModelViewSet):
 
 
 class ScholarshipViewSet(viewsets.ModelViewSet):
-    queryset = Scholarship.objects.select_related('career_path').order_by('deadline')
+    queryset = Scholarship.objects.select_related('career_path').order_by('deadline', 'title')
     serializer_class = ScholarshipSerializer
     permission_classes = [IsAdminOrReadOnly]
-    filterset_fields = ['education_level', 'career_path']
+    filterset_fields = ['education_level', 'career_path', 'destination', 'funding_type', 'is_featured']
+    # The Scholarship Hub filters, sorts, and splits listings into
+    # featured/closing-soon/closed sections client-side, and previously read
+    # only the first page — so every listing is returned in one response.
+    pagination_class = None
 
 
 class OpportunityViewSet(viewsets.ModelViewSet):

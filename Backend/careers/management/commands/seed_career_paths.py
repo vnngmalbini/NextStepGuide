@@ -1,7 +1,10 @@
 """
-Seeds the 5 CareerPath "trait" buckets that Frontend/src/pages/CareerQuiz.jsx
-scores its quiz into (TECH/PEOPLE/CREATIVE/BUSINESS/PRACTICAL), then for each
-one seeds:
+Seeds the CareerPath fields that Frontend/src/pages/CareerQuiz.jsx
+recommends. The quiz scores answers into 5 trait buckets
+(TECH/PEOPLE/CREATIVE/BUSINESS/PRACTICAL), and each bucket can hold several
+career paths (e.g. PRACTICAL covers engineering, architecture/planning/
+surveying, and natural resources) so a result opens up the full range of
+tertiary fields that fit it. For each path this seeds:
 - real institutions (accounts.seed_ghana_data) linked to the field,
 - the scholarships in our data that genuinely target that field,
 - specific Career roles within the field (what the quiz results screen
@@ -577,11 +580,955 @@ CAREER_PATHS = [
     },
 ]
 
+# ---------------------------------------------------------------------------
+# Additional career paths within the same 5 quiz trait buckets, so a quiz
+# result opens up several tertiary fields instead of just one. Programme
+# names and WASSCE subject requirements below are taken from KNUST's
+# official "Entry Requirements and Guidelines for Selecting an Undergraduate
+# Programme" (webapps.knust.edu.gh/check/forms/Admission_Requirement.pdf,
+# August 2026 edition) and, for Architectural Technology, Kumasi Technical
+# University's own programme page (fbne.kstu.edu.gh). Every KNUST programme
+# also requires credit passes in the three core subjects (English Language,
+# Mathematics, Integrated Science). Durations are only given where an
+# official page states them; cut-off aggregates are deliberately left out
+# since they change every admissions cycle.
+# ---------------------------------------------------------------------------
+KNUST = 'Kwame Nkrumah University of Science and Technology'
+KNUST_CONFIRM = ' Per KNUST’s 2026 entry requirements guide; confirm current requirements with KNUST admissions.'
+KNUST_CORE = 'WASSCE credit passes in English, Core Mathematics, and Integrated Science, plus '
+KNUST_CORE_WITH_SOCIAL_STUDIES = (
+    'WASSCE credit passes in English, Core Mathematics, Integrated Science, and Social Studies, plus '
+)
+ENGINEERING_CORE = KNUST_CORE + 'Physics, Elective Mathematics, and Chemistry'
+TECHNICAL_ALTERNATIVES = (
+    KNUST_CORE + 'Physics, Elective Mathematics, and one of Chemistry, Metalwork, Auto Mechanics, Applied '
+    'Electricity, Technical Drawing, Building Construction, or Woodwork (applicants without Chemistry need at '
+    'least B3 in Integrated Science).'
+)
+HEALTH_SCIENCE_CORE = KNUST_CORE + 'Biology, Chemistry, and Physics or Elective Mathematics.'
+
+ADDITIONAL_CAREER_PATHS = [
+    {
+        'trait': CareerPath.Trait.TECH,
+        'title': 'Mathematics, Statistics & Actuarial Science',
+        'description': (
+            'Careers built on numbers, patterns, and data: statistics, actuarial work, data science, and '
+            'mathematical research.'
+        ),
+        'qualification_required': "Bachelor's degree in Mathematics, Statistics, Actuarial Science, or a related field",
+        'institutions': [KNUST],
+        'scholarships': [],
+        'careers': [
+            {
+                'title': 'Statistician',
+                'summary': 'Collects, analyses, and interprets data to answer questions for governments, businesses, and researchers.',
+                'day_to_day': 'Designs surveys and studies, cleans and analyses data with statistical software, and explains findings in reports.',
+            },
+            {
+                'title': 'Actuary',
+                'summary': 'Uses mathematics and statistics to measure and manage financial risk, especially in insurance and pensions.',
+                'day_to_day': 'Builds models to price insurance products and estimate future claims, and advises companies on risk.',
+            },
+            {
+                'title': 'Data Scientist',
+                'summary': 'Uses statistics, programming, and machine learning to find patterns in large datasets and build predictive tools.',
+                'day_to_day': 'Prepares data, builds and tests models, and turns results into recommendations for decision-makers.',
+            },
+            {
+                'title': 'Risk Analyst',
+                'summary': 'Identifies and measures the financial and operational risks an organisation faces.',
+                'day_to_day': 'Analyses financial data, models possible losses, and recommends ways to reduce risk.',
+            },
+        ],
+        'courses': [
+            {
+                'title': 'BSc Mathematics',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers pure and applied mathematics, including calculus, algebra, and mathematical modelling.',
+                'entry_requirements': KNUST_CORE + 'Elective Mathematics, Physics, and Chemistry or Biology.' + KNUST_CONFIRM,
+                'related_careers': ['Statistician', 'Data Scientist'],
+            },
+            {
+                'title': 'BSc Statistics',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers probability, statistical methods, data analysis, and survey design.',
+                'entry_requirements': KNUST_CORE + 'Elective Mathematics and any two other elective subjects.' + KNUST_CONFIRM,
+                'related_careers': ['Statistician', 'Data Scientist', 'Risk Analyst'],
+            },
+            {
+                'title': 'BSc Actuarial Science',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Applies mathematics and statistics to insurance, pensions, and financial risk.',
+                'entry_requirements': KNUST_CORE + 'Elective Mathematics and any two other elective subjects.' + KNUST_CONFIRM,
+                'related_careers': ['Actuary', 'Risk Analyst'],
+            },
+        ],
+    },
+    {
+        'trait': CareerPath.Trait.TECH,
+        'title': 'Physical Sciences & Climate',
+        'description': (
+            'Careers in chemistry, laboratory science, and weather and climate science for people who enjoy '
+            'investigating how the physical world works.'
+        ),
+        'qualification_required': "Bachelor's degree in Chemistry, Laboratory Technology, Meteorology, or a related science",
+        'institutions': [KNUST],
+        'scholarships': [],
+        'careers': [
+            {
+                'title': 'Chemist / Laboratory Analyst',
+                'summary': 'Studies and tests substances to check their quality, safety, and composition in industry, health, and research.',
+                'day_to_day': 'Runs laboratory tests and experiments, operates analytical instruments, and records and reports results.',
+            },
+            {
+                'title': 'Science Laboratory Technologist',
+                'summary': 'Prepares, runs, and maintains the laboratories where scientific testing and teaching take place.',
+                'day_to_day': 'Sets up experiments, prepares samples and reagents, maintains equipment, and follows safety procedures.',
+            },
+            {
+                'title': 'Meteorologist / Climate Scientist',
+                'summary': 'Studies the atmosphere to forecast the weather and understand how the climate is changing.',
+                'day_to_day': 'Analyses weather-station and satellite data, runs forecast models, and prepares forecasts and climate reports.',
+            },
+        ],
+        'courses': [
+            {
+                'title': 'BSc Chemistry',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers organic, inorganic, physical, and analytical chemistry with substantial laboratory work.',
+                'entry_requirements': KNUST_CORE + 'Chemistry, Physics, and Elective Mathematics or Biology.' + KNUST_CONFIRM,
+                'related_careers': ['Chemist / Laboratory Analyst'],
+            },
+            {
+                'title': 'BSc Science Laboratory Technology',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Trains laboratory professionals in scientific techniques, instrumentation, and laboratory management.',
+                'entry_requirements': KNUST_CORE + 'Chemistry, Biology or Agricultural Science, and Physics or Elective Mathematics.' + KNUST_CONFIRM,
+                'related_careers': ['Science Laboratory Technologist', 'Chemist / Laboratory Analyst'],
+            },
+            {
+                'title': 'BSc Meteorology and Climate Science',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers atmospheric physics, weather forecasting, and climate science.',
+                'entry_requirements': KNUST_CORE + 'Elective Mathematics, Physics, and Chemistry or Electronics.' + KNUST_CONFIRM,
+                'related_careers': ['Meteorologist / Climate Scientist'],
+            },
+        ],
+    },
+    {
+        'trait': CareerPath.Trait.PRACTICAL,
+        'title': 'Specialised Engineering',
+        'description': (
+            'Chemical, petroleum, biomedical, aerospace, automobile, marine, materials, and other specialised '
+            'engineering careers for people who like applying maths and science to real machines and systems.'
+        ),
+        'qualification_required': "Bachelor's degree in the relevant engineering discipline",
+        'institutions': [KNUST],
+        'scholarships': [],
+        'careers': [
+            {
+                'title': 'Chemical Engineer',
+                'summary': 'Designs and runs the processes that turn raw materials into products such as fuels, food, medicines, and chemicals.',
+                'day_to_day': 'Designs and improves production processes, monitors plant operations, and solves safety and efficiency problems.',
+            },
+            {
+                'title': 'Petroleum Engineer',
+                'summary': 'Plans how oil and gas are found and extracted safely and efficiently.',
+                'day_to_day': 'Analyses reservoir data, plans drilling and production, and monitors well performance.',
+            },
+            {
+                'title': 'Geological Engineer',
+                'summary': 'Applies geology to engineering projects such as mining, foundations, tunnels, and groundwater.',
+                'day_to_day': 'Studies rocks and soils on site, assesses ground conditions and hazards, and advises engineering and mining teams.',
+            },
+            {
+                'title': 'Biomedical Engineer',
+                'summary': 'Designs, maintains, and improves medical equipment and technology used in healthcare.',
+                'day_to_day': 'Installs, tests, and repairs hospital equipment, and works with clinicians on medical devices.',
+            },
+            {
+                'title': 'Aerospace Engineer',
+                'summary': 'Designs, tests, and maintains aircraft and related systems.',
+                'day_to_day': 'Works on aircraft structures, engines, and systems, runs tests and analyses, and supports maintenance.',
+            },
+            {
+                'title': 'Automobile Engineer',
+                'summary': 'Designs, tests, and maintains motor vehicles and their systems.',
+                'day_to_day': 'Diagnoses vehicle faults, works on engines and electronics, and improves vehicle performance and safety.',
+            },
+            {
+                'title': 'Marine Engineer',
+                'summary': 'Designs, operates, and maintains the engines and systems on ships and other marine vessels.',
+                'day_to_day': 'Maintains propulsion and on-board systems, oversees repairs, and ensures vessels meet safety standards.',
+            },
+            {
+                'title': 'Materials / Metallurgical Engineer',
+                'summary': 'Develops and tests metals and other materials, and the processes used to extract and shape them.',
+                'day_to_day': 'Tests material properties, investigates failures, and improves how metals and materials are processed.',
+            },
+            {
+                'title': 'Agricultural Engineer',
+                'summary': 'Applies engineering to farming: machinery, irrigation, storage, and crop processing.',
+                'day_to_day': 'Designs and maintains farm machinery and irrigation systems, and improves post-harvest storage and processing.',
+            },
+            {
+                'title': 'Industrial Engineer',
+                'summary': 'Makes factories, supply chains, and organisations run more efficiently.',
+                'day_to_day': 'Studies how work is done, redesigns processes and layouts, and reduces waste and cost.',
+            },
+        ],
+        'courses': [
+            {
+                'title': 'BSc Chemical Engineering',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers process design, thermodynamics, and the engineering of chemical and industrial processes.',
+                'entry_requirements': ENGINEERING_CORE + '.' + KNUST_CONFIRM,
+                'related_careers': ['Chemical Engineer'],
+            },
+            {
+                'title': 'BSc Petroleum Engineering',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers reservoir, drilling, and production engineering for oil and gas.',
+                'entry_requirements': ENGINEERING_CORE + '.' + KNUST_CONFIRM,
+                'related_careers': ['Petroleum Engineer'],
+            },
+            {
+                'title': 'BSc Geological Engineering',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Combines geology with engineering for mining, construction, and groundwater work.',
+                'entry_requirements': ENGINEERING_CORE + '.' + KNUST_CONFIRM,
+                'related_careers': ['Geological Engineer'],
+            },
+            {
+                'title': 'BSc Biomedical Engineering',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Applies engineering to medicine and healthcare technology.',
+                'entry_requirements': ENGINEERING_CORE + (
+                    ' (Biology, Electricity/Applied Electricity, Electrical and Electronic Engineering Technology, '
+                    'Engineering, Robotic Engineering, or ICT is accepted in place of Chemistry; applicants without '
+                    'Chemistry need at least B3 in Integrated Science).'
+                ) + KNUST_CONFIRM,
+                'related_careers': ['Biomedical Engineer'],
+            },
+            {
+                'title': 'BSc Aerospace Engineering',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers aerodynamics, aircraft structures, propulsion, and aircraft systems.',
+                'entry_requirements': ENGINEERING_CORE + (
+                    ' (several technical subjects, including Technical Drawing, Applied Electricity, Metalwork, Auto '
+                    'Mechanics, ICT, and Aviation and Aerospace Engineering, are accepted in place of Chemistry; '
+                    'applicants without Chemistry need at least B3 in Integrated Science).'
+                ) + KNUST_CONFIRM,
+                'related_careers': ['Aerospace Engineer'],
+            },
+            {
+                'title': 'BSc Automobile Engineering',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers vehicle design, engines, vehicle electronics, and automotive maintenance.',
+                'entry_requirements': TECHNICAL_ALTERNATIVES + KNUST_CONFIRM,
+                'related_careers': ['Automobile Engineer'],
+            },
+            {
+                'title': 'BSc Marine Engineering',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers ship propulsion, marine machinery, and on-board engineering systems.',
+                'entry_requirements': TECHNICAL_ALTERNATIVES + KNUST_CONFIRM,
+                'related_careers': ['Marine Engineer'],
+            },
+            {
+                'title': 'BSc Industrial Engineering',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers production systems, operations research, quality, and process improvement.',
+                'entry_requirements': TECHNICAL_ALTERNATIVES + KNUST_CONFIRM,
+                'related_careers': ['Industrial Engineer'],
+            },
+            {
+                'title': 'BSc Materials Engineering',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers the structure, properties, processing, and testing of engineering materials.',
+                'entry_requirements': ENGINEERING_CORE + '.' + KNUST_CONFIRM,
+                'related_careers': ['Materials / Metallurgical Engineer'],
+            },
+            {
+                'title': 'BSc Metallurgical Engineering',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers the extraction, refining, and processing of metals.',
+                'entry_requirements': ENGINEERING_CORE + '.' + KNUST_CONFIRM,
+                'related_careers': ['Materials / Metallurgical Engineer'],
+            },
+            {
+                'title': 'BSc Agricultural Engineering',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers farm machinery, irrigation and soil-water engineering, and crop processing and storage.',
+                'entry_requirements': ENGINEERING_CORE + (
+                    ' (Technical Drawing, Engineering Science, General Agriculture, Biology, Metalwork, Auto Mechanics, '
+                    'Applied Electricity, Building Construction, Manufacturing Engineering, or Engineering is accepted '
+                    'in place of Chemistry; applicants without Chemistry need at least B3 in Integrated Science).'
+                ) + KNUST_CONFIRM,
+                'related_careers': ['Agricultural Engineer'],
+            },
+        ],
+    },
+    {
+        'trait': CareerPath.Trait.PRACTICAL,
+        'title': 'Architecture, Planning & Surveying',
+        'description': (
+            'Careers designing buildings, planning towns and communities, and measuring, valuing, and managing '
+            'land and construction projects.'
+        ),
+        'qualification_required': "Bachelor's degree in Architecture, Planning, Surveying, Land Economy, or a related field",
+        'institutions': [KNUST, 'Kumasi Technical University'],
+        'scholarships': [],
+        'careers': [
+            {
+                'title': 'Architect',
+                'summary': 'Designs buildings and the spaces around them so they are safe, useful, and suited to the people and climate they serve.',
+                'day_to_day': 'Meets clients to understand their needs, produces sketches, drawings, and 3D models, and works with engineers, surveyors, and contractors while a building goes up.',
+            },
+            {
+                'title': 'Architectural Technologist',
+                'summary': 'Turns architectural designs into detailed technical drawings and specifications that builders can work from.',
+                'day_to_day': 'Prepares construction drawings (often with CAD software), checks designs against building regulations, and supports architects and site teams.',
+            },
+            {
+                'title': 'Town / Urban Planner',
+                'summary': 'Plans how towns, cities, and communities use land: where homes, roads, markets, schools, and green spaces should go.',
+                'day_to_day': 'Studies maps and population data, prepares land-use and layout plans, reviews development applications, and consults communities and District Assemblies.',
+            },
+            {
+                'title': 'Development Planner',
+                'summary': 'Helps government agencies, District Assemblies, and NGOs plan and coordinate development in areas such as health, education, agriculture, and transport.',
+                'day_to_day': 'Collects and analyses social and economic data, prepares development plans and project proposals, and monitors how programmes are carried out.',
+            },
+            {
+                'title': 'Land Surveyor / Geomatic Engineer',
+                'summary': 'Measures and maps land and the earth’s surface, marking out boundaries and providing the position data that construction, mining, and land administration depend on.',
+                'day_to_day': 'Uses GPS equipment, total stations, and drones in the field, then processes the measurements into maps, site plans, and digital geographic data.',
+            },
+            {
+                'title': 'Quantity Surveyor',
+                'summary': 'Manages the costs of construction projects, from early estimates through to the final account.',
+                'day_to_day': 'Measures quantities from drawings, prepares bills of quantities and cost estimates, values completed work, and advises clients on contracts and budgets.',
+            },
+            {
+                'title': 'Estate Surveyor / Valuer',
+                'summary': 'Values land and property and advises on buying, selling, leasing, and managing real estate.',
+                'day_to_day': 'Inspects properties, prepares valuation reports, manages rented property for owners, and advises on land and property matters.',
+            },
+            {
+                'title': 'Construction Manager',
+                'summary': 'Plans and oversees building projects so they are finished safely, on time, and within budget.',
+                'day_to_day': 'Schedules work, coordinates contractors and suppliers, monitors site progress and safety, and manages costs.',
+            },
+        ],
+        'courses': [
+            {
+                'title': 'BSc Architecture',
+                'institution': 'Kwame Nkrumah University of Science and Technology',
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Studio-based architectural design combined with building technology, history and theory, taught in KNUST’s Faculty of Built Environment. Becoming a registered architect involves further study and professional registration after this first degree.',
+                'entry_requirements': 'WASSCE credit passes in English, Core Mathematics, and Integrated Science, plus Elective Mathematics and any two electives from one of: Technical (Technical Drawing or Engineering Science, Woodwork or Metalwork, Building Construction); General Science (Chemistry, Physics, Biology); Visual Art (General Knowledge in Art, Graphic Design, Picture Making); or General Arts (Economics, Geography). Per KNUST’s 2026 entry requirements guide; confirm current requirements and the cut-off aggregate with KNUST admissions.',
+                'related_careers': ['Architect', 'Architectural Technologist'],
+            },
+            {
+                'title': 'Bachelor of Technology in Architectural Technology',
+                'institution': 'Kumasi Technical University',
+                'level': Course.Level.BACHELORS,
+                'duration': '4 years',
+                'description': 'A practice-oriented degree in producing and managing the technical side of building design and construction.',
+                'entry_requirements': 'Credit passes in English, Core Mathematics, and relevant elective subjects (WASSCE, SSSCE, and technical/vocational routes are accepted, and mature applicants must be at least 25). Confirm the exact subjects and current requirements with Kumasi Technical University admissions.',
+                'related_careers': ['Architectural Technologist'],
+            },
+            {
+                'title': 'BSc Human Settlement Planning',
+                'institution': 'Kwame Nkrumah University of Science and Technology',
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers planning the layout and growth of towns, cities, and communities, taught in KNUST’s Department of Planning.',
+                'entry_requirements': 'WASSCE credit passes in English, Core Mathematics, and Integrated Science, plus three electives including Geography, drawn from Economics, Introduction to Business Management, Geography, Government, Elective Mathematics, Financial/Cost Accounting, and Graphic Design (one of the three may instead come from a wider list including Technical Drawing, Physics, History, and Visual Art subjects). Per KNUST’s 2026 entry requirements guide; confirm current requirements with KNUST admissions.',
+                'related_careers': ['Town / Urban Planner'],
+            },
+            {
+                'title': 'BSc Development Planning',
+                'institution': 'Kwame Nkrumah University of Science and Technology',
+                'level': Course.Level.BACHELORS,
+                'duration': '4 years',
+                'description': 'Prepares graduates to provide planning inputs to planning agencies, District Assemblies, NGOs, and sectors such as health, education, agriculture, and transport.',
+                'entry_requirements': 'WASSCE credit passes in English, Core Mathematics, and Integrated Science, plus three electives from Group A (Geography, Economics, Government or History, Elective Mathematics, General Knowledge in Art) and/or Group B (Introduction to Business Management, Accounting, Business Mathematics and Costing): three from one group, or two from one and one from the other. Per KNUST’s 2026 entry requirements guide; confirm current requirements with KNUST admissions.',
+                'related_careers': ['Development Planner', 'Town / Urban Planner'],
+            },
+            {
+                'title': 'BSc Geomatic Engineering',
+                'institution': 'Kwame Nkrumah University of Science and Technology',
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers surveying, geodesy, mapping (cartography), photogrammetry, and remote sensing for measuring and mapping the earth.',
+                'entry_requirements': 'WASSCE credit passes in English, Core Mathematics, and Integrated Science, plus Physics, Elective Mathematics, and Chemistry (Geography or Technical Drawing is accepted in place of Chemistry; applicants without Chemistry need at least B3 in Integrated Science). Per KNUST’s 2026 entry requirements guide; confirm current requirements with KNUST admissions.',
+                'related_careers': ['Land Surveyor / Geomatic Engineer'],
+            },
+            {
+                'title': 'BSc Quantity Surveying and Construction Economics',
+                'institution': 'Kwame Nkrumah University of Science and Technology',
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers construction cost estimating, measurement, contracts, and the economics of building projects.',
+                'entry_requirements': 'WASSCE credit passes in English, Core Mathematics, and Integrated Science, plus Elective Mathematics and any two of: Chemistry and Physics; Economics and Geography; or Technical subjects (Technical Drawing or Engineering Science, Building Construction, Woodwork, Metalwork). Mature applicants may need a qualifying exam and interview. Per KNUST’s 2026 entry requirements guide; confirm current requirements with KNUST admissions.',
+                'related_careers': ['Quantity Surveyor'],
+            },
+            {
+                'title': 'BSc Construction Technology and Management',
+                'institution': 'Kwame Nkrumah University of Science and Technology',
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers building technology and the management of construction projects and sites.',
+                'entry_requirements': 'WASSCE credit passes in English, Core Mathematics, and Integrated Science, plus Elective Mathematics and any two of: Technical subjects (Technical Drawing or Engineering Science, Woodwork, Building Construction, Metalwork); Chemistry and Physics; or Economics and Geography. Per KNUST’s 2026 entry requirements guide; confirm current requirements with KNUST admissions.',
+                'related_careers': ['Construction Manager', 'Quantity Surveyor'],
+            },
+            {
+                'title': 'BSc Land Economy',
+                'institution': 'Kwame Nkrumah University of Science and Technology',
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers land and property valuation, estate management, and land administration.',
+                'entry_requirements': 'WASSCE credit passes in English, Core Mathematics, and Integrated Science, plus three electives: either Economics, Geography, and one other relevant subject (e.g. Accounting, Business Management, Government, Mathematics, Building Construction, Technical Drawing), or Economics and two others from a similar list. Per KNUST’s 2026 entry requirements guide; confirm current requirements with KNUST admissions.',
+                'related_careers': ['Estate Surveyor / Valuer'],
+            },
+            {
+                'title': 'BSc Real Estate',
+                'institution': 'Kwame Nkrumah University of Science and Technology',
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers property markets, real estate investment and development, and property management.',
+                'entry_requirements': 'WASSCE credit passes in English, Core Mathematics, and Integrated Science, plus three electives: either Economics, Geography, and one other relevant subject, or Economics and two others (e.g. Elective Mathematics, Accounting, Business Management, Government, Building Construction, Technical Drawing). Per KNUST’s 2026 entry requirements guide; confirm current requirements with KNUST admissions.',
+                'related_careers': ['Estate Surveyor / Valuer'],
+            },
+        ],
+    },
+    {
+        'trait': CareerPath.Trait.PRACTICAL,
+        'title': 'Natural Resources, Environment & Food Science',
+        'description': (
+            'Careers in forestry, fisheries, conservation, environmental protection, and food science for people '
+            'who want to work with nature and natural resources.'
+        ),
+        'qualification_required': "Bachelor's degree in Natural Resources, Environmental Science, Food Science, or a related field",
+        'institutions': [KNUST],
+        'scholarships': [],
+        'careers': [
+            {
+                'title': 'Forester / Forest Resources Technologist',
+                'summary': 'Manages forests and turns forest resources into useful products sustainably.',
+                'day_to_day': 'Surveys and manages forest areas, plans planting and harvesting, and works on wood and forest-product processing.',
+            },
+            {
+                'title': 'Natural Resource / Wildlife Conservation Officer',
+                'summary': 'Protects and manages natural resources such as forests, wildlife, and protected areas.',
+                'day_to_day': 'Monitors habitats and wildlife, enforces conservation rules, and works with communities on sustainable use.',
+            },
+            {
+                'title': 'Fisheries & Aquaculture Officer',
+                'summary': 'Supports fish farming and the sustainable management of fisheries and water resources.',
+                'day_to_day': 'Advises fish farmers, monitors fish health and water quality, and helps manage fishing resources.',
+            },
+            {
+                'title': 'Environmental Scientist / Officer',
+                'summary': 'Studies and protects the environment from pollution and damage.',
+                'day_to_day': 'Collects and tests air, water, and soil samples, carries out environmental assessments, and advises on regulations.',
+            },
+            {
+                'title': 'Food Scientist / Technologist',
+                'summary': 'Makes sure food is safe, nutritious, and properly processed, packaged, and preserved.',
+                'day_to_day': 'Tests food quality and safety, develops and improves food products, and oversees processing standards.',
+            },
+        ],
+        'courses': [
+            {
+                'title': 'BSc Natural Resource Management',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers the sustainable management of forests, wildlife, land, and water resources.',
+                'entry_requirements': KNUST_CORE + 'Chemistry, Physics or Elective Mathematics, and Biology or General Agriculture.' + KNUST_CONFIRM,
+                'related_careers': ['Natural Resource / Wildlife Conservation Officer', 'Forester / Forest Resources Technologist'],
+            },
+            {
+                'title': 'BSc Forest Resources Technology',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers forest management and the processing and use of wood and other forest products.',
+                'entry_requirements': KNUST_CORE + 'Chemistry, Physics or Elective Mathematics, and Biology or General Agriculture.' + KNUST_CONFIRM,
+                'related_careers': ['Forester / Forest Resources Technologist'],
+            },
+            {
+                'title': 'BSc Aquaculture and Water Resource Management',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers fish farming, fisheries science, and the management of water resources.',
+                'entry_requirements': KNUST_CORE + 'Chemistry, Physics or Elective Mathematics, and Biology or General Agriculture.' + KNUST_CONFIRM,
+                'related_careers': ['Fisheries & Aquaculture Officer'],
+            },
+            {
+                'title': 'BSc Environmental Science',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers ecology, pollution, environmental monitoring, and environmental management.',
+                'entry_requirements': KNUST_CORE + 'Biology (or Agricultural Science), Chemistry, and Physics or Elective Mathematics.' + KNUST_CONFIRM,
+                'related_careers': ['Environmental Scientist / Officer'],
+            },
+            {
+                'title': 'BSc Food Science and Technology',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers food chemistry, microbiology, processing, preservation, and quality control.',
+                'entry_requirements': HEALTH_SCIENCE_CORE + KNUST_CONFIRM,
+                'related_careers': ['Food Scientist / Technologist'],
+            },
+        ],
+    },
+    {
+        'trait': CareerPath.Trait.PEOPLE,
+        'title': 'Allied Health, Dental & Veterinary Sciences',
+        'description': (
+            'Health careers beyond medicine and nursing: laboratory science, physiotherapy, medical imaging, '
+            'eye care, dentistry, nutrition, rehabilitation, and animal health.'
+        ),
+        'qualification_required': 'Degree in the relevant health or veterinary discipline, followed by professional registration',
+        'institutions': [KNUST],
+        'scholarships': [],
+        'careers': [
+            {
+                'title': 'Medical Laboratory Scientist',
+                'summary': 'Tests blood, tissue, and other samples so doctors can diagnose and treat illness.',
+                'day_to_day': 'Runs laboratory tests, operates analysers, checks results for accuracy, and reports findings to clinicians.',
+            },
+            {
+                'title': 'Physiotherapist',
+                'summary': 'Helps people recover movement and strength after injury, illness, or surgery.',
+                'day_to_day': 'Assesses patients, plans exercise and treatment programmes, and tracks their recovery.',
+            },
+            {
+                'title': 'Medical Imaging Technologist / Radiographer',
+                'summary': 'Produces X-ray, ultrasound, and other medical images used to diagnose illness and injury.',
+                'day_to_day': 'Positions patients, operates imaging equipment safely, and prepares images for doctors to interpret.',
+            },
+            {
+                'title': 'Optometrist',
+                'summary': 'Examines eyes, tests vision, and prescribes glasses or refers patients with eye disease.',
+                'day_to_day': 'Carries out eye examinations, prescribes corrective lenses, and detects eye conditions early.',
+            },
+            {
+                'title': 'Dentist',
+                'summary': 'Diagnoses and treats problems with the teeth, gums, and mouth.',
+                'day_to_day': 'Examines patients, fills and extracts teeth, treats gum disease, and teaches oral hygiene.',
+            },
+            {
+                'title': 'Veterinarian',
+                'summary': 'Keeps animals healthy and protects people from diseases that spread from animals.',
+                'day_to_day': 'Examines and treats pets and farm animals, vaccinates livestock, and advises farmers on animal health.',
+            },
+            {
+                'title': 'Dietitian / Nutritionist',
+                'summary': 'Advises people and communities on healthy eating and uses diet to help manage illness.',
+                'day_to_day': 'Assesses clients’ diets, plans meals for patients, and runs nutrition education in communities and hospitals.',
+            },
+            {
+                'title': 'Rehabilitation & Disability Support Professional',
+                'summary': 'Supports people with disabilities to live independently and take part fully in society.',
+                'day_to_day': 'Assesses needs, plans rehabilitation and support services, and works with families and communities.',
+            },
+        ],
+        'courses': [
+            {
+                'title': 'BSc Medical Laboratory Science',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers clinical chemistry, haematology, microbiology, and other laboratory diagnostics.',
+                'entry_requirements': HEALTH_SCIENCE_CORE + KNUST_CONFIRM,
+                'related_careers': ['Medical Laboratory Scientist'],
+            },
+            {
+                'title': 'BSc Physiotherapy and Sports Science',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers anatomy, exercise science, and physiotherapy treatment for injury and illness.',
+                'entry_requirements': HEALTH_SCIENCE_CORE + KNUST_CONFIRM,
+                'related_careers': ['Physiotherapist'],
+            },
+            {
+                'title': 'BSc Medical Imaging',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers diagnostic imaging such as radiography and ultrasound, and radiation safety.',
+                'entry_requirements': HEALTH_SCIENCE_CORE + KNUST_CONFIRM,
+                'related_careers': ['Medical Imaging Technologist / Radiographer'],
+            },
+            {
+                'title': 'Doctor of Optometry (OD)',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'A professional first degree in eye and vision care.',
+                'entry_requirements': KNUST_CORE + 'Biology, Physics, and Chemistry or Elective Mathematics. Shortlisted applicants must pass an interview.' + KNUST_CONFIRM,
+                'related_careers': ['Optometrist'],
+            },
+            {
+                'title': 'Bachelor of Dental Surgery (BDS)',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'A professional degree in dentistry that may be followed by a clinical programme. Offered on a fee-paying basis only.',
+                'entry_requirements': HEALTH_SCIENCE_CORE + ' Shortlisted applicants must pass an entrance examination and an interview.' + KNUST_CONFIRM,
+                'related_careers': ['Dentist'],
+            },
+            {
+                'title': 'Doctor of Veterinary Medicine (DVM)',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'A professional degree in animal health, disease, and veterinary public health.',
+                'entry_requirements': KNUST_CORE + 'Biology (Animal Husbandry is accepted in its place), Chemistry, and Physics or Elective Mathematics.' + KNUST_CONFIRM,
+                'related_careers': ['Veterinarian'],
+            },
+            {
+                'title': 'BSc Dietetics',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers clinical nutrition and using diet to prevent and manage illness.',
+                'entry_requirements': KNUST_CORE + 'either Biology, Chemistry, and Physics or Elective Mathematics, or Food & Nutrition, Management in Living, and Chemistry or Biology.' + KNUST_CONFIRM,
+                'related_careers': ['Dietitian / Nutritionist'],
+            },
+            {
+                'title': 'BSc Human Nutrition',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers nutrition science, community nutrition, and food and health.',
+                'entry_requirements': KNUST_CORE + 'either Biology, Chemistry, and Physics or Elective Mathematics, or Food & Nutrition, Management in Living, and Chemistry or Biology.' + KNUST_CONFIRM,
+                'related_careers': ['Dietitian / Nutritionist'],
+            },
+            {
+                'title': 'BSc Disability and Rehabilitation Studies',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers disability, inclusion, and community-based rehabilitation.',
+                'entry_requirements': KNUST_CORE + 'three electives from General Science, General Arts, Business, Visual Art, or Home Economics.' + KNUST_CONFIRM,
+                'related_careers': ['Rehabilitation & Disability Support Professional'],
+            },
+        ],
+    },
+    {
+        'trait': CareerPath.Trait.PEOPLE,
+        'title': 'Law, Governance & Social Sciences',
+        'description': (
+            'Careers in law, public service, policy, economics, and social research for people who want to '
+            'understand society and help it work better.'
+        ),
+        'qualification_required': "Bachelor's degree in Law, Political Studies, Public Administration, Economics, or a social science",
+        'institutions': [KNUST],
+        'scholarships': [],
+        'careers': [
+            {
+                'title': 'Lawyer',
+                'summary': 'Advises people and organisations on the law and represents them in legal matters. Practising in Ghana requires further professional legal training and being called to the Bar after the LLB.',
+                'day_to_day': 'Researches the law, drafts contracts and legal documents, advises clients, and represents them in court or negotiations.',
+            },
+            {
+                'title': 'Public Administrator / Civil Servant',
+                'summary': 'Runs and improves the government services and programmes that citizens depend on.',
+                'day_to_day': 'Manages public programmes and budgets, prepares reports and memos, and coordinates between departments.',
+            },
+            {
+                'title': 'Policy Analyst',
+                'summary': 'Studies public problems and recommends policies to governments, NGOs, and think tanks.',
+                'day_to_day': 'Researches issues, analyses data and laws, writes policy briefs, and presents recommendations.',
+            },
+            {
+                'title': 'Economist',
+                'summary': 'Studies how money, resources, and markets work, and advises on economic decisions.',
+                'day_to_day': 'Analyses economic data, builds forecasts, and advises governments, banks, and businesses.',
+            },
+            {
+                'title': 'Social Researcher / Sociologist',
+                'summary': 'Studies communities and social issues to inform programmes and policy.',
+                'day_to_day': 'Designs surveys and interviews, analyses findings, and writes reports for NGOs, government, and researchers.',
+            },
+            {
+                'title': 'Rural Development Officer',
+                'summary': 'Plans and supports development projects that improve life in rural communities.',
+                'day_to_day': 'Works with communities to identify needs, plans and monitors projects, and links communities with services.',
+            },
+        ],
+        'courses': [
+            {
+                'title': 'Bachelor of Laws (LLB)',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'A first degree in law. Becoming a practising lawyer in Ghana requires further professional training after the LLB.',
+                'entry_requirements': KNUST_CORE + 'three electives from General Arts, Business, Visual Art, or General Science.' + KNUST_CONFIRM,
+                'related_careers': ['Lawyer', 'Policy Analyst'],
+            },
+            {
+                'title': 'BA Political Studies',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers government, politics, public policy, and international relations.',
+                'entry_requirements': KNUST_CORE_WITH_SOCIAL_STUDIES + 'three electives from General Arts, Business, General Science, Home Economics, or Visual Art.' + KNUST_CONFIRM,
+                'related_careers': ['Policy Analyst', 'Public Administrator / Civil Servant'],
+            },
+            {
+                'title': 'Bachelor of Public Administration',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers public management, governance, and how government organisations are run.',
+                'entry_requirements': KNUST_CORE + 'three electives from General Arts, Business, General Science, Home Economics, or Visual Art.' + KNUST_CONFIRM,
+                'related_careers': ['Public Administrator / Civil Servant'],
+            },
+            {
+                'title': 'BA Economics',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers micro- and macroeconomics, development economics, and quantitative analysis.',
+                'entry_requirements': KNUST_CORE + 'Elective Mathematics and any two electives from General Arts, Business, General Science, Technical, Home Economics, or Visual Arts.' + KNUST_CONFIRM,
+                'related_careers': ['Economist', 'Policy Analyst'],
+            },
+            {
+                'title': 'BA Sociology',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers how societies, communities, and institutions work, and social research methods.',
+                'entry_requirements': KNUST_CORE_WITH_SOCIAL_STUDIES + 'three electives from General Arts, General Science, or Business.' + KNUST_CONFIRM,
+                'related_careers': ['Social Researcher / Sociologist'],
+            },
+            {
+                'title': 'BA Geography and Rural Development',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers human and physical geography and the planning of rural development.',
+                'entry_requirements': KNUST_CORE + 'Geography and any two of Economics, Government, French, Literature in English, Religious Studies, History, Elective Mathematics, Akan, or another General Arts elective.' + KNUST_CONFIRM,
+                'related_careers': ['Rural Development Officer', 'Social Researcher / Sociologist'],
+            },
+        ],
+    },
+    {
+        'trait': CareerPath.Trait.CREATIVE,
+        'title': 'Languages, Media & Humanities',
+        'description': (
+            'Careers working with words, languages, communication, and history, including translation, editing, '
+            'public relations, and heritage work.'
+        ),
+        'qualification_required': "Bachelor's degree in English, a language, Linguistics, Communication, History, or a related field",
+        'institutions': [KNUST],
+        'scholarships': [],
+        'careers': [
+            {
+                'title': 'Translator / Interpreter',
+                'summary': 'Converts written or spoken communication from one language into another.',
+                'day_to_day': 'Translates documents, interprets at meetings and events, and checks that meaning and tone are accurate.',
+            },
+            {
+                'title': 'Editor / Publishing Professional',
+                'summary': 'Prepares books, articles, and other content for publication.',
+                'day_to_day': 'Edits and proofreads writing, works with authors, and manages content from draft to publication.',
+            },
+            {
+                'title': 'Public Relations / Communications Officer',
+                'summary': 'Manages how an organisation communicates with the public and the media.',
+                'day_to_day': 'Writes press releases and social media content, handles media enquiries, and plans communication campaigns.',
+            },
+            {
+                'title': 'Historian / Heritage Professional',
+                'summary': 'Researches and preserves the past through archives, museums, and heritage sites.',
+                'day_to_day': 'Researches records and sources, curates collections or exhibitions, and writes and teaches about history.',
+            },
+            {
+                'title': 'Linguist / Language Specialist',
+                'summary': 'Studies how languages work and applies that knowledge in education, documentation, and technology.',
+                'day_to_day': 'Analyses and documents languages, develops teaching and reading materials, and supports translation and language work.',
+            },
+        ],
+        'courses': [
+            {
+                'title': 'BA English',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers English language, literature, and writing.',
+                'entry_requirements': KNUST_CORE + 'three of Literature in English, French, History, Government, Economics, Geography, Akan, Religious Studies, or another General Arts subject.' + KNUST_CONFIRM,
+                'related_careers': ['Editor / Publishing Professional', 'Public Relations / Communications Officer'],
+            },
+            {
+                'title': 'BA French and Francophone Studies',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers the French language and the cultures and literature of French-speaking countries.',
+                'entry_requirements': KNUST_CORE + 'a good pass in French (A1–B3) and any two of History, Religious Studies, Economics, Geography, Government, Literature in English, Business Management, a Ghanaian Language, or another General Arts elective.' + KNUST_CONFIRM,
+                'related_careers': ['Translator / Interpreter'],
+            },
+            {
+                'title': 'BA Linguistics',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers the scientific study of language, including Ghanaian languages.',
+                'entry_requirements': KNUST_CORE + (
+                    'three electives: three from Group A (English Literature, a Ghanaian Language, a foreign language '
+                    'such as French), or two from Group A and one from Group B (History, Geography, Economics, '
+                    'Religious Studies, Government, Business Management), or one from Group A and two from Group B.'
+                ) + KNUST_CONFIRM,
+                'related_careers': ['Linguist / Language Specialist', 'Translator / Interpreter'],
+            },
+            {
+                'title': 'BA Media and Communication Studies',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers media, journalism, public relations, and communication.',
+                'entry_requirements': KNUST_CORE + 'any three elective subjects.' + KNUST_CONFIRM,
+                'related_careers': ['Public Relations / Communications Officer', 'Editor / Publishing Professional'],
+            },
+            {
+                'title': 'BA History',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers African and world history and historical research methods.',
+                'entry_requirements': KNUST_CORE_WITH_SOCIAL_STUDIES + 'three electives from General Arts, Business, General Science, Home Economics, or Visual Art.' + KNUST_CONFIRM,
+                'related_careers': ['Historian / Heritage Professional'],
+            },
+        ],
+    },
+    {
+        'trait': CareerPath.Trait.BUSINESS,
+        'title': 'Logistics, Hospitality & Agribusiness',
+        'description': (
+            'Careers moving goods, running hotels and tourism businesses, and managing the business side of '
+            'agriculture.'
+        ),
+        'qualification_required': "Bachelor's degree in Logistics, Hospitality and Tourism, Agribusiness, or a related business field",
+        'institutions': [KNUST],
+        'scholarships': [],
+        'careers': [
+            {
+                'title': 'Logistics / Supply Chain Officer',
+                'summary': 'Makes sure goods and materials move efficiently from suppliers to customers.',
+                'day_to_day': 'Plans shipments and deliveries, manages stock and warehouses, and tracks supply chain costs.',
+            },
+            {
+                'title': 'Procurement Officer',
+                'summary': 'Buys the goods and services an organisation needs, at the right quality and price.',
+                'day_to_day': 'Sources suppliers, prepares tenders and contracts, and monitors supplier performance.',
+            },
+            {
+                'title': 'Hotel / Hospitality Manager',
+                'summary': 'Runs hotels, restaurants, and other hospitality businesses.',
+                'day_to_day': 'Manages staff and guest services, oversees budgets and bookings, and keeps service quality high.',
+            },
+            {
+                'title': 'Tourism / Travel Officer',
+                'summary': 'Plans and promotes travel and tourism experiences.',
+                'day_to_day': 'Organises tours and bookings, advises travellers, and markets tourist destinations.',
+            },
+            {
+                'title': 'Agribusiness Manager',
+                'summary': 'Runs the business side of farming and food production, from inputs to markets.',
+                'day_to_day': 'Plans production and sales, manages finances, and connects farmers with buyers and suppliers.',
+            },
+        ],
+        'courses': [
+            {
+                'title': 'BSc Business Administration (Logistics and Supply Chain Management / Business Information Technology)',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'A business degree with options in logistics and supply chain management or business information technology.',
+                'entry_requirements': KNUST_CORE + 'three electives from Business, General Arts, or General Science.' + KNUST_CONFIRM,
+                'related_careers': ['Logistics / Supply Chain Officer', 'Procurement Officer'],
+            },
+            {
+                'title': 'BSc Hospitality and Tourism Management',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers hotel and restaurant management, tourism, and events.',
+                'entry_requirements': KNUST_CORE + 'three electives from Business, General Arts, General Science, or Vocational/Home Economics.' + KNUST_CONFIRM,
+                'related_careers': ['Hotel / Hospitality Manager', 'Tourism / Travel Officer'],
+            },
+            {
+                'title': 'BSc Agribusiness Management',
+                'institution': KNUST,
+                'level': Course.Level.BACHELORS,
+                'duration': None,
+                'description': 'Covers the economics, management, and marketing of agricultural businesses.',
+                'entry_requirements': KNUST_CORE + (
+                    'three electives from one of: Science (Chemistry, Physics or Elective Mathematics, Biology or '
+                    'General Agriculture); Business (e.g. Economics, Accounting, Business Management, Business '
+                    'Mathematics, Elective Mathematics); General Arts (Economics, Geography, Elective Mathematics); or '
+                    'General Agriculture. Business and General Arts applicants need at least B3 in Integrated Science.'
+                ) + KNUST_CONFIRM,
+                'related_careers': ['Agribusiness Manager'],
+            },
+        ],
+    },
+]
+
+CAREER_PATHS += ADDITIONAL_CAREER_PATHS
+
 
 class Command(BaseCommand):
     help = (
-        'Seeds the 5 career-quiz trait buckets, links real institutions/scholarships to each, and seeds '
-        'real specific careers and real course programmes (at real institutions) under each field.'
+        'Seeds the career paths behind the 5 career-quiz trait buckets, links real institutions/scholarships '
+        'to each, and seeds real specific careers and real course programmes (at real institutions) under each field.'
     )
 
     def handle(self, *args, **options):
@@ -590,10 +1537,11 @@ class Command(BaseCommand):
         course_count = 0
 
         for cp in CAREER_PATHS:
+            # Keyed on title, not trait: each trait bucket holds several paths.
             career_path, created = CareerPath.objects.update_or_create(
-                trait=cp['trait'],
+                title=cp['title'],
                 defaults={
-                    'title': cp['title'],
+                    'trait': cp['trait'],
                     'description': cp['description'],
                     'qualification_required': cp['qualification_required'],
                 },

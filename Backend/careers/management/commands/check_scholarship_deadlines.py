@@ -23,27 +23,38 @@ from django.utils import timezone
 
 from accounts.models import Notification, YouthProfile
 from careers.models import Scholarship
+from careers.scholarship_status import next_deadline
 
 WARNING_WINDOW_DAYS = 7
 
 
 class Command(BaseCommand):
-    help = 'Notifies every youth account about scholarships closing within the next 7 days.'
+    help = 'Notifies every youth account about verified scholarships closing within the next 7 days.'
 
     def handle(self, *args, **options):
         today = timezone.localdate()
         window_end = today + timedelta(days=WARNING_WINDOW_DAYS)
 
-        closing_soon = Scholarship.objects.filter(deadline__gte=today, deadline__lte=window_end)
+        # Only alert on verified dates (a wrong "closes tomorrow" alert is
+        # worse than none), skip anything an admin closed early, and use the
+        # next upcoming round for multi-round scholarships.
+        candidates = Scholarship.objects.filter(
+            verification_status=Scholarship.VerificationStatus.VERIFIED,
+        ).exclude(status_override=Scholarship.StatusOverride.CLOSED)
+        closing_soon = []
+        for scholarship in candidates:
+            deadline = next_deadline(scholarship, today)
+            if deadline and today <= deadline <= window_end:
+                closing_soon.append((scholarship, deadline))
         youth_users = list(YouthProfile.objects.select_related('user').values_list('user_id', flat=True))
 
-        if not closing_soon.exists() or not youth_users:
+        if not closing_soon or not youth_users:
             self.stdout.write('No closing-soon scholarships or no youth accounts — nothing to notify.')
             return
 
         created_count = 0
-        for scholarship in closing_soon:
-            days_left = (scholarship.deadline - today).days
+        for scholarship, deadline in closing_soon:
+            days_left = (deadline - today).days
             when = 'today' if days_left == 0 else f'in {days_left} day{"s" if days_left != 1 else ""}'
             for user_id in youth_users:
                 _, created = Notification.objects.get_or_create(
@@ -54,15 +65,15 @@ class Command(BaseCommand):
                         'title': f'{scholarship.title} closes {when}',
                         'message': (
                             f'The deadline for "{scholarship.title}" ({scholarship.provider or "see listing"}) '
-                            f'is {scholarship.deadline.isoformat()}. Apply before it closes.'
+                            f'is {deadline.isoformat()}. Apply before it closes.'
                         ),
-                        'link': '/scholarships',
+                        'link': f'/scholarships/{scholarship.id}',
                     },
                 )
                 if created:
                     created_count += 1
 
         self.stdout.write(
-            f'Checked {closing_soon.count()} closing-soon scholarship(s) against {len(youth_users)} youth '
+            f'Checked {len(closing_soon)} closing-soon scholarship(s) against {len(youth_users)} youth '
             f'account(s): {created_count} new notification(s) created.'
         )

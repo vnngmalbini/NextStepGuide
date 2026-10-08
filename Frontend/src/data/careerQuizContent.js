@@ -112,29 +112,29 @@ export const SHS_TERTIARY_QUESTIONS = [
 
 export const SHS_TERTIARY_RESULTS = {
   TECH: {
-    title: 'Technology & Computing Careers',
+    title: 'Technology, Science & Mathematics',
     icon: 'query_stats',
-    desc: 'You enjoy logical thinking and solving complex problems. Consider software engineering, data science, cybersecurity, or AI-related roles.',
+    desc: 'You enjoy logical thinking and solving complex problems. Explore computing, data science, mathematics and statistics, actuarial science, or the physical and climate sciences.',
   },
   PEOPLE: {
-    title: 'Healthcare, Education & Social Services',
+    title: 'Health, Education, Law & Social Services',
     icon: 'groups',
-    desc: "You're driven to support and uplift others. Consider healthcare, teaching, counselling, or community and social work roles.",
+    desc: "You're driven to support and uplift others. Explore healthcare and allied health, teaching, counselling, law and public service, or community and social work.",
   },
   CREATIVE: {
-    title: 'Arts, Media & Design Careers',
+    title: 'Arts, Media, Languages & Design',
     icon: 'palette',
-    desc: 'You think imaginatively and enjoy creating. Consider design, media production, writing, or the arts.',
+    desc: 'You think imaginatively and enjoy creating and communicating. Explore design, media, writing, languages, history, or the arts.',
   },
   BUSINESS: {
-    title: 'Business, Finance & Entrepreneurship',
+    title: 'Business, Finance, Logistics & Hospitality',
     icon: 'trending_up',
-    desc: "You're motivated by leading, organizing, and building. Consider entrepreneurship, business management, finance, or marketing roles.",
+    desc: "You're motivated by leading, organizing, and building. Explore entrepreneurship, business management, finance, marketing, logistics, hospitality, or agribusiness.",
   },
   PRACTICAL: {
-    title: 'Engineering, Construction & Agriculture',
+    title: 'Engineering, Built Environment & Natural Resources',
     icon: 'handyman',
-    desc: 'You like hands-on, practical work building and fixing real things. Consider engineering, construction trades, or agricultural careers.',
+    desc: 'You like hands-on, practical work designing, building, and fixing real things. Explore engineering, architecture, planning and surveying, construction, agriculture, or natural resources and the environment.',
   },
 }
 

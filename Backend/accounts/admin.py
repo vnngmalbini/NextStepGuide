@@ -28,7 +28,7 @@ class UserAdmin(BaseUserAdmin):
 
 @admin.register(Institution)
 class InstitutionAdmin(admin.ModelAdmin):
-    list_display = ('name', 'type', 'region', 'created_at')
+    list_display = ('name', 'type', 'region', 'logo_url', 'created_at')
     list_filter = ('type', 'region')
     search_fields = ('name',)
 

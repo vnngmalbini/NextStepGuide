@@ -20,6 +20,7 @@ const SignUp = lazy(() => import('./pages/SignUp'))
 const ResetPasswordConfirm = lazy(() => import('./pages/ResetPasswordConfirm'))
 const CompleteProfile = lazy(() => import('./pages/CompleteProfile'))
 const ScholarshipHub = lazy(() => import('./pages/ScholarshipHub'))
+const ScholarshipDetail = lazy(() => import('./pages/ScholarshipDetail'))
 const CareerQuiz = lazy(() => import('./pages/CareerQuiz'))
 const CareerFieldDetail = lazy(() => import('./pages/CareerFieldDetail'))
 const CareerDetail = lazy(() => import('./pages/CareerDetail'))
@@ -98,6 +99,7 @@ export default function App() {
           <Route path="/reset-password/:uid/:token" element={withPageLayout(ResetPasswordConfirm, { bare: true })} />
           <Route path="/complete-profile" element={withPageLayout(CompleteProfile, { bare: true })} />
           <Route path="/scholarships" element={withPageLayout(ScholarshipHub)} />
+          <Route path="/scholarships/:scholarshipId" element={withPageLayout(ScholarshipDetail)} />
           <Route path="/career-quiz" element={withPageLayout(CareerQuiz)} />
           <Route path="/career-fields/:careerPathId" element={withPageLayout(CareerFieldDetail)} />
           <Route path="/careers/:careerId" element={withPageLayout(CareerDetail)} />

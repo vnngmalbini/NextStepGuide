@@ -1,9 +1,12 @@
+from datetime import date
+
 from rest_framework import serializers
 
 from accounts.models import Institution
 from accounts.serializers import InstitutionSerializer
 
 from .models import CareerMatch, CareerPath, Career, Course, CounsellorMessage, Opportunity, QuizResponse, Scholarship
+from .scholarship_status import compute_status, days_remaining, next_deadline
 
 
 class ScholarshipMiniSerializer(serializers.ModelSerializer):
@@ -115,18 +118,121 @@ class OpportunitySerializer(serializers.ModelSerializer):
         fields = ['id', 'icon', 'title', 'subtitle', 'description', 'tag', 'region', 'deadline', 'url', 'created_at']
 
 
+def _validate_string_list(value, allowed=None):
+    if not isinstance(value, list) or not all(isinstance(v, str) and v.strip() for v in value):
+        raise serializers.ValidationError('Must be a list of non-empty text values.')
+    if allowed is not None:
+        unknown = sorted(set(value) - set(allowed))
+        if unknown:
+            raise serializers.ValidationError(f'Unknown value(s): {", ".join(unknown)}')
+    return [v.strip() for v in value]
+
+
+def _validate_dated_items(value, date_required):
+    """[{"label": ..., "date": "YYYY-MM-DD"}] (rounds) or
+    [{"label": ..., "date"?: ..., "when"?: ...}] (other important dates)."""
+    if not isinstance(value, list):
+        raise serializers.ValidationError('Must be a list.')
+    cleaned = []
+    for item in value:
+        if not isinstance(item, dict) or not str(item.get('label', '')).strip():
+            raise serializers.ValidationError('Each entry needs a "label".')
+        entry = {'label': str(item['label']).strip()}
+        if item.get('date'):
+            try:
+                entry['date'] = date.fromisoformat(str(item['date'])).isoformat()
+            except ValueError as exc:
+                raise serializers.ValidationError(f'Invalid date for "{entry["label"]}".') from exc
+        elif date_required:
+            raise serializers.ValidationError(f'"{entry["label"]}" needs a date.')
+        if not date_required and str(item.get('when', '')).strip():
+            entry['when'] = str(item['when']).strip()
+        if not date_required and 'date' not in entry and 'when' not in entry:
+            raise serializers.ValidationError(f'"{entry["label"]}" needs a date or a "when" description.')
+        cleaned.append(entry)
+    return cleaned
+
+
 class ScholarshipSerializer(serializers.ModelSerializer):
     career_path = CareerPathRefSerializer(read_only=True)
     career_path_id = serializers.PrimaryKeyRelatedField(
         queryset=CareerPath.objects.all(), source='career_path', write_only=True, required=False, allow_null=True
     )
+    # Derived from the dates on every read — see careers/scholarship_status.py.
+    status = serializers.SerializerMethodField()
+    next_deadline = serializers.SerializerMethodField()
+    days_remaining = serializers.SerializerMethodField()
 
     class Meta:
         model = Scholarship
         fields = [
-            'id', 'title', 'provider', 'education_level', 'deadline',
-            'eligibility_criteria', 'source_url', 'career_path', 'career_path_id',
+            'id', 'title', 'provider', 'description', 'education_level', 'study_levels', 'fields_of_study',
+            'provider_country', 'destination', 'destination_detail', 'eligible_nationality',
+            'eligibility_criteria', 'eligibility', 'funding_type', 'benefits',
+            'opening_date', 'deadline', 'deadline_note', 'deadline_rounds', 'is_rolling', 'important_dates',
+            'application_steps', 'application_url', 'official_website', 'source_url', 'source_name',
+            'status_override', 'verification_status', 'last_verified_at', 'is_featured',
+            'needs_review', 'review_note', 'link_status', 'link_checked_at',
+            'career_path', 'career_path_id', 'status', 'next_deadline', 'days_remaining',
+            'created_at', 'updated_at',
         ]
+        read_only_fields = ['link_status', 'link_checked_at', 'created_at', 'updated_at']
+
+    # Internal review bookkeeping; status_override stays public because the
+    # site needs it to show an early closure.
+    ADMIN_ONLY_FIELDS = ('needs_review', 'review_note', 'link_status', 'link_checked_at')
+
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        request = self.context.get('request')
+        user = getattr(request, 'user', None)
+        if getattr(user, 'role', None) != 'admin':
+            for field in self.ADMIN_ONLY_FIELDS:
+                data.pop(field, None)
+        return data
+
+    def get_status(self, obj):
+        return compute_status(obj)
+
+    def get_next_deadline(self, obj):
+        deadline = next_deadline(obj)
+        return deadline.isoformat() if deadline else None
+
+    def get_days_remaining(self, obj):
+        return days_remaining(obj)
+
+    def validate_study_levels(self, value):
+        return _validate_string_list(value, Scholarship.StudyLevel.values)
+
+    def validate_fields_of_study(self, value):
+        return _validate_string_list(value, Scholarship.Field.values)
+
+    def validate_eligibility(self, value):
+        return _validate_string_list(value)
+
+    def validate_benefits(self, value):
+        return _validate_string_list(value)
+
+    def validate_application_steps(self, value):
+        return _validate_string_list(value)
+
+    def validate_deadline_rounds(self, value):
+        return _validate_dated_items(value, date_required=True)
+
+    def validate_important_dates(self, value):
+        return _validate_dated_items(value, date_required=False)
+
+    def validate(self, attrs):
+        opening = attrs.get('opening_date', getattr(self.instance, 'opening_date', None))
+        deadline = attrs.get('deadline', getattr(self.instance, 'deadline', None))
+        if opening and deadline and deadline < opening:
+            raise serializers.ValidationError({'deadline': 'Deadline cannot be before the opening date.'})
+        status = attrs.get('verification_status')
+        if status == Scholarship.VerificationStatus.VERIFIED and not attrs.get(
+            'last_verified_at', getattr(self.instance, 'last_verified_at', None)
+        ):
+            raise serializers.ValidationError({'last_verified_at': 'A verified listing needs a "last verified" date.'})
+        return attrs
 
 
 class CareerMatchSerializer(serializers.ModelSerializer):
