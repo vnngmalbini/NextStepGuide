@@ -19,14 +19,14 @@ function initialsFor(name) {
 /**
  * Account menu, collapsed into a single dropdown trigger: Profile and
  * Settings used to be permanent items in the main nav list, and Log Out a
- * separate icon button next to the name — three things fighting for space
+ * separate icon button next to the name - three things fighting for space
  * that only ever apply to "my account". Panel is portaled and positioned
  * from the trigger's live bounding rect so it can't be clipped the way the
  * old notification dropdown was.
  *
- * `variant="navbar"` (default) is the compact pill used in the top header —
+ * `variant="navbar"` (default) is the compact pill used in the top header -
  * panel opens downward below it. `variant="sidebar"` is the full-width block
- * row used in the mobile nav's stacked menu — panel opens upward, since
+ * row used in the mobile nav's stacked menu - panel opens upward, since
  * that trigger sits at the bottom of the list.
  */
 export default function ProfileMenu({

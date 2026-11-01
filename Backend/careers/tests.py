@@ -162,3 +162,48 @@ class CheckScholarshipSourcesTests(TestCase):
         for url in ('http://127.0.0.1/', 'http://localhost/', 'file:///etc/passwd', 'http://10.0.0.5/x'):
             with self.assertRaises(UnsafeURL):
                 _assert_public_http_url(url)
+
+
+class CourseAPITests(TestCase):
+    def setUp(self):
+        from django.contrib.auth import get_user_model
+        from accounts.models import Institution
+        from careers.models import CareerPath, Course
+
+        User = get_user_model()
+        self.user = User.objects.create_user(email='youth@example.com', password='password123', role='youth')
+        self.inst = Institution.objects.create(name='KNUST Test', type='university', region='Ashanti')
+        self.career_path = CareerPath.objects.create(title='Engineering', trait=CareerPath.Trait.PRACTICAL)
+        self.course = Course.objects.create(
+            title='BSc Civil Engineering',
+            institution=self.inst,
+            career_path=self.career_path,
+            level=Course.Level.BACHELORS,
+            duration='4 Years',
+            faculty='College of Engineering',
+            department='Civil Engineering',
+            cutoff_point='13',
+            cutoff_point_year='2024/2025',
+            core_requirements='Maths, English, Science',
+            elective_requirements='Elective Maths, Physics, Chemistry',
+            career_opportunities=[
+                {
+                    'job_title': 'Structural Engineer',
+                    'job_description': 'Designs frameworks.',
+                    'target_industries': ['Construction'],
+                    'certifications_prerequisites': 'GhIE',
+                }
+            ],
+        )
+
+    def test_filter_courses_by_institution(self):
+        self.client.force_login(self.user)
+        res = self.client.get(f'/api/courses/?institution={self.inst.id}')
+        self.assertEqual(res.status_code, 200)
+        data = res.json()
+        self.assertEqual(len(data), 1)
+        self.assertEqual(data[0]['cutoff_point'], '13')
+        self.assertEqual(data[0]['faculty'], 'College of Engineering')
+        self.assertEqual(len(data[0]['career_opportunities']), 1)
+        self.assertEqual(data[0]['career_opportunities'][0]['job_title'], 'Structural Engineer')
+

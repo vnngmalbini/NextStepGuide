@@ -4,7 +4,7 @@ from django.db import models
 
 
 class Book(models.Model):
-    """Real, published books only — curated by hand (see seed_books), never
+    """Real, published books only, curated by hand (see seed_books), never
     invented by the AI persona. Categories mirror the 16 buckets from the
     Growth Librarian's system prompt so the chat and the tracker speak the
     same vocabulary.
@@ -51,7 +51,7 @@ class Book(models.Model):
         ordering = ['category', 'title']
 
     def __str__(self):
-        return f'{self.title} — {self.author}'
+        return f'{self.title}, {self.author}'
 
 
 class UserBook(models.Model):
@@ -68,7 +68,7 @@ class UserBook(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     youth = models.ForeignKey('accounts.YouthProfile', on_delete=models.CASCADE, related_name='books')
-    # Exactly one of book/free_book is set — see the CheckConstraint below.
+    # Exactly one of book/free_book is set, see the CheckConstraint below.
     # free_book entries also get automatic current_page/total_pages progress
     # from the in-app PDF reader (see FreeBookViewSet.progress), since those
     # are the only books actually read on the platform.
@@ -104,7 +104,7 @@ class UserBook(models.Model):
 
     def __str__(self):
         title = self.book.title if self.book_id else self.free_book.title
-        return f'{self.youth} — {title} ({self.status})'
+        return f'{self.youth}, {title} ({self.status})'
 
 
 class ReadingChallenge(models.Model):
@@ -135,7 +135,7 @@ class ReadingChallenge(models.Model):
 
 
 class FreeBook(models.Model):
-    """The 'Self Development Library' — real, public-domain classics sourced
+    """The 'Self Development Library', real, public-domain classics sourced
     from Project Gutenberg, hand-verified (see seed_free_books) the same way
     Book/seed_books is. Unlike Book, these are legally free to read in full
     and download: Gutenberg only serves out-of-copyright works, so
@@ -165,11 +165,11 @@ class FreeBook(models.Model):
         ordering = ['title']
 
     def __str__(self):
-        return f'{self.title} — {self.author}'
+        return f'{self.title}, {self.author}'
 
 
 class LibrarianConversation(models.Model):
-    """One ongoing AI Growth Librarian thread per youth — same shape as
+    """One ongoing AI Growth Librarian thread per youth, same shape as
     careers.CounsellorConversation so the two AI features stay consistent.
     """
 

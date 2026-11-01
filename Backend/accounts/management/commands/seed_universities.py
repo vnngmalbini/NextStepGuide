@@ -57,7 +57,7 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         json_path = Path(__file__).resolve().parents[3] / 'data' / 'universities_parsed.json'
         if not json_path.exists():
-            raise CommandError(f'{json_path} not found — run parse_universities.py first.')
+            raise CommandError(f'{json_path} not found, run parse_universities.py first.')
 
         with open(json_path, encoding='utf-8') as f:
             entries = json.load(f)

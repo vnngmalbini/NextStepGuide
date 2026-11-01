@@ -2,7 +2,7 @@
  * Dashboard summary API integration point.
  *
  * Every role's summary is composed here from real endpoints and aggregated
- * on the client (same approach the admin summary always used) — none of it
+ * on the client (same approach the admin summary always used) - none of it
  * is fabricated. Empty arrays/zero counts are the honest result when a
  * youth/counselor/donor genuinely has no activity yet.
  */
@@ -106,7 +106,7 @@ async function fetchCounselorSummary() {
 
   const sessionActivity = sessions.map((s) => ({
     title: s.youth_name || 'Session',
-    detail: `${s.session_type_display} — ${s.status_display}`,
+    detail: `${s.session_type_display}, ${s.status_display}`,
     time: timeAgo(s.created_at),
     icon: 'event_available',
     at: s.created_at,
@@ -155,7 +155,7 @@ async function fetchDonorSummary() {
 
   const donationActivity = donations.map((d) => ({
     title: d.project?.title || 'Donation',
-    detail: `₵${Number(d.amount).toLocaleString()} — ${d.status}`,
+    detail: `₵${Number(d.amount).toLocaleString()}, ${d.status}`,
     time: timeAgo(d.created_at),
     icon: 'volunteer_activism',
     at: d.created_at,

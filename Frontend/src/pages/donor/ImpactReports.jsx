@@ -52,7 +52,7 @@ export default function ImpactReports() {
           <div className="space-y-2">
             <p className="font-label-sm text-label-sm text-on-surface-variant">
               Published {new Date(selected.published_at).toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' })}
-              {selected.project ? ` — ${selected.project.title}` : ''}
+              {selected.project ? `: ${selected.project.title}` : ''}
             </p>
             <p className="font-body-md text-body-md text-on-surface">{selected.description}</p>
           </div>

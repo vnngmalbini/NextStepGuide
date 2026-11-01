@@ -1,33 +1,16 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import Icon from '../ui/Icon'
+import BrandLogo from '../ui/BrandLogo'
 import NavDrawer from './NavDrawer'
 import { useAuth } from '../../context/AuthContext'
 import { getDashboardMetaForUser } from '../../config/dashboardNav'
+import { PUBLIC_NAV, pathIsActive } from '../../config/publicNav'
 
-const SECTIONS = [
-  {
-    label: 'Explore',
-    links: [
-      { label: 'Home', to: '/', icon: 'home' },
-      { label: 'Scholarship Hub', to: '/scholarships', icon: 'school' },
-      { label: 'Career Discovery Quiz', to: '/career-quiz', icon: 'psychology' },
-      { label: 'Real Stories', to: '/stories', icon: 'auto_stories' },
-      { label: 'Forms Marketplace', to: '/forms', icon: 'assignment' },
-      { label: 'Sponsorship', to: '/sponsorship', icon: 'volunteer_activism' },
-      { label: 'AI Assistant', to: '/ai-chat', icon: 'chat_bubble' },
-      { label: 'Help Centre', to: '/help', icon: 'support_agent' },
-    ],
-  },
-  {
-    label: 'Company',
-    links: [
-      { label: 'About DERA', to: '/about', icon: 'info' },
-      { label: 'How It Works', to: '/how-it-works', icon: 'timeline' },
-      { label: 'Contact Us', to: '/contact', icon: 'mail' },
-    ],
-  },
-]
+const SECTIONS = PUBLIC_NAV.map((section) => ({
+  label: section.label,
+  links: section.children,
+}))
 
 export default function SideNav({ children }) {
   const location = useLocation()
@@ -59,9 +42,8 @@ export default function SideNav({ children }) {
   return (
     <div className="min-h-screen">
       <header className="md:hidden sticky top-0 z-40 bg-surface-container-lowest border-b border-outline-variant/30 flex items-center justify-between px-margin-mobile h-16">
-        <Link to="/" className="flex items-center gap-1">
-          <Icon name="spa" className="text-primary text-xl" filled />
-          <span className="font-headline-sm text-headline-sm font-bold text-primary">DERA</span>
+        <Link to="/" className="flex min-w-0 items-center" aria-label="NextStepGuide home">
+          <BrandLogo size="sm" />
         </Link>
         <button
           onClick={() => setMobileOpen(true)}
@@ -81,9 +63,8 @@ export default function SideNav({ children }) {
         >
           <div className={`flex items-center h-16 px-md ${collapsed ? 'justify-center' : 'justify-between'}`}>
             {!collapsed && (
-              <Link to="/" className="flex items-center gap-1">
-                <Icon name="spa" className="text-primary text-2xl" filled />
-                <span className="font-headline-md text-headline-md font-bold text-primary">DERA</span>
+              <Link to="/" className="flex min-w-0 items-center" aria-label="NextStepGuide home">
+                <BrandLogo size="sm" />
               </Link>
             )}
             <button
@@ -105,7 +86,7 @@ export default function SideNav({ children }) {
                 )}
                 <div className="flex flex-col gap-1">
                   {section.links.map((link) => {
-                    const active = location.pathname === link.to
+                    const active = pathIsActive(location.pathname, link.to)
                     return (
                       <Link
                         key={link.to}

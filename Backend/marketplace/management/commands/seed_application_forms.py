@@ -5,11 +5,11 @@ official application URL was hand-verified in
 seed_institution_application_urls.py.
 
 Run with: python manage.py seed_application_forms
-(run seed_institution_application_urls first — this reuses those rows)
+(run seed_institution_application_urls first, this reuses those rows)
 
 Prices below are e-voucher/application fees found via multiple independent
 listings during verification (August 2026). Where sources disagreed on the
-exact figure (GIMPA, UPSA, Ashesi), price_ghs is left null on purpose —
+exact figure (GIMPA, UPSA, Ashesi), price_ghs is left null on purpose,
 those cards show only the official-site link, not a guessed fee. Fees
 change every admissions cycle; re-verify before trusting an old figure.
 """

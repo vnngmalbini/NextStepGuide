@@ -38,7 +38,7 @@ DEBUG = env.bool('DEBUG', default=True)
 # The insecure default key is fine for local dev (DEBUG=True hides it from
 # real traffic), but a deploy that forgot to set SECRET_KEY would otherwise
 # silently sign sessions/JWTs with a value published in this repo's history
-# — fail loudly instead of shipping that.
+#, fail loudly instead of shipping that.
 if not DEBUG and SECRET_KEY == _INSECURE_DEFAULT_SECRET_KEY:
     raise RuntimeError(
         'SECRET_KEY is unset (using the insecure default) while DEBUG=False. '
@@ -47,7 +47,7 @@ if not DEBUG and SECRET_KEY == _INSECURE_DEFAULT_SECRET_KEY:
 
 ALLOWED_HOSTS = env.list('ALLOWED_HOSTS', default=['localhost', '127.0.0.1'])
 
-# Only enforced when DEBUG=False — forcing HTTPS/HSTS/secure cookies in
+# Only enforced when DEBUG=False, forcing HTTPS/HSTS/secure cookies in
 # local dev would break plain http://localhost.
 if not DEBUG:
     SECURE_SSL_REDIRECT = env.bool('SECURE_SSL_REDIRECT', default=True)
@@ -135,7 +135,19 @@ DATABASES = {
     },
 }
 
-# `manage.py test` always runs against local SQLite, never DATABASE_URL —
+# Opening a connection to the remote Postgres pooler costs ~1s (TLS +
+# auth), far more than a typical query, so keep each worker's connection
+# open between requests instead of reconnecting every time. Health checks
+# drop a connection the pooler has closed before it is reused. Set
+# DB_CONN_MAX_AGE=0 to go back to one connection per request.
+if DATABASE_URL:
+    DATABASES['default']['CONN_MAX_AGE'] = env.int('DB_CONN_MAX_AGE', default=60)
+    DATABASES['default']['CONN_HEALTH_CHECKS'] = True
+    # Supabase's transaction pooler (port 6543) can't hold server-side
+    # cursors across statements; this only affects QuerySet.iterator().
+    DATABASES['default']['DISABLE_SERVER_SIDE_CURSORS'] = True
+
+# `manage.py test` always runs against local SQLite, never DATABASE_URL -
 # creating/tearing down a throwaway test database on the real (often
 # remote, e.g. Supabase) database is slow, can hang, and risks touching
 # shared infrastructure. This intentionally overrides DATABASE_URL rather
@@ -150,6 +162,14 @@ if 'test' in sys.argv:
 
 
 AUTH_USER_MODEL = 'accounts.User'
+
+# Dropout early-warning models (see risk/DROPOUT_MODEL.md). Trained
+# artifacts are written here and loaded only after an admin approves them;
+# keep this directory outside anything served over HTTP and out of git.
+DROPOUT_MODEL_DIR = env('DROPOUT_MODEL_DIR', default=str(BASE_DIR / 'risk' / 'model_artifacts'))
+# When no approved model exists for a level, offer the preliminary
+# warning-sign checklist (clearly labelled as such) instead of nothing.
+DROPOUT_HEURISTIC_ENABLED = env.bool('DROPOUT_HEURISTIC_ENABLED', default=True)
 
 
 # Password validation
@@ -226,8 +246,10 @@ REST_FRAMEWORK = {
     ),
     'DEFAULT_THROTTLE_RATES': {
         'auntie_chat': '20/min',
+        'assistant_chat': '20/min',
         'password_reset': '5/hour',
         'contact_message': '10/hour',
+        'partnership_application': '5/hour',
     },
 }
 
@@ -247,17 +269,40 @@ CORS_ALLOWED_ORIGINS = env.list('CORS_ALLOWED_ORIGINS', default=['http://localho
 # Set these in .env to enable real outbound email delivery. If they are not
 # configured, Django falls back to the console backend so local development can
 # still test the verification flow without introducing third-party services.
-EMAIL_BACKEND = env('EMAIL_BACKEND', default='django.core.mail.backends.console.EmailBackend')
 EMAIL_HOST = env('EMAIL_HOST', default='')
+# Setting EMAIL_HOST is enough to switch to real SMTP delivery; EMAIL_BACKEND
+# can still be set explicitly to override either way.
+EMAIL_BACKEND = env('EMAIL_BACKEND', default='') or (
+    'django.core.mail.backends.smtp.EmailBackend'
+    if EMAIL_HOST
+    else 'django.core.mail.backends.console.EmailBackend'
+)
 EMAIL_PORT = env.int('EMAIL_PORT', default=587)
 EMAIL_USE_TLS = env.bool('EMAIL_USE_TLS', default=True)
 EMAIL_HOST_USER = env('EMAIL_HOST_USER', default='')
 EMAIL_HOST_PASSWORD = env('EMAIL_HOST_PASSWORD', default='')
-DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL', default='noreply@localhost')
+# Seconds before giving up on the SMTP server, so a slow mail provider can't
+# leave a visitor's form submission hanging.
+EMAIL_TIMEOUT = env.int('EMAIL_TIMEOUT', default=10)
+# Providers like Gmail only accept mail "from" the account that logged in,
+# so default the sender to that account when one is configured.
+DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL', default='') or (
+    f'NextStepGuide <{EMAIL_HOST_USER}>' if EMAIL_HOST_USER else 'noreply@localhost'
+)
 FRONTEND_URL = env('FRONTEND_URL', default='http://localhost:5173')
 
-# Where "Contact Us" submissions get forwarded to (see helpcentre.ContactMessage).
+# Where "Contact Us" submissions get forwarded to (see helpcentre.ContactMessage
+# and helpcentre/notifications.py). Server-side only: visitors can never choose
+# the recipient. COMPANY_NOTIFICATION_EMAIL and CONTACT_TEAM_EMAIL are accepted
+# as alternative names.
 CONTACT_TEAM_EMAIL = env('CONTACT_TEAM_EMAIL', default='deravee2602@gmail.com')
+CONTACT_NOTIFICATION_EMAIL = (
+    env('CONTACT_NOTIFICATION_EMAIL', default='')
+    or env('COMPANY_NOTIFICATION_EMAIL', default='')
+    or CONTACT_TEAM_EMAIL
+)
+# Send the visitor a one-off "we received your message" acknowledgement.
+CONTACT_SEND_CONFIRMATION = env.bool('CONTACT_SEND_CONFIRMATION', default=True)
 
 
 # Gemini API (AI Auntie)
@@ -271,6 +316,10 @@ GEMINI_MODEL = env('GEMINI_MODEL', default='gemini-flash-latest')
 
 GROQ_API_KEY = env('GROQ_API_KEY', default='')
 GROQ_MODEL = env('GROQ_MODEL', default='openai/gpt-oss-120b')
+# Optional: give the site-wide NextStepGuide AI Assistant its own Groq model. Rate limits
+# are per model, so this keeps busy chat traffic from eating into the AI
+# counsellor/librarian quota. Defaults to GROQ_MODEL.
+ASSISTANT_GROQ_MODEL = env('ASSISTANT_GROQ_MODEL', default='') or GROQ_MODEL
 
 
 # Paystack (donations)

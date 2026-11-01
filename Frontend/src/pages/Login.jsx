@@ -1,10 +1,24 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import Icon from '../components/ui/Icon'
 import { useAuth } from '../context/AuthContext'
 import { getDashboardMetaForUser } from '../config/dashboardNav'
 import { ApiError } from '../services/apiClient'
 import { requestPasswordReset } from '../services/authService'
-import { imagekitUrl } from '../utils/imagekit'
+import {
+  AuthAlert as Alert,
+  AuthLogo,
+  inputClass,
+  PasswordInput,
+  primaryButtonClass,
+  textLinkClass,
+} from '../components/auth/AuthUi'
+
+const HIGHLIGHTS = [
+  { icon: 'school', title: 'Verified scholarships', text: 'Checked against official websites, sorted by deadline' },
+  { icon: 'explore', title: 'Career discovery', text: 'Take the quiz and chat with the AI Career Counsellor' },
+  { icon: 'group', title: 'Mentorship & growth', text: 'Mentors, a reading tracker and a self-development library' },
+]
 
 export default function Login() {
   const navigate = useNavigate()
@@ -14,12 +28,11 @@ export default function Login() {
   const [identifier, setIdentifier] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
-  const [passwordFocused, setPasswordFocused] = useState(false)
   const [resetIdentifier, setResetIdentifier] = useState('')
   const [resetStatus, setResetStatus] = useState('idle')
   const [submitting, setSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
-  const [successMessage, setSuccessMessage] = useState(location.state?.message || '')
+  const [successMessage] = useState(location.state?.message || '')
 
   // Identity comes from the server: `login` exchanges credentials for tokens
   // and reads `/auth/me/`, so the account's own role decides which dashboard
@@ -41,7 +54,7 @@ export default function Login() {
   }
 
   // The backend always returns the same generic response whether or not
-  // the email matched an account (see PasswordResetRequestView) — that's
+  // the email matched an account (see PasswordResetRequestView) - that's
   // deliberate, so this always moves to "sent" on success rather than
   // branching on the response. A network/server failure is the only case
   // that stays on the form so the user knows to retry.
@@ -65,243 +78,201 @@ export default function Login() {
   }
 
   const headings = {
-    login: { title: 'Welcome Back', subtitle: 'Continue your journey to growth.' },
+    login: { title: 'Welcome back', subtitle: 'Continue your journey to growth.' },
     forgot: {
-      title: 'Reset Password',
+      title: 'Reset password',
       subtitle: "Enter the phone number or email linked to your account and we'll send you a link to reset it.",
     },
-    sent: { title: 'Check Your Inbox', subtitle: "We've sent password reset instructions to your account." },
+    sent: { title: 'Check your inbox', subtitle: "We've sent password reset instructions to your account." },
   }
 
   return (
-    <>
-      <div className="bg-background text-on-background min-h-screen flex flex-col">
-        <main className="flex-grow flex items-center justify-center px-margin-mobile py-lg">
-          <div className="w-full max-w-7xl flex flex-col md:flex-row gap-lg items-center">
-            <div className="hidden md:flex md:w-2/5 flex-col gap-md">
-              <div
-                className="relative w-full aspect-[3/4] rounded-xl overflow-hidden group"
-                style={{ boxShadow: '0px 4px 20px rgba(13, 31, 8, 0.05)' }}
-              >
-                <img
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  alt="A serene and professional workspace with lush green plants and soft morning light streaming through a large window."
-                  loading="lazy"
-                  decoding="async"
-                  src={imagekitUrl('site/login-1755436612568-a197417c1ddf.jpg', 'w-1200,q-80')}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-primary-container/80 to-transparent flex flex-col justify-end p-lg">
-                  <h2 className="font-headline-lg text-headline-lg text-white mb-xs">Nurture Your Ambition</h2>
-                  <p className="font-body-lg text-body-lg text-on-primary-container">
-                    Join a community built on reliability and organic professional development.
-                  </p>
+    <div className="flex min-h-screen flex-col bg-[#f5f5f0] text-[#1a2614] md:flex-row">
+      {/* Brand panel */}
+      <aside className="relative flex flex-col justify-between overflow-hidden bg-[#15210f] px-6 py-6 text-white md:w-1/2 md:px-14 md:py-14">
+        <svg
+          viewBox="0 0 400 520"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="16"
+          className="pointer-events-none absolute bottom-0 right-0 hidden h-[26%] text-[#22351a] md:block"
+          aria-hidden="true"
+        >
+          <path d="M190 520V150" />
+          <path d="M190 260C190 140 120 60 10 55c0 120 70 200 180 205Z" />
+          <path d="M190 210c0-110 80-190 210-200" />
+          <path d="M190 210c90 0 170-50 210-120" />
+        </svg>
+
+        <AuthLogo />
+
+        <div className="relative my-10 hidden max-w-[485px] md:block">
+          <h2 className="font-headline-lg text-[44px] font-bold leading-[1.05] tracking-[-0.03em] lg:text-[52px]">
+            Nurture your
+            <br />
+            ambition.
+          </h2>
+          <p className="mt-5 text-[17px] leading-relaxed text-white/75">
+            Join a community built on reliability and organic professional development.
+          </p>
+          <ul className="mt-9 space-y-2.5">
+            {HIGHLIGHTS.map(({ icon, title, text }) => (
+              <li key={title} className="flex items-center gap-3.5 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3.5">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#2d5a0e]">
+                  <Icon name={icon} className="text-[18px] text-white" />
+                </span>
+                <div>
+                  <p className="text-[15px] font-semibold">{title}</p>
+                  <p className="text-[13px] text-white/70">{text}</p>
                 </div>
-              </div>
-            </div>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-            <div className="w-full md:w-3/5">
-              <div
-                className="w-full bg-surface-container-lowest p-lg rounded-xl border border-outline-variant/30"
-                style={{ boxShadow: '0px 4px 20px rgba(13, 31, 8, 0.05)' }}
-              >
-                <div className="mb-md">
-                  <h1 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-xs">
-                    {headings[mode].title}
-                  </h1>
-                  <p className="font-body-md text-body-md text-on-surface-variant">{headings[mode].subtitle}</p>
+        <p className="relative hidden text-xs font-medium uppercase tracking-[0.12em] text-[#8fa77a] md:block">
+          Where ambition meets direction
+        </p>
+      </aside>
+
+      {/* Form panel */}
+      <main className="flex flex-1 items-center justify-center px-6 py-12 md:px-10">
+        <div className="w-full max-w-[405px]">
+          <h1 className="font-headline-lg text-[32px] font-bold leading-tight tracking-[-0.02em] md:text-[34px]">
+            {headings[mode].title}
+          </h1>
+          <p className="mt-2 text-[15px] text-[#4a5142]">{headings[mode].subtitle}</p>
+
+          {mode === 'login' && (
+            <>
+              <form className="mt-7 space-y-5" onSubmit={handleSubmit}>
+                {errorMessage && <Alert tone="error" icon="error">{errorMessage}</Alert>}
+                {successMessage && <Alert icon="mark_email_read">{successMessage}</Alert>}
+
+                <div className="space-y-2">
+                  <label className="block text-sm font-medium" htmlFor="identifier">
+                    Email
+                  </label>
+                  <input
+                    id="identifier"
+                    type="email"
+                    autoComplete="email"
+                    placeholder="you@example.com"
+                    value={identifier}
+                    onChange={(e) => setIdentifier(e.target.value)}
+                    className={inputClass}
+                  />
                 </div>
 
-                {mode === 'login' && (
-                  <>
-                    <form className="space-y-md" onSubmit={handleSubmit}>
-                      {errorMessage && (
-                        <div className="p-md rounded-lg bg-error-container flex items-start gap-2">
-                          <span className="material-symbols-outlined text-on-error-container text-[20px]">error</span>
-                          <p className="font-body-md text-body-md text-on-error-container">{errorMessage}</p>
-                        </div>
-                      )}
-                      {successMessage && (
-                        <div className="p-md rounded-lg bg-primary-container flex items-start gap-2">
-                          <span className="material-symbols-outlined text-on-primary-container text-[20px]">mark_email_read</span>
-                          <p className="font-body-md text-body-md text-on-primary-container">{successMessage}</p>
-                        </div>
-                      )}
-                      <div className="space-y-xs">
-                        <label className="block font-label-lg text-label-lg text-on-surface" htmlFor="identifier">
-                          Email
-                        </label>
-                        <input
-                          id="identifier"
-                          type="email"
-                          placeholder="Enter your email"
-                          value={identifier}
-                          onChange={(e) => setIdentifier(e.target.value)}
-                          className="w-full px-md py-sm rounded-lg border border-outline-variant bg-surface focus:outline-none focus:ring-2 focus:ring-secondary-container focus:border-secondary transition-all font-body-md text-body-md"
-                        />
-                      </div>
-                      <div className="space-y-xs">
-                        <div className="flex justify-between items-center">
-                          <label className="block font-label-lg text-label-lg text-on-surface" htmlFor="password">
-                            Password
-                          </label>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setErrorMessage('')
-                              setMode('forgot')
-                            }}
-                            className="font-label-sm text-label-sm text-secondary hover:underline transition-opacity"
-                          >
-                            Forgot Password? Reset Password
-                          </button>
-                        </div>
-                        <div className="relative">
-                          <input
-                            id="password"
-                            type={showPassword ? 'text' : 'password'}
-                            autoComplete="new-password"
-                            placeholder={passwordFocused ? '' : '••••••••'}
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            onFocus={() => setPasswordFocused(true)}
-                            onBlur={() => setPasswordFocused(false)}
-                            className="w-full px-md py-sm rounded-lg border border-outline-variant bg-surface focus:outline-none focus:ring-2 focus:ring-secondary-container focus:border-secondary transition-all font-body-md text-body-md"
-                          />
-                          <button
-                            type="button"
-                            onClick={() => setShowPassword((v) => !v)}
-                            className="absolute right-md top-1/2 -translate-y-1/2 text-on-surface-variant"
-                          >
-                            <span className="material-symbols-outlined text-[20px]">
-                              {showPassword ? 'visibility_off' : 'visibility'}
-                            </span>
-                          </button>
-                        </div>
-                      </div>
-
-                      <div className="pt-sm">
-                        <button
-                          type="submit"
-                          disabled={submitting}
-                          className="w-full bg-secondary-container text-on-secondary-container font-label-lg text-label-lg py-md rounded-lg font-semibold active:scale-[0.98] transition-all hover:bg-secondary-fixed shadow-sm disabled:opacity-70"
-                        >
-                          {submitting ? 'Logging In...' : 'Login to DERA'}
-                        </button>
-                      </div>
-                    </form>
-
-                    <div className="mt-md text-center">
-                      <p className="font-body-md text-body-md text-on-surface-variant">
-                        Don&apos;t have an account?{' '}
-                        <Link
-                          to="/signup"
-                          className="text-secondary font-semibold hover:underline decoration-2 underline-offset-4"
-                        >
-                          Sign Up
-                        </Link>
-                      </p>
-                    </div>
-
-                  </>
-                )}
-
-                {mode === 'forgot' && (
-                  <form className="space-y-md" onSubmit={handleResetSubmit}>
-                    {errorMessage && (
-                      <div className="p-md rounded-lg bg-error-container flex items-start gap-2">
-                        <span className="material-symbols-outlined text-on-error-container text-[20px]">error</span>
-                        <p className="font-body-md text-body-md text-on-error-container">{errorMessage}</p>
-                      </div>
-                    )}
-                    <div className="space-y-xs">
-                      <label className="block font-label-lg text-label-lg text-on-surface" htmlFor="reset-identifier">
-                        Phone Number or Email
-                      </label>
-                      <input
-                        id="reset-identifier"
-                        type="text"
-                        placeholder="Enter your email or phone"
-                        value={resetIdentifier}
-                        onChange={(e) => setResetIdentifier(e.target.value)}
-                        required
-                        className="w-full px-md py-sm rounded-lg border border-outline-variant bg-surface focus:outline-none focus:ring-2 focus:ring-secondary-container focus:border-secondary transition-all font-body-md text-body-md"
-                      />
-                    </div>
-
-                    <div className="pt-sm">
-                      <button
-                        type="submit"
-                        disabled={resetStatus === 'submitting'}
-                        className="w-full bg-secondary-container text-on-secondary-container font-label-lg text-label-lg py-md rounded-lg font-semibold active:scale-[0.98] transition-all hover:bg-secondary-fixed shadow-sm flex items-center justify-center gap-2 disabled:opacity-70"
-                      >
-                        {resetStatus === 'submitting' ? (
-                          <>
-                            <span className="material-symbols-outlined animate-spin">refresh</span>
-                            Sending Link...
-                          </>
-                        ) : (
-                          'Send Reset Link'
-                        )}
-                      </button>
-                    </div>
-
-                    <div className="text-center">
-                      <button
-                        type="button"
-                        onClick={backToLogin}
-                        className="font-label-lg text-label-lg text-secondary font-semibold hover:underline decoration-2 underline-offset-4"
-                      >
-                        Back to Login
-                      </button>
-                    </div>
-                  </form>
-                )}
-
-                {mode === 'sent' && (
-                  <div className="space-y-md">
-                    <div className="text-center py-sm">
-                      <span className="material-symbols-outlined text-secondary text-[48px] mb-sm">
-                        mark_email_read
-                      </span>
-                      <p className="font-body-md text-body-md text-on-surface-variant">
-                        If an account exists for{' '}
-                        <span className="font-semibold text-on-surface">{resetIdentifier}</span>, you&apos;ll receive
-                        instructions to reset your password shortly.
-                      </p>
-                    </div>
-                    <div className="text-center">
-                      <button
-                        type="button"
-                        onClick={backToLogin}
-                        className="font-label-lg text-label-lg text-secondary font-semibold hover:underline decoration-2 underline-offset-4"
-                      >
-                        Back to Login
-                      </button>
-                    </div>
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <label className="block text-sm font-medium" htmlFor="password">
+                      Password
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setErrorMessage('')
+                        setMode('forgot')
+                      }}
+                      className={`text-sm ${textLinkClass}`}
+                    >
+                      Forgot password?
+                    </button>
                   </div>
-                )}
+                  <PasswordInput
+                    id="password"
+                    show={showPassword}
+                    onToggle={() => setShowPassword((v) => !v)}
+                    autoComplete="current-password"
+                    placeholder="Enter your password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                  />
+                </div>
+
+                <div className="pt-2">
+                  <button type="submit" disabled={submitting} className={primaryButtonClass}>
+                    {submitting ? (
+                      <>
+                        <Icon name="progress_activity" className="animate-spin text-[18px]" />
+                        Logging in…
+                      </>
+                    ) : (
+                      <>
+                        Log in to NextStepGuide <Icon name="arrow_forward" className="text-[18px]" />
+                      </>
+                    )}
+                  </button>
+                </div>
+              </form>
+
+              <div className="mt-7 border-t border-[#e3e5dc] pt-7 text-center text-[15px] text-[#4a5142]">
+                Don&apos;t have an account?{' '}
+                <Link to="/signup" className={textLinkClass}>
+                  Sign up
+                </Link>
+              </div>
+            </>
+          )}
+
+          {mode === 'forgot' && (
+            <form className="mt-7 space-y-5" onSubmit={handleResetSubmit}>
+              {errorMessage && <Alert tone="error" icon="error">{errorMessage}</Alert>}
+              <div className="space-y-2">
+                <label className="block text-sm font-medium" htmlFor="reset-identifier">
+                  Phone number or email
+                </label>
+                <input
+                  id="reset-identifier"
+                  type="text"
+                  placeholder="Enter your email or phone"
+                  value={resetIdentifier}
+                  onChange={(e) => setResetIdentifier(e.target.value)}
+                  required
+                  className={inputClass}
+                />
+              </div>
+
+              <div className="pt-2">
+                <button type="submit" disabled={resetStatus === 'submitting'} className={primaryButtonClass}>
+                  {resetStatus === 'submitting' ? (
+                    <>
+                      <Icon name="progress_activity" className="animate-spin text-[18px]" />
+                      Sending link…
+                    </>
+                  ) : (
+                    'Send reset link'
+                  )}
+                </button>
+              </div>
+
+              <div className="border-t border-[#e3e5dc] pt-6 text-center">
+                <button type="button" onClick={backToLogin} className={`text-[15px] ${textLinkClass}`}>
+                  Back to login
+                </button>
+              </div>
+            </form>
+          )}
+
+          {mode === 'sent' && (
+            <div className="mt-7 space-y-6">
+              <div className="flex items-start gap-3 rounded-xl border border-[#cfe2bd] bg-[#e8f2de] px-4 py-4 text-sm text-[#285000]">
+                <Icon name="mark_email_read" className="text-[22px]" />
+                <p>
+                  If an account exists for <span className="font-semibold">{resetIdentifier}</span>, you&apos;ll receive
+                  instructions to reset your password shortly.
+                </p>
+              </div>
+              <div className="border-t border-[#e3e5dc] pt-6 text-center">
+                <button type="button" onClick={backToLogin} className={`text-[15px] ${textLinkClass}`}>
+                  Back to login
+                </button>
               </div>
             </div>
-          </div>
-        </main>
-
-        <footer className="py-md px-margin-mobile">
-          <div className="max-w-[1280px] mx-auto flex flex-col md:flex-row justify-between items-center gap-sm">
-            <p className="font-label-sm text-label-sm text-on-surface-variant">© 2024 DERA Platform. All rights reserved.</p>
-            <div className="flex gap-md">
-              <a className="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-colors" href="#" onClick={(e) => e.preventDefault()}>
-                Privacy Policy
-              </a>
-              <a className="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-colors" href="#" onClick={(e) => e.preventDefault()}>
-                Terms of Service
-              </a>
-              <a className="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-colors" href="#" onClick={(e) => e.preventDefault()}>
-                Support
-              </a>
-            </div>
-          </div>
-        </footer>
-      </div>
-    </>
+          )}
+        </div>
+      </main>
+    </div>
   )
 }

@@ -151,7 +151,7 @@ function AddStoryModal({ careerPaths, onClose, onCreated }) {
                 onChange={handleChange}
                 className="w-full bg-surface-container border border-outline-variant rounded-lg px-md py-sm font-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 outline-none transition-all"
               >
-                <option value="">—</option>
+                <option value="">-</option>
                 {GHANA_REGIONS.map((r) => (
                   <option key={r} value={r}>{r}</option>
                 ))}
@@ -169,7 +169,7 @@ function AddStoryModal({ careerPaths, onClose, onCreated }) {
                 onChange={handleChange}
                 className="w-full bg-surface-container border border-outline-variant rounded-lg px-md py-sm font-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 outline-none transition-all"
               >
-                <option value="">—</option>
+                <option value="">-</option>
                 {careerPaths.map((cp) => (
                   <option key={cp.id} value={cp.id}>{cp.title}</option>
                 ))}
@@ -251,7 +251,7 @@ export default function ContentManagement() {
     <>
       <DashboardPageHeader
         title="Content Management"
-        description="Real stories shown on the public Real Stories page. Only stories added here — verified by an admin — are visible to youth."
+        description="Real stories shown on the public Real Stories page. Youth can only see stories that an admin has added and checked here."
         action={
           <button
             onClick={() => setShowAddModal(true)}
@@ -321,9 +321,9 @@ export default function ContentManagement() {
                       )}
                     </td>
                     <td className="px-6 py-4 font-label-md text-label-md text-on-surface">{story.title}</td>
-                    <td className="px-6 py-4 text-on-surface-variant">{story.speaker_name || '—'}</td>
-                    <td className="px-6 py-4 text-on-surface-variant">{story.region || '—'}</td>
-                    <td className="px-6 py-4 text-on-surface-variant">{story.career_path?.title || '—'}</td>
+                    <td className="px-6 py-4 text-on-surface-variant">{story.speaker_name || '-'}</td>
+                    <td className="px-6 py-4 text-on-surface-variant">{story.region || '-'}</td>
+                    <td className="px-6 py-4 text-on-surface-variant">{story.career_path?.title || '-'}</td>
                     <td className="px-6 py-4">
                       <span
                         className={`px-3 py-1 rounded-full font-label-sm text-label-sm ${

@@ -1,4 +1,6 @@
-from rest_framework import permissions, status, viewsets
+from django.db.models import Prefetch
+from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework import filters, permissions, status, viewsets
 from rest_framework.exceptions import APIException, PermissionDenied, ValidationError
 from rest_framework.response import Response
 
@@ -84,7 +86,16 @@ class CounsellorMessageViewSet(viewsets.ModelViewSet):
 
 
 class CareerPathViewSet(viewsets.ModelViewSet):
-    queryset = CareerPath.objects.all().prefetch_related('institutions', 'scholarships').order_by('title')
+    # Every nested list (and career_count/course_count, which read the
+    # prefetched cache) is loaded up front, otherwise each path costs
+    # several extra queries, and each nested course another for its
+    # institution.
+    queryset = CareerPath.objects.all().prefetch_related(
+        'institutions',
+        'scholarships',
+        'careers',
+        Prefetch('courses', queryset=Course.objects.select_related('institution')),
+    ).order_by('title')
     serializer_class = CareerPathSerializer
     permission_classes = [IsAdminOrReadOnly]
     filterset_fields = ['trait']
@@ -103,7 +114,9 @@ class CourseViewSet(viewsets.ModelViewSet):
     queryset = Course.objects.all().select_related('institution', 'career_path').prefetch_related('careers').order_by('title')
     serializer_class = CourseSerializer
     permission_classes = [IsAdminOrReadOnly]
-    filterset_fields = ['career_path', 'institution', 'level']
+    filter_backends = [DjangoFilterBackend, filters.SearchFilter]
+    filterset_fields = ['career_path', 'institution', 'level', 'faculty']
+    search_fields = ['title', 'faculty', 'department', 'description']
     pagination_class = None
 
 
@@ -114,7 +127,7 @@ class ScholarshipViewSet(viewsets.ModelViewSet):
     filterset_fields = ['education_level', 'career_path', 'destination', 'funding_type', 'is_featured']
     # The Scholarship Hub filters, sorts, and splits listings into
     # featured/closing-soon/closed sections client-side, and previously read
-    # only the first page — so every listing is returned in one response.
+    # only the first page, so every listing is returned in one response.
     pagination_class = None
 
 

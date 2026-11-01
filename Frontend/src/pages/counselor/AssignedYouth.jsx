@@ -165,7 +165,7 @@ export default function AssignedYouth() {
                   <td className="px-6 py-5">
                     <div className="flex flex-col items-center">
                       <span className="font-label-md text-label-md text-on-surface">
-                        {s.attendance_rate_30d !== null ? `${s.attendance_rate_30d}%` : '—'}
+                        {s.attendance_rate_30d !== null ? `${s.attendance_rate_30d}%` : '-'}
                       </span>
                       {s.attendance_rate_30d !== null && (
                         <div className="w-20 h-1 bg-surface-container-high rounded-full mt-1 overflow-hidden">

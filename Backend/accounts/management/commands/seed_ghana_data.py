@@ -1,23 +1,22 @@
 """
 Seeds Ghana's 16 regions/261 districts (MMDAs), a set of real top tertiary
-institutions and senior high schools, and verified real scholarship programs
-for Ghanaian students.
+institutions and senior high schools. Scholarships are managed separately by
+careers.refresh_scholarships, which only lists schemes with a verified deadline.
 
 Run with: python manage.py seed_ghana_data
 
 Sources (verified via web search, July 2026):
 - Districts: ghanadistricts.com official MMDA repository (261 total, matches
   the widely-cited national count).
-- Institutions/scholarships: verified against each institution's/program's
+- Institutions: verified against each institution's/program's
   own site or reputable Ghanaian coverage (MTN Ghana, scholarships.gov.gh,
   Ashesi University, Wikipedia school articles, ghanadistricts.com school
-  listings). Idempotent — safe to re-run; uses get_or_create throughout.
+  listings). Idempotent, safe to re-run; uses get_or_create throughout.
 """
 
 from django.core.management.base import BaseCommand
 
 from accounts.models import District, Institution
-from careers.models import Scholarship
 
 DISTRICTS_BY_REGION = {
     'Ashanti': [
@@ -185,7 +184,7 @@ INSTITUTIONS = [
     ('Opoku Ware School', 'school', 'Ashanti'),
     ("Yaa Asantewaa Girls' Senior High School", 'school', 'Ashanti'),
     ("Aburi Girls' Senior High School", 'school', 'Eastern'),
-    # Northern-Ghana senior high schools (DERA's core mission region)
+    # Northern-Ghana senior high schools (NextStepGuide's core mission region)
     ('Tamale Senior High School', 'school', 'Northern'),
     ('Navrongo Senior High School', 'school', 'Upper East'),
     ('Bolgatanga Senior High School', 'school', 'Upper East'),
@@ -195,71 +194,9 @@ INSTITUTIONS = [
     ('Oti Senior High/Technical School', 'school', 'Oti'),
 ]
 
-SCHOLARSHIPS = [
-    {
-        'title': 'MTN Bright Scholarship',
-        'provider': 'MTN Ghana Foundation',
-        'education_level': 'Tertiary',
-        'deadline': '2026-05-31',
-        'eligibility_criteria': (
-            'Ghanaian citizens enrolled as continuing students pursuing a first degree at a public '
-            'tertiary institution, or in a vocational/technical skills training programme; teachers '
-            'furthering their education at public universities are also eligible. Applicants must have a '
-            'good academic record and good conduct (no disciplinary issues). Priority given to STEM, '
-            'ICT, Engineering, AI and Data Analytics fields, women, persons with disabilities, and '
-            'students from underserved regions. Covers tuition, accommodation, a book stipend, and a '
-            'device. Free to apply — no fees at any stage.'
-        ),
-        'source_url': 'https://scholarship.mtn.com.gh/',
-    },
-    {
-        'title': 'Local Tertiary Scholarship Scheme',
-        'provider': 'Ghana Scholarships Secretariat',
-        'education_level': 'Tertiary',
-        'deadline': None,
-        'eligibility_criteria': (
-            'Ghanaian citizen with a valid Ghana Card, admitted to an accredited public tertiary '
-            'institution in Ghana, demonstrated academic merit and financial need (verified at the '
-            'district level), and not currently receiving another government scholarship. Covers full or '
-            'partial tuition, examination fees, library/ICT levies, and in selected cases accommodation. '
-            'Application windows open periodically — confirm current dates on the official portal before '
-            'applying.'
-        ),
-        'source_url': 'https://apply.scholarships.gov.gh/',
-    },
-    {
-        'title': 'CAMFED Ghana Secondary School Bursary',
-        'provider': 'Campaign for Female Education (CAMFED) Ghana',
-        'education_level': 'SHS',
-        'deadline': None,
-        'eligibility_criteria': (
-            'Girls from marginalized, low-income rural households demonstrating academic potential and '
-            'financial need. Covers school fees, uniforms, shoes, books, and other essentials for the '
-            'full duration of secondary education. Operates through District CAMA Resource Centres across '
-            "12 regions of Ghana. Contact your district CAMFED office or the school's guidance "
-            'coordinator to apply.'
-        ),
-        'source_url': 'https://camfed.org/',
-    },
-    {
-        'title': 'Mastercard Foundation Scholars Program at Ashesi University',
-        'provider': 'Mastercard Foundation / Ashesi University',
-        'education_level': 'Tertiary',
-        'deadline': None,
-        'eligibility_criteria': (
-            'Citizens of African countries with an excellent academic record, demonstrated financial '
-            'need, and leadership potential with a commitment to community service. Applicants apply '
-            "through Ashesi University's regular undergraduate admissions process; the scholarship "
-            'committee separately determines award recipients from admitted students. Fully funded: 100% '
-            'tuition waiver, on-campus housing and meals, and a monthly living stipend.'
-        ),
-        'source_url': 'https://ashesi.edu.gh/the-mastercard-foundation-scholars-programme/',
-    },
-]
-
 
 class Command(BaseCommand):
-    help = 'Seeds real Ghana regions/districts, top institutions, and verified scholarships.'
+    help = 'Seeds real Ghana regions/districts and top institutions.'
 
     def handle(self, *args, **options):
         district_count = 0
@@ -279,18 +216,3 @@ class Command(BaseCommand):
                 institution_count += 1
         self.stdout.write(f'Institutions created: {institution_count} (total: {Institution.objects.count()})')
 
-        scholarship_count = 0
-        for s in SCHOLARSHIPS:
-            _, created = Scholarship.objects.get_or_create(
-                title=s['title'],
-                defaults={
-                    'provider': s['provider'],
-                    'education_level': s['education_level'],
-                    'deadline': s['deadline'],
-                    'eligibility_criteria': s['eligibility_criteria'],
-                    'source_url': s['source_url'],
-                },
-            )
-            if created:
-                scholarship_count += 1
-        self.stdout.write(f'Scholarships created: {scholarship_count} (total: {Scholarship.objects.count()})')

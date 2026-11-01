@@ -1,5 +1,5 @@
 // Scholarship status and display helpers. Status is always derived from the
-// listing's official dates against *today*, never stored — mirrors
+// listing's official dates against *today*, never stored - mirrors
 // Backend/careers/scholarship_status.py (keep the two in step).
 
 export const CLOSING_SOON_DAYS = 14
@@ -122,14 +122,14 @@ export function isClosed(scholarship) {
   return getStatus(scholarship) === STATUS.CLOSED
 }
 
-/** "16 Nov 2026" — the short style the Scholarship Hub cards already use. */
+/** "16 Nov 2026" - the short style the Scholarship Hub cards already use. */
 export function formatShortDate(value) {
   const date = parseDate(value)
   if (!date) return ''
   return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 }
 
-/** "16 November 2026" — for detail pages. */
+/** "16 November 2026" - for detail pages. */
 export function formatDate(value) {
   const date = parseDate(value)
   if (!date) return ''
@@ -146,7 +146,7 @@ export function describeDaysRemaining(days) {
 }
 
 // ---------------------------------------------------------------------------
-// Profile matching — a hint for discovery, never an eligibility decision.
+// Profile matching - a hint for discovery, never an eligibility decision.
 // ---------------------------------------------------------------------------
 
 /** Study levels a young person at each registered education level may be

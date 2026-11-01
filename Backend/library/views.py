@@ -3,6 +3,7 @@ from datetime import timedelta
 import re
 
 import requests
+from django.db.models import Count, Q
 from django.db.models.functions import Coalesce
 from django.http import HttpResponse
 from django.utils import timezone
@@ -89,13 +90,13 @@ def _safe_filename(book, ext, label=None):
 
 
 class BookViewSet(viewsets.ReadOnlyModelViewSet):
-    """The real, curated book catalog (see seed_books) — public read for any
-    authenticated user, never written to via the API.
+    """The real, curated book catalog (see seed_books), public read for any
+    authenticated or guest user, never written to via the API.
     """
 
     queryset = Book.objects.all()
     serializer_class = BookSerializer
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.AllowAny]
     filterset_fields = ['category', 'reading_level']
     pagination_class = None
 
@@ -109,8 +110,8 @@ class BookViewSet(viewsets.ReadOnlyModelViewSet):
     @action(detail=True, methods=['get'])
     def download(self, request, pk=None):
         """These are real, copyrighted books we have no rights to
-        redistribute — so this never serves the book's own text. Instead it
-        typesets DERA's own recommendation notes (see
+        redistribute, so this never serves the book's own text. Instead it
+        typesets NextStepGuide's own recommendation notes (see
         pdf_export.build_book_brief_pdf) into a downloadable "book brief":
         why it's recommended, key lessons, and who should read it, clearly
         labelled as a summary and pointing back to the real book.
@@ -120,7 +121,7 @@ class BookViewSet(viewsets.ReadOnlyModelViewSet):
 
         http_response = HttpResponse(pdf_bytes, content_type='application/pdf')
         http_response['Content-Disposition'] = (
-            f'attachment; filename="{_safe_filename(book, "pdf", label="DERA Book Brief")}"'
+            f'attachment; filename="{_safe_filename(book, "pdf", label="NextStepGuide Book Brief")}"'
         )
         return http_response
 
@@ -132,14 +133,14 @@ class FreeBookUnavailable(APIException):
 
 
 class FreeBookViewSet(viewsets.ReadOnlyModelViewSet):
-    """Self Development Library — real, public-domain classics from Project
+    """Self Development Library, real, public-domain classics from Project
     Gutenberg (see seed_free_books). Legally free to read in full and
     download, unlike the curated Book catalog above.
     """
 
     queryset = FreeBook.objects.all()
     serializer_class = FreeBookSerializer
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.AllowAny]
     filterset_fields = ['category']
     pagination_class = None
 
@@ -164,7 +165,7 @@ class FreeBookViewSet(viewsets.ReadOnlyModelViewSet):
     @action(detail=True, methods=['get'])
     def download(self, request, pk=None):
         """Project Gutenberg doesn't publish a PDF format for any of the
-        titles in this catalog (verified against the Gutendex API) — only
+        titles in this catalog (verified against the Gutendex API), only
         plain text, HTML, and EPUB. We typeset one ourselves (see
         pdf_export.build_pdf) from the cached plain text, since it's
         public-domain content we're already legally serving in full. The
@@ -182,7 +183,7 @@ class FreeBookViewSet(viewsets.ReadOnlyModelViewSet):
     @action(detail=True, methods=['post'])
     def progress(self, request, pk=None):
         """Called by the in-app PDF reader as the youth turns pages, so
-        their reading position is saved automatically — no manual 'mark as
+        their reading position is saved automatically, no manual 'mark as
         reading' step. Upserts the youth's UserBook for this free book
         (creating it as 'currently_reading' on first call) and flips it to
         'completed' once they reach the last page.
@@ -310,7 +311,7 @@ def _reading_streak_weeks(youth_profile):
     """Consecutive ISO weeks, counting back from the current week, with at
     least one book completed. A youth who completes nothing this week but
     completed last week still shows a streak of 0 until they complete one
-    this week — streaks measure an unbroken run, not lifetime activity.
+    this week, streaks measure an unbroken run, not lifetime activity.
     """
     completed_dates = UserBook.objects.filter(
         youth=youth_profile, status=UserBook.Status.COMPLETED, completed_at__isnull=False,
@@ -363,7 +364,7 @@ def _badges_for(youth_profile):
 
 class ReadingStatsView(APIView):
     """Backs the Reading Tracker header: counts by status, streak, and
-    badges — all computed live from UserBook so nothing can drift out of
+    badges, all computed live from UserBook so nothing can drift out of
     sync with what the youth actually did.
     """
 
@@ -374,12 +375,15 @@ class ReadingStatsView(APIView):
         if youth_profile is None:
             raise PermissionDenied('Only youth accounts have a reading tracker.')
 
-        books = UserBook.objects.filter(youth=youth_profile)
+        # One aggregate query instead of a COUNT per status.
+        counts = UserBook.objects.filter(youth=youth_profile).aggregate(
+            books_completed=Count('id', filter=Q(status=UserBook.Status.COMPLETED)),
+            currently_reading=Count('id', filter=Q(status=UserBook.Status.CURRENTLY_READING)),
+            want_to_read=Count('id', filter=Q(status=UserBook.Status.WANT_TO_READ)),
+            favorites=Count('id', filter=Q(is_favorite=True)),
+        )
         return Response({
-            'books_completed': books.filter(status=UserBook.Status.COMPLETED).count(),
-            'currently_reading': books.filter(status=UserBook.Status.CURRENTLY_READING).count(),
-            'want_to_read': books.filter(status=UserBook.Status.WANT_TO_READ).count(),
-            'favorites': books.filter(is_favorite=True).count(),
+            **counts,
             'reading_streak_weeks': _reading_streak_weeks(youth_profile),
             'badges': _badges_for(youth_profile),
         })

@@ -118,7 +118,7 @@ export default function PurchaseForm() {
                     <div className="flex justify-between items-center py-sm border-b border-surface-variant/50">
                       <span className="font-label-lg text-label-lg text-on-surface-variant">Institution</span>
                       <span className="font-label-lg text-label-lg text-on-surface font-bold">
-                        {applicationForm.institution?.name ?? '—'}
+                        {applicationForm.institution?.name ?? '-'}
                       </span>
                     </div>
                     <div className="flex justify-between items-center py-sm border-b border-surface-variant/50">
@@ -238,7 +238,7 @@ export default function PurchaseForm() {
                 <div className="flex items-center gap-xs bg-surface-container px-md py-xs rounded-full border border-outline-variant/30">
                   <Icon name="verified_user" className="text-secondary text-sm" filled />
                   <span className="font-label-sm text-label-sm text-on-surface-variant">
-                    Secured by <span className="font-bold text-secondary">DERA</span> Pay
+                    Secured by <span className="font-bold text-secondary">NextStepGuide</span> Pay
                   </span>
                 </div>
                 <div className="flex gap-md opacity-40 grayscale transition-all duration-500">

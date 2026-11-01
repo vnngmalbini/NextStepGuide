@@ -1,10 +1,23 @@
-import { useEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import Icon from '../ui/Icon'
-import PdfReader from './PdfReader'
 import DownloadPdfButton from './DownloadPdfButton'
 import { downloadFreeBookPdf, fetchMyFreeBookProgress, trackFreeBookProgress } from '../../services/libraryService'
 
+// pdf.js is ~400 KB; load it only when a book is actually opened, not
+// whenever the library or reading tracker page that hosts this modal loads.
+const loadPdfReader = () => import('./PdfReader')
+const PdfReader = lazy(loadPdfReader)
+
 const PROGRESS_SAVE_DEBOUNCE_MS = 1000
+
+function LoadingBook() {
+  return (
+    <div className="flex items-center justify-center gap-2 text-on-surface-variant py-xl h-full">
+      <Icon name="progress_activity" className="animate-spin" />
+      Loading book…
+    </div>
+  )
+}
 
 export default function FreeBookReaderModal({ book, onClose }) {
   const [pdfData, setPdfData] = useState(null)
@@ -14,6 +27,11 @@ export default function FreeBookReaderModal({ book, onClose }) {
 
   const saveTimerRef = useRef(null)
   const latestProgressRef = useRef(null)
+
+  // Fetch the reader code alongside the book itself rather than after it.
+  useEffect(() => {
+    loadPdfReader()
+  }, [])
 
   useEffect(() => {
     let cancelled = false
@@ -96,12 +114,11 @@ export default function FreeBookReaderModal({ book, onClose }) {
           {error ? (
             <p className="text-error text-center py-xl">{error}</p>
           ) : pdfData === null ? (
-            <div className="flex items-center justify-center gap-2 text-on-surface-variant py-xl h-full">
-              <Icon name="progress_activity" className="animate-spin" />
-              Loading book…
-            </div>
+            <LoadingBook />
           ) : (
-            <PdfReader data={pdfData} initialPage={initialPage} onPageChange={handlePageChange} />
+            <Suspense fallback={<LoadingBook />}>
+              <PdfReader data={pdfData} initialPage={initialPage} onPageChange={handlePageChange} />
+            </Suspense>
           )}
         </div>
       </div>

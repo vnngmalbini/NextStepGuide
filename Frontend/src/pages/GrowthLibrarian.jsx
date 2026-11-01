@@ -8,7 +8,7 @@ import { fetchLibrarianHistory, sendLibrarianMessage } from '../services/librari
 const SUGGESTIONS = [
   "I want to build better study habits",
   'Recommend books for someone into software engineering',
-  "I just finished a book — help me reflect on it",
+  "I just finished a book. Help me reflect on it",
 ]
 
 const ERROR_TEXT = "Something went wrong on my end. Could you try sending that again?"

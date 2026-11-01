@@ -5,7 +5,7 @@ MENTORS = [
         'icon': 'engineering',
         'title': 'Ama Kusi',
         'subtitle': 'Software Engineer, Accra',
-        'description': 'Matched on your Career Quiz results — Agri-Tech & Software track.',
+        'description': 'Matched on your Career Quiz results, Agri-Tech & Software track.',
         'tag': 'Matched',
     },
     {

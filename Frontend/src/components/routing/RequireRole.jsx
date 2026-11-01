@@ -13,7 +13,7 @@ export default function RequireRole({ role, children }) {
   const { isLoggedIn, user, loading } = useAuth()
 
   // Wait for the initial silent session-restore (refresh token -> /auth/me/)
-  // to finish before deciding to bounce to /login — otherwise a page reload
+  // to finish before deciding to bounce to /login - otherwise a page reload
   // always looks logged-out for the brief moment before that resolves.
   if (loading) return null
   if (!isLoggedIn) return <Navigate to="/login" replace />

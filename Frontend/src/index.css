@@ -23,7 +23,7 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* A visible, on-brand focus ring for keyboard users — the default browser
+/* A visible, on-brand focus ring for keyboard users - the default browser
    outline gets clipped by rounded/overflow-hidden containers all over this
    app (cards, pills, the chat panels), so every interactive element needs
    its own ring instead of relying on that outline. Mouse/touch clicks never

@@ -6,16 +6,25 @@ from django.conf import settings
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db.models import Count, OuterRef, Subquery, Sum
 from django.db.models.functions import Coalesce
+from django.urls import reverse
 from django.utils import timezone
 from rest_framework import mixins, permissions, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.exceptions import APIException, NotFound, ValidationError
 from rest_framework.response import Response
+from rest_framework.throttling import ScopedRateThrottle
 
 from common.permissions import IsAdmin, IsAdminOrReadOnly
 
-from .models import Donation, ImpactReport, Project
-from .serializers import DonationSerializer, ImpactReportSerializer, ProjectSerializer
+from .models import Donation, ImpactReport, Partner, PartnershipApplication, Project
+from .notifications import notify_team_of_partnership_application
+from .serializers import (
+    DonationSerializer,
+    ImpactReportSerializer,
+    PartnershipApplicationSerializer,
+    PartnerSerializer,
+    ProjectSerializer,
+)
 
 PAYSTACK_VERIFY_URL = 'https://api.paystack.co/transaction/verify/{reference}'
 
@@ -133,15 +142,15 @@ def _successful_donations_for(project_ref):
 
 class ProjectViewSet(viewsets.ModelViewSet):
     """`raised_amount`/`donor_count` are annotated here via correlated
-    subqueries — each is its own single-value query per project computed by
-    the database, not a Python-level loop — so listing N projects costs a
+    subqueries, each is its own single-value query per project computed by
+    the database, not a Python-level loop, so listing N projects costs a
     handful of queries total instead of 1 + 2N (ProjectSerializer previously
     ran a Sum and a distinct Count per project on every request).
 
     Plain `.annotate(Sum(...), Count(..., distinct=True))` in one call was
     deliberately avoided: combining two aggregates over the same joined
     `donations` table in a single annotate() causes join fan-out, silently
-    inflating one of the two results — these stay real donor money, so
+    inflating one of the two results, these stay real donor money, so
     correctness here isn't optional.
     """
 
@@ -170,3 +179,50 @@ class ImpactReportViewSet(viewsets.ModelViewSet):
     serializer_class = ImpactReportSerializer
     permission_classes = [IsAdminOrReadOnly]
     filterset_fields = ['project']
+
+
+class PartnerViewSet(viewsets.ModelViewSet):
+    """Public list of partners; only active ones are shown to non-admins."""
+
+    serializer_class = PartnerSerializer
+    permission_classes = [IsAdminOrReadOnly]
+    filterset_fields = ['partner_type']
+
+    def get_queryset(self):
+        user = self.request.user
+        if user.is_authenticated and user.role == 'admin':
+            return Partner.objects.all()
+        return Partner.objects.filter(is_active=True)
+
+
+class PartnershipApplicationViewSet(viewsets.ModelViewSet):
+    """"Become a partner" submissions. Anyone can submit; only admins can
+    read or manage them."""
+
+    queryset = PartnershipApplication.objects.all()
+    serializer_class = PartnershipApplicationSerializer
+    filterset_fields = ['status', 'partner_type']
+
+    def get_permissions(self):
+        if self.action == 'create':
+            return [permissions.AllowAny()]
+        return [IsAdmin()]
+
+    def get_throttles(self):
+        if self.action == 'create':
+            self.throttle_scope = 'partnership_application'
+            return [ScopedRateThrottle()]
+        return super().get_throttles()
+
+    def create(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        if serializer.validated_data.get('website'):
+            # Honeypot filled in: a bot. Look successful, save nothing.
+            return Response({'detail': 'Application received.'}, status=status.HTTP_201_CREATED)
+        application = serializer.save()
+        admin_url = request.build_absolute_uri(
+            reverse('admin:donations_partnershipapplication_change', args=[application.pk])
+        )
+        notify_team_of_partnership_application(application, admin_url=admin_url)
+        return Response(serializer.data, status=status.HTTP_201_CREATED)

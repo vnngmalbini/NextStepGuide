@@ -14,7 +14,7 @@ const STATUS_STYLES = {
 /**
  * Generic searchable table for the admin management pages (users,
  * institutions, opportunities, content). Row actions are presented but
- * disabled — this is a frontend shell; wire them up to real mutations
+ * disabled - this is a frontend shell; wire them up to real mutations
  * once the backend endpoints exist.
  */
 export default function ManagementTable({ columns, rows, searchPlaceholder = 'Search...', searchKeys = [] }) {

@@ -6,7 +6,7 @@ const PILLARS = [
     icon: 'psychology',
     title: 'Empowerment',
     description:
-      'We provide the tools and resources necessary for young people to discover their strengths and take charge of their own professional destinies.',
+      'We help young people discover their strengths, find the careers that suit them and take charge of their own futures.',
     variant: 'light',
   },
   {
@@ -20,7 +20,7 @@ const PILLARS = [
     icon: 'verified',
     title: 'Integrity & Trust',
     description:
-      'Building a reliable bridge to opportunities. Our guidance is rooted in real-world local needs and verified scholarship pathways.',
+      'Honest, reliable career guidance. Our career information is rooted in real local needs, with verified course, school and scholarship pathways.',
     variant: 'light',
   },
 ]
@@ -33,14 +33,14 @@ const JOURNEY_STEPS = [
   },
   {
     number: '02',
-    title: 'Apply',
-    description: 'Access the Scholarship Hub to find and apply for funding for JHS, SHS, or Tertiary education.',
+    title: 'Explore',
+    description: 'See the courses and schools that lead to each career, and ask the AI Career Counsellor or a mentor for advice.',
   },
   {
     number: '03',
-    title: 'Grow',
+    title: 'Get there',
     description:
-      'Connect with counselors at the Help Centre and read Inspiration Stories from others who have broken barriers.',
+      'Find scholarships and application forms for the path you have chosen, and learn from the career stories of others.',
   },
 ]
 
@@ -89,11 +89,11 @@ export default function About() {
         <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/90 via-black/70 to-black/60" />
         <div className="relative z-20 text-center px-margin-mobile max-w-4xl">
           <h1 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-white mb-md drop-shadow-lg">
-            DERA - Every Young Person Belongs Here
+            NextStepGuide - Where Ambition Meets Direction
           </h1>
           <p className="font-body-lg text-white/90 mb-lg max-w-2xl mx-auto drop-shadow-md">
-            Empowering the next generation of rural Ghanaian youth through access to knowledge, financial support,
-            and meaningful career pathways.
+            Helping young people in rural Ghana discover careers that suit them, and find the courses, schools,
+            scholarships and mentors to get there.
           </p>
           <div className="flex flex-wrap justify-center gap-md">
             <a
@@ -115,8 +115,9 @@ export default function About() {
               More Than a Platform; It's a Movement
             </h2>
             <p className="font-body-lg text-on-surface-variant mb-md leading-relaxed">
-              DERA is more than a platform; it's a movement. We are dedicated to empowering rural Ghanaian youth with
-              tools, scholarships, and career guidance.
+              NextStepGuide is more than a platform; it's a movement. Too many young people choose a course or a
+              career without knowing what suits them or what options exist. We help them discover their careers and
+              plan the steps to reach them.
             </p>
             <p className="font-body-lg text-on-surface-variant mb-lg leading-relaxed">
               We believe every young person belongs here and that growth lifts the entire community. Our roots are
@@ -182,9 +183,9 @@ export default function About() {
       <section className="bg-surface-container-low py-xl">
         <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
           <div className="text-center mb-lg">
-            <h2 className="font-headline-md text-headline-md text-primary">The DERA Framework</h2>
+            <h2 className="font-headline-md text-headline-md text-primary">The NextStepGuide Framework</h2>
             <p className="text-on-surface-variant font-body-md max-w-xl mx-auto">
-              Our mission is anchored in three core pillars of community-driven progress.
+              Our career guidance is anchored in three core pillars.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-md">
@@ -198,7 +199,7 @@ export default function About() {
       {/* Journey Section */}
       <section className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop py-xl">
         <div className="text-center mb-lg">
-          <h2 className="font-headline-md text-headline-md text-primary">Your Journey to Growth</h2>
+          <h2 className="font-headline-md text-headline-md text-primary">Your Career Discovery Journey</h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-lg">
           {JOURNEY_STEPS.map((step) => (
@@ -217,7 +218,7 @@ export default function About() {
           <div className="p-lg md:p-xl md:w-1/2">
             <h2 className="font-headline-md text-headline-md mb-md">Reach Out to the Team</h2>
             <p className="text-on-surface-variant mb-lg">
-              Have questions about scholarships or career paths? We're here to help you navigate your journey.
+              Have questions about career paths, courses or scholarships? We're here to help you find your direction.
             </p>
             <div className="space-y-md">
               <div className="flex items-center gap-md">

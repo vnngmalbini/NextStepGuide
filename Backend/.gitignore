@@ -8,3 +8,7 @@ __pycache__/
 media/
 .vercel
 .env*
+
+# Dropout model artifacts and private training data (student records) never go in git.
+risk/model_artifacts/
+data/private/

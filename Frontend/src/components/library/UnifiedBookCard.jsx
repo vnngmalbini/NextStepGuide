@@ -13,11 +13,11 @@ const STATUS_LABELS = {
 /**
  * One card design for every book in the library, whichever catalog it came
  * from. `book.kind` picks the legally-correct action set:
- *   - 'book'      — curated, copyrighted recommendation: external link +
+ *   - 'book'      - curated, copyrighted recommendation: external link +
  *                    full reading-tracker actions (want to read, status,
  *                    favorite, rating, reviews).
- *   - 'free_book' — public-domain classic: read in full right here, plus a
- *                    real PDF download — not trackable, since UserBook has
+ *   - 'free_book' - public-domain classic: read in full right here, plus a
+ *                    real PDF download - not trackable, since UserBook has
  *                    no concept of a free-book status.
  * The two share one visual system (accent, badges, layout, button styles)
  * so browsing either the Reading Tracker or the Self Development Library

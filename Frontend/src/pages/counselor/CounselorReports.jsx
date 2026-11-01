@@ -83,7 +83,7 @@ export default function CounselorReports() {
         {[
           ['groups', report.assigned_youth_count, 'Assigned students', 'text-primary', 'bg-primary-container'],
           ['school', report.subject_averages.length, 'Subjects tracked', 'text-secondary', 'bg-secondary-container'],
-          ['grade', averageSubjectScore !== null ? averageSubjectScore.toFixed(1) : '—', 'Average score', 'text-tertiary', 'bg-tertiary-container'],
+          ['grade', averageSubjectScore !== null ? averageSubjectScore.toFixed(1) : '-', 'Average score', 'text-tertiary', 'bg-tertiary-container'],
           ['warning', totalRiskIndicators, 'Risk indicators', 'text-error', 'bg-error-container'],
         ].map(([icon, value, label, iconColor, iconBackground]) => (
           <div key={label} className="rounded-2xl border border-outline-variant/30 bg-surface-container-lowest p-4 shadow-sm sm:p-5">

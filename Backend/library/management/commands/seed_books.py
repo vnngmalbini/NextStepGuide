@@ -2,18 +2,18 @@
 Seeds the Growth Librarian's real book catalog and a starter set of reading
 challenges.
 
-Every book below is a real, published, widely-known title — verified either
+Every book below is a real, published, widely-known title, verified either
 from general knowledge of extremely canonical works, or (where less certain)
 via web search (August 2026): "How to Write a Winning Scholarship Essay" by
 Gen & Kelly Tanabe and "Designing Your Life" by Bill Burnett & Dave Evans
 were both confirmed against their publisher/retailer listings. None of this
-content is AI-invented — the Growth Librarian chat is instructed to only
+content is AI-invented, the Growth Librarian chat is instructed to only
 recommend real books too, but this catalog is what backs the Reading
 Tracker, ratings, and reviews, so it needs to be right independently of
 whatever the chat says in any given conversation.
 
-Each entry's external_link is a hand-verified Open Library *work* page —
-one specific book, not a search results list — confirmed by fetching
+Each entry's external_link is a hand-verified Open Library *work* page,
+one specific book, not a search results list, confirmed by fetching
 openlibrary.org's search/editions API directly (August 2026) and checking
 the author and edition metadata match. This is deliberately the same
 "hand-verified, no guessing" approach as
@@ -22,7 +22,7 @@ here are not tech-savvy, so "Start Reading" must land them on the one real
 book, never on a page of results to sift through themselves.
 
 One book per category (16 categories, matching the Growth Librarian's
-system prompt) — a starting catalog, not exhaustive. Safe to re-run:
+system prompt), a starting catalog, not exhaustive. Safe to re-run:
 update_or_create keyed on title.
 
 Run with: python manage.py seed_books
@@ -41,7 +41,7 @@ BOOKS = [
         'estimated_reading_time': '5-6 hours',
         'why_recommended': (
             'Builds strong habits through tiny, consistent changes rather than relying on willpower or '
-            'motivation alone — a practical foundation for every other goal on this list.'
+            'motivation alone, a practical foundation for every other goal on this list.'
         ),
         'key_lessons': [
             'Focus on systems and identity, not just goals.',
@@ -59,7 +59,7 @@ BOOKS = [
         'reading_level': Book.ReadingLevel.BEGINNER,
         'estimated_reading_time': '4-5 hours',
         'why_recommended': (
-            'Introduces the basic mindset shift between working for money and making money work for you — '
+            'Introduces the basic mindset shift between working for money and making money work for you, '
             'a widely-read starting point for financial literacy, even where its specific advice is dated.'
         ),
         'key_lessons': [
@@ -98,7 +98,7 @@ BOOKS = [
         'estimated_reading_time': '8-10 hours',
         'why_recommended': (
             'A classic on the daily mindset and habits of professional software engineers, not tied to any '
-            'one programming language — teaches how to think like a working developer.'
+            'one programming language, teaches how to think like a working developer.'
         ),
         'key_lessons': [
             'Treat your knowledge as a portfolio you continuously invest in.',
@@ -116,7 +116,7 @@ BOOKS = [
         'reading_level': Book.ReadingLevel.INTERMEDIATE,
         'estimated_reading_time': '6-7 hours',
         'why_recommended': (
-            "Teaches how to test a business idea cheaply before betting everything on it — the single most "
+            "Teaches how to test a business idea cheaply before betting everything on it, the single most "
             'useful entrepreneurship skill for a first-time founder.'
         ),
         'key_lessons': [
@@ -135,12 +135,12 @@ BOOKS = [
         'reading_level': Book.ReadingLevel.INTERMEDIATE,
         'estimated_reading_time': '8-9 hours',
         'why_recommended': (
-            'One of the most widely read leadership books ever published — grounds leadership in personal '
+            'One of the most widely read leadership books ever published, grounds leadership in personal '
             'character and integrity rather than just tactics.'
         ),
         'key_lessons': [
             'Be proactive: focus energy on what you can actually influence.',
-            'Begin with the end in mind — lead from clear values and goals.',
+            'Begin with the end in mind, lead from clear values and goals.',
             'Seek to understand others before seeking to be understood.',
         ],
         'who_should_read': 'Anyone starting to take on leadership responsibility, formal or informal.',
@@ -155,7 +155,7 @@ BOOKS = [
         'estimated_reading_time': '6-8 hours',
         'why_recommended': (
             'Makes the case that the ability to focus without distraction is a rare and valuable skill, and '
-            'gives concrete routines for building it — directly useful for studying and skill-building.'
+            'gives concrete routines for building it, directly useful for studying and skill-building.'
         ),
         'key_lessons': [
             'Depth of focus matters more than hours logged.',
@@ -173,8 +173,8 @@ BOOKS = [
         'reading_level': Book.ReadingLevel.INTERMEDIATE,
         'estimated_reading_time': '7-8 hours',
         'why_recommended': (
-            'The book that popularized emotional intelligence as a skill you can build — self-awareness, '
-            'self-regulation, and empathy — which matters as much as raw intellect for life outcomes.'
+            'The book that popularized emotional intelligence as a skill you can build, self-awareness, '
+            'self-regulation, and empathy, which matters as much as raw intellect for life outcomes.'
         ),
         'key_lessons': [
             'Self-awareness is the foundation of managing your own emotions well.',
@@ -192,7 +192,7 @@ BOOKS = [
         'reading_level': Book.ReadingLevel.BEGINNER,
         'estimated_reading_time': '5-6 hours',
         'why_recommended': (
-            'A near-century-old classic on how to talk to people, listen well, and build genuine rapport — '
+            'A near-century-old classic on how to talk to people, listen well, and build genuine rapport, '
             'still one of the clearest, most practical communication guides available.'
         ),
         'key_lessons': [
@@ -212,7 +212,7 @@ BOOKS = [
         'estimated_reading_time': '6-7 hours',
         'why_recommended': (
             'Written by an engineering professor, it explains the actual science of how the brain learns '
-            'difficult material — directly useful for studying math, science, and technical subjects.'
+            'difficult material, directly useful for studying math, science, and technical subjects.'
         ),
         'key_lessons': [
             'Alternate focused and diffuse thinking to solve hard problems.',
@@ -230,7 +230,7 @@ BOOKS = [
         'reading_level': Book.ReadingLevel.ADVANCED,
         'estimated_reading_time': '10-12 hours',
         'why_recommended': (
-            'Explains how technology and globalization opened up international opportunity — useful context '
+            'Explains how technology and globalization opened up international opportunity, useful context '
             'for understanding why global education, remote work, and scholarships abroad matter today.'
         ),
         'key_lessons': [
@@ -249,7 +249,7 @@ BOOKS = [
         'reading_level': Book.ReadingLevel.INTERMEDIATE,
         'estimated_reading_time': '6-7 hours',
         'why_recommended': (
-            'A practical guide to succeeding in the critical early weeks of a new job or role — exactly the '
+            'A practical guide to succeeding in the critical early weeks of a new job or role, exactly the '
             'moment many first-time workers stumble without realizing it.'
         ),
         'key_lessons': [
@@ -274,7 +274,7 @@ BOOKS = [
         'key_lessons': [
             'A strong scholarship essay tells a specific, honest personal story, not generic achievements.',
             'Interview panels look for authenticity and clear reasoning, not rehearsed answers.',
-            'Start early and revise — winning essays are rarely first drafts.',
+            'Start early and revise, winning essays are rarely first drafts.',
         ],
         'who_should_read': 'SHS graduates and tertiary students preparing scholarship applications.',
         'difficulty_rating': 1,
@@ -287,12 +287,12 @@ BOOKS = [
         'reading_level': Book.ReadingLevel.BEGINNER,
         'estimated_reading_time': '6-7 hours',
         'why_recommended': (
-            'Argues that creativity is a skill anyone can build, not a fixed talent — practical for youth who '
+            'Argues that creativity is a skill anyone can build, not a fixed talent, practical for youth who '
             'have written themselves off as "not creative."'
         ),
         'key_lessons': [
             'Creative confidence grows through small experiments and repeated practice, not talent alone.',
-            'Fear of judgment is the biggest block to creative thinking — start small to build courage.',
+            'Fear of judgment is the biggest block to creative thinking, start small to build courage.',
             'Empathy for the people you are designing for leads to better, more original ideas.',
         ],
         'who_should_read': 'Anyone who wants to build ideas or solve problems more originally.',
@@ -310,7 +310,7 @@ BOOKS = [
             'leadership and technical careers, and how to navigate them with confidence.'
         ),
         'key_lessons': [
-            'Sit at the table — claim space in rooms where decisions are made.',
+            'Sit at the table, claim space in rooms where decisions are made.',
             'Seek mentors and sponsors deliberately rather than waiting to be noticed.',
             'Combine ambition with genuine support for other women coming up behind you.',
         ],
@@ -326,7 +326,7 @@ BOOKS = [
         'estimated_reading_time': '4-5 hours',
         'why_recommended': (
             "A psychiatrist's account of surviving the Holocaust and the philosophy of meaning he built from "
-            'it — a universal, non-denominational reflection on character, purpose, and resilience.'
+            'it, a universal, non-denominational reflection on character, purpose, and resilience.'
         ),
         'key_lessons': [
             'People can find meaning even in the hardest circumstances.',
@@ -366,7 +366,7 @@ CHALLENGES = [
     },
     {
         'title': 'Finish 3 books this quarter',
-        'description': 'From any category — just build the reading habit.',
+        'description': 'From any category, just build the reading habit.',
         'category': None,
         'target_count': 3,
         'period': ReadingChallenge.Period.QUARTER,

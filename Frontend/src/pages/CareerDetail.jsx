@@ -1,6 +1,19 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import {
+  DetailBanner,
+  DetailColumns,
+  DetailContainer,
+  DetailSection,
+  DetailStatus,
+  HelpCard,
+  LINK_LIST,
+  LinkRow,
+  SideCard,
+} from '../components/career/DetailPage'
 import Icon from '../components/ui/Icon'
+import NextStep from '../components/ui/NextStep'
+import { careerPhoto } from '../data/careerImages'
 import { apiGet } from '../services/apiClient'
 
 export default function CareerDetail() {
@@ -18,104 +31,91 @@ export default function CareerDetail() {
       .finally(() => setLoading(false))
   }, [careerId])
 
+  const fieldLink = career ? `/career-fields/${career.career_path.id}` : '/career-quiz'
+
   return (
-    <>
-      <div className="max-w-3xl mx-auto px-margin-mobile md:px-margin-desktop py-xl">
-        <Link
-          to={career ? `/career-fields/${career.career_path.id}` : '/career-quiz'}
-          className="inline-flex items-center gap-2 text-secondary font-label-md text-label-md hover:underline mb-lg"
-        >
-          <Icon name="arrow_back" className="text-xl" />
-          Back to {career ? career.career_path.title : 'careers'}
-        </Link>
+    <DetailContainer backTo={fieldLink} backLabel={career ? career.career_path.title : 'careers'}>
+      {loading ? (
+        <DetailStatus>Loading career…</DetailStatus>
+      ) : loadError || !career ? (
+        <DetailStatus>{loadError || 'Career not found.'}</DetailStatus>
+      ) : (
+        <>
+          <DetailBanner eyebrow={career.career_path.title} title={career.title} icon="work" photo={careerPhoto(career.title)}>
+            {career.summary && <p>{career.summary}</p>}
+          </DetailBanner>
 
-        {loading ? (
-          <p className="text-body-lg text-on-surface-variant text-center py-20">Loading career…</p>
-        ) : loadError || !career ? (
-          <p className="text-body-lg text-on-surface-variant text-center py-20">{loadError || 'Career not found.'}</p>
-        ) : (
-          <>
-            <div className="bg-surface-container-lowest border border-outline-variant/20 rounded-xl p-4 sm:p-lg shadow-sm mb-lg">
-              <span className="inline-block bg-secondary-container text-on-secondary-container font-label-md text-label-md px-4 py-1.5 rounded-full mb-4">
-                {career.career_path.title}
-              </span>
-              <h1 className="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mb-4">
-                {career.title}
-              </h1>
-              {career.summary && (
-                <p className="text-body-lg text-on-surface-variant leading-relaxed mb-4">{career.summary}</p>
-              )}
-              {career.typical_earnings && (
-                <p className="text-body-md text-on-surface-variant">
-                  <span className="font-label-md text-on-surface">Typical earnings: </span>
-                  {career.typical_earnings}
-                </p>
-              )}
-            </div>
-
+          <DetailColumns
+            aside={
+              <>
+                {career.typical_earnings && (
+                  <SideCard title="Typical earnings">
+                    <p className="flex items-start gap-2 font-label-lg text-base text-on-surface">
+                      <Icon name="payments" className="mt-0.5 text-xl text-primary" aria-hidden="true" />
+                      {career.typical_earnings}
+                    </p>
+                  </SideCard>
+                )}
+                <SideCard title="Career field">
+                  <p className="mb-2 font-label-lg text-base font-semibold text-on-surface">
+                    {career.career_path.title}
+                  </p>
+                  <Link to={fieldLink} className="read-more-link -ml-3">
+                    See all careers in this field <Icon name="arrow_forward" className="text-base" aria-hidden="true" />
+                  </Link>
+                </SideCard>
+                <HelpCard />
+              </>
+            }
+          >
             {career.day_to_day && (
-              <div className="bg-surface-container rounded-xl p-lg mb-lg">
-                <h2 className="font-headline-sm text-headline-sm text-lg text-on-surface mb-3 flex items-center gap-2">
-                  <Icon name="today" className="text-primary text-2xl" />
-                  What a typical day looks like
-                </h2>
-                <p className="text-body-lg text-on-surface-variant leading-relaxed">{career.day_to_day}</p>
-              </div>
+              <DetailSection icon="today" title="What a typical day looks like">
+                <p className="text-body-lg leading-relaxed text-on-surface-variant">{career.day_to_day}</p>
+              </DetailSection>
             )}
 
-            <div className="bg-surface-container rounded-xl p-lg mb-lg">
-              <h2 className="font-headline-sm text-headline-sm text-lg text-on-surface mb-4 flex items-center gap-2">
-                <Icon name="menu_book" className="text-primary text-2xl" />
-                Courses that lead here
-              </h2>
+            <DetailSection icon="menu_book" title="Courses that lead here">
               {career.courses.length === 0 ? (
                 <p className="text-body-md text-on-surface-variant">
-                  We're still linking courses to this career — check back soon, or explore the{' '}
-                  <Link to={`/career-fields/${career.career_path.id}`} className="text-secondary hover:underline">
-                    field's full course list
+                  We&apos;re still linking courses to this career. Check back soon, or explore the{' '}
+                  <Link to={fieldLink} className="text-primary hover:underline">
+                    field&apos;s full course list
                   </Link>
                   .
                 </p>
               ) : (
-                <ul className="space-y-3">
+                <ul className={LINK_LIST}>
                   {career.courses.map((course) => (
-                    <li
+                    <LinkRow
                       key={course.id}
-                      className="flex items-start justify-between gap-3 bg-surface-container-lowest rounded-lg p-4"
-                    >
-                      <div className="flex items-start gap-3">
-                        <Icon name="school" className="text-primary text-2xl mt-0.5" />
-                        <div>
-                          <p className="font-label-lg text-on-surface">{course.title}</p>
-                          <p className="text-body-md text-on-surface-variant">
-                            {course.institution.name}
-                            {course.institution.region && ` — ${course.institution.region}`}
-                            {course.duration && ` · ${course.duration}`}
-                          </p>
-                        </div>
-                      </div>
-                      <Link
-                        to={`/courses/${course.id}`}
-                        className="read-more-link flex-shrink-0"
-                      >
-                        Read more <Icon name="arrow_forward" className="text-base" />
-                      </Link>
-                    </li>
+                      to={`/courses/${course.id}`}
+                      title={course.title}
+                      subtitle={[
+                        course.institution.name,
+                        course.institution.region,
+                        course.duration,
+                      ]
+                        .filter(Boolean)
+                        .join(' · ')}
+                    />
                   ))}
                 </ul>
               )}
-            </div>
+            </DetailSection>
+          </DetailColumns>
 
-            <p className="text-center text-body-md text-on-surface-variant">
-              Want to talk it through with someone?{' '}
-              <Link to="/help" className="text-secondary font-label-md hover:underline">
-                Chat with Auntie DERA at the Help Centre
-              </Link>
-              .
-            </p>
-          </>
-        )}
-      </div>
-    </>
+          <div className="mt-12">
+            <NextStep
+              title="Your Next Step"
+              description={`Interested in pursuing a career as a ${career.title}? Explore the educational institutions offering relevant programs, or search for scholarships to fund your education.`}
+              to="/institutions"
+              action="Explore Educational Institutions"
+              secondaryTo="/scholarships"
+              secondaryAction="Find Scholarships"
+            />
+          </div>
+        </>
+      )}
+    </DetailContainer>
   )
 }

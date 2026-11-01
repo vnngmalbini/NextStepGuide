@@ -39,7 +39,7 @@ class BookSerializer(serializers.ModelSerializer):
 
 class FreeBookSerializer(serializers.ModelSerializer):
     """Catalog shape for the Self Development Library. `cached_text` is
-    deliberately excluded — it can be large, and the reader view fetches it
+    deliberately excluded, it can be large, and the reader view fetches it
     on demand via the dedicated `read` action instead of on every list load.
     """
 
@@ -54,7 +54,7 @@ class FreeBookSerializer(serializers.ModelSerializer):
 
 
 class BookReviewSerializer(serializers.ModelSerializer):
-    """Public, community-facing shape of a UserBook — a first name and the
+    """Public, community-facing shape of a UserBook, a first name and the
     review only. Never exposes the reflection fields (biggest_lesson,
     application_plan, habit_change), which are the youth's private AI
     Reading Coach journal, not a public review.
@@ -73,7 +73,7 @@ class BookReviewSerializer(serializers.ModelSerializer):
 class UserBookSerializer(serializers.ModelSerializer):
     """Backs both the curated-Book tracker (want to read / reviews / etc,
     set via book_id) and the Self Development Library's automatic
-    page-based progress (set via free_book_id — see FreeBookViewSet.progress,
+    page-based progress (set via free_book_id, see FreeBookViewSet.progress,
     which is the only place free_book UserBooks are created/updated).
     Exactly one of book_id/free_book_id is required on create.
     """
@@ -111,7 +111,7 @@ class UserBookSerializer(serializers.ModelSerializer):
 
     def validate(self, attrs):
         # Only re-check the invariant when book/free_book is actually part
-        # of this request — a plain status/rating PATCH shouldn't have to
+        # of this request, a plain status/rating PATCH shouldn't have to
         # resubmit whichever one was set at creation.
         if 'book' in attrs or 'free_book' in attrs:
             book = attrs.get('book', getattr(self.instance, 'book', None))

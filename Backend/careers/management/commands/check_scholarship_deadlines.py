@@ -5,12 +5,12 @@ Creates one accounts.Notification per (youth, scholarship) pair for any
 scholarship whose deadline falls within the next WARNING_WINDOW_DAYS days
 (inclusive of today, exclusive of already-past deadlines). Notification's
 unique_together on (user, category, related_object_id) makes this idempotent
-— re-running the command daily will not create duplicate alerts for a youth
+- re-running the command daily will not create duplicate alerts for a youth
 who already has one for that scholarship.
 
 Intended to be run on a recurring schedule (e.g. once a day) alongside
 refresh_scholarships, so listings and alerts both stay current. There is no
-scheduler wired up in this project yet — run manually or via your platform's
+scheduler wired up in this project yet, run manually or via your platform's
 task scheduler / cron.
 
 Run with: python manage.py check_scholarship_deadlines
@@ -49,7 +49,7 @@ class Command(BaseCommand):
         youth_users = list(YouthProfile.objects.select_related('user').values_list('user_id', flat=True))
 
         if not closing_soon or not youth_users:
-            self.stdout.write('No closing-soon scholarships or no youth accounts — nothing to notify.')
+            self.stdout.write('No closing-soon scholarships or no youth accounts, nothing to notify.')
             return
 
         created_count = 0

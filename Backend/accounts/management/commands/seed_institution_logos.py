@@ -9,6 +9,14 @@ for Kumasi Technical University and University for Development Studies,
 from the institution's own site (kstu.edu.gh; the 256px image inside
 https://www.uds.edu.gh/favicon.ico, saved as PNG), and
 each was checked by eye against the institution name (September 2026).
+
+Colleges of Education and nursing colleges (October 2026) have no logos on
+Wikimedia, so theirs come from each college's own website, found via its
+Wikipedia infobox or its ROR registry entry (ror.org). Each was checked by
+eye: the crest names the college or matches its site header. Files were
+trimmed, sized to at most 256px and saved as PNG; the source URL is noted
+next to each entry. Colleges whose site was down or showed no logo are left
+out, and the marketplace shows an initials badge for them instead.
 """
 from django.core.management.base import BaseCommand
 
@@ -29,6 +37,43 @@ INSTITUTION_LOGOS = {
     'Ashesi University': '/institution-logos/ashesi.png',
     'Accra Technical University': '/institution-logos/atu.png',
     'Kumasi Technical University': '/institution-logos/kstu.png',
+    # Colleges of Education
+    'Abetifi Presbyterian College of Education': '/institution-logos/abetifi-presbyterian-college-of-education.png',  # abeticoe.edu.gh
+    'Accra College of Education': '/institution-logos/accra-college-of-education.png',  # supplied by the NextStepGuide team
+    'Ada College of Education': '/institution-logos/ada-college-of-education.png',  # adacoe.edu.gh
+    'Akatsi College of Education': '/institution-logos/akatsi-college-of-education.png',  # akatsico.edu.gh
+    'Akropong Presbyterian College of Education': '/institution-logos/akropong-presbyterian-college-of-education.png',  # pce.edu.gh
+    'Al-Faruq College of Education': '/institution-logos/al-faruq-college-of-education.png',  # afcoe.edu.gh
+    'Atebubu College of Education': '/institution-logos/atebubu-college-of-education.png',  # atecoe.edu.gh
+    'Bagabaga College of Education': '/institution-logos/bagabaga-college-of-education.png',  # bace.edu.gh
+    'Berekum College of Education': '/institution-logos/berekum-college-of-education.png',  # becoled.edu.gh
+    'Bia Lamplighter College of Education': '/institution-logos/bia-lamplighter-college-of-education.png',  # blce.edu.gh
+    'Enchi College of Education': '/institution-logos/enchi-college-of-education.png',  # supplied by the NextStepGuide team
+    'Dambai College of Education': '/institution-logos/dambai-college-of-education.png',  # dace.edu.gh site icon (2021-25), via Wayback Machine; site now down
+    'Evangelical Presbyterian College of Education':'/institution-logos/evangelical-presbyterian-college-of-education-amedzofe.png',  # Amedzofe; supplied by the NextStepGuide team
+    'Evangelical Presbyterian College of Education, Bimbilla': '/institution-logos/evangelical-presbyterian-college-of-education-bimbilla.png',  # epcoebimbilla.edu.gh
+    'Gambaga College of Education': '/institution-logos/gambaga-college-of-education.png',  # gacoe.edu.gh
+    'Kibi Presbyterian College of Education': '/institution-logos/kibi-presbyterian-college-of-education.png',  # kpce.edu.gh
+    'Komenda College of Education': '/institution-logos/komenda-college-of-education.png',  # komendacollege.edu.gh
+    'Mampong Technical College of Education': '/institution-logos/mampong-technical-college-of-education.png',  # mtce.edu.gh
+    'McCoy College of Education': '/institution-logos/mccoy-college-of-education.png',  # mccoy.edu.gh
+    'Mount Mary College of Education': '/institution-logos/mount-mary-college-of-education.png',  # supplied by the NextStepGuide team
+    'OLA College of Education': '/institution-logos/ola-college-of-education.png',  # olacoe.edu.gh
+    'Offinso College of Education': '/institution-logos/offinso-college-of-education.png',  # ofce.edu.gh
+    'Peki College of Education': '/institution-logos/peki-college-of-education.png',  # supplied by the NextStepGuide team
+    "Presbyterian Women's College of Education": '/institution-logos/presbyterian-womens-college-of-education.png',  # pwce.edu.gh
+    'SDA College of Education, Asokore': '/institution-logos/sda-college-of-education-asokore.png',  # sedacoe.edu.gh
+    'St. Ambrose College of Education': '/institution-logos/st-ambrose-college-of-education.png',  # sace.edu.gh
+    'St. Francis College of Education': '/institution-logos/st-francis-college-of-education.png',  # franco.edu.gh
+    "St. John Bosco's College of Education": '/institution-logos/st-john-boscos-college-of-education.png',  # bosco.edu.gh
+    'St. Joseph’s College of Education': '/institution-logos/st-josephs-college-of-education.png',  # joscobechem.edu.gh (curly apostrophe, as stored)
+    'St. Louis College of Education': '/institution-logos/st-louis-college-of-education.png',  # slce.edu.gh
+    'Tamale College of Education': '/institution-logos/tamale-college-of-education.png',  # tace.edu.gh
+    'Tumu College of Education': '/institution-logos/tumu-college-of-education.png',  # tuce.edu.gh
+    'Wesley College of Education': '/institution-logos/wesley-college-of-education.png',  # wesco.edu.gh
+    # Nursing / health training colleges
+    'College of Health and Well-Being, Kintampo': '/institution-logos/college-of-health-and-well-being-kintampo.png',  # cohk.edu.gh
+    'Ho Nursing and Midwifery Training College': '/institution-logos/ho-nursing-and-midwifery-training-college.png',  # ntcho.edu.gh
 }
 
 
@@ -39,7 +84,9 @@ class Command(BaseCommand):
         updated = 0
         missing = []
         for name, logo_url in INSTITUTION_LOGOS.items():
-            count = Institution.objects.filter(name=name).update(logo_url=logo_url)
+            # Accept either apostrophe style, since seed data mixes ' and ’.
+            spellings = {name, name.replace('’', "'"), name.replace("'", '’')}
+            count = Institution.objects.filter(name__in=spellings).update(logo_url=logo_url)
             if count:
                 updated += count
             else:

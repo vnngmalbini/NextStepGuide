@@ -1,124 +1,60 @@
 import { Link } from 'react-router-dom'
-import Icon from '../ui/Icon'
+import { BrandLogoFull } from '../ui/BrandLogo'
+import { FOOTER_GROUPS } from '../../config/publicNav'
 
-const SOCIAL_LINKS = [
-  {
-    label: 'X (Twitter)',
-    href: '#',
-    path: 'M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z',
-  },
-  {
-    label: 'TikTok',
-    href: '#',
-    path: 'M16.6 5.82c-1.12-1.08-1.67-2.64-1.75-4.17V1.5h-3.13v14.6c0 1.62-1.32 2.94-2.94 2.94s-2.94-1.32-2.94-2.94 1.32-2.94 2.94-2.94c.27 0 .53.04.78.1v-3.19a6.1 6.1 0 0 0-.78-.05 6.08 6.08 0 0 0-6.08 6.08 6.08 6.08 0 0 0 6.08 6.08 6.08 6.08 0 0 0 6.08-6.08V8.7a9.2 9.2 0 0 0 5.39 1.73V7.3a5.83 5.83 0 0 1-3.65-1.48z',
-  },
-  {
-    label: 'LinkedIn',
-    href: '#',
-    path: 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.446-2.136 2.94v5.666H9.351V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.114 20.452H3.56V9h3.554v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z',
-  },
-  {
-    label: 'Facebook',
-    href: '#',
-    path: 'M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z',
-  },
-  {
-    label: 'Instagram',
-    href: '#',
-    path: 'M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.332.014 7.052.072 2.695.272.273 2.69.073 7.052.014 8.332 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.332 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z',
-  },
-  {
-    label: 'WhatsApp',
-    href: 'whatsapp://send?phone=233535022447',
-    path: 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347zm-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884zm8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.888 11.888 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z',
-  },
+const CONTACT = [
+  { label: 'deravee2602@gmail.com', href: 'mailto:deravee2602@gmail.com' },
+  { label: '053 502 2447', href: 'whatsapp://send?phone=233535022447' },
+  { label: 'Kumasi, Ghana' },
 ]
 
-const EXPLORE_LINKS = [
-  { label: 'Scholarship Hub', to: '/scholarships' },
-  { label: 'Career Discovery Quiz', to: '/career-quiz' },
-  { label: 'Forms Marketplace', to: '/forms' },
-  { label: 'Sponsorship', to: '/sponsorship' },
-  { label: 'Real Stories', to: '/stories' },
-  { label: 'Help Centre', to: '/help' },
-]
-
-const COMPANY_LINKS = [
-  { label: 'About DERA', to: '/about' },
-  { label: 'How It Works', to: '/how-it-works' },
-  { label: 'Contact Us', to: '/contact' },
-  { label: 'AI Assistant', to: '/ai-chat' },
-]
+const linkClass = 'font-body-md text-body-md text-on-surface-variant transition-colors hover:text-primary'
 
 export default function Footer() {
   return (
-    <footer className="bg-on-background text-surface py-20 px-margin-mobile md:px-margin-desktop hidden md:block">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-5 gap-12">
-        <div className="col-span-1 md:col-span-2">
-          <div className="flex items-center gap-1 mb-6">
-            <Icon name="spa" className="text-primary-fixed text-headline-lg" filled />
-            <h2 className="font-headline-lg text-headline-lg">DERA</h2>
+    <footer className="hidden border-t border-outline-variant/40 bg-[#f8f8f5] px-margin-mobile md:block md:px-margin-desktop">
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-10 pb-14 pt-16 lg:grid-cols-5">
+        <div className="col-span-2 lg:col-span-1">
+          <Link to="/" className="inline-block" aria-label="NextStepGuide home">
+            <BrandLogoFull className="w-52" />
+          </Link>
+        </div>
+
+        {FOOTER_GROUPS.map((group) => (
+          <div key={group.title}>
+            <h2 className="mb-4 font-label-lg text-[16px] font-semibold text-[#14231a]">{group.title}</h2>
+            <ul className="space-y-2.5">
+              {group.links.map((link) => (
+                <li key={link.label}>
+                  <Link className={linkClass} to={link.to}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
-          <p className="font-body-md text-surface-variant max-w-sm mb-8">
-            A grassroots initiative dedicated to empowering the next generation of Ghanaian leaders through
-            technology, community, and accessible opportunity.
-          </p>
-          <div className="flex gap-3 flex-wrap">
-            {SOCIAL_LINKS.map((social) => (
-              <a
-                key={social.label}
-                className="w-11 h-11 rounded-full bg-outline/20 flex items-center justify-center hover:bg-primary transition-colors"
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={social.label}
-                title={social.label}
-              >
-                <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
-                  <path d={social.path} />
-                </svg>
-              </a>
-            ))}
-          </div>
-        </div>
-        <div>
-          <h5 className="font-label-md text-label-md uppercase tracking-widest text-primary-fixed mb-6">Explore</h5>
-          <ul className="space-y-4">
-            {EXPLORE_LINKS.map((link) => (
-              <li key={link.to}>
-                <Link className="text-surface-variant hover:text-white transition-colors" to={link.to}>
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h5 className="font-label-md text-label-md uppercase tracking-widest text-primary-fixed mb-6">Company</h5>
-          <ul className="space-y-4">
-            {COMPANY_LINKS.map((link) => (
-              <li key={link.to}>
-                <Link className="text-surface-variant hover:text-white transition-colors" to={link.to}>
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-            <li>
-              <Link className="text-surface-variant hover:text-white transition-colors" to="/login">
-                Log In
-              </Link>
-            </li>
-          </ul>
-        </div>
+        ))}
       </div>
-      <div className="max-w-7xl mx-auto border-t border-outline/20 mt-20 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-surface-variant text-label-sm font-label-sm">
-        <p>© 2026 DERA. Growing Together.</p>
-        <div className="flex gap-6">
-          <a className="hover:text-white transition-colors" href="#">Privacy Policy</a>
-          <a className="hover:text-white transition-colors" href="#">Terms of Service</a>
-          <a className="hover:text-white transition-colors" href="#">Safety Center</a>
+
+      <div className="mx-auto flex max-w-7xl flex-col gap-4 border-t border-outline-variant/40 py-6 font-label-sm text-[14px] text-on-surface-variant sm:flex-row sm:items-center sm:justify-between">
+        <p>© 2026 NextStepGuide. All rights reserved.</p>
+        <div className="flex flex-wrap gap-6">
+          {CONTACT.map((item) =>
+            item.href ? (
+              <a key={item.label} className="transition-colors hover:text-primary" href={item.href}>
+                {item.label}
+              </a>
+            ) : (
+              <span key={item.label}>{item.label}</span>
+            )
+          )}
+          <Link className="transition-colors hover:text-primary" to="/help">
+            Help Centre
+          </Link>
+          <Link className="transition-colors hover:text-primary" to="/image-credits">
+            Image credits
+          </Link>
         </div>
-        <p>Made for Ghana, by the Community.</p>
       </div>
     </footer>
   )

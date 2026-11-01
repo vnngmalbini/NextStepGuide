@@ -52,7 +52,7 @@ class HelpRequest(models.Model):
 
 
 class ContactMessage(models.Model):
-    """A "Contact Us" submission — unlike HelpRequest, this one is meant to
+    """A "Contact Us" submission, unlike HelpRequest, this one is meant to
     be followed up on directly, so it does carry the sender's name/email.
     """
 

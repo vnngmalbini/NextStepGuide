@@ -20,16 +20,27 @@ class RiskAssessment(models.Model):
 
 
 class DropoutRiskAssessment(models.Model):
+    """One dropout early-warning assessment recorded by a counsellor.
+
+    `assessment_type` says what produced it: an approved, internally
+    evaluated model (MODEL_PREDICTION) or the preliminary warning-sign
+    checklist (PRELIMINARY_HEURISTIC). Only model predictions carry a risk
+    estimate and category; a checklist result never does.
+    """
+
     class EducationLevel(models.TextChoices):
         BASIC = 'BASIC', 'Basic School'
         JHS = 'JHS', 'JHS'
         SHS = 'SHS', 'SHS'
         TERTIARY = 'TERTIARY', 'Tertiary'
 
-    class RiskLevel(models.TextChoices):
-        LOW = 'LOW', 'Low Risk'
-        MEDIUM = 'MEDIUM', 'Medium Risk'
-        HIGH = 'HIGH', 'High Risk'
+    class AssessmentType(models.TextChoices):
+        MODEL_PREDICTION = 'MODEL_PREDICTION', 'Approved model prediction'
+        PRELIMINARY_HEURISTIC = 'PRELIMINARY_HEURISTIC', 'Preliminary warning-sign checklist'
+
+    class RiskCategory(models.TextChoices):
+        ELEVATED = 'ELEVATED', "At or above the model's follow-up threshold"
+        NOT_ELEVATED = 'NOT_ELEVATED', "Below the model's follow-up threshold"
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     youth = models.ForeignKey(
@@ -39,20 +50,70 @@ class DropoutRiskAssessment(models.Model):
         'accounts.CounselorProfile', on_delete=models.PROTECT, related_name='dropout_risk_assessments'
     )
     education_level = models.CharField(max_length=12, choices=EducationLevel.choices)
+    assessment_type = models.CharField(
+        max_length=24, choices=AssessmentType.choices, default=AssessmentType.PRELIMINARY_HEURISTIC
+    )
     input_data = models.JSONField(default=dict)
-    risk_probability = models.DecimalField(max_digits=5, decimal_places=4)
-    risk_level = models.CharField(max_length=6, choices=RiskLevel.choices)
+    # Calibrated model estimate and threshold category, model predictions only.
+    risk_probability = models.DecimalField(max_digits=5, decimal_places=4, null=True, blank=True)
+    risk_level = models.CharField(max_length=12, choices=RiskCategory.choices, null=True, blank=True)
+    prediction_horizon_days = models.PositiveIntegerField(null=True, blank=True)
+    # Indicators as [{"label", "kind", ...}]; older rows hold plain strings.
     risk_factors = models.JSONField(default=list)
     recommendations = models.JSONField(default=list)
-    model_version = models.CharField(max_length=50, default='synthetic-demo-v1')
+    limitations = models.JSONField(default=list)
+    model_version = models.CharField(max_length=80, blank=True, default='')
+    # Snapshot of the model (or checklist) description at assessment time.
+    assessment_metadata = models.JSONField(default=dict, blank=True)
     assessed_at = models.DateTimeField(auto_now_add=True)
+
+    # Counsellor follow-up: context the indicators cannot capture, and whether
+    # the suggested support turned out to be appropriate.
+    counselor_notes = models.TextField(blank=True, default='')
+    intervention_appropriate = models.BooleanField(null=True, blank=True)
+    follow_up_recorded_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         db_table = 'dropout_risk_assessments'
         ordering = ['-assessed_at']
 
     def __str__(self):
-        return f'{self.youth} — {self.risk_level} ({self.risk_probability})'
+        return f'{self.youth}, {self.get_assessment_type_display()} ({self.assessed_at:%Y-%m-%d})'
+
+
+class DropoutModelApproval(models.Model):
+    """Governance record that lets a trained model artifact serve
+    predictions. A model is only loaded when an *active* approval exists for
+    its level and the artifact's SHA-256 matches the one recorded here, so a
+    replaced or tampered file is never loaded.
+    """
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    model_id = models.CharField(max_length=80, unique=True)
+    education_level = models.CharField(max_length=12, choices=DropoutRiskAssessment.EducationLevel.choices)
+    artifact_sha256 = models.CharField(max_length=64)
+    approved_by = models.ForeignKey(
+        'accounts.User', on_delete=models.SET_NULL, null=True, blank=True, related_name='dropout_model_approvals'
+    )
+    approved_by_name = models.CharField(max_length=150)
+    review_notes = models.TextField()
+    approved_at = models.DateTimeField(auto_now_add=True)
+    is_active = models.BooleanField(default=True)
+    revoked_at = models.DateTimeField(null=True, blank=True)
+    revocation_reason = models.TextField(blank=True, default='')
+
+    class Meta:
+        db_table = 'dropout_model_approvals'
+        ordering = ['-approved_at']
+        constraints = [
+            models.UniqueConstraint(
+                fields=['education_level'], condition=models.Q(is_active=True),
+                name='one_active_dropout_model_per_level',
+            ),
+        ]
+
+    def __str__(self):
+        return f'{self.model_id} ({"active" if self.is_active else "inactive"})'
 
 
 class RiskIndicator(models.Model):
@@ -122,7 +183,7 @@ class CounselingSession(models.Model):
         ordering = ['scheduled_at']
 
     def __str__(self):
-        return f'{self.youth} — {self.get_session_type_display()} @ {self.scheduled_at}'
+        return f'{self.youth}, {self.get_session_type_display()} @ {self.scheduled_at}'
 
 
 class AttendanceRecord(models.Model):
@@ -138,7 +199,7 @@ class AttendanceRecord(models.Model):
         ordering = ['-date']
 
     def __str__(self):
-        return f'{self.youth} — {self.date} ({"present" if self.present else "absent"})'
+        return f'{self.youth}, {self.date} ({"present" if self.present else "absent"})'
 
 
 class AcademicRecord(models.Model):
@@ -154,4 +215,4 @@ class AcademicRecord(models.Model):
         ordering = ['-recorded_at']
 
     def __str__(self):
-        return f'{self.youth} — {self.subject}: {self.score}'
+        return f'{self.youth}, {self.subject}: {self.score}'

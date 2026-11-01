@@ -3,7 +3,16 @@ import Icon from '../components/ui/Icon'
 import Button from '../components/ui/Button'
 import { submitContactMessage } from '../services/contactService'
 
-const INITIAL_FORM = { name: '', email: '', message: '' }
+// `website` is a honeypot: hidden from people, so only spam bots fill it in.
+const INITIAL_FORM = { name: '', email: '', message: '', website: '' }
+const MAX_MESSAGE_LENGTH = 5000
+
+function firstServerError(error) {
+  const data = error?.data
+  if (!data || typeof data !== 'object') return null
+  const first = Object.values(data).flat()[0]
+  return typeof first === 'string' ? first : null
+}
 
 const CONTACT_DETAILS = [
   { icon: 'mail', label: 'Email Us', value: 'deravee2602@gmail.com', href: 'mailto:deravee2602@gmail.com' },
@@ -14,21 +23,35 @@ const CONTACT_DETAILS = [
 export default function ContactUs() {
   const [form, setForm] = useState(INITIAL_FORM)
   const [status, setStatus] = useState('idle') // idle | sending | sent | error
+  const [errorMessage, setErrorMessage] = useState('')
+  const [sentTo, setSentTo] = useState('')
 
   const handleChange = (e) => {
     const { name, value } = e.target
     setForm((prev) => ({ ...prev, [name]: value }))
+    // Keep the confirmation visible until they start another message.
+    if (status === 'sent') setStatus('idle')
   }
 
   const handleSubmit = async (e) => {
     e.preventDefault()
     setStatus('sending')
+    setErrorMessage('')
     try {
       await submitContactMessage(form)
+      setSentTo(form.email)
       setStatus('sent')
       setForm(INITIAL_FORM)
-      setTimeout(() => setStatus('idle'), 3000)
-    } catch {
+    } catch (error) {
+      // Show the server's own validation message (e.g. "Enter a valid email
+      // address.") when there is one; otherwise a generic, friendly error.
+      setErrorMessage(
+        error?.status === 400 && firstServerError(error)
+          ? firstServerError(error)
+          : error?.status === 429
+            ? "You've sent several messages recently. Please wait a little while, or email us directly."
+            : 'Something went wrong sending your message. Please try again, or email us directly.',
+      )
       setStatus('error')
     }
   }
@@ -42,7 +65,7 @@ export default function ContactUs() {
             Get in Touch
           </h1>
           <p className="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
-            Reach out to the DERA team for support, partnership, or questions. Every message is a step toward
+            Reach out to the NextStepGuide team for support, partnership, or questions. Every message is a step toward
             community growth.
           </p>
         </section>
@@ -96,14 +119,34 @@ export default function ContactUs() {
                   className="w-full bg-surface-container-low border-none rounded-lg p-md focus:ring-2 focus:ring-secondary-fixed transition-all text-on-surface"
                   value={form.message}
                   onChange={handleChange}
+                  maxLength={MAX_MESSAGE_LENGTH}
                   required
                 />
               </div>
+              {/* Honeypot - visually hidden and skipped by keyboard/screen readers. */}
+              <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+                <label htmlFor="website">Leave this field empty</label>
+                <input
+                  id="website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={form.website}
+                  onChange={handleChange}
+                />
+              </div>
               {status === 'error' && (
-                <div className="p-md rounded-lg bg-error-container flex items-start gap-2">
+                <div className="p-md rounded-lg bg-error-container flex items-start gap-2" role="alert">
                   <Icon name="error" className="text-on-error-container text-[20px]" />
-                  <p className="font-body-md text-body-md text-on-error-container">
-                    Something went wrong sending your message. Please try again, or email us directly.
+                  <p className="font-body-md text-body-md text-on-error-container">{errorMessage}</p>
+                </div>
+              )}
+              {status === 'sent' && (
+                <div className="p-md rounded-lg bg-secondary-container flex items-start gap-2" role="status">
+                  <Icon name="check_circle" className="text-on-secondary-container text-[20px]" />
+                  <p className="font-body-md text-body-md text-on-secondary-container">
+                    Thank you! We&apos;ve received your message and will reply to {sentTo} as soon as possible.
                   </p>
                 </div>
               )}
@@ -212,7 +255,7 @@ export default function ContactUs() {
                 <Icon name="explore" className="text-on-secondary" />
               </div>
               <div>
-                <h4 className="font-label-lg text-label-lg font-bold">DERA HQ</h4>
+                <h4 className="font-label-lg text-label-lg font-bold">NextStepGuide HQ</h4>
                 <p className="font-label-sm text-label-sm text-on-surface-variant">Kumasi, Ghana</p>
               </div>
             </div>

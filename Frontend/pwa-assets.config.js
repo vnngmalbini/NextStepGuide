@@ -9,13 +9,13 @@ export default defineConfig({
     maskable: {
       sizes: [512],
       padding: 0.25,
-      resizeOptions: { background: '#366800' },
+      resizeOptions: { background: '#ffffff' },
     },
     apple: {
       sizes: [180],
       padding: 0.18,
-      resizeOptions: { background: '#366800' },
+      resizeOptions: { background: '#ffffff' },
     },
   },
-  images: ['pwa-assets/icon-source.svg'],
+  images: ['pwa-assets/icon-source.png'],
 })

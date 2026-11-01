@@ -11,12 +11,14 @@ Verification rules followed here:
   source_url. Nothing is copied from third-party scholarship blogs.
 - Anything the official page doesn't state is left empty (the site shows
   "Not currently published" / "See official website"), never guessed.
-- VERIFIED entries were re-checked on their official pages on
-  VERIFIED_ON. Entries carried over from earlier research (August 2026)
-  that could not be re-checked this time are marked needs_verification
-  with no last_verified_at, so the site labels them honestly.
+- Every entry is VERIFIED and has a deadline stated on its official page
+  (international schemes checked on VERIFIED_ON, Ghanaian ones on
+  CHECKED_ON). Schemes with no published deadline are left out.
+- After updating, the command removes every listing that isn't verified
+  or has no deadline, so unconfirmed entries don't linger on the site.
+  Use --dry-run to see what would change without saving.
 
-Open/closing-soon/closed status is not stored — it's derived from these
+Open/closing-soon/closed status is not stored, it's derived from these
 dates on every read (careers/scholarship_status.py).
 
 Run with: python manage.py refresh_scholarships
@@ -25,10 +27,14 @@ Run with: python manage.py refresh_scholarships
 from datetime import date
 
 from django.core.management.base import BaseCommand
+from django.db import transaction
+from django.db.models import Q
 
 from careers.models import Scholarship
 
 VERIFIED_ON = date(2026, 9, 26)
+# Ghanaian schemes checked on their official pages.
+CHECKED_ON = date(2026, 10, 12)
 VERIFIED = Scholarship.VerificationStatus.VERIFIED
 NEEDS_VERIFICATION = Scholarship.VerificationStatus.NEEDS_VERIFICATION
 
@@ -65,7 +71,7 @@ SCHOLARSHIPS = [
         'deadline_note': '11:00 UTC',
         'important_dates': [
             {'label': 'Shortlisted candidates announced', 'when': 'Mid-February 2027'},
-            {'label': 'Interviews', 'when': 'March–April 2027'},
+            {'label': 'Interviews', 'when': 'March-April 2027'},
             {'label': 'Results announced', 'when': 'Mid-June 2027'},
             {'label': 'Deadline to hold an unconditional UK offer', 'date': '2027-07-08'},
             {'label': 'Studies begin', 'when': 'September/October 2027'},
@@ -73,7 +79,7 @@ SCHOLARSHIPS = [
         'application_steps': [
             "Choose three eligible one-year master's courses at UK universities.",
             'Complete the Chevening online application before the deadline.',
-            'If shortlisted, attend an interview (March–April 2027).',
+            'If shortlisted, attend an interview (March-April 2027).',
             'Secure an unconditional offer from one of your chosen courses by 8 July 2027.',
         ],
         'application_url': 'https://www.chevening.org/apply/',
@@ -102,7 +108,7 @@ SCHOLARSHIPS = [
             'Be a citizen of, or refugee from, an eligible Commonwealth country, and permanently resident in one.',
             'Hold a first degree of at least upper second-class (2:1) honours standard by September 2027.',
             'Be unable to afford to study in the UK without this scholarship.',
-            "Apply through your country's national nominating agency — the Commission does not accept direct applications.",
+            "Apply through your country's national nominating agency, the Commission does not accept direct applications.",
         ],
         'funding_type': 'full',
         'benefits': [
@@ -116,7 +122,7 @@ SCHOLARSHIPS = [
         'deadline': date(2026, 10, 20),
         'deadline_note': (
             "16:00 BST on the Commission's application system. Ghana's national nominating agency may set an "
-            'earlier deadline — check with them.'
+            'earlier deadline, check with them.'
         ),
         'important_dates': [
             {'label': 'Nominating agencies submit nominations', 'when': 'By December 2026'},
@@ -158,22 +164,22 @@ SCHOLARSHIPS = [
         'funding_type': 'full',
         'benefits': [
             'University Composition Fee',
-            'Maintenance allowance (£23,152 for 12 months at the 2026–27 rate; up to 4 years for a PhD)',
+            'Maintenance allowance (£23,152 for 12 months at the 2026-27 rate; up to 4 years for a PhD)',
             'One economy return airfare',
             'Visa costs and the Immigration Health Surcharge',
             'Discretionary funding (e.g. academic development, family allowance, fieldwork)',
         ],
         'opening_date': date(2026, 9, 11),
         'deadline': date(2027, 1, 6),
-        'deadline_note': 'Your deadline depends on your course — check the University of Cambridge Course Directory.',
+        'deadline_note': 'Your deadline depends on your course, check the University of Cambridge Course Directory.',
         'deadline_rounds': [
             {'label': 'Courses with a December funding deadline', 'date': '2026-12-08'},
             {'label': 'Courses with a January funding deadline', 'date': '2027-01-06'},
         ],
         'important_dates': [
-            {'label': 'Departmental ranking', 'when': 'December 2026 – February 2027'},
+            {'label': 'Departmental ranking', 'when': 'December 2026 to February 2027'},
             {'label': 'Shortlisting results notified', 'date': '2027-03-08'},
-            {'label': 'Interview panels', 'when': '22–23 March 2027'},
+            {'label': 'Interview panels', 'when': '22-23 March 2027'},
             {'label': 'Scholarships offered', 'when': 'Early April 2027'},
         ],
         'application_steps': [
@@ -189,7 +195,7 @@ SCHOLARSHIPS = [
         'last_verified_at': VERIFIED_ON,
     },
     {
-        'title': 'Knight-Hennessy Scholars — 2027 Cohort',
+        'title': 'Knight-Hennessy Scholars: 2027 Cohort',
         'provider': 'Knight-Hennessy Scholars, Stanford University',
         'description': (
             'A graduate scholarship programme at Stanford University open to citizens and residents of all '
@@ -292,7 +298,7 @@ SCHOLARSHIPS = [
         'eligible_nationality': 'Citizens of eligible West African countries, including Ghana',
         'eligibility': [
             'Be from an eligible West African country (Ghana is eligible).',
-            'See the official "Information for Candidates — West Africa" document for age and degree requirements.',
+            'See the official "Information for Candidates: West Africa" document for age and degree requirements.',
         ],
         'funding_type': 'not_specified',
         'benefits': [],
@@ -309,7 +315,7 @@ SCHOLARSHIPS = [
         'last_verified_at': VERIFIED_ON,
     },
     {
-        'title': 'African Leadership Academy — Class of 2027',
+        'title': 'African Leadership Academy: Class of 2027',
         'provider': 'African Leadership Academy',
         'description': (
             'A two-year pre-university diploma programme for young Africans. ALA reports that 97% of its students '
@@ -374,7 +380,7 @@ SCHOLARSHIPS = [
         'deadline': date(2026, 11, 16),
         'deadline_note': (
             "Ashesi's January 2027 intake application deadline (11:59:59 pm GMT). Ashesi does not accept "
-            'scholarship applications during late admissions — confirm with Ashesi before applying.'
+            'scholarship applications during late admissions, confirm with Ashesi before applying.'
         ),
         'important_dates': [{'label': 'Studies begin (January intake)', 'date': '2027-01-11'}],
         'application_steps': [
@@ -390,196 +396,407 @@ SCHOLARSHIPS = [
         'is_featured': True,
     },
     # ------------------------------------------------------------------
-    # Carried over from August 2026 research — NOT re-verified this time
-    # (official site unreachable or not re-checked). Shown as "Needs
-    # verification". Dates are the 2026 cycle's; past ones read as closed.
+    # Ghanaian scholarships, checked on official pages 12 October 2026.
+    # Only schemes whose official notice states a deadline are listed.
     # ------------------------------------------------------------------
     {
-        'title': 'MTN Bright Scholarship',
-        'provider': 'MTN Ghana Foundation',
-        'description': 'Scholarships for Ghanaian students at public tertiary institutions and in technical/vocational training.',
-        'education_level': 'Tertiary',
-        'study_levels': ['undergraduate', 'tvet'],
-        'fields_of_study': ['any'],
-        'provider_country': 'Ghana',
-        'destination': 'ghana',
-        'eligible_nationality': 'Ghanaian citizens',
-        'eligibility': [],
-        'funding_type': 'not_specified',
-        'benefits': [],
-        'deadline': date(2026, 5, 31),
-        'application_url': 'https://scholarship.mtn.com.gh/',
-        'official_website': 'https://scholarship.mtn.com.gh/',
-        'source_url': 'https://scholarship.mtn.com.gh/',
-        'source_name': 'MTN Ghana Foundation (official website)',
-        'verification_status': NEEDS_VERIFICATION,
-    },
-    {
-        'title': 'GNPC Foundation Scholarship',
-        'provider': 'Ghana National Petroleum Corporation (GNPC) Foundation',
-        'description': 'Undergraduate and postgraduate scholarships for Ghanaian students at accredited tertiary institutions.',
-        'education_level': 'Tertiary',
-        'study_levels': ['undergraduate', 'masters'],
-        'fields_of_study': ['any'],
-        'provider_country': 'Ghana',
-        'destination': 'ghana',
-        'eligible_nationality': 'Ghanaian citizens',
-        'eligibility': [],
-        'funding_type': 'not_specified',
-        'benefits': [],
-        'deadline': None,
-        'application_url': 'https://www.gnpcfoundation.org',
-        'official_website': 'https://www.gnpcfoundation.org',
-        'source_url': 'https://www.gnpcfoundation.org',
-        'source_name': 'GNPC Foundation (official website)',
-        'verification_status': NEEDS_VERIFICATION,
-    },
-    {
-        'title': 'Ghana Gas 2026 Local Scholarship Programme',
-        'provider': 'Ghana National Gas Company (Ghana Gas)',
-        'description': 'Scholarships for Ghanaian diploma and undergraduate students at accredited tertiary institutions in Ghana.',
-        'education_level': 'Tertiary',
-        'study_levels': ['diploma', 'undergraduate'],
-        'fields_of_study': ['any'],
-        'provider_country': 'Ghana',
-        'destination': 'ghana',
-        'eligible_nationality': 'Ghanaian citizens',
-        'eligibility': [],
-        'funding_type': 'not_specified',
-        'benefits': [],
-        'opening_date': date(2026, 7, 15),
-        'deadline': date(2026, 8, 15),
-        'application_url': 'https://scholarship.ghanagas.com.gh/',
-        'official_website': 'https://scholarship.ghanagas.com.gh/',
-        'source_url': 'https://scholarship.ghanagas.com.gh/',
-        'source_name': 'Ghana Gas (official website)',
-        'verification_status': NEEDS_VERIFICATION,
-    },
-    {
-        'title': 'GETFund Local Tertiary Scholarship',
+        'title': 'GETFund Local Undergraduate Scholarship 2026/27',
         'provider': 'Ghana Education Trust Fund (GETFund)',
-        'description': 'Scholarships for Ghanaian students in diploma, HND, degree, and postgraduate programmes at accredited Ghanaian universities.',
+        'description': (
+            'Government scholarship for Ghanaians studying a Diploma, HND or degree programme at a tertiary '
+            'institution in Ghana for the 2026/27 academic year.'
+        ),
         'education_level': 'Tertiary',
-        'study_levels': ['diploma', 'hnd', 'undergraduate', 'masters', 'phd'],
+        'study_levels': ['diploma', 'hnd', 'undergraduate'],
         'fields_of_study': ['any'],
         'provider_country': 'Ghana',
         'destination': 'ghana',
+        'destination_detail': 'Accredited tertiary institutions in Ghana',
         'eligible_nationality': 'Ghanaian citizens',
-        'eligibility': [],
-        'funding_type': 'not_specified',
-        'benefits': [],
-        'opening_date': date(2026, 1, 20),
-        'deadline': date(2026, 2, 20),
-        'application_url': 'https://www.getfund.gov.gh/scholarships/how-to-apply',
-        'official_website': 'https://www.getfund.gov.gh/scholarships/how-to-apply',
-        'source_url': 'https://www.getfund.gov.gh/scholarships/how-to-apply',
+        'eligibility': [
+            'Be pursuing a Diploma, HND or degree programme in the 2026/27 academic year.',
+            'Read the full eligibility rules on the GETFund Scholarship Portal before you apply.',
+        ],
+        'opening_date': date(2026, 10, 5),
+        'deadline': date(2026, 11, 27),
+        'application_steps': [
+            'Go to the GETFund Scholarship Portal at scholarships.getfund.gov.gh.',
+            'Fill in the online form and upload scanned copies of your supporting documents.',
+            'Shortlisted applicants are contacted by GETFund after vetting.',
+        ],
+        'application_url': 'https://scholarships.getfund.gov.gh/',
+        'official_website': 'https://getfund.gov.gh/',
+        'source_url': 'https://getfund.gov.gh/news/getfund-opens-applications-for-2026-27-undergraduate-and-postgraduate-local-scholarships',
         'source_name': 'GETFund (official website)',
-        'verification_status': NEEDS_VERIFICATION,
+        'verification_status': VERIFIED,
+        'last_verified_at': CHECKED_ON,
+        'is_featured': True,
+    },
+    {
+        'title': 'GETFund Local Postgraduate Scholarship 2026/27',
+        'provider': 'Ghana Education Trust Fund (GETFund)',
+        'description': (
+            "Government scholarship for Ghanaians studying a Master's or PhD programme at a tertiary institution "
+            'in Ghana for the 2026/27 academic year.'
+        ),
+        'education_level': 'Postgraduate',
+        'study_levels': ['masters', 'phd'],
+        'fields_of_study': ['any'],
+        'provider_country': 'Ghana',
+        'destination': 'ghana',
+        'destination_detail': 'Accredited tertiary institutions in Ghana',
+        'eligible_nationality': 'Ghanaian citizens',
+        'eligibility': [
+            "Be pursuing a Master's or PhD programme in the 2026/27 academic year.",
+            'Read the full eligibility rules on the GETFund Scholarship Portal before you apply.',
+        ],
+        'opening_date': date(2026, 10, 5),
+        'deadline': date(2026, 11, 27),
+        'application_steps': [
+            'Go to the GETFund Scholarship Portal at scholarships.getfund.gov.gh.',
+            'Fill in the online form and upload scanned copies of your supporting documents.',
+            'Shortlisted applicants are contacted by GETFund after vetting.',
+        ],
+        'application_url': 'https://scholarships.getfund.gov.gh/',
+        'official_website': 'https://getfund.gov.gh/',
+        'source_url': 'https://getfund.gov.gh/news/getfund-opens-applications-for-2026-27-undergraduate-and-postgraduate-local-scholarships',
+        'source_name': 'GETFund (official website)',
+        'verification_status': VERIFIED,
+        'last_verified_at': CHECKED_ON,
+        'is_featured': True,
     },
     {
         'title': 'GETFund Foreign Postgraduate Scholarship',
         'provider': 'Ghana Education Trust Fund (GETFund)',
-        'description': 'Scholarships for Ghanaians admitted to recognised foreign postgraduate programmes in fields linked to national development priorities.',
+        'description': 'Government scholarship for Ghanaian graduates to do postgraduate study at institutions abroad (2026/2027 cycle).',
         'education_level': 'Postgraduate',
         'study_levels': ['masters', 'phd'],
         'fields_of_study': ['any'],
         'provider_country': 'Ghana',
         'destination': 'other',
-        'destination_detail': 'Recognised universities abroad',
+        'destination_detail': 'Institutions abroad',
         'eligible_nationality': 'Ghanaian citizens',
-        'eligibility': [],
-        'funding_type': 'not_specified',
-        'benefits': [],
+        'eligibility': ['Read the full eligibility rules on the GETFund Scholarship Portal before you apply.'],
         'opening_date': date(2026, 4, 13),
         'deadline': date(2026, 4, 30),
-        'application_url': 'https://www.getfund.gov.gh/scholarships/how-to-apply',
-        'official_website': 'https://www.getfund.gov.gh/scholarships/how-to-apply',
-        'source_url': 'https://www.getfund.gov.gh/scholarships/how-to-apply',
+        'application_steps': [
+            'Apply through the GETFund Scholarship Portal at scholarships.getfund.gov.gh.',
+            'Fill in the online form and upload your supporting documents.',
+        ],
+        'application_url': 'https://scholarships.getfund.gov.gh/',
+        'official_website': 'https://getfund.gov.gh/',
+        'source_url': 'https://getfund.gov.gh/news/getfund-opens-applications-for-2026-2027-postgraduate-foreign-scholarships',
         'source_name': 'GETFund (official website)',
-        'verification_status': NEEDS_VERIFICATION,
+        'verification_status': VERIFIED,
+        'last_verified_at': CHECKED_ON,
     },
     {
-        'title': 'GREAT Scholarships — University of Manchester Award',
-        'provider': 'British Council / University of Manchester',
-        'description': "An award toward tuition for Ghanaian nationals starting a one-year taught master's at the University of Manchester.",
-        'education_level': 'Postgraduate',
-        'study_levels': ['masters'],
+        'title': 'MTN Bright Scholarship',
+        'provider': 'MTN Ghana Foundation',
+        'description': (
+            'Scholarships for Ghanaian students at public tertiary institutions, in vocational and technical '
+            'training, and for teachers continuing their education (2026 cycle).'
+        ),
+        'education_level': 'Tertiary',
+        'study_levels': ['undergraduate', 'tvet'],
         'fields_of_study': ['any'],
-        'provider_country': 'United Kingdom',
-        'destination': 'uk',
-        'destination_detail': 'University of Manchester',
-        'eligible_nationality': 'Ghanaian nationals',
-        'eligibility': [],
-        'funding_type': 'partial',
-        'benefits': [],
-        'deadline': date(2026, 4, 23),
-        'application_url': 'https://study-uk.britishcouncil.org/scholarships-funding/great-scholarships/ghana',
-        'official_website': 'https://study-uk.britishcouncil.org/scholarships-funding/great-scholarships/ghana',
-        'source_url': 'https://study-uk.britishcouncil.org/scholarships-funding/great-scholarships/ghana',
-        'source_name': 'British Council Study UK (official website)',
-        'verification_status': NEEDS_VERIFICATION,
+        'provider_country': 'Ghana',
+        'destination': 'ghana',
+        'destination_detail': 'Public tertiary institutions in Ghana',
+        'eligible_nationality': 'Ghanaian citizens',
+        'eligibility': [
+            'Be Ghanaian, with good conduct and an excellent academic record.',
+            'Be a continuing first-degree student at a public tertiary institution, a vocational or technical trainee, or a teacher studying a first or postgraduate STEM degree.',
+        ],
+        'funding_type': 'full',
+        'benefits': ['Tuition', 'Accommodation', 'Stipend for books', 'A device for each beneficiary'],
+        'deadline': date(2026, 5, 31),
+        'application_steps': ['Apply on the MTN scholarship portal at scholarship.mtn.com.gh. No fees are charged.'],
+        'application_url': 'https://scholarship.mtn.com.gh/',
+        'official_website': 'https://scholarship.mtn.com.gh/',
+        'source_url': 'https://mtn.com.gh/newsabout/mtn-ghana-foundation-reminds-prospective-bright-scholarship-applicants-of-may-31-2026-deadline-for-submission-of-applications/',
+        'source_name': 'MTN Ghana (official website)',
+        'verification_status': VERIFIED,
+        'last_verified_at': CHECKED_ON,
     },
     {
         'title': 'Local Tertiary Scholarship Scheme',
         'provider': 'Ghana Scholarships Authority',
-        'description': 'Government scholarships for Ghanaian students admitted to accredited local tertiary institutions.',
+        'description': 'Government scholarship for Ghanaians studying STEM-related courses or Law at public universities in Ghana (2026/2027 academic year).',
         'education_level': 'Tertiary',
-        'study_levels': ['undergraduate', 'masters'],
-        'fields_of_study': ['any'],
+        'study_levels': ['undergraduate'],
+        'fields_of_study': ['stem', 'law'],
         'provider_country': 'Ghana',
         'destination': 'ghana',
-        'eligible_nationality': 'Ghanaian citizens with a valid Ghana Card',
-        'eligibility': [],
-        'funding_type': 'not_specified',
-        'benefits': [],
-        'deadline': date(2026, 5, 20),
+        'destination_detail': 'Public universities in Ghana',
+        'eligible_nationality': 'Ghanaians resident in Ghana',
+        'eligibility': [
+            'Be a Ghanaian resident in Ghana.',
+            'Have gained admission to a public university and be registered for your programme.',
+            'Be studying a STEM-related course or Law.',
+        ],
+        'opening_date': date(2026, 4, 10),
+        'deadline': date(2026, 5, 15),
+        'application_steps': [
+            'Create an account on apply.scholarships.gov.gh, fill in the form and upload your transcripts, admission letter and certificate.',
+            'Sit the aptitude test on the scheduled date.',
+            'If you qualify, attend a selection interview at your designated MMDA.',
+        ],
         'application_url': 'https://apply.scholarships.gov.gh/',
-        'official_website': 'https://scholarships.gov.gh/opportunities',
-        'source_url': 'https://scholarships.gov.gh/opportunities',
+        'official_website': 'https://scholarships.gov.gh/',
+        'source_url': 'https://scholarships.gov.gh/opportunities/local-tertiary-scholarship-applications-for-20262027-academic-year',
         'source_name': 'Ghana Scholarships Authority (official website)',
-        'verification_status': NEEDS_VERIFICATION,
+        'verification_status': VERIFIED,
+        'last_verified_at': CHECKED_ON,
     },
     {
-        'title': "Konson Aid Girls' STEM Scholarship",
-        'provider': 'Konson Aid',
-        'description': 'Support for girls in JHS from rural and underserved districts who show strong academic potential and financial need.',
-        'education_level': 'JHS',
-        'study_levels': ['jhs'],
-        'fields_of_study': ['stem'],
-        'provider_country': 'Ghana',
-        'destination': 'ghana',
-        'eligible_nationality': '',
-        'eligibility': [],
-        'funding_type': 'not_specified',
-        'benefits': [],
-        'deadline': None,
-        'is_rolling': True,
-        'application_url': 'https://konsonaid.org/scholarship/',
-        'official_website': 'https://konsonaid.org/scholarship/',
-        'source_url': 'https://konsonaid.org/scholarship/',
-        'source_name': 'Konson Aid (official website)',
-        'verification_status': NEEDS_VERIFICATION,
+        'title': 'Saudi Arabia Government Scholarships for Ghanaians',
+        'provider': 'Kingdom of Saudi Arabia, through the Ghana Scholarships Authority',
+        'description': 'Scholarships to study at Saudi universities, announced to Ghanaians by the Ghana Scholarships Authority.',
+        'study_levels': ['undergraduate', 'masters', 'phd'],
+        'fields_of_study': ['business', 'engineering', 'medicine', 'education', 'other'],
+        'provider_country': 'Saudi Arabia',
+        'destination': 'asia',
+        'destination_detail': 'University of Taif, University of Madinah, University of Jazan, University of Najran, University of Tabuk, Fahad Bin Sultan University',
+        'eligible_nationality': 'Ghanaians resident in Ghana',
+        'eligibility': [
+            'Be a Ghanaian citizen resident in Ghana.',
+            'Have a genuine birth certificate and a passport.',
+            'Fields offered: Technology Management, Business Management, Islamic Economics, Marketing, Engineering, Technology, Medicine, Education and Architecture.',
+        ],
+        'opening_date': date(2026, 9, 28),
+        'deadline': date(2026, 10, 28),
+        'application_steps': [
+            'Apply on the Study in Saudi website (studyinsaudi.sa).',
+            'Submit evidence of your application on the Ghana Scholarships Authority portal (apply.scholarships.gov.gh).',
+        ],
+        'application_url': 'https://studyinsaudi.sa/en',
+        'official_website': 'https://scholarships.gov.gh/',
+        'source_url': 'https://scholarships.gov.gh/opportunities/scholarship-oppurtunities-in-the-kingdom-of-saudi-arabia',
+        'source_name': 'Ghana Scholarships Authority (official website)',
+        'verification_status': VERIFIED,
+        'last_verified_at': CHECKED_ON,
+        'is_featured': True,
     },
     {
-        # Originally seeded by accounts.seed_ghana_data.
-        'title': 'CAMFED Ghana Secondary School Bursary',
-        'provider': 'Campaign for Female Education (CAMFED) Ghana',
-        'description': 'Support for girls from marginalised, low-income rural households to complete secondary school.',
-        'education_level': 'SHS',
-        'study_levels': ['shs'],
+        'title': 'Joint Algeria/Ghana Government Scholarship Awards 2026/2027',
+        'provider': 'Government of Algeria and Ghana Scholarships Authority',
+        'description': 'Bachelor, vocational/technical, Imam training and Islamic Studies master\'s scholarships tenable in Algeria. Successful candidates first do one year of French.',
+        'education_level': 'Tertiary',
+        'study_levels': ['undergraduate', 'tvet', 'masters'],
+        'fields_of_study': ['stem', 'computer_science', 'medicine', 'agriculture', 'engineering', 'other'],
+        'provider_country': 'Algeria',
+        'destination': 'africa',
+        'destination_detail': 'Algeria',
+        'eligible_nationality': 'Ghanaians resident in Ghana',
+        'eligibility': [
+            'Be a Ghanaian citizen resident in Ghana.',
+            'Have completed SHS with 2025 results and an aggregate of not more than 13.',
+            'Be not more than 23 years old.',
+            'Have a genuine birth certificate and a passport.',
+        ],
+        'deadline': date(2026, 9, 21),
+        'application_steps': [
+            'Create an account on scholarships.gov.gh and register under "Algerian Government Scholarship".',
+            'Print the form and submit it with your WASSCE result slips, birth certificate and transcript to the Ghana Scholarships Authority, P.O. Box M75, Accra, or email apply@scholarships.gov.gh.',
+        ],
+        'application_url': 'https://apply.scholarships.gov.gh/',
+        'official_website': 'https://scholarships.gov.gh/',
+        'source_url': 'https://scholarships.gov.gh/opportunities/the-joint-algeriaghana-government-scholarship-awards-for-the-20262027-academic-year-tenable-in-algeria',
+        'source_name': 'Ghana Scholarships Authority (official website)',
+        'verification_status': VERIFIED,
+        'last_verified_at': CHECKED_ON,
+    },
+    {
+        'title': '"World in Serbia" Scholarship Programme 2026/2027',
+        'provider': 'Government of Serbia, through the Ghana Scholarships Authority',
+        'description': 'Scholarships for Ghanaians to study at accredited public institutions in Serbia.',
+        'study_levels': ['undergraduate', 'masters', 'phd'],
         'fields_of_study': ['any'],
+        'provider_country': 'Serbia',
+        'destination': 'europe',
+        'destination_detail': 'Accredited public institutions in Serbia',
+        'eligible_nationality': 'Ghanaian citizens',
+        'eligibility': [
+            'Be a Ghanaian citizen.',
+            'Meet the academic requirements for your chosen programme.',
+            'Meet all health and documentation requirements.',
+            'Be nominated through the national selection process.',
+        ],
+        'deadline': date(2026, 6, 26),
+        'application_steps': [
+            'Complete the online form and the signed application and medical examination forms.',
+            'Email the scanned documents to worldinserbia@prosveta.gov.rs and send a copy to the Ghana Scholarships Authority, P.O. Box M75, Accra.',
+        ],
+        'official_website': 'https://scholarships.gov.gh/',
+        'source_url': 'https://scholarships.gov.gh/opportunities/scholarship-opportunity-in-the-republic-of-serbia',
+        'source_name': 'Ghana Scholarships Authority (official website)',
+        'verification_status': VERIFIED,
+        'last_verified_at': CHECKED_ON,
+    },
+    {
+        'title': 'Hungarian Government Scholarships 2026/2027 (Stipendium Hungaricum)',
+        'provider': 'Government of Hungary, through the Ghana Scholarships Authority',
+        'description': "Undergraduate, master's and doctoral scholarships tenable in Hungary under the educational exchange programme.",
+        'study_levels': ['undergraduate', 'masters', 'phd'],
+        'fields_of_study': ['any'],
+        'provider_country': 'Hungary',
+        'destination': 'europe',
+        'destination_detail': 'Hungary',
+        'eligible_nationality': 'Ghanaians resident in Ghana',
+        'eligibility': [
+            'Be a Ghanaian citizen resident in Ghana.',
+            'Undergraduate: recent WASSCE aggregate between 6 and 15, and not above 23 years old.',
+            "Master's/PhD: a degree in a relevant field; not more than 35 for master's or 45 for PhD.",
+        ],
+        'deadline': date(2026, 1, 16),
+        'application_steps': [
+            'Apply online at stipendiumhungaricum.hu/apply.',
+            'Send copies of your certificates, results, birth certificate, passport and the online application printout to the Registrar of Scholarships, P.O. Box M75, Accra.',
+        ],
+        'application_url': 'https://stipendiumhungaricum.hu/apply/',
+        'official_website': 'https://scholarships.gov.gh/',
+        'source_url': 'https://scholarships.gov.gh/opportunities/offer-of-scholarships-by-the-government-of-hungary-under-the-educational-exchange-programme-tenable-in-hungary',
+        'source_name': 'Ghana Scholarships Authority (official website)',
+        'verification_status': VERIFIED,
+        'last_verified_at': CHECKED_ON,
+    },
+    {
+        'title': 'Mauritius-Africa Scholarship Scheme 2026/2027',
+        'provider': 'Government of Mauritius, through the Ghana Scholarships Authority',
+        'description': 'Scholarships for full-time study at public institutions in Mauritius, from diploma and degree to PhD.',
+        'study_levels': ['diploma', 'undergraduate', 'masters', 'phd'],
+        'fields_of_study': ['any'],
+        'provider_country': 'Mauritius',
+        'destination': 'africa',
+        'destination_detail': 'Public institutions in Mauritius',
+        'eligible_nationality': 'Ghanaians resident in Ghana',
+        'eligibility': [
+            'Be a Ghanaian citizen resident in Ghana.',
+            'Undergraduate: at least 18 and under 26 on 1 January 2027.',
+            'MPhil/PhD: under 40 on 1 January 2027, with a proposed supervisor in Mauritius.',
+        ],
+        'deadline': date(2026, 3, 5),
+        'application_steps': [
+            'Apply to a public institution in Mauritius and get a conditional offer or proof of application.',
+            'Submit that proof on the Ghana Scholarships Authority portal (apply.scholarships.gov.gh).',
+        ],
+        'application_url': 'https://apply.scholarships.gov.gh/',
+        'official_website': 'https://scholarships.gov.gh/',
+        'source_url': 'https://scholarships.gov.gh/opportunities/the-mauritius-africa-scholarship-scheme-20262027-academic-year',
+        'source_name': 'Ghana Scholarships Authority (official website)',
+        'verification_status': VERIFIED,
+        'last_verified_at': CHECKED_ON,
+    },
+    {
+        'title': 'Chinese Government Scholarship for Ghanaians 2026/2027',
+        'provider': 'Government of China (CSC), through the Ghana Scholarships Authority',
+        'description': "Master's and PhD scholarships at universities in China.",
+        'education_level': 'Postgraduate',
+        'study_levels': ['masters', 'phd'],
+        'fields_of_study': ['any'],
+        'provider_country': 'China',
+        'destination': 'asia',
+        'destination_detail': 'Universities in China',
+        'eligible_nationality': 'Ghanaians resident in Ghana',
+        'eligibility': [
+            'Be a Ghanaian citizen resident in Ghana and medically fit.',
+            "Master's: a first degree of at least Second Class Upper; not older than 35.",
+            "PhD: at least Second Class Upper plus a relevant master's degree; not older than 40.",
+        ],
+        'deadline': date(2025, 11, 30),
+        'deadline_note': 'Online application to the CSC (Type A, agency number 2881) closes 30 November 2025.',
+        'important_dates': [{'label': 'Hard copy to the Ghana Scholarships Secretariat', 'date': '2025-12-18'}],
+        'application_steps': [
+            'Apply online through the Chinese Scholarship Council system, choosing Type A and agency number 2881.',
+            'Submit a hard copy with your documents to the Registrar, Ghana Scholarships Secretariat, P.O. Box M75, Accra.',
+        ],
+        'official_website': 'https://scholarships.gov.gh/',
+        'source_url': 'https://scholarships.gov.gh/opportunities/chinese-government-scholarship-awards-to-ghanaian-students-for-20262027-academic-year',
+        'source_name': 'Ghana Scholarships Authority (official website)',
+        'verification_status': VERIFIED,
+        'last_verified_at': CHECKED_ON,
+    },
+    {
+        'title': 'Australia Awards Scholarships 2027',
+        'provider': 'Australian Government (Australia Awards Africa)',
+        'description': "Fully funded master's degree scholarships for the 2027 academic year, open to eligible African candidates including Ghanaians.",
+        'education_level': 'Postgraduate',
+        'study_levels': ['masters'],
+        'fields_of_study': ['any'],
+        'provider_country': 'Australia',
+        'destination': 'other',
+        'destination_detail': 'Australia',
+        'eligible_nationality': 'Eligible African countries, including Ghana',
+        'eligibility': ['See australiaawardsafrica.org for the full eligibility rules.'],
+        'funding_type': 'full',
+        'deadline': date(2026, 4, 30),
+        'application_steps': [
+            'Apply online at australiaawardsafrica.org.',
+            'Submit evidence of your application on the Ghana Scholarships Authority portal (apply.scholarships.gov.gh).',
+        ],
+        'application_url': 'https://www.australiaawardsafrica.org/',
+        'official_website': 'https://www.australiaawardsafrica.org/',
+        'source_url': 'https://scholarships.gov.gh/opportunities/australian-awards-scholarship-2027',
+        'source_name': 'Ghana Scholarships Authority (official website)',
+        'verification_status': VERIFIED,
+        'last_verified_at': CHECKED_ON,
+    },
+    {
+        'title': 'Learn Africa Programme for African Women 2026-2027',
+        'provider': 'Fundación Mujeres por África, through the Ghana Scholarships Authority',
+        'description': 'A postgraduate scholarship programme for African women, announced to Ghanaians by the Ghana Scholarships Authority.',
+        'education_level': 'Postgraduate',
+        'study_levels': ['masters'],
+        'fields_of_study': ['any'],
+        'provider_country': 'Spain',
+        'eligible_nationality': 'Ghanaian women',
+        'eligibility': [
+            'Be a Ghanaian woman.',
+            'Hold at least a university diploma or degree.',
+            'Meet the requirements of your chosen course.',
+        ],
+        'opening_date': date(2026, 4, 1),
+        'deadline': date(2026, 4, 19),
+        'application_steps': [
+            'Apply online at mujeresporafrica.es.',
+            'Submit evidence of your application on the Ghana Scholarships Authority portal (apply.scholarships.gov.gh).',
+        ],
+        'application_url': 'https://mujeresporafrica.es/en/programme-learn-africa-2026/',
+        'official_website': 'https://mujeresporafrica.es/',
+        'source_url': 'https://scholarships.gov.gh/opportunities/2027-learn-africa-program-for-african-women',
+        'source_name': 'Ghana Scholarships Authority (official website)',
+        'verification_status': VERIFIED,
+        'last_verified_at': CHECKED_ON,
+    },
+    {
+        'title': "UGBS Scholars' Scholarship 2026/2027",
+        'provider': 'University of Ghana Business School',
+        'description': 'Financial support for exceptional BSc Business Administration students at UGBS who come from disadvantaged backgrounds.',
+        'education_level': 'Undergraduate',
+        'study_levels': ['undergraduate'],
+        'fields_of_study': ['business'],
         'provider_country': 'Ghana',
         'destination': 'ghana',
-        'eligible_nationality': '',
-        'eligibility': [],
-        'funding_type': 'not_specified',
-        'benefits': [],
-        'deadline': None,
-        'application_url': '',
-        'official_website': 'https://camfed.org/',
-        'source_url': 'https://camfed.org/',
-        'source_name': 'CAMFED (official website)',
-        'verification_status': NEEDS_VERIFICATION,
+        'destination_detail': 'University of Ghana Business School, Legon (main campus)',
+        'eligibility': [
+            'Be a UGBS student on the BSc Business Administration programme.',
+            'Be a continuing student (Level 200 and up) with a CGPA of 3.0 or better.',
+            'Show that your family income cannot cover most or all of your education costs.',
+        ],
+        'deadline': date(2026, 7, 29),
+        'deadline_note': 'Closes at 3:00 pm. The signed declaration form must reach the Students Financial Aid Office by the same deadline.',
+        'application_steps': [
+            "On the UG Financial Aid website, choose Scholarships, then UGBS Scholars' Scholarship.",
+            'Fill in the online form and write the required essays.',
+            'Print the declaration form and hand it in at the Students Financial Aid Office.',
+        ],
+        'application_url': 'https://www.ug.edu.gh/financialaid/node/62',
+        'official_website': 'https://www.ug.edu.gh/financialaid/',
+        'source_url': 'https://www.ug.edu.gh/financialaid/node/63',
+        'source_name': 'University of Ghana (official website)',
+        'verification_status': VERIFIED,
+        'last_verified_at': CHECKED_ON,
     },
 ]
 
@@ -619,18 +836,35 @@ DEFAULTS = {
 class Command(BaseCommand):
     help = 'Refreshes officially-sourced scholarship listings (structured data) for the Scholarship Hub. Safe to re-run.'
 
+    def add_arguments(self, parser):
+        parser.add_argument('--dry-run', action='store_true', help='Show what would change without saving anything.')
+
     def handle(self, *args, **options):
+        dry_run = options['dry_run']
         created_count = 0
         updated_count = 0
-        for entry in SCHOLARSHIPS:
-            values = {**DEFAULTS, **{k: v for k, v in entry.items() if k != 'title'}}
-            _, created = Scholarship.objects.update_or_create(title=entry['title'], defaults=values)
-            if created:
-                created_count += 1
-            else:
-                updated_count += 1
+        with transaction.atomic():
+            for entry in SCHOLARSHIPS:
+                values = {**DEFAULTS, **{k: v for k, v in entry.items() if k != 'title'}}
+                _, created = Scholarship.objects.update_or_create(title=entry['title'], defaults=values)
+                if created:
+                    created_count += 1
+                else:
+                    updated_count += 1
 
-        self.stdout.write(
-            f'Scholarships created: {created_count}, updated: {updated_count} '
-            f'(total: {Scholarship.objects.count()})'
-        )
+            # Anything still unverified, or with no deadline at all, comes off the hub.
+            stale = Scholarship.objects.filter(
+                ~Q(verification_status=VERIFIED) | (Q(deadline__isnull=True) & Q(deadline_rounds=[]))
+            )
+            removed = sorted(stale.values_list('title', flat=True))
+            stale.delete()
+
+            for title in removed:
+                self.stdout.write(f'  removed: {title}')
+            self.stdout.write(
+                f'Scholarships created: {created_count}, updated: {updated_count}, removed: {len(removed)} '
+                f'(total: {Scholarship.objects.count()})'
+            )
+            if dry_run:
+                transaction.set_rollback(True)
+                self.stdout.write('Dry run: nothing was saved.')

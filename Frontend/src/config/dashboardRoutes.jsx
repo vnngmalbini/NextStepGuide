@@ -2,7 +2,7 @@
 // App.jsx to turn into <Route> entries. Kept separate from dashboardNav.js
 // (which DashboardLayout reads) to avoid a layout <-> pages import cycle.
 //
-// Every page is lazy — a youth account never needs the admin bundle (and
+// Every page is lazy - a youth account never needs the admin bundle (and
 // vice versa), so each is its own chunk fetched only on navigation.
 import { lazy } from 'react'
 

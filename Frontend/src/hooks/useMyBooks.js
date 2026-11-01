@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { fetchMyBooks, removeMyBook, updateMyBook } from '../services/libraryService'
 
 /**
- * A youth's own reading tracker entries — want-to-read/currently-reading/
+ * A youth's own reading tracker entries - want-to-read/currently-reading/
  * completed, for both curated books (book set) and Self Development Library
  * free books (free_book set instead). Discovering and adding new books
  * happens on the Self Development Library page itself; this hook only

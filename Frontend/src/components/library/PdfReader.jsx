@@ -26,7 +26,7 @@ export default function PdfReader({ data, initialPage = 1, onPageChange }) {
   useEffect(() => {
     let cancelled = false
     // pdf.js transfers (detaches) the buffer it's given to its worker, so a
-    // shared `data` reference can't survive a second getDocument() call —
+    // shared `data` reference can't survive a second getDocument() call -
     // React StrictMode's double-invoke of this effect hits that exactly.
     // Handing it a copy keeps the caller's buffer intact either way.
     pdfjsLib
@@ -44,7 +44,7 @@ export default function PdfReader({ data, initialPage = 1, onPageChange }) {
       cancelled = true
       pdfDocRef.current?.destroy()
     }
-    // Only ever load `data` once per mount — initialPage is just the
+    // Only ever load `data` once per mount - initialPage is just the
     // starting point, not something that should reload the document.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data])
@@ -89,7 +89,7 @@ export default function PdfReader({ data, initialPage = 1, onPageChange }) {
     return () => {
       cancelled = true
     }
-    // `numPages` flips from 0 once getDocument() resolves — it has to be a
+    // `numPages` flips from 0 once getDocument() resolves - it has to be a
     // dependency here too, not just pageNum/containerWidth. pdfDocRef is a
     // ref, so populating it doesn't trigger this effect on its own, and
     // when initialPage is 1 (the common case) setPageNum(1) on load is a

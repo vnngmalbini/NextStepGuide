@@ -95,7 +95,7 @@ function AddInstitutionModal({ onClose, onCreated }) {
               onChange={handleChange}
               className="w-full bg-surface-container border border-outline-variant rounded-lg px-md py-sm font-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 outline-none transition-all"
             >
-              <option value="">—</option>
+              <option value="">-</option>
               {GHANA_REGIONS.map((r) => (
                 <option key={r} value={r}>{r}</option>
               ))}
@@ -231,7 +231,7 @@ export default function InstitutionManagement() {
                   <tr key={inst.id} className="hover:bg-surface-container transition-colors">
                     <td className="px-6 py-4 font-label-md text-label-md text-on-surface">{inst.name}</td>
                     <td className="px-6 py-4 text-on-surface-variant">{TYPE_LABELS[inst.type] ?? inst.type}</td>
-                    <td className="px-6 py-4 text-on-surface-variant">{inst.region || '—'}</td>
+                    <td className="px-6 py-4 text-on-surface-variant">{inst.region || '-'}</td>
                     <td className="px-6 py-4 text-right">
                       <button
                         onClick={() => handleDelete(inst.id)}

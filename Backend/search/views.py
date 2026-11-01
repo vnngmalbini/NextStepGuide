@@ -48,7 +48,7 @@ class SearchView(APIView):
             Q(title__icontains=query) | Q(provider__icontains=query) | Q(education_level__icontains=query)
         )[:RESULT_LIMIT]
 
-        # Only consent_status=GRANTED stories are ever public — matches
+        # Only consent_status=GRANTED stories are ever public, matches
         # StoryViewSet.get_queryset for anonymous/non-staff requests.
         stories = Story.objects.filter(consent_status=Story.ConsentStatus.GRANTED).filter(
             Q(title__icontains=query) | Q(narrative__icontains=query) | Q(speaker_name__icontains=query)

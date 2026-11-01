@@ -17,26 +17,26 @@ const STEPS = [
   },
   {
     step: 'STEP 02',
-    icon: 'school',
-    title: 'Apply',
+    icon: 'record_voice_over',
+    title: 'Explore',
     description:
-      'Access the Scholarship Hub to find and apply for funding for JHS, SHS, or Tertiary education. We bridge the gap between dreams and tuition.',
+      'See the courses and schools that lead to each career. Talk your options through with the AI Career Counsellor or a mentor, and read how others found their careers.',
     iconBg: 'bg-secondary',
     iconText: 'text-on-secondary',
-    buttonLabel: 'View Scholarships',
-    to: '/scholarships',
+    buttonLabel: 'Ask the AI Counsellor',
+    to: '/ai-chat',
     buttonClassName: 'bg-secondary text-on-secondary hover:opacity-90',
   },
   {
     step: 'STEP 03',
-    icon: 'record_voice_over',
-    title: 'Grow',
+    icon: 'school',
+    title: 'Get There',
     description:
-      'Connect with counselors at the Help Centre and read Inspiration Stories from others who have broken barriers. You are never alone in this journey.',
+      'Find scholarships and application forms for the path you have chosen. We bridge the gap between your career dream and the course that leads to it.',
     iconBg: 'bg-secondary-fixed',
     iconText: 'text-on-secondary-fixed',
-    buttonLabel: 'Visit Help Centre',
-    to: '/help',
+    buttonLabel: 'View Scholarships',
+    to: '/scholarships',
     buttonClassName: 'border-2 border-secondary text-secondary hover:bg-secondary/5',
   },
 ]
@@ -75,11 +75,11 @@ export default function HowItWorks() {
               The Process
             </span>
             <h1 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary max-w-xl">
-              A three-step journey to growth.
+              Three steps to discovering your career.
             </h1>
             <p className="font-body-lg text-body-lg text-on-surface-variant max-w-lg mt-sm">
-              We empower rural Ghanaian youth with tools, scholarships, and career guidance to lift entire
-              communities.
+              Discover the careers that suit you, explore how to get into them, then find the support to take your
+              next step.
             </p>
           </div>
           <div className="relative h-[300px] md:h-[450px] rounded-xl overflow-hidden shadow-sm">
@@ -87,7 +87,7 @@ export default function HowItWorks() {
               className="w-full h-full bg-cover bg-center"
               style={{
                 backgroundImage:
-                  `url(${imagekitUrl('site/how-it-works-1-1758876203819-4cb3eec8e1aa.jpg', 'w-1200,q-80')})`,
+                  'url(/images/how-it-works.webp)',
               }}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
@@ -118,7 +118,7 @@ export default function HowItWorks() {
                 Success Story
               </div>
               <h3 className="font-headline-md text-headline-md text-on-secondary">
-                "DERA changed the trajectory of my village."
+                "NextStepGuide changed the trajectory of my village."
               </h3>
               <p className="font-body-md text-body-md text-primary-fixed">
                 Read how Kwesi moved from a remote farm to a tech hub in Accra with our SHS scholarship.
@@ -131,7 +131,7 @@ export default function HowItWorks() {
               <div>
                 <h4 className="font-headline-sm text-headline-sm text-primary">Community First</h4>
                 <p className="font-body-md text-body-md text-on-surface-variant">
-                  Formerly DERA, our movement is dedicated to local Ghanaian youth empowerment.
+                  NextStepGuide is a movement dedicated to helping Ghanaian youth find their career direction.
                 </p>
               </div>
             </div>

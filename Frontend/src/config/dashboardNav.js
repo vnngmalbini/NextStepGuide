@@ -1,4 +1,4 @@
-// Pure data — no component imports here. DashboardLayout (sidebar/header)
+// Pure data - no component imports here. DashboardLayout (sidebar/header)
 // reads this directly; dashboardRoutes.jsx pairs these paths with page
 // components for App.jsx. Keeping the two separate avoids a circular
 // import between the layout and the pages that render it.
@@ -9,6 +9,8 @@ export const DASHBOARD_META = {
     navItems: [
       { key: 'overview', label: 'Overview', to: '/dashboard/youth', icon: 'dashboard', end: true },
       { key: 'career-quiz', label: 'Career Discovery Quiz', to: '/career-quiz', icon: 'psychology' },
+      { key: 'career-fields', label: 'Explore Careers', to: '/career-fields', icon: 'work' },
+      { key: 'institutions', label: 'Educational Institutions', to: '/institutions', icon: 'account_balance' },
       { key: 'scholarships', label: 'Scholarships', to: '/scholarships', icon: 'school' },
       { key: 'ai-counsellor', label: 'AI Career Counsellor', to: '/ai-chat', icon: 'smart_toy' },
       { key: 'growth-librarian', label: 'Growth Librarian', to: '/growth-librarian', icon: 'auto_stories' },

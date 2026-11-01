@@ -18,11 +18,20 @@ from .serializers import (
 )
 
 
+# Relations the order/sponsorship serializers walk for every row.
+SPONSORSHIP_RELATED = ('donor', 'order__form__institution')
+ORDER_RELATED = ('payment', 'sponsorship__donor', 'sponsorship__order__form__institution')
+
+
 class ApplicationFormViewSet(viewsets.ModelViewSet):
-    queryset = ApplicationForm.objects.all().order_by('title')
+    queryset = ApplicationForm.objects.select_related('institution').order_by('title')
     serializer_class = ApplicationFormSerializer
     permission_classes = [IsAdminOrReadOnly]
     filterset_fields = ['institution']
+    # The Forms Marketplace filters by institution type client-side and
+    # reads one response, so return every form at once (same as the
+    # Scholarship Hub), with 58+ forms, page 1 alone hid most of them.
+    pagination_class = None
 
 
 class FormOrderViewSet(viewsets.ModelViewSet):
@@ -33,11 +42,11 @@ class FormOrderViewSet(viewsets.ModelViewSet):
     def get_queryset(self):
         user = self.request.user
         if user.role == 'admin':
-            return FormOrder.objects.all().order_by('-created_at')
+            return FormOrder.objects.select_related(*ORDER_RELATED).order_by('-created_at')
         youth_profile = getattr(user, 'youth_profile', None)
         if youth_profile is None:
             return FormOrder.objects.none()
-        return FormOrder.objects.filter(youth=youth_profile).order_by('-created_at')
+        return FormOrder.objects.filter(youth=youth_profile).select_related(*ORDER_RELATED).order_by('-created_at')
 
     def perform_create(self, serializer):
         youth_profile = getattr(self.request.user, 'youth_profile', None)
@@ -46,12 +55,12 @@ class FormOrderViewSet(viewsets.ModelViewSet):
         form = serializer.validated_data.get('form')
         order_type = serializer.validated_data.get('order_type')
         # Direct purchase needs a real price to charge (simulate_payment
-        # charges order.form.price_ghs). Sponsorship requests don't — the
-        # donor decides the amount when they fund it — so those are fine
+        # charges order.form.price_ghs). Sponsorship requests don't, the
+        # donor decides the amount when they fund it, so those are fine
         # to submit even for forms we don't have a confirmed fee for yet.
         if form is not None and form.price_ghs is None and order_type == FormOrder.OrderType.DIRECT_PURCHASE:
             raise PermissionDenied(
-                'This form has no listed price yet — apply directly on the institution\'s official site instead.'
+                'This form has no listed price yet. Apply directly on the institution\'s official site instead.'
             )
         serializer.save(youth=youth_profile)
 
@@ -119,11 +128,11 @@ class SponsorshipViewSet(viewsets.ModelViewSet):
     def get_queryset(self):
         user = self.request.user
         if user.role == 'admin':
-            return Sponsorship.objects.all().order_by('-funded_at')
+            return Sponsorship.objects.select_related(*SPONSORSHIP_RELATED).order_by('-funded_at')
         donor_profile = getattr(user, 'donor_profile', None)
         if donor_profile is None:
             return Sponsorship.objects.none()
-        return Sponsorship.objects.filter(donor=donor_profile).order_by('-funded_at')
+        return Sponsorship.objects.filter(donor=donor_profile).select_related(*SPONSORSHIP_RELATED).order_by('-funded_at')
 
     def perform_create(self, serializer):
         donor_profile = getattr(self.request.user, 'donor_profile', None)

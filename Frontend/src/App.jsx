@@ -22,21 +22,31 @@ const CompleteProfile = lazy(() => import('./pages/CompleteProfile'))
 const ScholarshipHub = lazy(() => import('./pages/ScholarshipHub'))
 const ScholarshipDetail = lazy(() => import('./pages/ScholarshipDetail'))
 const CareerQuiz = lazy(() => import('./pages/CareerQuiz'))
+const CareerFields = lazy(() => import('./pages/CareerFields'))
 const CareerFieldDetail = lazy(() => import('./pages/CareerFieldDetail'))
+const LearningHub = lazy(() => import('./pages/LearningHub'))
+const OpportunitiesHub = lazy(() => import('./pages/OpportunitiesHub'))
 const CareerDetail = lazy(() => import('./pages/CareerDetail'))
 const CourseDetail = lazy(() => import('./pages/CourseDetail'))
+const InstitutionsDirectory = lazy(() => import('./pages/InstitutionsDirectory'))
+const InstitutionDetail = lazy(() => import('./pages/InstitutionDetail'))
 const Stories = lazy(() => import('./pages/Stories'))
 const HelpCentre = lazy(() => import('./pages/HelpCentre'))
 const FormsMarketplace = lazy(() => import('./pages/FormsMarketplace'))
 const Sponsorship = lazy(() => import('./pages/Sponsorship'))
+const SponsorshipEligibility = lazy(() => import('./pages/SponsorshipEligibility'))
 const Donate = lazy(() => import('./pages/Donate'))
 const SearchResults = lazy(() => import('./pages/SearchResults'))
 const PurchaseForm = lazy(() => import('./pages/PurchaseForm'))
 const About = lazy(() => import('./pages/About'))
 const HowItWorks = lazy(() => import('./pages/HowItWorks'))
+const ImageCredits = lazy(() => import('./pages/ImageCredits'))
 const ContactUs = lazy(() => import('./pages/ContactUs'))
+const Partners = lazy(() => import('./pages/Partners'))
+const BecomePartner = lazy(() => import('./pages/BecomePartner'))
 const AiChat = lazy(() => import('./pages/AiChat'))
 const GrowthLibrarian = lazy(() => import('./pages/GrowthLibrarian'))
+const BooksHub = lazy(() => import('./pages/BooksHub'))
 
 function RouteFallback() {
   return (
@@ -46,7 +56,7 @@ function RouteFallback() {
   )
 }
 
-// Scoped to the layout's content area, not the whole screen — the
+// Scoped to the layout's content area, not the whole screen - the
 // sidebar/header stay mounted and interactive while a page's own chunk is
 // still loading, instead of the entire app vanishing behind a spinner the
 // way RouteFallback would.
@@ -59,7 +69,7 @@ function PageFallback() {
 }
 
 // PageLayout (public Header/Footer, or the same DashboardLayout sidebar for
-// a logged-in user — see PageLayout.jsx) has to wrap the Suspense boundary,
+// a logged-in user - see PageLayout.jsx) has to wrap the Suspense boundary,
 // not live inside it: every one of these pages is lazy, and PageLayout used
 // to be rendered *by* each page component, so its own chunk loading hid the
 // chrome behind RouteFallback too. Layout props (`bare`, etc.) differ per
@@ -101,21 +111,32 @@ export default function App() {
           <Route path="/scholarships" element={withPageLayout(ScholarshipHub)} />
           <Route path="/scholarships/:scholarshipId" element={withPageLayout(ScholarshipDetail)} />
           <Route path="/career-quiz" element={withPageLayout(CareerQuiz)} />
+          <Route path="/career-fields" element={withPageLayout(CareerFields)} />
           <Route path="/career-fields/:careerPathId" element={withPageLayout(CareerFieldDetail)} />
+          <Route path="/learning" element={withPageLayout(LearningHub)} />
+          <Route path="/opportunities" element={withPageLayout(OpportunitiesHub)} />
           <Route path="/careers/:careerId" element={withPageLayout(CareerDetail)} />
           <Route path="/courses/:courseId" element={withPageLayout(CourseDetail)} />
+          <Route path="/institutions" element={withPageLayout(InstitutionsDirectory)} />
+          <Route path="/institutions/:institutionId" element={withPageLayout(InstitutionDetail)} />
           <Route path="/stories" element={withPageLayout(Stories)} />
           <Route path="/help" element={withPageLayout(HelpCentre)} />
           <Route path="/forms" element={withPageLayout(FormsMarketplace)} />
           <Route path="/sponsorship" element={withPageLayout(Sponsorship)} />
+          <Route path="/sponsorship/eligibility" element={withPageLayout(SponsorshipEligibility)} />
           <Route path="/donate" element={withPageLayout(Donate)} />
           <Route path="/search" element={withPageLayout(SearchResults)} />
           <Route path="/purchase" element={withPageLayout(PurchaseForm)} />
           <Route path="/about" element={withPageLayout(About)} />
           <Route path="/how-it-works" element={withPageLayout(HowItWorks)} />
+          <Route path="/image-credits" element={withPageLayout(ImageCredits)} />
           <Route path="/contact" element={withPageLayout(ContactUs)} />
+          <Route path="/partners" element={withPageLayout(Partners)} />
+          <Route path="/partners/apply" element={withPageLayout(BecomePartner)} />
           <Route path="/ai-chat" element={withPageLayout(AiChat)} />
           <Route path="/growth-librarian" element={withPageLayout(GrowthLibrarian)} />
+          <Route path="/books" element={withPageLayout(BooksHub)} />
+          <Route path="/books-and-recommendations" element={withPageLayout(BooksHub)} />
 
           {Object.entries(DASHBOARD_PAGES).flatMap(([role, pages]) =>
             Object.entries(pages).map(([path, Component]) => (

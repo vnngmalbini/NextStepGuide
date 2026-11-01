@@ -58,7 +58,7 @@ export default {
         lg: '0.5rem',
         xl: '0.75rem',
         // 2xl/3xl are the standard card/surface and hero/feature-moment
-        // radii respectively — explicit here so every page draws from the
+        // radii respectively, explicit here so every page draws from the
         // same two tiers instead of drifting onto arbitrary values.
         '2xl': '1rem',
         '3xl': '1.5rem',
@@ -100,7 +100,7 @@ export default {
         'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.02em', fontWeight: '700' }],
         'display-lg-mobile': ['36px', { lineHeight: '44px', letterSpacing: '-0.01em', fontWeight: '700' }],
       },
-      // Shared motion vocabulary — every animated element in the app draws
+      // Shared motion vocabulary, every animated element in the app draws
       // from these instead of one-off durations/eases, so movement feels
       // consistent whether it's a page section, a modal, or a button press.
       transitionTimingFunction: {

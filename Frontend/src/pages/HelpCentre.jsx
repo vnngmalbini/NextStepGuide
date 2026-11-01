@@ -1,92 +1,64 @@
 import { useEffect, useRef, useState } from 'react'
 import Icon from '../components/ui/Icon'
+import { Sprout } from '../components/auth/AuthUi'
 import { sendAuntieMessage } from '../services/auntieService'
-import { imagekitUrl } from '../utils/imagekit'
-
 
 const PRIVACY_BADGES = [
-  { icon: 'no_accounts', label: 'No Identity Required' },
-  { icon: 'encrypted', label: 'End-to-End Private' },
-  { icon: 'gavel', label: 'Expert Vetted Advice' },
-  { icon: 'volunteer_activism', label: 'Compassionate Support' },
+  { icon: 'no_accounts', label: 'No identity required' },
+  { icon: 'lock', label: 'End-to-end private' },
+  { icon: 'verified_user', label: 'Expert-vetted advice' },
+  { icon: 'favorite', label: 'Compassionate support' },
 ]
 
 const QUICK_QUESTIONS = [
   {
-    icon: 'school',
-    title: 'Returning to School',
+    title: 'Returning to school',
     subtitle: 'How to re-enroll after a break',
     prompt: 'How do I re-enroll in school after taking a break?',
   },
   {
-    icon: 'health_and_safety',
-    title: 'Health & Pregnancy',
+    title: 'Health & pregnancy',
     subtitle: 'SRHR info and care links',
     prompt: 'Where can I get information about health and pregnancy care?',
   },
   {
-    icon: 'diversity_3',
-    title: 'Family Pressure',
+    title: 'Family pressure',
     subtitle: 'Managing conflict and stress',
     prompt: 'How do I manage family pressure and conflict at home?',
   },
   {
-    icon: 'payments',
-    title: 'Financial Support',
+    title: 'Financial support',
     subtitle: 'Small business and study grants',
     prompt: 'What financial support or study grants are available for young people?',
   },
 ]
 
-const HELPLINES = [
-  {
-    tag: '24/7 Hotline',
-    number: '233',
-    name: 'DOVVSU Helpline',
-    desc: 'Domestic violence and victim support unit of the Ghana Police Service.',
-    action: 'Call Now',
-    icon: 'call',
-    href: 'tel:233',
-  },
-  {
-    tag: 'Health',
-    number: '0800...',
-    name: 'PPAG Counselors',
-    desc: 'Professional sexual and reproductive health counseling services.',
-    action: 'Start Chat',
-    icon: 'chat',
-    href: '#',
-  },
-  {
-    tag: 'Mental Health',
-    number: 'NGO',
-    name: 'Ghana Psych Association',
-    desc: 'Connect with licensed psychologists for emotional support.',
-    action: 'Visit Site',
-    icon: 'language',
-    href: '#',
-  },
-]
-
+// A seeded example so first-time visitors see how the chat works. It is
+// never sent to the server as history (see historyRef below).
 const INITIAL_MESSAGES = [
-  {
-    from: 'bot',
-    text: "Hello! I'm Auntie DERA. I'm here to listen and help with any questions about your education, health, or family life. Everything we discuss is 100% private. What's on your mind today?",
-  },
   {
     from: 'user',
     text: "I'm worried about my school fees for next semester. My family says they can't afford it but I really want to finish my SHS.",
   },
   {
     from: 'bot',
-    text: "I hear you, and it's brave to share this. There are several scholarships and vocational support programs in Ghana specifically for students in your position. Would you like me to show you how to apply for the DERA Scholarship Fund or other NGO grants?",
+    text: "I hear you, and it's brave to share this. There are several scholarships and vocational support programs in Ghana specifically for students in your position. Would you like me to show you how to apply for the NextStepGuide Scholarship Fund or other NGO grants?",
+    suggestions: ['NextStepGuide Scholarship Fund', 'Other NGO grants'],
   },
 ]
+
+function AuntieAvatar({ size = 'sm' }) {
+  const box = size === 'lg' ? 'h-10 w-10 bg-[#2d5a0e] text-white' : 'h-7 w-7 bg-[#e3f0d6] text-[#2d5a0e]'
+  return (
+    <span className={`flex shrink-0 items-center justify-center rounded-full ${box}`}>
+      <Sprout className={size === 'lg' ? 'h-5 w-5' : 'h-4 w-4'} />
+    </span>
+  )
+}
 
 export default function HelpCentre() {
   const [messages, setMessages] = useState(INITIAL_MESSAGES)
   const [input, setInput] = useState('')
-  const [isFocused, setIsFocused] = useState(false)
   const [sending, setSending] = useState(false)
   // Real conversation turns only (not the seeded example above), sent as
   // context on each request. Anonymous and stateless: nothing is persisted
@@ -100,20 +72,8 @@ export default function HelpCentre() {
     chatBody.scrollTo({ top: chatBody.scrollHeight, behavior: 'smooth' })
   }, [messages, sending])
 
-  function handleQuickQuestion(q) {
-    setInput(q.prompt)
-  }
-
-  function handleKeyDown(e) {
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault()
-      handleSend(e)
-    }
-  }
-
-  async function handleSend(e) {
-    e.preventDefault()
-    const trimmed = input.trim()
+  async function send(text) {
+    const trimmed = text.trim()
     if (!trimmed || sending) return
     setMessages((prev) => [...prev, { from: 'user', text: trimmed }])
     setInput('')
@@ -129,187 +89,171 @@ export default function HelpCentre() {
     } catch {
       setMessages((prev) => [
         ...prev,
-        { from: 'bot', text: "Eh, sorry my dear, something went wrong on my end. Try sending that again?" },
+        { from: 'bot', text: 'Eh, sorry my dear, something went wrong on my end. Try sending that again?' },
       ])
     } finally {
       setSending(false)
     }
   }
 
+  function handleSubmit(e) {
+    e.preventDefault()
+    send(input)
+  }
+
+  const lastIndex = messages.length - 1
+
   return (
-    <>
-      <div className="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-base pb-12">
-        {/* Hero Section: Safe & Anonymous */}
-        <section className="mt-8 mb-xl">
-          <div className="relative overflow-hidden bg-primary-container rounded-3xl p-md md:p-lg flex flex-col md:flex-row items-center gap-md">
-            <div className="z-10 flex-1 space-y-4 text-center md:text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-secondary-container/10 border border-secondary-container/30 rounded-full">
-                <Icon name="shield_person" filled className="text-secondary-fixed text-sm" />
-                <span className="text-secondary-fixed font-label-lg uppercase tracking-wider">
-                  Safe &amp; Anonymous
+    <div className="mx-auto max-w-7xl px-margin-mobile py-8 md:px-10 md:py-10">
+      <header className="mb-7">
+        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-primary">Help centre</p>
+        <h1 className="font-headline-lg text-[30px] font-bold leading-[1.1] tracking-[-0.02em] text-[#1a2614] md:text-[38px]">
+          You are not alone. Ask anything privately.
+        </h1>
+        <ul className="mt-5 flex flex-wrap gap-2">
+          {PRIVACY_BADGES.map((badge) => (
+            <li
+              key={badge.label}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#dfe2d8] bg-white px-3.5 py-2 text-sm text-[#1a2614]"
+            >
+              <Icon name={badge.icon} className="text-[16px] text-primary" />
+              {badge.label}
+            </li>
+          ))}
+        </ul>
+      </header>
+
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
+        {/* Chat */}
+        <section className="flex h-[600px] flex-col overflow-hidden rounded-2xl border border-[#e3e5dc] bg-white">
+          <div className="flex items-center justify-between gap-3 border-b border-[#ecede7] px-5 py-4">
+            <div className="flex items-center gap-3">
+              <div className="relative">
+                <AuntieAvatar size="lg" />
+                <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-white bg-[#2fa84f]" />
+              </div>
+              <div>
+                <h2 className="text-[17px] font-semibold leading-tight text-[#1a2614]">Auntie DERA</h2>
+                <p className="text-xs font-medium text-[#2f8a3f]">Online · ready to help</p>
+              </div>
+            </div>
+            <span className="inline-flex items-center gap-1 rounded-md bg-[#f1f2ec] px-2 py-1 text-xs text-on-surface-variant">
+              <Icon name="lock" className="text-[13px]" />
+              Anonymous chat
+            </span>
+          </div>
+
+          <div ref={chatBodyRef} className="flex-1 space-y-4 overflow-y-auto bg-[#fafaf7] px-5 py-5" aria-live="polite">
+            <div className="flex justify-center">
+              <span className="rounded-md bg-[#eeefe8] px-2 py-0.5 text-[11px] text-on-surface-variant">Today</span>
+            </div>
+            {messages.map((msg, i) =>
+              msg.from === 'user' ? (
+                <div key={i} className="flex flex-col items-end gap-1">
+                  <p className="max-w-[80%] rounded-2xl rounded-br-md bg-[#2d5a0e] px-4 py-3 text-[15px] leading-relaxed text-white">
+                    {msg.text}
+                  </p>
+                  <span className="px-1 text-[11px] text-on-surface-variant">You</span>
+                </div>
+              ) : (
+                <div key={i} className="flex items-end gap-2.5">
+                  <AuntieAvatar />
+                  <div className="max-w-[80%] space-y-2.5">
+                    <p className="whitespace-pre-line rounded-2xl rounded-bl-md border border-[#e3e5dc] bg-white px-4 py-3 text-[15px] leading-relaxed text-[#1a2614]">
+                      {msg.text}
+                    </p>
+                    {msg.suggestions && i === lastIndex && !sending && (
+                      <div className="flex flex-wrap gap-2">
+                        {msg.suggestions.map((s) => (
+                          <button
+                            key={s}
+                            type="button"
+                            onClick={() => send(s)}
+                            className="rounded-full border border-[#2d5a0e] bg-white px-3.5 py-1.5 text-sm font-medium text-[#2d5a0e] transition-colors hover:bg-[#e8f2de]"
+                          >
+                            {s}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ),
+            )}
+            {sending && (
+              <div className="flex items-end gap-2.5">
+                <AuntieAvatar />
+                <span className="flex gap-1 rounded-2xl rounded-bl-md border border-[#e3e5dc] bg-white px-4 py-3.5" aria-label="Auntie DERA is typing">
+                  {[0, 150, 300].map((delay) => (
+                    <span key={delay} className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#8a907f]" style={{ animationDelay: `${delay}ms` }} />
+                  ))}
                 </span>
               </div>
-              <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-primary">
-                You are not alone. Ask anything privately.
-              </h2>
-              <p className="text-primary-fixed-dim font-body-lg max-w-xl">
-                A safe space for young Ghanaians to seek guidance on education, health, and family without judgment.
-                Your identity is always protected.
-              </p>
-            </div>
-            <div className="relative w-48 h-48 md:w-64 md:h-64 flex-shrink-0">
-              <div className="absolute inset-0 bg-secondary-container/20 rounded-full animate-pulse" />
-              <img
-                className="w-full h-full object-cover rounded-full border-4 border-secondary-container/30"
-                alt="Portrait of Veronica Nakol Ngmalbini, the trustworthy mentor persona for the DERA platform."
-                fetchPriority="high"
-                decoding="async"
-                src={imagekitUrl('stories/WhatsApp_Image_2026-07-22_at_21.52.24.jpeg')}
-              />
-              <div className="absolute bottom-2 right-2 bg-secondary-container text-on-secondary-fixed px-3 py-1 rounded-full font-label-lg shadow-lg">
-                Auntie DERA
-              </div>
-            </div>
+            )}
           </div>
-        </section>
 
-        {/* Privacy Badges */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-sm mb-xl">
-          {PRIVACY_BADGES.map((badge) => (
-            <div
-              key={badge.label}
-              className="flex flex-col items-center p-md bg-surface-container-low rounded-lg text-center border border-outline-variant/30"
+          <form className="flex items-center gap-2.5 border-t border-[#ecede7] px-4 py-3.5" onSubmit={handleSubmit}>
+            <input
+              type="text"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="Type your question anonymously…"
+              aria-label="Your question"
+              className="min-w-0 flex-1 rounded-xl border border-[#e3e5dc] bg-[#f4f5f0] px-4 py-3 text-[15px] text-[#1a2614] placeholder:text-[#8a907f] focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20"
+            />
+            <button
+              type="submit"
+              disabled={sending || !input.trim()}
+              aria-label="Send"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#2d5a0e] text-white transition-colors hover:bg-[#244a0b] disabled:opacity-50"
             >
-              <Icon name={badge.icon} className="text-secondary mb-2 text-3xl" />
-              <span className="font-label-lg text-on-surface">{badge.label}</span>
-            </div>
-          ))}
-        </div>
-
-        {/* Chat / Ask Question Interface */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-md items-start mb-xl">
-          <div className="lg:col-span-8 shadow-[0px_4px_20px_rgba(13,31,8,0.05)] bg-surface-container-lowest border border-outline-variant/20 rounded-xl overflow-hidden h-[600px] flex flex-col">
-            {/* Chat Header */}
-            <div className="bg-surface p-md border-b border-outline-variant/20 flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-secondary-container/20 flex items-center justify-center">
-                  <Icon name="support_agent" filled className="text-secondary" />
-                </div>
-                <div>
-                  <h3 className="font-label-lg text-on-surface">Chat with Auntie DERA</h3>
-                  <p className="text-label-sm text-secondary flex items-center gap-1">
-                    <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" /> Online &amp; Ready to help
-                  </p>
-                </div>
-              </div>
-            </div>
-            {/* Chat Body */}
-            <div ref={chatBodyRef} className="flex-1 overflow-y-auto p-md space-y-md bg-surface/30">
-              {messages.map((msg, i) =>
-                msg.from === 'bot' ? (
-                  <div key={i} className="flex gap-3 max-w-[85%]">
-                    <div className="w-8 h-8 rounded-full bg-secondary-container/30 flex-shrink-0 flex items-center justify-center">
-                      <Icon name="face" className="text-secondary text-sm" />
-                    </div>
-                    <div className="bg-surface-container p-md rounded-xl rounded-tl-none">
-                      <p className="text-on-surface">{msg.text}</p>
-                    </div>
-                  </div>
-                ) : (
-                  <div key={i} className="flex flex-col items-end gap-1 ml-auto">
-                    <div className="max-w-[85%] bg-secondary-container text-on-secondary-fixed p-md rounded-xl rounded-tr-none">
-                      <p>{msg.text}</p>
-                    </div>
-                    <span className="text-[10px] text-outline px-2">Read</span>
-                  </div>
-                )
-              )}
-            </div>
-            {/* Chat Input */}
-            <div className={`p-md bg-surface border-t border-outline-variant/20 ${isFocused ? 'ring-1 ring-secondary' : ''}`}>
-              <form className="relative" onSubmit={handleSend}>
-                <textarea
-                  className="w-full bg-surface-container-low border-outline-variant/50 focus:border-secondary rounded-xl py-3 px-4 pr-12 text-on-surface resize-none focus:ring-0"
-                  placeholder="Type your question anonymously..."
-                  rows={2}
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  onKeyDown={handleKeyDown}
-                  onFocus={() => setIsFocused(true)}
-                  onBlur={() => setIsFocused(false)}
-                />
-                <button
-                  type="submit"
-                  disabled={sending}
-                  className="absolute right-3 bottom-3 p-2 bg-secondary text-white rounded-full hover:opacity-90 transition-all disabled:opacity-60"
-                >
-                  <Icon name="send" filled />
-                </button>
-              </form>
-              <p className="text-[11px] text-outline mt-2 text-center italic">
-                Your message is encrypted and your identity is hidden.
-              </p>
-            </div>
-          </div>
-
-          {/* Common Questions Sidebar */}
-          <div className="lg:col-span-4 space-y-md">
-            <h3 className="font-headline-sm text-on-surface px-1">Common Questions</h3>
-            <div className="grid grid-cols-1 gap-sm">
-              {QUICK_QUESTIONS.map((q) => (
-                <button
-                  key={q.title}
-                  onClick={() => handleQuickQuestion(q)}
-                  className="flex items-center gap-4 p-md bg-surface shadow-[0px_4px_20px_rgba(13,31,8,0.05)] rounded-xl hover:bg-secondary-container/10 transition-all text-left border border-outline-variant/10 group"
-                >
-                  <div className="w-10 h-10 rounded-lg bg-secondary-container/20 flex items-center justify-center group-hover:bg-secondary-container group-hover:text-on-secondary-container transition-colors">
-                    <Icon name={q.icon} />
-                  </div>
-                  <div>
-                    <p className="font-label-lg text-on-surface">{q.title}</p>
-                    <p className="text-label-sm text-outline">{q.subtitle}</p>
-                  </div>
-                </button>
-              ))}
-            </div>
-          </div>
+              <Icon name="send" className="text-[20px]" />
+            </button>
+          </form>
         </section>
 
-        {/* Helpline Section */}
-        <section className="mb-xl bg-surface-container-high rounded-xl p-md md:p-lg">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-md mb-md">
-            <div>
-              <h3 className="font-headline-sm text-on-surface">Emergency &amp; Professional Help</h3>
-              <p className="text-body-md text-on-surface-variant">
-                Connect directly with verified organizations in Ghana.
-              </p>
-            </div>
-            <button className="bg-primary text-on-primary px-6 py-2 rounded-full font-label-lg hover:opacity-90 transition-all">
-              View All Helplines
-            </button>
+        {/* Sidebar */}
+        <aside className="space-y-4">
+          <div>
+            <h2 className="font-headline-md text-[20px] font-semibold text-[#1a2614]">Common questions</h2>
+            <p className="mt-0.5 text-sm text-on-surface-variant">Tap a topic to start a conversation.</p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-md">
-            {HELPLINES.map((line) => (
-              <div
-                key={line.name}
-                className="bg-surface p-md rounded-lg shadow-[0px_4px_20px_rgba(13,31,8,0.05)] border border-outline-variant/30 flex flex-col h-full"
+          <div className="space-y-2.5">
+            {QUICK_QUESTIONS.map((q) => (
+              <button
+                key={q.title}
+                type="button"
+                onClick={() => send(q.prompt)}
+                disabled={sending}
+                className="group flex w-full items-center gap-3 rounded-xl border border-[#e3e5dc] bg-white px-3.5 py-3 text-left transition-colors hover:border-[#2d5a0e]/40 disabled:opacity-60"
               >
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-secondary font-bold text-headline-sm">{line.number}</span>
-                  <div className="bg-secondary-container/10 px-2 py-1 rounded text-[10px] text-secondary font-bold uppercase">
-                    {line.tag}
-                  </div>
-                </div>
-                <h4 className="font-label-lg text-on-surface mb-2">{line.name}</h4>
-                <p className="text-label-sm text-outline mb-4 flex-1">{line.desc}</p>
-                <a className="text-secondary font-bold flex items-center gap-1 hover:underline" href={line.href}>
-                  <Icon name={line.icon} className="text-sm" /> {line.action}
-                </a>
-              </div>
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#e8f2de] text-[#2d5a0e]">
+                  <Icon name="help" className="text-[18px]" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[15px] font-semibold text-[#1a2614]">{q.title}</span>
+                  <span className="block text-[13px] text-on-surface-variant">{q.subtitle}</span>
+                </span>
+                <Icon name="chevron_right" className="text-[20px] text-on-surface-variant transition-transform group-hover:translate-x-0.5" />
+              </button>
             ))}
           </div>
-        </section>
+
+          <div className="rounded-xl border border-[#f3dcb4] bg-[#fdf3e1] p-4">
+            <p className="flex items-center gap-2 text-[15px] font-semibold text-[#5a2a0c]">
+              <Icon name="warning" className="text-[19px] text-[#9c3412]" />
+              Need urgent help?
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-[#6b3a14]">
+              If you are in danger or need help right now, call{' '}
+              <a href="tel:112" className="font-semibold underline underline-offset-2">
+                112
+              </a>
+              , Ghana&apos;s free emergency line for police, fire and ambulance, on every network.
+            </p>
+          </div>
+        </aside>
       </div>
-    </>
+    </div>
   )
 }

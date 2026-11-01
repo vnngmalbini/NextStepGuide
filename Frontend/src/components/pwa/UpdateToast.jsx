@@ -4,7 +4,7 @@ import Icon from '../ui/Icon'
 
 /**
  * registerType is 'autoUpdate' (see vite.config.js), so new versions are
- * detected and activated automatically — this just gives the user a brief,
+ * detected and activated automatically - this just gives the user a brief,
  * friendly heads-up rather than an unexplained page refresh.
  */
 export default function UpdateToast() {
@@ -19,7 +19,7 @@ export default function UpdateToast() {
 
   useEffect(() => {
     // if (offlineReady[0]) {
-    //   setMessage('DERA is ready to work offline.')
+    //   setMessage('NextStepGuide is ready to work offline.')
     //   setVisible(true)
     // } else
     if (needRefresh[0]) {

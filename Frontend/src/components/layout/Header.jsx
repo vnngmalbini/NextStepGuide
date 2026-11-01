@@ -1,48 +1,23 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import Icon from '../ui/Icon'
+import BrandLogo from '../ui/BrandLogo'
 import NavDrawer from './NavDrawer'
 import { useAuth } from '../../context/AuthContext'
 import { getDashboardMetaForUser } from '../../config/dashboardNav'
-
-const NAV_LINKS = [
-  { label: 'Home', to: '/' },
-  {
-    label: 'Scholarships',
-    to: '/scholarships',
-    children: [
-      { label: 'Scholarship Hub', to: '/scholarships', icon: 'school' },
-      { label: 'Forms Marketplace', to: '/forms', icon: 'assignment' },
-      { label: 'Sponsorship', to: '/sponsorship', icon: 'volunteer_activism' },
-    ],
-  },
-  {
-    label: 'Career',
-    to: '/career-quiz',
-    children: [
-      { label: 'Career Discovery Quiz', to: '/career-quiz', icon: 'psychology' },
-      { label: 'AI Career Counsellor', to: '/ai-chat', icon: 'chat_bubble' },
-      { label: 'AI Growth Librarian', to: '/growth-librarian', icon: 'auto_stories' },
-    ],
-  },
-  { label: 'Stories', to: '/stories' },
-  { label: 'Donate', to: '/donate' },
-  {
-    label: 'About',
-    to: '/about',
-    children: [
-      { label: 'About DERA', to: '/about', icon: 'info' },
-      { label: 'How It Works', to: '/how-it-works', icon: 'timeline' },
-      { label: 'Help Centre', to: '/help', icon: 'support_agent' },
-      { label: 'Contact Us', to: '/contact', icon: 'mail' },
-    ],
-  },
-]
+import { PUBLIC_NAV, pathIsActive } from '../../config/publicNav'
 
 const linkClass = (active) =>
-  active
-    ? 'text-primary dark:text-primary-fixed font-bold font-label-md text-label-md'
-    : 'text-on-surface-variant dark:text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors'
+  `rounded-lg px-2 py-2 text-[14px] transition-colors xl:px-3 xl:text-[15px] ${
+    active
+      ? 'bg-[#eef2e9] font-semibold text-[#14231a]'
+      : 'font-medium text-on-surface-variant hover:bg-[#f1f4ee] hover:text-[#14231a]'
+  }`
+
+const outlineBtn =
+  'inline-flex items-center justify-center rounded-xl border border-outline-variant bg-white font-label-md text-label-md text-[#14231a] transition-colors hover:bg-[#f1f4ee]'
+const primaryBtn =
+  'inline-flex items-center justify-center gap-1.5 rounded-xl bg-primary px-4 py-2.5 font-label-md text-label-md text-on-primary shadow-sm transition-shadow hover:shadow-md whitespace-nowrap'
 
 function NavDropdown({ link, active }) {
   const location = useLocation()
@@ -50,8 +25,6 @@ function NavDropdown({ link, active }) {
   const wrapperRef = useRef(null)
   const closeTimer = useRef(null)
 
-  // Hover opens instantly; a short close delay keeps the menu usable while the
-  // pointer travels from the trigger down into the panel.
   function scheduleClose() {
     clearTimeout(closeTimer.current)
     closeTimer.current = setTimeout(() => setOpen(false), 120)
@@ -62,9 +35,6 @@ function NavDropdown({ link, active }) {
     setOpen(true)
   }
 
-  // On hover devices the panel is already open by the time the label is
-  // clicked, so the click just follows the link. Without hover (touch), the
-  // first tap opens the panel and only the second one navigates.
   function handleTriggerClick(e) {
     if (!open) {
       e.preventDefault()
@@ -108,35 +78,40 @@ function NavDropdown({ link, active }) {
         onClick={handleTriggerClick}
         aria-expanded={open}
         aria-haspopup="true"
+        aria-current={active ? 'page' : undefined}
         className={`${linkClass(active)} flex items-center gap-0.5 whitespace-nowrap`}
       >
         {link.label}
         <Icon
           name="expand_more"
-          className={`text-[18px] transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
+          className={`text-[16px] transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
         />
       </Link>
       <div
-        className={`absolute left-1/2 -translate-x-1/2 top-full pt-3 w-64 transition-all duration-150 ${
-          open ? 'opacity-100 visible translate-y-0' : 'opacity-0 invisible -translate-y-1'
+        className={`absolute left-1/2 top-full w-72 -translate-x-1/2 pt-3 transition-all duration-150 ${
+          open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-1 opacity-0'
         }`}
       >
-        <div className="bg-surface-container-lowest dark:bg-surface-container rounded-2xl shadow-2xl border border-outline-variant/30 p-2 flex flex-col gap-0.5">
-          {link.children.map((child) => (
-            <Link
-              key={child.to}
-              to={child.to}
-              tabIndex={open ? 0 : -1}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl transition-colors font-label-md text-label-md whitespace-nowrap ${
-                location.pathname === child.to
-                  ? 'bg-primary-container text-on-primary-container'
-                  : 'text-on-surface hover:bg-surface-container hover:text-primary'
-              }`}
-            >
-              <Icon name={child.icon} className="text-[20px] text-primary" />
-              {child.label}
-            </Link>
-          ))}
+        <div className="flex flex-col gap-0.5 rounded-2xl border border-outline-variant/30 bg-surface-container-lowest p-2 shadow-2xl dark:bg-surface-container">
+          {link.children.map((child) => {
+            const childActive = pathIsActive(location.pathname, child.to)
+            return (
+              <Link
+                key={child.to}
+                to={child.to}
+                tabIndex={open ? 0 : -1}
+                aria-current={childActive ? 'page' : undefined}
+                className={`flex items-center gap-3 whitespace-nowrap rounded-xl px-3 py-2.5 font-label-md text-label-md transition-colors ${
+                  childActive
+                    ? 'bg-primary-container text-on-primary-container'
+                    : 'text-on-surface hover:bg-surface-container hover:text-primary'
+                }`}
+              >
+                <Icon name={child.icon} className="text-[20px] text-primary" />
+                {child.label}
+              </Link>
+            )
+          })}
         </div>
       </div>
     </div>
@@ -149,70 +124,62 @@ export default function Header() {
   const { isLoggedIn, user } = useAuth()
   const dashboard = isLoggedIn && user?.profileComplete !== false ? getDashboardMetaForUser(user) : null
 
-  const isActive = (link) =>
-    link.children
-      ? link.children.some((child) => child.to === location.pathname)
-      : location.pathname === link.to
+  const isActive = (link) => pathIsActive(location.pathname, link.to, link.prefixes)
 
   return (
     <>
-      <header className="fixed top-0 left-0 w-full z-50 bg-surface/95 dark:bg-background/95 backdrop-blur-md border-b border-outline-variant/20 h-16 pt-safe">
-        <div className="flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 w-full max-w-7xl mx-auto">
-          <div className="flex items-center gap-2 sm:gap-4 min-w-0">
+      <header className="fixed top-0 left-0 z-50 h-16 w-full border-b border-outline-variant/30 bg-white/90 pt-safe backdrop-blur-md">
+        <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-margin-mobile md:px-margin-desktop">
+          <div className="flex min-w-0 items-center gap-2">
             <button
+              type="button"
               onClick={() => setMenuOpen(true)}
-              className="lg:hidden material-symbols-outlined text-primary text-2xl cursor-pointer hover:bg-secondary-container/20 p-2.5 -ml-2 rounded-full transition-colors"
+              className="lg:hidden material-symbols-outlined -ml-2 cursor-pointer rounded-full p-2.5 text-2xl text-[#14231a] transition-colors hover:bg-[#f1f4ee]"
               aria-label="Open menu"
             >
               menu
             </button>
-            <Link to="/" className="flex items-center gap-1">
-              <Icon name="spa" className="text-primary text-2xl" filled />
-              <h1 className="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg font-bold text-primary dark:text-primary-fixed tracking-tight truncate">
-                DERA
-              </h1>
+            <Link to="/" className="flex min-w-0 items-center" aria-label="NextStepGuide home">
+              <BrandLogo />
             </Link>
           </div>
-          <nav className="hidden lg:flex items-center gap-8 ml-10">
-            {NAV_LINKS.map((link) =>
+          <nav className="ml-4 mr-auto hidden items-center gap-0.5 lg:flex xl:ml-10 xl:gap-1" aria-label="Main">
+            {PUBLIC_NAV.map((link) =>
               link.children ? (
                 <NavDropdown key={link.label} link={link} active={isActive(link)} />
               ) : (
-                <Link key={link.to} to={link.to} className={linkClass(isActive(link))}>
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  aria-current={isActive(link) ? 'page' : undefined}
+                  className={linkClass(isActive(link))}
+                >
                   {link.label}
                 </Link>
               )
             )}
           </nav>
-          <div className="flex items-center gap-1 sm:gap-2 md:gap-3 shrink-0">
-            <Link
-              to="/search"
-              aria-label="Search"
-              className="material-symbols-outlined text-primary p-2.5 hover:bg-secondary-container/20 rounded-full transition-colors"
-            >
-              search
+          <div className="flex shrink-0 items-center gap-2">
+            <Link to="/search" aria-label="Search" className={`${outlineBtn} h-10 w-10`}>
+              <Icon name="search" className="text-[20px]" />
+            </Link>
+            <Link to="/donate" className={`${outlineBtn} hidden h-10 px-4 sm:inline-flex lg:hidden xl:inline-flex`}>
+              Donate
             </Link>
             {dashboard ? (
-              <Link
-                to={dashboard.basePath}
-                className="bg-primary text-on-primary font-label-md text-label-md px-3 sm:px-5 py-2.5 rounded-full hover:shadow-lg transition-all whitespace-nowrap flex items-center gap-1.5"
-              >
-                <Icon name="dashboard" className="text-[18px]" />
-                Dashboard
+              <Link to={dashboard.basePath} className={primaryBtn}>
+                My Journey
               </Link>
             ) : (
               <>
                 <Link
                   to="/login"
-                  className="hidden md:inline-block font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors px-2 whitespace-nowrap"
+                  className="hidden px-2 font-label-md text-label-md text-on-surface-variant transition-colors hover:text-[#14231a] xl:inline-block"
                 >
-                  Log In
+                  Log in
                 </Link>
-                <Link
-                  to="/signup"
-                  className="mobile-signup bg-primary text-on-primary font-label-md text-label-md px-3 sm:px-5 py-2.5 rounded-full hover:shadow-lg transition-all whitespace-nowrap"
-                >
-                  Sign Up
+                <Link to="/signup" className={`mobile-signup ${primaryBtn}`}>
+                  Sign up
                 </Link>
               </>
             )}

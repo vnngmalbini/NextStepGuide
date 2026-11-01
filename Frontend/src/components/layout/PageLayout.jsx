@@ -11,7 +11,7 @@ import { useAuth } from '../../context/AuthContext'
  * shouldn't get the header/footer/assistant.
  *
  * Logged-in users get the same role-scoped DashboardLayout sidebar here as
- * on their `/dashboard/*` routes — not a separate "public" sidebar — so the
+ * on their `/dashboard/*` routes - not a separate "public" sidebar - so the
  * nav never changes shape just because they clicked Home/Forms
  * Marketplace/etc instead of a dashboard link. `ProfileCompletionGate`
  * (see App.jsx) guarantees `user.profileComplete` by the time any non-bare
@@ -20,7 +20,7 @@ import { useAuth } from '../../context/AuthContext'
  * directly for the cases where that guarantee doesn't hold.)
  *
  * Pass `forcePublic` for the marketing homepage, which stays the same page
- * for a logged-in visitor as for anyone else — it isn't a dashboard content
+ * for a logged-in visitor as for anyone else - it isn't a dashboard content
  * page, so it always gets the plain Header/Footer chrome instead.
  */
 export default function PageLayout({
@@ -46,8 +46,16 @@ export default function PageLayout({
 
   return (
     <>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[70] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:font-semibold focus:text-[#14231a]"
+      >
+        Skip to content
+      </a>
       <Header />
-      <main className={`pt-16 pb-20 md:pb-0 ${mainClassName}`}>{children}</main>
+      <main id="main-content" className={`pt-16 pb-20 md:pb-0 ${mainClassName}`}>
+        {children}
+      </main>
       <GlobalAssistant />
       {showFooter && <Footer />}
       <MobileBottomNav />

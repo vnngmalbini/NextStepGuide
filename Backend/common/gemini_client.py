@@ -5,6 +5,8 @@ from google import genai
 from google.genai import errors as genai_errors
 from google.genai import types as genai_types
 
+from .groq_client import with_style_rule
+
 
 class GeminiServiceError(Exception):
     """Raised when a Gemini API call fails or returns no usable reply."""
@@ -29,7 +31,7 @@ def call_gemini(contents, system_prompt, max_output_tokens=1024):
                 model=settings.GEMINI_MODEL,
                 contents=contents,
                 config=genai_types.GenerateContentConfig(
-                    system_instruction=system_prompt,
+                    system_instruction=with_style_rule(system_prompt),
                     max_output_tokens=max_output_tokens,
                 ),
             )

@@ -4,7 +4,7 @@ import SafeImage from './SafeImage'
 
 const READ_MORE_THRESHOLD = 220
 
-function StoryDetailModal({ story, onClose }) {
+export function StoryDetailModal({ story, onClose }) {
   useEffect(() => {
     function handleKeyDown(e) {
       if (e.key === 'Escape') onClose()

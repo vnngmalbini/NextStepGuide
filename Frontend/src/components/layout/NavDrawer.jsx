@@ -1,34 +1,10 @@
 import { useEffect } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import Icon from '../ui/Icon'
+import BrandLogo from '../ui/BrandLogo'
 import { useAuth } from '../../context/AuthContext'
 import { getDashboardMetaForUser } from '../../config/dashboardNav'
-
-const SECTIONS = [
-  {
-    label: 'Explore',
-    links: [
-      { label: 'Home', to: '/', icon: 'home' },
-      { label: 'Scholarship Hub', to: '/scholarships', icon: 'school' },
-      { label: 'Career Discovery Quiz', to: '/career-quiz', icon: 'psychology' },
-      { label: 'Real Stories', to: '/stories', icon: 'auto_stories' },
-      { label: 'Forms Marketplace', to: '/forms', icon: 'assignment' },
-      { label: 'Sponsorship', to: '/sponsorship', icon: 'volunteer_activism' },
-      { label: 'Donate', to: '/donate', icon: 'favorite' },
-      { label: 'AI Career Counsellor', to: '/ai-chat', icon: 'chat_bubble' },
-      { label: 'AI Growth Librarian', to: '/growth-librarian', icon: 'auto_stories' },
-      { label: 'Help Centre', to: '/help', icon: 'support_agent' },
-    ],
-  },
-  {
-    label: 'Company',
-    links: [
-      { label: 'About DERA', to: '/about', icon: 'info' },
-      { label: 'How It Works', to: '/how-it-works', icon: 'timeline' },
-      { label: 'Contact Us', to: '/contact', icon: 'mail' },
-    ],
-  },
-]
+import { PUBLIC_NAV, pathIsActive } from '../../config/publicNav'
 
 export default function NavDrawer({ open, onClose }) {
   const location = useLocation()
@@ -37,18 +13,22 @@ export default function NavDrawer({ open, onClose }) {
 
   const dashboard = isLoggedIn && user?.profileComplete !== false ? getDashboardMetaForUser(user) : null
 
-  const sections = dashboard
-    ? [
-        {
-          label: 'Explore',
-          links: [
-            { label: 'My Dashboard', to: dashboard.basePath, icon: 'dashboard' },
-            ...SECTIONS[0].links,
-          ],
-        },
-        ...SECTIONS.slice(1),
-      ]
-    : SECTIONS
+  const sections = [
+    ...(dashboard
+      ? [
+          {
+            label: 'My Journey',
+            children: [
+              { label: 'Dashboard', to: dashboard.basePath, icon: 'dashboard' },
+              { label: 'Career Discovery', to: '/career-quiz', icon: 'psychology' },
+              { label: 'Learning Resources', to: '/learning', icon: 'menu_book' },
+              { label: 'Learning Opportunities', to: '/opportunities', icon: 'explore' },
+            ],
+          },
+        ]
+      : []),
+    ...PUBLIC_NAV,
+  ]
 
   function handleLogout() {
     logout()
@@ -75,24 +55,25 @@ export default function NavDrawer({ open, onClose }) {
   return (
     <div
       className={`fixed inset-0 z-[60] transition-opacity duration-300 ${
-        open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        open ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
       }`}
       aria-hidden={!open}
     >
       <div className="absolute inset-0 bg-on-background/40 backdrop-blur-sm" onClick={onClose} />
       <aside
-        className={`absolute top-0 left-0 h-full w-full max-w-sm bg-surface-container-lowest shadow-2xl flex flex-col transition-transform duration-300 ease-out ${
+        className={`absolute top-0 left-0 flex h-full w-full max-w-sm flex-col bg-surface-container-lowest shadow-2xl transition-transform duration-300 ease-out ${
           open ? 'translate-x-0' : '-translate-x-full'
         }`}
+        aria-label="Site menu"
       >
-        <div className="flex items-center justify-between h-16 px-margin-mobile border-b border-outline-variant/30">
-          <Link to="/" className="flex items-center gap-1" onClick={onClose}>
-            <Icon name="spa" className="text-primary text-2xl" filled />
-            <span className="font-headline-md text-headline-md font-bold text-primary tracking-tight">DERA</span>
+        <div className="flex h-16 items-center justify-between border-b border-outline-variant/30 px-margin-mobile">
+          <Link to="/" className="flex min-w-0 items-center" onClick={onClose} aria-label="NextStepGuide home">
+            <BrandLogo />
           </Link>
           <button
+            type="button"
             onClick={onClose}
-            className="p-2 rounded-full hover:bg-surface-container transition-colors text-on-surface-variant"
+            className="rounded-full p-2 text-on-surface-variant transition-colors hover:bg-surface-container"
             aria-label="Close menu"
           >
             <Icon name="close" />
@@ -100,39 +81,63 @@ export default function NavDrawer({ open, onClose }) {
         </div>
 
         <nav className="flex-1 overflow-y-auto px-margin-mobile py-md">
-          {sections.map((section) => (
-            <div key={section.label} className="mb-lg">
-              <p className="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant/60 mb-sm px-sm">
-                {section.label}
-              </p>
-              <div className="flex flex-col gap-1">
-                {section.links.map((link) => {
-                  const active = location.pathname === link.to
-                  return (
-                    <Link
-                      key={link.to}
-                      to={link.to}
-                      className={
-                        active
-                          ? 'flex items-center gap-3 px-sm py-3 rounded-xl bg-primary-container text-on-primary-container font-label-lg text-label-lg'
-                          : 'flex items-center gap-3 px-sm py-3 rounded-xl text-on-surface hover:bg-surface-container transition-colors font-label-lg text-label-lg'
-                      }
-                    >
-                      <Icon name={link.icon} filled={active} />
-                      {link.label}
-                    </Link>
-                  )
-                })}
+          {sections.map((section) => {
+            if (!section.children) {
+              const active = pathIsActive(location.pathname, section.to)
+              return (
+                <div key={section.label} className="mb-4">
+                  <Link
+                    to={section.to}
+                    aria-current={active ? 'page' : undefined}
+                    className={
+                      active
+                        ? 'flex items-center gap-3 rounded-xl bg-primary-container px-sm py-3 font-label-lg text-label-lg text-on-primary-container'
+                        : 'flex items-center gap-3 rounded-xl px-sm py-3 font-label-lg text-label-lg text-on-surface transition-colors hover:bg-surface-container'
+                    }
+                  >
+                    <Icon name={section.icon || 'home'} filled={active} />
+                    {section.label}
+                  </Link>
+                </div>
+              )
+            }
+
+            return (
+              <div key={section.label} className="mb-lg">
+                <p className="mb-sm px-sm font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant/60">
+                  {section.label}
+                </p>
+                <div className="flex flex-col gap-1">
+                  {section.children.map((link) => {
+                    const active = pathIsActive(location.pathname, link.to)
+                    return (
+                      <Link
+                        key={link.to}
+                        to={link.to}
+                        aria-current={active ? 'page' : undefined}
+                        className={
+                          active
+                            ? 'flex items-center gap-3 rounded-xl bg-primary-container px-sm py-3 font-label-lg text-label-lg text-on-primary-container'
+                            : 'flex items-center gap-3 rounded-xl px-sm py-3 font-label-lg text-label-lg text-on-surface transition-colors hover:bg-surface-container'
+                        }
+                      >
+                        <Icon name={link.icon} filled={active} />
+                        {link.label}
+                      </Link>
+                    )
+                  })}
+                </div>
               </div>
-            </div>
-          ))}
+            )
+          })}
         </nav>
 
-        <div className="px-margin-mobile py-md border-t border-outline-variant/30 flex flex-col gap-sm">
+        <div className="flex flex-col gap-sm border-t border-outline-variant/30 px-margin-mobile py-md">
           {isLoggedIn ? (
             <button
+              type="button"
               onClick={handleLogout}
-              className="w-full text-center border-2 border-outline text-on-surface-variant font-label-md text-label-md py-3 rounded-full hover:bg-surface-container transition-all"
+              className="w-full rounded-full border-2 border-outline py-3 text-center font-label-md text-label-md text-on-surface-variant transition-all hover:bg-surface-container"
             >
               Log Out
             </button>
@@ -140,13 +145,13 @@ export default function NavDrawer({ open, onClose }) {
             <>
               <Link
                 to="/signup"
-                className="w-full text-center bg-primary text-on-primary font-label-md text-label-md py-3 rounded-full hover:shadow-lg transition-all"
+                className="w-full rounded-full bg-primary py-3 text-center font-label-md text-label-md text-on-primary transition-all hover:shadow-lg"
               >
                 Sign Up
               </Link>
               <Link
                 to="/login"
-                className="w-full text-center border-2 border-outline text-on-surface-variant font-label-md text-label-md py-3 rounded-full hover:bg-surface-container transition-all"
+                className="w-full rounded-full border-2 border-outline py-3 text-center font-label-md text-label-md text-on-surface-variant transition-all hover:bg-surface-container"
               >
                 Log In
               </Link>

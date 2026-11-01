@@ -23,7 +23,7 @@ const labelClass = 'font-label-lg text-label-lg text-on-surface-variant block'
 const todayIso = () => new Date().toLocaleDateString('en-CA') // YYYY-MM-DD in local time
 
 // Multi-value fields are edited as one entry per line; dated entries as
-// "Label | YYYY-MM-DD" (or "Label | March–April 2027" for important dates).
+// "Label | YYYY-MM-DD" (or "Label | March-April 2027" for important dates).
 const toLines = (list) => (list ?? []).join('\n')
 const fromLines = (text) =>
   text
@@ -221,7 +221,7 @@ function ScholarshipModal({ scholarship, careerPaths, onClose, onSaved }) {
         )}
 
         <p className="mb-md font-body-md text-body-md text-on-surface-variant">
-          Only enter facts confirmed on the provider's official website. Leave anything unconfirmed empty — the site shows
+          Only enter facts confirmed on the provider's official website. Leave anything unconfirmed empty and the site will show
           it as "Not currently published" instead of guessing.
         </p>
 
@@ -259,7 +259,7 @@ function ScholarshipModal({ scholarship, careerPaths, onClose, onSaved }) {
             </Field>
             <Field id="destination" label="Study Location">
               <select id="destination" value={form.destination} onChange={set('destination')} className={inputClass}>
-                <option value="">—</option>
+                <option value="">-</option>
                 {Object.entries(DESTINATION_LABELS).map(([k, l]) => (
                   <option key={k} value={k}>{l}</option>
                 ))}
@@ -273,7 +273,7 @@ function ScholarshipModal({ scholarship, careerPaths, onClose, onSaved }) {
             </Field>
             <Field id="career_path_id" label="Career Path">
               <select id="career_path_id" value={form.career_path_id} onChange={set('career_path_id')} className={inputClass}>
-                <option value="">—</option>
+                <option value="">-</option>
                 {careerPaths.map((cp) => (
                   <option key={cp.id} value={cp.id}>{cp.title}</option>
                 ))}
@@ -305,7 +305,7 @@ function ScholarshipModal({ scholarship, careerPaths, onClose, onSaved }) {
           <Field id="deadline_rounds" label="Deadline Rounds (optional)" hint="One per line: Label | YYYY-MM-DD">
             <textarea id="deadline_rounds" rows={2} value={form.deadline_rounds} onChange={set('deadline_rounds')} className={`${inputClass} resize-y`} />
           </Field>
-          <Field id="important_dates" label="Other Official Dates" hint="One per line: Label | YYYY-MM-DD, or Label | March–April 2027">
+          <Field id="important_dates" label="Other Official Dates" hint="One per line: Label | YYYY-MM-DD, or Label | March-April 2027">
             <textarea id="important_dates" rows={3} value={form.important_dates} onChange={set('important_dates')} className={`${inputClass} resize-y`} />
           </Field>
           <label className="flex items-center gap-2 font-body-md text-body-md text-on-surface">
@@ -597,8 +597,8 @@ export default function AdminScholarships() {
                           )}
                         </div>
                       </td>
-                      <td className="px-6 py-4 text-on-surface-variant">{s.provider || '—'}</td>
-                      <td className="px-6 py-4 text-on-surface-variant">{levels || s.education_level || '—'}</td>
+                      <td className="px-6 py-4 text-on-surface-variant">{s.provider || '-'}</td>
+                      <td className="px-6 py-4 text-on-surface-variant">{levels || s.education_level || '-'}</td>
                       <td className={`px-6 py-4 ${status === STATUS.CLOSED ? 'text-error font-semibold' : 'text-on-surface-variant'}`}>
                         {next ? (
                           <>

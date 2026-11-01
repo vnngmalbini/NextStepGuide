@@ -1,173 +1,365 @@
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import PageLayout from '../components/layout/PageLayout'
-import Button from '../components/ui/Button'
-import ActionCard from '../components/ui/ActionCard'
-import StatCard from '../components/ui/StatCard'
 import Icon from '../components/ui/Icon'
 import SafeImage from '../components/ui/SafeImage'
 import Reveal from '../components/ui/Reveal'
 import { imagekitUrl } from '../utils/imagekit'
+import { getPartners } from '../services/partnerService'
 
+// Pre-sized copies in public/images (cropped to the hero's 16:15 frame), so
+// phones fetch the ~28 KB one. Keep in sync with the preload in index.html.
+const HERO_WIDTHS = [640, 960, 1152]
+const heroSrc = (w) => `/images/home-hero-${w}.webp`
 
-const QUICK_ACTIONS = [
-  { icon: 'school', title: 'Scholarships', description: 'Find local and international funding.', to: '/scholarships' },
-  { icon: 'assignment', title: 'Digital Forms', description: 'Access essential government applications.', to: '/forms' },
-  { icon: 'auto_stories', title: 'Real Stories', description: 'Hear from youth who made it happen.', to: '/stories' },
-  { icon: 'support_agent', title: 'Get Help', description: 'Talk to a career counselor today.', to: '/help' },
+// Impact numbers for the strip under the hero. Leave `value` empty until
+// there's a real figure. Empty entries are skipped, and the whole strip
+// hides when none are set, so the page never shows a made-up number.
+const IMPACT_STATS = [
+  { value: '', label: 'Scholarships listed' },
+  { value: '', label: 'Students supported' },
+  { value: '', label: 'Communities reached' },
+  { value: '', label: 'Mentors & partners' },
 ]
 
+// The three main services, each opened by the question a first-time visitor
+// is most likely to have, so this one section also answers "where do I start?".
+// There is no stand-alone schools/courses index: /forms lists the verified
+// institutions (with their official admission links), and courses are shown
+// per career field after the quiz.
+const SERVICES = [
+  {
+    icon: 'explore',
+    question: "I don't know which career to choose.",
+    title: 'Discover Your Career',
+    description: 'Explore careers that align with your interests, strengths, and aspirations.',
+    cta: 'Take the Career Quiz',
+    to: '/career-quiz',
+  },
+  {
+    icon: 'account_balance',
+    question: 'I want to know which school or course to choose.',
+    title: 'Explore Schools & Courses',
+    description:
+      'Discover educational institutions, available courses, admission requirements, and possible pathways to your future career.',
+    cta: 'Explore Education Options',
+    to: '/institutions',
+  },
+  {
+    icon: 'school',
+    question: 'I need financial support for my education.',
+    title: 'Find Scholarships',
+    description: 'Explore scholarship opportunities, eligibility requirements, application deadlines, and funding information.',
+    cta: 'Browse Scholarships',
+    to: '/scholarships',
+  },
+  {
+    icon: 'menu_book',
+    question: 'I want to keep learning while I decide.',
+    title: 'Explore Learning Opportunities',
+    description: 'Find study materials, book recommendations, and listed internships or programmes you can pursue at your own pace.',
+    cta: 'Browse Learning Resources',
+    to: '/learning',
+  },
+]
+
+const JOURNEY = [
+  {
+    title: 'Discover your interests and strengths',
+    description: 'Answer a short set of questions about how you like to work, learn, and spend your energy.',
+  },
+  {
+    title: 'Explore suitable careers',
+    description: 'See career suggestions based on your answers, then open any that you want to understand better.',
+  },
+  {
+    title: 'Find courses and institutions',
+    description: 'Connect each career to programmes and schools that actually offer them.',
+  },
+  {
+    title: 'Discover scholarships and learning opportunities',
+    description: 'Look at funding, books, and listed programmes that may support the path you are considering.',
+  },
+  {
+    title: 'Take the next step toward your goals',
+    description: 'Compare options, talk them through, and return whenever you are ready to continue.',
+  },
+]
+
+const btnBase =
+  'inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-6 py-3.5 font-label-md text-label-md transition-all duration-200 ease-emphasized active:scale-95'
+
+const h2Class = 'font-display-lg text-[28px] font-bold leading-[1.15] tracking-[-0.02em] text-[#14231a] md:text-[36px]'
+
+function Eyebrow({ children, className = '' }) {
+  return (
+    <p className={`mb-3 font-label-sm text-label-sm uppercase tracking-[0.12em] text-primary ${className}`}>
+      {children}
+    </p>
+  )
+}
+
 export default function Home() {
+  const stats = IMPACT_STATS.filter((s) => s.value)
+  // Partners with a logo, added in Django admin. The "Supported by" row hides while empty.
+  const [logoPartners, setLogoPartners] = useState([])
+
+  useEffect(() => {
+    getPartners()
+      .then((partners) => setLogoPartners(partners.filter((p) => p.logo)))
+      .catch(() => {})
+  }, [])
+
   return (
     <PageLayout forcePublic>
-      {/* Hero Section */}
-      <section className="relative overflow-hidden px-margin-mobile pb-16 pt-10 md:px-margin-desktop md:pb-24 md:pt-14">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 md:grid-cols-[1.02fr_0.98fr] md:gap-14 lg:gap-20">
-          <div className="z-10 order-2 md:order-1 md:pt-2">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary-container/35 px-3 py-1.5 text-primary">
-              <span className="h-2 w-2 rounded-full bg-primary" />
-              <span className="font-label-sm text-label-sm">A platform built around your next step</span>
-            </div>
-            <h2 className="max-w-2xl font-display-lg text-display-lg-mobile leading-[1.08] text-on-surface md:text-display-lg">
-              Every Young Person <span className="text-primary">Belongs Here.</span>
-            </h2>
-            <p className="mb-8 mt-6 max-w-xl font-body-lg text-body-lg text-on-surface-variant">
-              Empowering rural Ghanaian youth with the tools, scholarships, and career guidance needed to transform
-              local communities into global hubs of innovation.
+      {/* Hero */}
+      <section className="relative overflow-hidden border-b border-outline-variant/30 bg-gradient-to-b from-[#f1f4ee] to-white px-margin-mobile pb-14 pt-10 md:px-margin-desktop md:pb-20 md:pt-16">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 md:grid-cols-2 lg:gap-16">
+          <div>
+            <p className="mb-5 font-label-sm text-[11px] font-semibold uppercase tracking-[0.08em] text-primary sm:text-label-sm sm:tracking-[0.14em]">
+              Career guidance <span aria-hidden="true">•</span> Education <span aria-hidden="true">•</span> Opportunities
             </p>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Button to="/career-quiz" icon="psychology">
-                Take Career Quiz
-              </Button>
-              <Button variant="outline" to="/about">
-                Learn More
-              </Button>
+            <h1 className="font-display-lg text-[42px] font-extrabold leading-[1.04] tracking-[-0.03em] text-[#14231a] sm:text-[52px] lg:text-[64px] lg:leading-[1.02]">
+              Where Ambition <span className="block text-primary">Meets Direction.</span>
+            </h1>
+            <p className="mt-6 max-w-lg font-body-lg text-[18px] leading-relaxed text-[#2b3a2f]">
+              Discover your strengths, explore career opportunities, find the right educational pathways, and take
+              meaningful steps toward your future.
+            </p>
+            <p className="mt-3 max-w-lg font-body-md text-body-md text-on-surface-variant">
+              Helping young people across northern Ghana access the guidance and educational opportunities they need
+              to shape their futures.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Link to="/career-quiz" className={`${btnBase} bg-primary text-on-primary shadow-md hover:shadow-lg`}>
+                Discover Your Career
+                <Icon name="arrow_forward" className="text-[18px]" />
+              </Link>
+              <Link
+                to="/institutions"
+                className={`${btnBase} border border-outline-variant bg-white text-[#14231a] hover:border-primary/50 hover:bg-[#f1f4ee]`}
+              >
+                Explore Educational Institutions
+              </Link>
+              <Link
+                to="/scholarships"
+                className={`${btnBase} border border-outline-variant bg-white text-[#14231a] hover:border-primary/50 hover:bg-[#f1f4ee]`}
+              >
+                Find Scholarships
+              </Link>
+              <Link
+                to="/learning"
+                className={`${btnBase} border border-outline-variant bg-white text-[#14231a] hover:border-primary/50 hover:bg-[#f1f4ee]`}
+              >
+                Explore Learning Opportunities
+              </Link>
             </div>
           </div>
-          <div className="relative order-1 flex items-center justify-center md:order-2">
-            <div className="absolute -right-8 -top-8 -z-10 h-48 w-48 rounded-full bg-tertiary-fixed opacity-40 blur-3xl md:h-72 md:w-72" />
-            <div className="relative aspect-[4/3] w-full max-w-2xl overflow-hidden rounded-[1.75rem] bg-surface-container-high shadow-[0_24px_60px_rgba(31,45,34,0.18)] md:aspect-[5/4]">
-              <img
-                className="h-full w-full object-cover object-[58%_center]"
-                alt="Diverse group of optimistic young Ghanaian students collaborating in a modern, naturally lit agricultural-tech learning hub."
-                fetchPriority="high"
-                decoding="async"
-                sizes="(min-width: 768px) 48vw, 100vw"
-                src={imagekitUrl('site/home-hero-1531482615713-2afd69097998.jpg', 'w-1600,q-85')}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
-              <div className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1.5 backdrop-blur-md md:left-5 md:top-5">
-                <span className="font-label-sm text-label-sm text-on-surface">Learn. Connect. Grow.</span>
-              </div>
-            </div>
-            <div className="absolute -bottom-5 left-4 max-w-[205px] rounded-2xl border border-outline-variant/30 bg-white/95 p-4 shadow-xl backdrop-blur-md md:bottom-5 md:left-5">
-              <div className="mb-1 flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-primary" />
-                <span className="font-label-sm text-label-sm uppercase tracking-wider text-primary">Active today</span>
-              </div>
-              <p className="font-headline-md text-headline-md text-on-surface">1,250+</p>
-              <p className="font-label-sm text-label-sm text-on-surface-variant leading-tight">
-                Students finding their career path today.
-              </p>
+
+          <div className="relative overflow-hidden rounded-3xl bg-surface-container-high shadow-[0_24px_48px_rgba(20,35,26,0.14)]">
+            <img
+              className="aspect-[1/1] h-full w-full object-cover object-center sm:aspect-[16/15]"
+              alt="Schoolchildren working together on a practical activity in a classroom."
+              width="1152"
+              height="1080"
+              fetchPriority="high"
+              decoding="async"
+              sizes="(min-width: 768px) 48vw, 100vw"
+              srcSet={HERO_WIDTHS.map((w) => `${heroSrc(w)} ${w}w`).join(', ')}
+              src={heroSrc(1152)}
+            />
+            <div className="absolute right-4 top-4 flex items-center gap-2 rounded-full bg-[#14231a]/80 px-3 py-1.5 backdrop-blur-md">
+              <span className="h-1.5 w-1.5 rounded-full bg-primary-fixed" />
+              <span className="font-label-sm text-label-sm text-white">Discover. Learn. Grow.</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Quick Actions Grid */}
-      <section className="bg-inverse-surface py-xl px-margin-mobile md:px-margin-desktop">
-        <Reveal className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h3 className="font-headline-md text-headline-md text-on-primary-container mb-2">Quick Actions</h3>
-            <p className="font-body-md text-body-md text-outline-variant">
-              Simple tools for your next move.
+      {/* Impact stats */}
+      {stats.length > 0 && (
+        <section className="px-margin-mobile pt-12 md:px-margin-desktop">
+          <Reveal
+            className="mx-auto grid max-w-7xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-outline-variant/50 bg-outline-variant/50 md:grid-cols-4"
+          >
+            {stats.map((stat) => (
+              <div
+                key={stat.label}
+                className="bg-white p-5 md:p-6"
+              >
+                <p className="font-display-lg text-[28px] font-bold leading-tight text-[#14231a] md:text-[32px]">
+                  {stat.value}
+                </p>
+                <p className="mt-1 font-label-sm text-label-sm text-on-surface-variant">{stat.label}</p>
+              </div>
+            ))}
+          </Reveal>
+        </section>
+      )}
+
+      {/* Services - doubles as "Not sure where to start?" */}
+      <section className="px-margin-mobile py-16 md:px-margin-desktop md:py-20" aria-labelledby="services-title">
+        <Reveal className="mx-auto max-w-7xl">
+          <div className="mb-10 max-w-2xl">
+            <Eyebrow>Not sure where to start?</Eyebrow>
+            <h2 id="services-title" className={h2Class}>
+              Everything You Need for Your Next Step
+            </h2>
+            <p className="mt-3 font-body-lg text-body-lg text-on-surface-variant">
+              Explore your possibilities, discover educational pathways, and find opportunities to help you move
+              forward.
             </p>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-            {QUICK_ACTIONS.map((action) => (
-              <ActionCard key={action.title} {...action} />
+          <ul className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            {SERVICES.map((service) => (
+              <li key={service.title}>
+                <Link
+                  to={service.to}
+                  className="group flex h-full flex-col rounded-2xl border border-outline-variant/60 bg-white p-6 transition-all duration-200 ease-emphasized hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_12px_30px_rgba(20,35,26,0.08)] md:p-7"
+                >
+                  <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-secondary-container text-primary">
+                    <Icon name={service.icon} className="text-[24px]" />
+                  </span>
+                  <p className="mb-2 font-label-md text-label-md italic text-on-surface-variant">
+                    &ldquo;{service.question}&rdquo;
+                  </p>
+                  <h3 className="mb-2 font-headline-sm text-headline-sm font-bold text-[#14231a]">{service.title}</h3>
+                  <p className="mb-6 flex-1 text-[15px] leading-6 text-on-surface-variant">{service.description}</p>
+                  <span className="inline-flex items-center gap-1.5 font-label-md text-label-md text-primary">
+                    {service.cta}
+                    <Icon
+                      name="arrow_forward"
+                      className="text-[16px] transition-transform duration-200 group-hover:translate-x-1"
+                    />
+                  </span>
+                </Link>
+              </li>
             ))}
+          </ul>
+          <p className="mt-6 text-[15px] text-on-surface-variant">
+            Want to talk your options through?{' '}
+            <Link to="/ai-chat" className="font-semibold text-primary underline-offset-4 hover:underline">
+              Ask the AI Career Counsellor
+            </Link>
+          </p>
+        </Reveal>
+      </section>
+
+      {/* How it works */}
+      <section className="bg-[#f1f4ee] px-margin-mobile py-16 md:px-margin-desktop md:py-20" aria-labelledby="journey-title">
+        <Reveal className="mx-auto max-w-7xl">
+          <div className="mx-auto mb-10 max-w-2xl text-center">
+            <Eyebrow>How it works</Eyebrow>
+            <h2 id="journey-title" className={h2Class}>
+              Your Next Step Starts Here
+            </h2>
+          </div>
+          <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {JOURNEY.map((step, i) => (
+              <li key={step.title} className="flex gap-4 rounded-2xl border border-outline-variant/40 bg-white p-6 lg:flex-col">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-[15px] font-semibold text-on-primary">
+                  {i + 1}
+                </span>
+                <div>
+                  <h3 className="mb-1.5 font-headline-sm text-[18px] font-bold leading-snug text-[#14231a]">{step.title}</h3>
+                  <p className="text-[15px] leading-6 text-on-surface-variant">{step.description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="mx-auto mt-8 max-w-2xl text-center text-[14px] leading-6 text-on-surface-variant">
+            Career suggestions are a starting point for your own research and conversations with teachers, family and
+            mentors. They are not a guarantee of admission or employment.
+          </p>
+          <div className="mt-6 flex justify-center">
+            <Link to="/career-quiz" className={`${btnBase} w-full bg-primary text-on-primary shadow-md hover:shadow-lg sm:w-auto`}>
+              Discover Your Career
+              <Icon name="arrow_forward" className="text-[18px]" />
+            </Link>
           </div>
         </Reveal>
       </section>
+
+      {/* Student story */}
+      <section className="px-margin-mobile py-16 md:px-margin-desktop md:py-20">
+        <Reveal className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-14">
+          <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-3xl bg-secondary-container">
+            <SafeImage
+              className="absolute inset-0 h-full w-full object-cover"
+              alt="Portrait of Veronica Nakol Ngmalbini, who found her way into tech."
+              loading="lazy"
+              decoding="async"
+              src={imagekitUrl('stories/WhatsApp_Image_2026-07-22_at_21.52.24.jpeg')}
+              fallback={<Icon name="person" className="text-[96px] text-primary opacity-30" />}
+            />
+          </div>
+          <div>
+            <Eyebrow>Student stories</Eyebrow>
+            <Icon name="format_quote" filled className="mb-3 text-[44px] text-primary-fixed-dim" />
+            <blockquote className="font-headline-md text-[22px] font-medium leading-[1.35] text-[#14231a] md:text-[26px]">
+              I didn't have much experience, but I really wanted to learn. I kept at it, even when it was hard, and
+              now I work in tech.
+            </blockquote>
+            <div className="mt-6 flex items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-secondary-container font-label-md text-label-md text-primary">
+                VN
+              </span>
+              <div>
+                <p className="font-label-md text-label-md text-[#14231a]">Veronica Nakol Ngmalbini</p>
+                <p className="font-label-sm text-label-sm text-on-surface-variant">Technology & Computing Careers</p>
+              </div>
+            </div>
+            <Link
+              to="/stories"
+              className="mt-6 inline-flex items-center gap-1.5 font-label-md text-label-md text-primary hover:underline"
+            >
+              More stories
+              <Icon name="arrow_forward" className="text-[16px]" />
+            </Link>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* Supported by */}
+      {logoPartners.length > 0 && (
+        <section className="px-margin-mobile pb-16 md:px-margin-desktop">
+          <Reveal className="mx-auto max-w-7xl">
+            <p className="mb-5 text-center font-label-sm text-label-sm uppercase tracking-[0.12em] text-on-surface-variant">
+              Supported by
+            </p>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
+              {logoPartners.map((partner) => (
+                <div
+                  key={partner.id}
+                  className="flex h-16 items-center justify-center rounded-xl border border-outline-variant/50 bg-white px-4"
+                >
+                  <img src={partner.logo} alt={partner.name} loading="lazy" className="max-h-9 max-w-full object-contain" />
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </section>
+      )}
 
       {/* Donate CTA */}
-      <section className="py-xl px-margin-mobile md:px-margin-desktop">
-        <Reveal className="max-w-7xl mx-auto bg-primary-container rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
-          <div className="text-center md:text-left max-w-xl">
-            <h3 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-primary-container mb-3">
-              Help a Young Ghanaian Take Their Next Step
-            </h3>
-            <p className="font-body-md text-body-md text-on-primary-container/80">
-              Your donation covers application fees, scholarships, and mentorship for youth who need it most. Every
-              cedi makes a real difference.
+      <section className="px-margin-mobile pb-16 md:px-6 md:pb-20">
+        <Reveal className="mx-auto flex max-w-[1400px] flex-col items-start justify-between gap-8 rounded-3xl bg-[#14301f] px-6 py-10 md:flex-row md:items-center md:px-margin-desktop md:py-16">
+          <div className="max-w-md">
+            <h2 className="font-display-lg text-[28px] font-extrabold leading-[1.1] tracking-[-0.02em] text-white md:text-[34px]">
+              Help a student discover their career.
+            </h2>
+            <p className="mt-3 font-body-md text-body-md text-white/75">
+              Your donation pays for career guidance workshops, scholarships and internet access for students in
+              rural communities across Ghana.
             </p>
           </div>
-          <Button to="/donate" icon="favorite" className="whitespace-nowrap">
-            Donate Now
-          </Button>
-        </Reveal>
-      </section>
-
-      {/* Stories Bento */}
-      <section className="py-xl px-margin-mobile md:px-margin-desktop bg-surface-container-low">
-        <Reveal className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
-            <div className="max-w-xl">
-              <p className="mb-2 font-label-sm text-label-sm uppercase tracking-[0.12em] text-primary">Community voices</p>
-              <h3 className="mb-3 font-display-lg text-headline-lg-mobile text-on-surface md:text-headline-lg">
-                Real Stories, Real Impact
-              </h3>
-              <p className="font-body-md text-body-md text-on-surface-variant">
-                See how DERA is helping students bridge the gap between education and employment across Ghana.
-              </p>
-            </div>
-            <Button variant="text" icon="arrow_forward" to="/stories">
-              Explore all stories
-            </Button>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 md:grid-rows-2 gap-6 h-auto md:h-[600px]">
-            <div className="md:col-span-2 md:row-span-2 relative rounded-3xl overflow-hidden group bg-primary-container flex items-center justify-center">
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent z-10" />
-              <SafeImage
-                className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                alt="Portrait of Veronica Nakol Ngmalbini, who found her way into tech."
-                loading="lazy"
-                decoding="async"
-                src={imagekitUrl('stories/WhatsApp_Image_2026-07-22_at_21.52.24.jpeg')}
-                fallback={<Icon name="auto_stories" className="text-primary text-[120px] opacity-30" />}
-              />
-              <div className="absolute bottom-0 left-0 z-20 max-w-2xl p-6 md:p-8">
-                <span className="mb-4 inline-block rounded-full bg-tertiary-fixed px-3 py-1 font-label-sm text-label-sm text-primary">
-                  Technology & Computing Careers
-                </span>
-                <h4 className="mb-2 font-headline-lg text-white">Veronica Found Her Way Into Tech</h4>
-                <p className="mb-5 max-w-lg font-body-md text-white/80">
-                  With little experience but a strong desire to learn, Veronica stayed consistent through every
-                  challenge and grew her way into a career in tech.
-                </p>
-                <Button variant="white" to="/stories">Read Veronica's Story</Button>
-              </div>
-            </div>
-            <div className="flex flex-col items-center justify-center rounded-2xl bg-tertiary-container p-6 text-center md:row-span-2">
-              <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-on-tertiary-container text-tertiary-container">
-                <Icon name="volunteer_activism" filled className="text-3xl" />
-              </div>
-              <h4 className="mb-2 font-headline-md text-on-tertiary-container">Community Mentorship</h4>
-              <p className="mb-5 max-w-xs font-label-md text-on-tertiary-container/80">
-                Connect with 500+ professionals willing to guide your career.
-              </p>
-              <Button variant="dark" to="/sponsorship">Join as Mentor</Button>
-            </div>
-          </div>
-        </Reveal>
-      </section>
-
-      {/* Stats */}
-      <section className="py-xl overflow-hidden">
-        <Reveal className="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
-          <div className="flex overflow-x-auto gap-6 pb-8 snap-x no-scrollbar md:grid md:grid-cols-3">
-            <StatCard value="500+" label="Scholarships Awarded" tone="primary" />
-            <StatCard value="10k+" label="Career Quizzes Taken" tone="primary-fixed" />
-            <StatCard value="85%" label="Employment Rate" tone="secondary-fixed" />
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row md:mr-auto md:ml-12">
+            <Link to="/donate" className={`${btnBase} bg-[#f2b84b] text-[#14231a] hover:bg-[#f5c665]`}>
+              Donate now
+            </Link>
+            <Link to="/partners/apply" className={`${btnBase} border border-white/30 text-white hover:bg-white/10`}>
+              Become a partner
+            </Link>
           </div>
         </Reveal>
       </section>

@@ -21,7 +21,7 @@ def _make_youth(email, assigned_counselor=None):
 
 class RiskDataRosterScopingTests(APITestCase):
     """A counselor must never be able to read or write risk data for a
-    youth outside their own roster just by knowing (or guessing) a UUID —
+    youth outside their own roster just by knowing (or guessing) a UUID -
     see _ensure_youth_in_roster in risk/views.py.
     """
 

@@ -1,7 +1,7 @@
 from django.db import migrations
 
 # Every URL below was checked with a direct fetch (August 2026) before being
-# added — same "hand-verified, no guessing" standard as
+# added, same "hand-verified, no guessing" standard as
 # accounts/management/commands/seed_institution_application_urls.py and
 # library/management/commands/seed_books.py. Real, free (or clearly labeled
 # sponsored/paid) programmes only, chosen to complement the three resources
@@ -13,7 +13,7 @@ RESOURCES = [
         'subtitle': 'Certificate · Self-paced',
         'description': (
             'Free and low-cost, job-ready certificates from Google in IT support, data analytics, UX design, '
-            'project management, and cybersecurity — no degree required.'
+            'project management, and cybersecurity, no degree required.'
         ),
         'tag': 'Certificate',
         'url': 'https://grow.google/certificates/',
@@ -34,7 +34,7 @@ RESOURCES = [
         'title': 'Duolingo',
         'subtitle': 'App · Self-paced',
         'description': (
-            'Free, bite-sized daily lessons to build English or French fluency — useful for scholarship '
+            'Free, bite-sized daily lessons to build English or French fluency, useful for scholarship '
             'interviews and international opportunities.'
         ),
         'tag': 'Free',
@@ -89,7 +89,7 @@ RESOURCES = [
         'title': 'Coursera',
         'subtitle': 'Course · University-led',
         'description': (
-            'University-led courses on business, technology, and personal development — audit most courses '
+            'University-led courses on business, technology, and personal development, audit most courses '
             'for free, or apply for financial aid on paid certificates.'
         ),
         'tag': 'Financial aid available',

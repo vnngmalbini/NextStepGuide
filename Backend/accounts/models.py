@@ -81,13 +81,20 @@ class Institution(models.Model):
     type = models.CharField(max_length=30, choices=Type.choices)
     region = models.CharField(max_length=100, blank=True, null=True)
     # Link to the institution's own official admissions/application page.
-    # Left blank until verified — youth-facing pages must only show this
+    # Left blank until verified, youth-facing pages must only show this
     # button when we've confirmed a real URL, never a guessed one.
     application_url = models.URLField(max_length=500, blank=True, null=True)
     # Path (or absolute URL) to the institution's official logo, e.g.
     # '/institution-logos/ug.png' served from the frontend's public folder.
     # Blank means the UI falls back to a generic icon.
     logo_url = models.CharField(max_length=500, blank=True, default='')
+    description = models.TextField(blank=True, default='')
+    website_url = models.URLField(max_length=500, blank=True, null=True)
+    location = models.CharField(max_length=255, blank=True, default='')
+    admissions_phone = models.CharField(max_length=100, blank=True, default='')
+    admissions_email = models.EmailField(blank=True, null=True)
+    verified_at = models.DateField(blank=True, null=True)
+    verification_source = models.CharField(max_length=255, blank=True, default='')
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

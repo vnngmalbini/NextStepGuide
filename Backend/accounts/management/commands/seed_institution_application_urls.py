@@ -4,7 +4,7 @@ matching (already-seeded) Institution row.
 
 Run with: python manage.py seed_institution_application_urls
 
-This is a deliberately small, hand-verified list — every URL below was
+This is a deliberately small, hand-verified list, every URL below was
 checked (August 2026) against the institution's own domain before being
 added. Do not bulk-generate entries for the remaining seeded schools/
 universities by guessing a domain pattern; add a new verified row here only
@@ -17,8 +17,8 @@ from accounts.models import Institution
 # name must match the Institution.name value exactly as seeded by
 # seed_universities.py / seed_ghana_data.py.
 VERIFIED_APPLICATION_URLS = {
-    # Every URL here is the direct apply/login/start step of the portal —
-    # not a general admissions info page — so a click lands the applicant
+    # Every URL here is the direct apply/login/start step of the portal,
+    # not a general admissions info page, so a click lands the applicant
     # where they buy/start the form, not one hop earlier. Confirmed
     # reachable and legitimate via direct fetch, August 2026.
     'University of Ghana': 'https://apply.ug.edu.gh/admissions/undergrad/login',

@@ -1,7 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import DashboardPageHeader from '../../components/dashboard/DashboardPageHeader'
-import DashboardStatCard from '../../components/dashboard/DashboardStatCard'
 import Icon from '../../components/ui/Icon'
 import FreeBookReaderModal from '../../components/library/FreeBookReaderModal'
 import ReflectionModal from '../../components/library/ReflectionModal'
@@ -11,20 +9,20 @@ import { fetchReadingChallenges, fetchReadingStats } from '../../services/librar
 
 const STATUS_FILTERS = [
   ['all', 'All'],
-  ['currently_reading', 'Currently Reading'],
-  ['want_to_read', 'Want to Read'],
+  ['currently_reading', 'Currently reading'],
+  ['want_to_read', 'Want to read'],
   ['completed', 'Completed'],
   ['favorites', 'Favorites'],
 ]
 
-function SectionCard({ title, icon, action, children }) {
+const PERIOD_LABELS = { month: 'This month', quarter: 'This quarter', year: 'This year' }
+
+function Panel({ title, meta, action, children }) {
   return (
-    <section className="bg-surface-container-lowest rounded-xl border border-outline-variant/30 shadow-sm p-md mb-lg">
-      <div className="flex items-center justify-between mb-md">
-        <h3 className="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
-          {icon && <Icon name={icon} className="text-primary" />}
-          {title}
-        </h3>
+    <section className="rounded-2xl border border-[#e3e5dc] bg-white p-6">
+      <div className="mb-5 flex items-center justify-between gap-3">
+        <h2 className="font-headline-md text-[20px] font-semibold text-[#1a2614]">{title}</h2>
+        {meta && <span className="text-sm text-on-surface-variant">{meta}</span>}
         {action}
       </div>
       {children}
@@ -32,54 +30,70 @@ function SectionCard({ title, icon, action, children }) {
   )
 }
 
-function BadgeChip({ badge }) {
+function StatTile({ label, value, unit, icon, iconClass = 'text-primary', dark = false }) {
   return (
     <div
-      title={badge.description}
-      className={`flex items-center gap-2 px-3 py-2 rounded-xl border font-label-sm text-label-sm transition-colors ${
-        badge.earned
-          ? 'bg-tertiary-container border-transparent text-on-tertiary-container'
-          : 'bg-surface-container border-outline-variant/30 text-on-surface-variant/50'
+      className={`flex flex-col justify-between rounded-2xl border p-5 min-h-[108px] ${
+        dark ? 'border-[#1a2614] bg-[#1a2614] text-white' : 'border-[#e3e5dc] bg-white text-[#1a2614]'
+      }`}
+    >
+      <div className="flex items-center justify-between gap-2">
+        <p className={`text-sm ${dark ? 'text-white/80' : 'text-on-surface-variant'}`}>{label}</p>
+        <Icon name={icon} className={`text-[20px] ${dark ? 'text-white/80' : iconClass}`} />
+      </div>
+      <p className="mt-3 font-headline-lg text-[34px] font-bold leading-none">
+        {value}
+        {unit && <span className={`ml-1.5 text-sm font-normal ${dark ? 'text-white/70' : 'text-on-surface-variant'}`}>{unit}</span>}
+      </p>
+    </div>
+  )
+}
+
+function BadgeRow({ badge }) {
+  return (
+    <div
+      className={`flex items-center gap-3.5 rounded-xl border px-3.5 py-3 ${
+        badge.earned ? 'border-[#cfe2bd] bg-[#e8f2de]' : 'border-[#e8e9e3] bg-[#fafaf8]'
       }`}
     >
       <div
-        className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
-          badge.earned ? 'bg-tertiary text-on-tertiary' : 'bg-outline-variant/20 text-on-surface-variant/40'
+        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
+          badge.earned ? 'bg-primary text-white' : 'border border-dashed border-[#c9cdbf] bg-[#f1f2ec] text-on-surface-variant/70'
         }`}
       >
-        <Icon name={badge.icon} className="text-[16px]" filled={badge.earned} />
+        <Icon name={badge.earned ? badge.icon : 'lock'} className="text-[18px]" filled={badge.earned} />
       </div>
-      <div className="min-w-0">
-        <p className="font-label-md text-label-md leading-tight">{badge.label}</p>
-        {!badge.earned && <p className="text-[11px] leading-tight opacity-80 truncate">{badge.description}</p>}
+      <div className="min-w-0 flex-1">
+        <p className="text-[15px] font-semibold leading-tight text-[#1a2614]">{badge.label}</p>
+        <p className="mt-0.5 text-sm leading-tight text-on-surface-variant">{badge.earned ? 'Earned' : badge.description}</p>
       </div>
+      {badge.earned && <Icon name="check_circle" className="shrink-0 text-[22px] text-primary" />}
     </div>
   )
 }
 
 function ChallengeRow({ challenge }) {
-  const pct = Math.min(100, Math.round((challenge.progress.completed / challenge.progress.target) * 100))
+  const { completed, target, is_met: isMet } = challenge.progress
+  const pct = Math.min(100, Math.round((completed / target) * 100))
   return (
-    <div className="py-sm first:pt-0 last:pb-0 border-b border-outline-variant/20 last:border-b-0">
-      <div className="flex items-center justify-between gap-2 mb-1.5">
-        <div className="flex items-center gap-2 min-w-0">
-          <Icon name={challenge.icon || 'flag'} className="text-primary text-[18px] shrink-0" />
-          <p className="font-label-lg text-label-lg text-on-surface truncate">{challenge.title}</p>
+    <div className="border-t border-[#ecede7] py-4 last:pb-0">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-[15px] font-medium text-[#1a2614]">{challenge.title}</p>
+          {PERIOD_LABELS[challenge.period] && (
+            <span className="mt-1.5 inline-block rounded-md bg-[#e8f2de] px-2 py-0.5 text-xs font-medium text-[#285000]">
+              {PERIOD_LABELS[challenge.period]}
+            </span>
+          )}
         </div>
-        <span
-          className={`font-label-sm text-label-sm shrink-0 ${
-            challenge.progress.is_met ? 'text-tertiary font-semibold' : 'text-on-surface-variant'
-          }`}
-        >
-          {challenge.progress.completed}/{challenge.progress.target}
-          {challenge.progress.is_met && ' ✓'}
+        <span className={`shrink-0 text-sm font-semibold ${isMet ? 'text-primary' : 'text-[#1a2614]'}`}>
+          {completed} / {target}
+          {isMet && ' ✓'}
         </span>
       </div>
-      <div className="w-full h-1.5 bg-outline-variant/25 rounded-full overflow-hidden">
-        <div
-          className={`h-full rounded-full transition-all ${challenge.progress.is_met ? 'bg-tertiary' : 'bg-primary'}`}
-          style={{ width: `${pct}%` }}
-        />
+      <div className="mt-3 h-1.5 w-full rounded-full bg-[#eeefe8]">
+        {/* min-width keeps a visible dot at 0% so the bar reads as a track */}
+        <div className="h-full min-w-[6px] rounded-full bg-primary transition-all" style={{ width: `${pct}%` }} />
       </div>
     </div>
   )
@@ -141,63 +155,90 @@ export default function ReadingTracker() {
 
   return (
     <>
-      <DashboardPageHeader
-        title="Reading Tracker"
-        description="Track what you're reading, reflect on what you finish, and grow your library."
-      />
+      <header className="mb-7 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div className="max-w-2xl">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-primary">Reading tracker</p>
+          <h1 className="font-headline-lg text-[32px] font-bold leading-[1.1] tracking-[-0.02em] text-[#1a2614] md:text-[40px]">
+            Your reading life
+          </h1>
+          <p className="mt-3 text-[15px] leading-relaxed text-on-surface-variant">
+            Track what you're reading, reflect on what you finish, and grow your library.
+          </p>
+        </div>
+        <Link
+          to="/dashboard/youth/self-development-library"
+          className="inline-flex shrink-0 items-center justify-center gap-1.5 self-start rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#2d5700] sm:self-auto"
+        >
+          <Icon name="add" className="text-[18px]" />
+          Add a book
+        </Link>
+      </header>
 
       {stats && (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mb-lg">
-          <DashboardStatCard icon="task_alt" label="Completed" value={stats.books_completed} tone="primary" />
-          <DashboardStatCard icon="auto_stories" label="Currently Reading" value={stats.currently_reading} tone="secondary" />
-          <DashboardStatCard icon="bookmark" label="Want to Read" value={stats.want_to_read} tone="tertiary" />
-          <DashboardStatCard icon="favorite" label="Favorites" value={stats.favorites} tone="error" />
-          <DashboardStatCard icon="local_fire_department" label="Week Streak" value={stats.reading_streak_weeks} tone="primary" />
+        <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          <StatTile dark icon="menu_book" label="Currently reading" value={stats.currently_reading} />
+          <StatTile icon="check_circle" label="Completed" value={stats.books_completed} />
+          <StatTile icon="bookmark" label="Want to read" value={stats.want_to_read} />
+          <StatTile icon="favorite" label="Favorites" value={stats.favorites} />
+          <StatTile
+            icon="local_fire_department"
+            iconClass="text-[#c4471c]"
+            label="Week streak"
+            value={stats.reading_streak_weeks}
+            unit={stats.reading_streak_weeks === 1 ? 'week' : 'weeks'}
+          />
         </div>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="mb-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
         {stats && (
-          <SectionCard title="Badges" icon="military_tech">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <Panel title="Badges" meta={`${earnedBadges.length} of ${stats.badges.length} earned`}>
+            <div className="mb-5 h-1.5 w-full rounded-full bg-[#eeefe8]">
+              <div
+                className="h-full rounded-full bg-primary transition-all"
+                style={{ width: `${stats.badges.length ? (earnedBadges.length / stats.badges.length) * 100 : 0}%` }}
+              />
+            </div>
+            <div className="space-y-2.5">
               {[...earnedBadges, ...lockedBadges].map((b) => (
-                <BadgeChip key={b.key} badge={b} />
+                <BadgeRow key={b.key} badge={b} />
               ))}
             </div>
-          </SectionCard>
+          </Panel>
         )}
 
         {challenges.length > 0 && (
-          <SectionCard title="Reading Challenges" icon="flag">
+          <Panel title="Reading challenges" meta={`${challenges.length} active`}>
             {challenges.map((c) => (
               <ChallengeRow key={c.id} challenge={c} />
             ))}
-          </SectionCard>
+          </Panel>
         )}
       </div>
 
-      <SectionCard
-        title="My Library"
-        icon="collections_bookmark"
+      <Panel
+        title="My library"
         action={
           <Link
             to="/dashboard/youth/self-development-library"
-            className="px-4 py-1.5 rounded-full font-label-sm text-label-sm bg-surface-container text-on-surface-variant hover:bg-secondary-container/20 transition-colors shrink-0 inline-flex items-center gap-1.5"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#dfe2d8] bg-white px-4 py-1.5 text-sm font-medium text-[#1a2614] transition-colors hover:border-[#1a2614]/40"
           >
             <Icon name="storefront" className="text-[16px]" />
-            Browse Catalog
+            Browse catalog
           </Link>
         }
       >
-        <div className="flex gap-2 overflow-x-auto no-scrollbar mb-md">
+        <div className="no-scrollbar mb-5 flex gap-2 overflow-x-auto">
           {STATUS_FILTERS.map(([key, label]) => (
             <button
               key={key}
+              type="button"
               onClick={() => setStatusFilter(key)}
-              className={`whitespace-nowrap px-3 py-1.5 rounded-full font-label-sm text-label-sm transition-colors ${
+              aria-pressed={statusFilter === key}
+              className={`whitespace-nowrap rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
                 statusFilter === key
-                  ? 'bg-primary-container text-on-primary-container'
-                  : 'bg-surface-container text-on-surface-variant hover:bg-secondary-container/20'
+                  ? 'border-[#1a2614] bg-[#1a2614] text-white'
+                  : 'border-[#dfe2d8] bg-white text-[#1a2614] hover:border-[#1a2614]/40'
               }`}
             >
               {label}
@@ -237,7 +278,7 @@ export default function ReadingTracker() {
             })}
           </div>
         )}
-      </SectionCard>
+      </Panel>
 
       {reflectionTarget && (
         <ReflectionModal

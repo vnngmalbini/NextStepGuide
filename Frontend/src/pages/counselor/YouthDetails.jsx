@@ -35,7 +35,7 @@ function initialsFor(name) {
 }
 
 function formatDate(dateString) {
-  if (!dateString) return '—'
+  if (!dateString) return '-'
   return new Date(dateString).toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' })
 }
 
@@ -267,7 +267,7 @@ export default function YouthDetails() {
           <div className="w-full md:w-64 shrink-0 text-right">
             <p className="font-label-sm text-label-sm mb-1 text-on-surface-variant">Attendance (30d)</p>
             <p className="font-headline-lg text-headline-lg text-on-surface">
-              {youth.attendance_rate_30d !== null ? `${youth.attendance_rate_30d}%` : '—'}
+              {youth.attendance_rate_30d !== null ? `${youth.attendance_rate_30d}%` : '-'}
             </p>
           </div>
         </div>
@@ -440,7 +440,7 @@ export default function YouthDetails() {
         <form className="space-y-4" onSubmit={handleRiskSubmit}>
           {submitError && <p className="text-error font-body-md text-body-md">{submitError}</p>}
           <div>
-            <label className={labelClass}>Risk Score (0–100)</label>
+            <label className={labelClass}>Risk Score (0-100)</label>
             <input
               required
               type="number"
@@ -545,7 +545,7 @@ export default function YouthDetails() {
               </option>
               {youth.risk_assessments.map((a) => (
                 <option key={a.id} value={a.id}>
-                  {formatDate(a.assessed_at)} — Score {a.risk_score}
+                  {formatDate(a.assessed_at)}: Score {a.risk_score}
                 </option>
               ))}
             </select>
@@ -667,7 +667,7 @@ export default function YouthDetails() {
             />
           </div>
           <div>
-            <label className={labelClass}>Score (0–100)</label>
+            <label className={labelClass}>Score (0-100)</label>
             <input
               required
               type="number"

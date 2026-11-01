@@ -39,7 +39,7 @@ export default function CounselorProfileForm({
     if (values.institution === OTHER_INSTITUTION) {
       setCreatingInstitution(true)
       try {
-        // Best-effort type — an admin can correct it later via /admin/; this
+        // Best-effort type - an admin can correct it later via /admin/; this
         // just needs to be a reasonable default so the record isn't untyped.
         const created = await apiPost('/institutions/', {
           name: values.customInstitutionName.trim(),
@@ -47,7 +47,7 @@ export default function CounselorProfileForm({
         })
         onSubmit({ ...values, institution: created.id })
       } catch {
-        setErrors({ institution: "Couldn't add that institution — please try again." })
+        setErrors({ institution: "Couldn't add that institution. Please try again." })
       } finally {
         setCreatingInstitution(false)
       }
@@ -68,7 +68,7 @@ export default function CounselorProfileForm({
         error={errors.institution}
         options={[
           ...institutions.map((inst) => ({ value: inst.id, label: inst.name })),
-          { value: OTHER_INSTITUTION, label: 'Other (not listed — type your own)' },
+          { value: OTHER_INSTITUTION, label: 'Other (not listed, type your own)' },
         ]}
         placeholder="Type to search institutions..."
       />

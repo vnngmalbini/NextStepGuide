@@ -1,7 +1,7 @@
 """
 Checks each scholarship's official links and pages, and FLAGS anything that
 needs a human to re-verify. It never edits a listing's dates, eligibility,
-benefits, or links — a changed or unreachable official page is a reason to
+benefits, or links, a changed or unreachable official page is a reason to
 look again, not evidence of what the new facts are.
 
 For every scholarship it:
@@ -14,7 +14,7 @@ For every scholarship it:
   page's text has changed since the last check (possible new deadline or
   eligibility).
 
-Intended to run on a schedule (e.g. daily) once DERA has one; there is no
+Intended to run on a schedule (e.g. daily) once NextStepGuide has one; there is no
 scheduler in this project yet, so run it manually or via the host's cron.
 
 Run with: python manage.py check_scholarship_sources [--id <uuid>] [--dry-run]
@@ -33,7 +33,7 @@ from django.utils import timezone
 
 from careers.models import Scholarship
 
-USER_AGENT = 'DERA-ScholarshipChecker/1.0 (official-link verification for a student scholarship directory)'
+USER_AGENT = 'NextStepGuide-ScholarshipChecker/1.0 (official-link verification for a student scholarship directory)'
 TIMEOUT_SECONDS = 15
 MAX_BYTES = 2 * 1024 * 1024
 MAX_REDIRECTS = 5
@@ -173,12 +173,12 @@ class Command(BaseCommand):
                 new_hash = _page_fingerprint(results[fingerprint_url][1])
                 if scholarship.source_content_hash and new_hash != scholarship.source_content_hash:
                     notes.append(
-                        f'{today}: the official source page changed since the last check — re-check the '
+                        f'{today}: the official source page changed since the last check, re-check the '
                         'deadline, eligibility, and benefits.'
                     )
 
             summary = ', '.join(statuses)
-            self.stdout.write(f'{scholarship.title}: {overall} [{summary}]' + (' — FLAGGED' if notes else ''))
+            self.stdout.write(f'{scholarship.title}: {overall} [{summary}]' + (', FLAGGED' if notes else ''))
 
             if options['dry_run']:
                 continue
@@ -193,4 +193,4 @@ class Command(BaseCommand):
                 update_fields += ['needs_review', 'review_note']
             scholarship.save(update_fields=update_fields)
 
-        self.stdout.write(f'Done. {flagged} listing(s) flagged for review.' + (' (dry run — nothing saved)' if options['dry_run'] else ''))
+        self.stdout.write(f'Done. {flagged} listing(s) flagged for review.' + (' (dry run, nothing saved)' if options['dry_run'] else ''))

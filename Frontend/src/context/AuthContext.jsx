@@ -19,7 +19,7 @@ function deriveProfileComplete(user) {
 
 // Flattens the nested role-profile object into the flat camelCase shape
 // several existing dashboard pages/forms already read (user.fullName,
-// user.educationLevel, etc.) — keeps those pages working against real data
+// user.educationLevel, etc.) - keeps those pages working against real data
 // without requiring them to be rewired in this pass.
 function flattenProfile(user) {
   const p = user.youth_profile || user.counselor_profile || user.donor_profile || {}

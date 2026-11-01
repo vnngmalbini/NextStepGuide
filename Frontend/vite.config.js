@@ -6,7 +6,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 export default defineConfig({
   // pdfjs-dist is only ever reached via a lazy route (the Self Development
   // Library's PDF reader), so Vite's dev-server dependency scanner doesn't
-  // discover it at startup — without this, the *first* book a youth opens
+  // discover it at startup, without this, the *first* book a youth opens
   // triggers an on-demand esbuild pass over it, stalling that request for
   // many seconds (and can even force a full-page reload mid-fetch). Listing
   // it here makes Vite pre-bundle it at server startup instead.
@@ -22,7 +22,7 @@ export default defineConfig({
         // The dev-mode service worker runs the same Workbox NetworkFirst
         // caching on /api/* GETs as production, but `npm run dev` talks to
         // the Django server on a different origin/port than any built
-        // deploy ever will — that combination makes the SW's fetch
+        // deploy ever will, that combination makes the SW's fetch
         // interception fail outright on cross-origin GETs (e.g. login's
         // /api/auth/me/ call comes back net::ERR_FAILED), and any stale
         // cache from a previous backend port makes it worse. PWA behavior
@@ -31,10 +31,10 @@ export default defineConfig({
         type: 'module',
       },
       manifest: {
-        name: 'DERA - Every Young Person Belongs Here',
-        short_name: 'DERA',
+        name: 'NextStepGuide - Where Ambition Meets Direction',
+        short_name: 'NextStepGuide',
         description:
-          'Empowering rural Ghanaian youth with scholarships, mentorship, and career guidance.',
+          'Discover careers that suit you, and the courses, scholarships and mentors to get there.',
         theme_color: '#366800',
         background_color: '#fff8f6',
         display: 'standalone',
@@ -95,7 +95,7 @@ export default defineConfig({
             // connection instead of a blank/broken screen.
             //
             // Deliberately excludes any request carrying an Authorization
-            // header — nearly every /api/* GET a logged-in user makes
+            // header, nearly every /api/* GET a logged-in user makes
             // returns personal or otherwise sensitive data (their own
             // /auth/me/, notifications, a counselor's youth roster with
             // risk scores, quiz responses, donation history, ...), and

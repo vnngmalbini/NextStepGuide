@@ -16,7 +16,7 @@ Rules:
 - Be warm, encouraging, and clear.
 
 When recommending books, output only the title and author in this format:
-Book Title — Author
+Book Title by Author
 
 Do not add markdown, long explanations, or extra text.
 """
@@ -49,7 +49,7 @@ def build_system_prompt(youth_profile):
         return BASE_SYSTEM_PROMPT
 
     profile_block = '\n'.join(facts)
-    return f'{BASE_SYSTEM_PROMPT}\n\n---\n\n## Youth Profile (real, given — do not ask for these again)\n\n{profile_block}'
+    return f'{BASE_SYSTEM_PROMPT}\n\n---\n\n## Youth Profile (real, given, do not ask for these again)\n\n{profile_block}'
 
 
 def build_welcome_message(youth_profile):

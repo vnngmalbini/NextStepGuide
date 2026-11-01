@@ -1,31 +1,40 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { ApiError } from '../services/apiClient'
+import Icon from '../components/ui/Icon'
+import {
+  AuthAlert,
+  AuthLogo,
+  inputClass,
+  PasswordInput,
+  primaryButtonClass,
+  textLinkClass,
+} from '../components/auth/AuthUi'
 import { imagekitUrl } from '../utils/imagekit'
 
 const ROLES = [
-  { key: 'youth', label: 'Young Person', icon: 'person' },
-  { key: 'donor', label: 'Sponsor', icon: 'volunteer_activism' },
-  { key: 'counselor', label: 'Counselor', icon: 'support_agent' },
+  { key: 'youth', label: 'Young person', icon: 'person', hint: 'Find scholarships, careers and mentors.' },
+  { key: 'donor', label: 'Sponsor', icon: 'volunteer_activism', hint: 'Fund application forms and support students.' },
+  { key: 'counselor', label: 'Counselor', icon: 'chat', hint: 'Guide and track your assigned students.' },
 ]
+
+// Mirrors the backend's AUTH_PASSWORD_VALIDATORS (config/settings.py).
+const PASSWORD_RULES = 'At least 8 characters, not all numbers, and not a common password or close to your name.'
 
 export default function SignUp() {
   const navigate = useNavigate()
-  const [role, setRole] = useState(null)
+  const [role, setRole] = useState('youth')
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
-  const [passwordFocused, setPasswordFocused] = useState(false)
   const [confirmPassword, setConfirmPassword] = useState('')
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false)
-  const [confirmPasswordFocused, setConfirmPasswordFocused] = useState(false)
   const [confirmPasswordError, setConfirmPasswordError] = useState('')
-  const [status, setStatus] = useState('idle')
   const [errorMessage, setErrorMessage] = useState('')
 
-  async function handleSubmit(e) {
+  // Nothing is sent to the server here: the details travel to
+  // /complete-profile, which creates the account together with the profile.
+  function handleSubmit(e) {
     e.preventDefault()
 
     if (password !== confirmPassword) {
@@ -40,248 +49,205 @@ export default function SignUp() {
       return
     }
 
-    setStatus('submitting')
-    try {
-      navigate('/complete-profile', {
-        state: {
-          registration: {
-            email,
-            phone: phone || undefined,
-            password,
-            role,
-            full_name: fullName,
-          },
+    navigate('/complete-profile', {
+      state: {
+        registration: {
+          email,
+          phone: phone || undefined,
+          password,
+          role,
+          full_name: fullName,
         },
-      })
-      setErrorMessage('')
-    } catch (err) {
-      setStatus('idle')
-      setErrorMessage(err instanceof ApiError ? err.message : 'Something went wrong. Please try again.')
-    }
+      },
+    })
   }
 
-  return (
-    <>
-      <div className="min-h-screen flex flex-col text-on-background selection:bg-secondary-container selection:text-on-secondary-container">
-        <main className="flex-grow flex items-center justify-center relative overflow-hidden px-margin-mobile py-lg">
-          <div className="absolute top-0 right-0 -mr-32 -mt-32 w-96 h-96 bg-secondary-container/20 rounded-full blur-[100px] pointer-events-none" />
-          <div className="absolute bottom-0 left-0 -ml-32 -mb-32 w-96 h-96 bg-primary-container/5 rounded-full blur-[100px] pointer-events-none" />
+  const selectedRole = ROLES.find((r) => r.key === role)
 
-          <div className="w-full max-w-7xl flex flex-col md:flex-row gap-lg items-center">
-            <div className="w-full md:w-2/5 flex flex-col space-y-sm">
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-secondary-container/30 text-on-secondary-container rounded-full w-fit mb-2">
-                <span className="material-symbols-outlined text-[18px]">verified_user</span>
-                <span className="font-label-lg text-label-lg">Secure Registration</span>
+  return (
+    <div className="flex min-h-screen flex-col bg-[#f5f5f0] text-[#1a2614] md:flex-row">
+      {/* Brand panel */}
+      <aside className="relative overflow-hidden bg-[#15210f] px-6 py-6 text-white md:w-1/2 md:px-10 md:py-10">
+        <svg
+          viewBox="0 0 400 520"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="16"
+          className="pointer-events-none absolute bottom-0 right-0 hidden h-[34%] text-[#22351a] md:block"
+          aria-hidden="true"
+        >
+          <path d="M190 520V150" />
+          <path d="M190 260C190 140 120 60 10 55c0 120 70 200 180 205Z" />
+          <path d="M190 210c0-110 80-190 210-200" />
+          <path d="M190 210c90 0 170-50 210-120" />
+        </svg>
+
+        <AuthLogo />
+
+        <div className="relative mt-7 hidden max-w-[460px] md:block">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-white/85">
+            <Icon name="verified_user" className="text-[15px]" />
+            Secure registration
+          </span>
+          <h2 className="mt-5 font-headline-lg text-[40px] font-bold leading-[1.05] tracking-[-0.03em] lg:text-[48px]">
+            Where ambition meets direction.
+          </h2>
+          <p className="mt-5 text-[16px] leading-relaxed text-white/75">
+            Create your account to get started and unlock a world of professional growth and organic connections.
+          </p>
+          <img
+            className="mt-8 aspect-[4/3] w-full rounded-2xl object-cover shadow-[0_24px_48px_rgba(0,0,0,0.35)]"
+            alt="A group of smiling young people sitting together outdoors."
+            loading="lazy"
+            decoding="async"
+            src={imagekitUrl('site/signup-1584365098838-50ccef838f4a.jpg', 'w-1000,q-80')}
+          />
+        </div>
+      </aside>
+
+      {/* Form panel */}
+      <main className="flex flex-1 items-center justify-center px-6 py-12 md:px-10">
+        <div className="w-full max-w-[400px]">
+          <h1 className="font-headline-lg text-[30px] font-bold leading-tight tracking-[-0.02em] md:text-[32px]">
+            Join the community
+          </h1>
+          <p className="mt-1.5 text-[15px] text-[#4a5142]">It takes less than a minute.</p>
+
+          <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
+            {errorMessage && (
+              <AuthAlert tone="error" icon="error">
+                {errorMessage}
+              </AuthAlert>
+            )}
+
+            <fieldset>
+              <legend className="mb-2 text-sm font-medium">I am a…</legend>
+              <div className="grid grid-cols-3 gap-2.5">
+                {ROLES.map((r) => {
+                  const selected = role === r.key
+                  return (
+                    <button
+                      key={r.key}
+                      type="button"
+                      onClick={() => setRole(r.key)}
+                      aria-pressed={selected}
+                      className={`flex flex-col items-center justify-center gap-1.5 rounded-xl border px-2 py-4 text-sm font-semibold transition-colors ${
+                        selected
+                          ? 'border-[#2d5a0e] bg-[#e8f2de] ring-1 ring-[#2d5a0e]'
+                          : 'border-[#d5d9cc] bg-white hover:border-[#2d5a0e]/50'
+                      }`}
+                    >
+                      <Icon name={r.icon} className="text-[20px] text-[#1a2614]" />
+                      {r.label}
+                    </button>
+                  )
+                })}
               </div>
-              <h1 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary leading-tight">
-                Join the Community
-              </h1>
-              <p className="font-body-lg text-body-lg text-on-surface-variant max-w-md">
-                Every Young Person Belongs Here. Create your account to get started and unlock a world of professional
-                growth and organic connections.
-              </p>
-              <div className="hidden md:block mt-md relative rounded-xl overflow-hidden aspect-[4/3] shadow-lg group">
-                <div className="absolute inset-0 bg-gradient-to-t from-primary-container/40 to-transparent z-10" />
-                <div
-                  className="bg-cover bg-center w-full h-full transition-transform duration-700 group-hover:scale-105"
-                  style={{
-                    backgroundImage:
-                      `url(${imagekitUrl('site/signup-1584365098838-50ccef838f4a.jpg', 'w-1200,q-80')})`,
-                  }}
+              {selectedRole && <p className="mt-2 text-xs text-[#5b6252]">{selectedRole.hint}</p>}
+            </fieldset>
+
+            <div className="space-y-1.5">
+              <label className="block text-sm font-medium" htmlFor="full_name">
+                Full name
+              </label>
+              <input
+                id="full_name"
+                type="text"
+                autoComplete="name"
+                placeholder="Enter your full name"
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                className={inputClass}
+              />
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="space-y-1.5">
+                <label className="block text-sm font-medium" htmlFor="email">
+                  Email
+                </label>
+                <input
+                  id="email"
+                  type="email"
+                  autoComplete="email"
+                  placeholder="you@example.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  className={inputClass}
+                />
+              </div>
+              <div className="space-y-1.5">
+                <label className="block text-sm font-medium" htmlFor="phone">
+                  Phone number
+                </label>
+                <input
+                  id="phone"
+                  type="tel"
+                  autoComplete="tel"
+                  placeholder="+233 24 000 0000"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  className={inputClass}
                 />
               </div>
             </div>
 
-            <div className="w-full md:w-3/5">
-              <div className="bg-surface-container-lowest rounded-xl p-md md:p-lg shadow-[0px_4px_20px_rgba(13,31,8,0.05)] border border-outline-variant/30 w-full">
-                <form className="space-y-sm" onSubmit={handleSubmit}>
-                  {errorMessage && (
-                    <div className="p-md rounded-lg bg-error-container flex items-start gap-2">
-                      <span className="material-symbols-outlined text-on-error-container text-[20px]">error</span>
-                      <p className="font-body-md text-body-md text-on-error-container">{errorMessage}</p>
-                    </div>
-                  )}
-                  {status === 'success' && (
-                    <div className="p-md rounded-lg bg-primary-container flex items-start gap-2">
-                      <span className="material-symbols-outlined text-on-primary-container text-[20px]">mark_email_read</span>
-                      <p className="font-body-md text-body-md text-on-primary-container">
-                        Your account details are ready. Continue to your profile form, then log in to DERA.
-                      </p>
-                    </div>
-                  )}
-                  <div className="space-y-sm">
-                    <label className="font-label-lg text-label-lg text-on-surface-variant">I am a...</label>
-                    <div className="flex flex-wrap justify-center gap-sm">
-                      {ROLES.map((r) => (
-                        <button
-                          key={r.key}
-                          type="button"
-                          onClick={() => setRole(r.key)}
-                          className={`role-card group flex items-center justify-center flex-col p-md rounded-lg border-2 transition-all active:scale-95 basis-[45%] sm:basis-40 sm:flex-none ${
-                            role === r.key
-                              ? 'border-secondary bg-secondary-container scale-[1.02]'
-                              : 'border-outline-variant bg-surface hover:border-secondary/50'
-                          }`}
-                        >
-                          <span className="material-symbols-outlined text-secondary text-[24px] mb-2 group-hover:scale-110 transition-transform">
-                            {r.icon}
-                          </span>
-                          <span className="font-label-lg text-label-lg text-on-surface">{r.label}</span>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="space-y-sm">
-                    <div className="space-y-xs">
-                      <label className="font-label-lg text-label-lg text-on-surface-variant" htmlFor="full_name">
-                        Full Name
-                      </label>
-                      <input
-                        id="full_name"
-                        type="text"
-                        placeholder="Enter your full name"
-                        value={fullName}
-                        onChange={(e) => setFullName(e.target.value)}
-                        className="w-full px-4 py-3 rounded-lg border border-outline-variant focus:border-secondary-fixed focus:ring-2 focus:ring-secondary-fixed/20 bg-background font-body-md text-body-md transition-all outline-none"
-                      />
-                    </div>
-                    <div className="space-y-xs">
-                      <label className="font-label-lg text-label-lg text-on-surface-variant" htmlFor="email">
-                        Email
-                      </label>
-                      <input
-                        id="email"
-                        type="email"
-                        placeholder="Enter your email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        required
-                        className="w-full px-4 py-3 rounded-lg border border-outline-variant focus:border-secondary-fixed focus:ring-2 focus:ring-secondary-fixed/20 bg-background font-body-md text-body-md transition-all outline-none"
-                      />
-                    </div>
-                    <div className="space-y-xs">
-                      <label className="font-label-lg text-label-lg text-on-surface-variant" htmlFor="phone">
-                        Phone Number
-                      </label>
-                      <input
-                        id="phone"
-                        type="tel"
-                        placeholder="+1 (555) 000-0000"
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        className="w-full px-4 py-3 rounded-lg border border-outline-variant focus:border-secondary-fixed focus:ring-2 focus:ring-secondary-fixed/20 bg-background font-body-md text-body-md transition-all outline-none"
-                      />
-                    </div>
-                    <div className="space-y-xs relative">
-                      <label className="font-label-lg text-label-lg text-on-surface-variant" htmlFor="password">
-                        Create Password
-                      </label>
-                      <input
-                        id="password"
-                        type={showPassword ? 'text' : 'password'}
-                        autoComplete="new-password"
-                        placeholder={passwordFocused ? '' : '••••••••'}
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        onFocus={() => setPasswordFocused(true)}
-                        onBlur={() => setPasswordFocused(false)}
-                        className="w-full px-4 py-3 rounded-lg border border-outline-variant focus:border-secondary-fixed focus:ring-2 focus:ring-secondary-fixed/20 bg-background font-body-md text-body-md transition-all outline-none"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => setShowPassword((v) => !v)}
-                        className="absolute right-4 top-[38px] text-on-surface-variant/60 hover:text-secondary"
-                      >
-                        <span className="material-symbols-outlined text-[20px]">
-                          {showPassword ? 'visibility_off' : 'visibility'}
-                        </span>
-                      </button>
-                    </div>
-                    <div className="space-y-xs relative">
-                      <label className="font-label-lg text-label-lg text-on-surface-variant" htmlFor="confirm_password">
-                        Confirm Password
-                      </label>
-                      <input
-                        id="confirm_password"
-                        type={showConfirmPassword ? 'text' : 'password'}
-                        autoComplete="new-password"
-                        placeholder={confirmPasswordFocused ? '' : '••••••••'}
-                        value={confirmPassword}
-                        onChange={(e) => {
-                          setConfirmPassword(e.target.value)
-                          if (confirmPasswordError) setConfirmPasswordError('')
-                        }}
-                        onFocus={() => setConfirmPasswordFocused(true)}
-                        onBlur={() => setConfirmPasswordFocused(false)}
-                        className={`w-full px-4 py-3 rounded-lg border focus:ring-2 bg-background font-body-md text-body-md transition-all outline-none ${
-                          confirmPasswordError
-                            ? 'border-error focus:border-error focus:ring-error/20'
-                            : 'border-outline-variant focus:border-secondary-fixed focus:ring-secondary-fixed/20'
-                        }`}
-                      />
-                      <button
-                        type="button"
-                        onClick={() => setShowConfirmPassword((v) => !v)}
-                        className="absolute right-4 top-[38px] text-on-surface-variant/60 hover:text-secondary"
-                      >
-                        <span className="material-symbols-outlined text-[20px]">
-                          {showConfirmPassword ? 'visibility_off' : 'visibility'}
-                        </span>
-                      </button>
-                      {confirmPasswordError && (
-                        <p className="font-label-sm text-label-sm text-error">{confirmPasswordError}</p>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="pt-sm">
-                    <button
-                      type="submit"
-                      disabled={status !== 'idle'}
-                      className={`w-full py-4 rounded-lg font-label-lg text-label-lg font-bold active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-md ${
-                        status === 'success'
-                          ? 'bg-on-secondary-container text-white'
-                          : 'bg-secondary-fixed text-on-secondary-fixed hover:opacity-90'
-                      }`}
-                    >
-                      {status === 'idle' && (
-                        <>
-                          Create Account
-                          <span className="material-symbols-outlined">arrow_forward</span>
-                        </>
-                      )}
-                      {status === 'submitting' && (
-                        <>
-                          <span className="material-symbols-outlined animate-spin">refresh</span>
-                          Creating Account...
-                        </>
-                      )}
-                      {status === 'success' && (
-                        <>
-                          <span className="material-symbols-outlined">check_circle</span>
-                          Success!
-                        </>
-                      )}
-                    </button>
-                  </div>
-
-                  <p className="text-center font-label-lg text-label-lg text-on-surface-variant">
-                    Already have an account?{' '}
-                    <Link className="text-secondary font-bold hover:underline" to="/login">
-                      Log In
-                    </Link>
-                  </p>
-                </form>
-              </div>
+            <div className="space-y-1.5">
+              <label className="block text-sm font-medium" htmlFor="password">
+                Create password
+              </label>
+              <PasswordInput
+                id="password"
+                show={showPassword}
+                onToggle={() => setShowPassword((v) => !v)}
+                autoComplete="new-password"
+                placeholder="At least 8 characters"
+                minLength={8}
+                aria-describedby="password-rules"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+              <p id="password-rules" className="text-xs text-[#5b6252]">
+                {PASSWORD_RULES}
+              </p>
             </div>
-          </div>
-        </main>
 
-        <footer className="md:hidden py-md px-margin-mobile text-center">
-          <p className="font-label-sm text-label-sm text-on-surface-variant/40 italic">Part of the DERA Collective © 2024</p>
-        </footer>
-      </div>
-    </>
+            <div className="space-y-1.5">
+              <label className="block text-sm font-medium" htmlFor="confirm_password">
+                Confirm password
+              </label>
+              <input
+                id="confirm_password"
+                type={showPassword ? 'text' : 'password'}
+                autoComplete="new-password"
+                placeholder="Re-enter your password"
+                value={confirmPassword}
+                aria-invalid={!!confirmPasswordError}
+                onChange={(e) => {
+                  setConfirmPassword(e.target.value)
+                  if (confirmPasswordError) setConfirmPasswordError('')
+                }}
+                className={`${inputClass} ${confirmPasswordError ? '!border-error focus:!ring-error/20' : ''}`}
+              />
+              {confirmPasswordError && <p className="text-xs font-medium text-error">{confirmPasswordError}</p>}
+            </div>
+
+            <div className="pt-2">
+              <button type="submit" className={primaryButtonClass}>
+                Create account <Icon name="arrow_forward" className="text-[18px]" />
+              </button>
+            </div>
+          </form>
+
+          <div className="mt-6 border-t border-[#e3e5dc] pt-6 text-center text-[15px] text-[#4a5142]">
+            Already have an account?{' '}
+            <Link to="/login" className={textLinkClass}>
+              Log in
+            </Link>
+          </div>
+        </div>
+      </main>
+    </div>
   )
 }

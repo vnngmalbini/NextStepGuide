@@ -10,7 +10,7 @@ from .scholarship_status import compute_status, days_remaining, next_deadline
 
 
 class ScholarshipMiniSerializer(serializers.ModelSerializer):
-    """Scholarship fields only — no nested career_path — so CareerPathSerializer
+    """Scholarship fields only, no nested career_path, so CareerPathSerializer
     can list a career's scholarships without recursing back into itself.
     """
 
@@ -22,12 +22,12 @@ class ScholarshipMiniSerializer(serializers.ModelSerializer):
 class InstitutionMiniSerializer(serializers.ModelSerializer):
     class Meta:
         model = Institution
-        fields = ['id', 'name', 'type', 'region']
+        fields = ['id', 'name', 'type', 'region', 'logo_url', 'location', 'website_url']
 
 
 class CareerPathRefSerializer(serializers.ModelSerializer):
     """Slim reference used when nesting a career path inside a Career,
-    Course, or Scholarship — avoids recursing back into itself.
+    Course, or Scholarship, avoids recursing back into itself.
     """
 
     class Meta:
@@ -36,7 +36,7 @@ class CareerPathRefSerializer(serializers.ModelSerializer):
 
 
 class CourseMiniSerializer(serializers.ModelSerializer):
-    """Course fields plus a slim institution — used when nesting courses
+    """Course fields plus a slim institution, used when nesting courses
     under a CareerPath or a Career, without the full read-more detail.
     """
 
@@ -44,11 +44,14 @@ class CourseMiniSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Course
-        fields = ['id', 'title', 'institution', 'level', 'duration']
+        fields = [
+            'id', 'title', 'institution', 'level', 'duration', 'faculty',
+            'description', 'cutoff_point', 'cutoff_point_year',
+        ]
 
 
 class CareerMiniSerializer(serializers.ModelSerializer):
-    """Career fields only — used when nesting careers under a CareerPath,
+    """Career fields only, used when nesting careers under a CareerPath,
     without the full read-more detail (day_to_day, courses).
     """
 
@@ -90,7 +93,10 @@ class CourseSerializer(serializers.ModelSerializer):
         model = Course
         fields = [
             'id', 'title', 'institution', 'institution_id', 'career_path', 'career_path_id',
-            'careers', 'careers_ids', 'level', 'duration', 'description', 'entry_requirements',
+            'careers', 'careers_ids', 'level', 'duration', 'faculty', 'department',
+            'description', 'entry_requirements', 'core_requirements', 'elective_requirements',
+            'additional_requirements', 'cutoff_point', 'cutoff_point_year',
+            'cutoff_point_system', 'career_opportunities',
         ]
 
 
@@ -158,7 +164,7 @@ class ScholarshipSerializer(serializers.ModelSerializer):
     career_path_id = serializers.PrimaryKeyRelatedField(
         queryset=CareerPath.objects.all(), source='career_path', write_only=True, required=False, allow_null=True
     )
-    # Derived from the dates on every read — see careers/scholarship_status.py.
+    # Derived from the dates on every read, see careers/scholarship_status.py.
     status = serializers.SerializerMethodField()
     next_deadline = serializers.SerializerMethodField()
     days_remaining = serializers.SerializerMethodField()

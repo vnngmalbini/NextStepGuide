@@ -266,15 +266,15 @@ export default function AdminLearningResources() {
                 filtered.map((r) => (
                   <tr key={r.id} className="hover:bg-surface-container transition-colors">
                     <td className="px-6 py-4 font-label-md text-label-md text-on-surface">{r.title}</td>
-                    <td className="px-6 py-4 text-on-surface-variant">{r.subtitle || '—'}</td>
-                    <td className="px-6 py-4 text-on-surface-variant">{r.tag || '—'}</td>
+                    <td className="px-6 py-4 text-on-surface-variant">{r.subtitle || '-'}</td>
+                    <td className="px-6 py-4 text-on-surface-variant">{r.tag || '-'}</td>
                     <td className="px-6 py-4 text-on-surface-variant max-w-xs truncate">
                       {r.url ? (
                         <a href={r.url} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
                           {r.url}
                         </a>
                       ) : (
-                        '—'
+                        '-'
                       )}
                     </td>
                     <td className="px-6 py-4 text-right">

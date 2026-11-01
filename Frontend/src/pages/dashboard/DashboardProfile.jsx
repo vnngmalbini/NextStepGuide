@@ -196,7 +196,7 @@ export default function DashboardProfile() {
                   <dt className="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant mb-1">
                     {field.label}
                   </dt>
-                  <dd className="font-body-md text-body-md text-on-surface">{user?.[field.key] || '—'}</dd>
+                  <dd className="font-body-md text-body-md text-on-surface">{user?.[field.key] || '-'}</dd>
                 </div>
               ))}
             </dl>

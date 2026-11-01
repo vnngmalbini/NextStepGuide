@@ -299,10 +299,10 @@ export default function AdminOpportunities() {
                 filtered.map((o) => (
                   <tr key={o.id} className="hover:bg-surface-container transition-colors">
                     <td className="px-6 py-4 font-label-md text-label-md text-on-surface">{o.title}</td>
-                    <td className="px-6 py-4 text-on-surface-variant">{o.region || '—'}</td>
-                    <td className="px-6 py-4 text-on-surface-variant">{o.tag || '—'}</td>
+                    <td className="px-6 py-4 text-on-surface-variant">{o.region || '-'}</td>
+                    <td className="px-6 py-4 text-on-surface-variant">{o.tag || '-'}</td>
                     <td className="px-6 py-4 text-on-surface-variant">
-                      {o.deadline ? new Date(o.deadline).toLocaleDateString() : '—'}
+                      {o.deadline ? new Date(o.deadline).toLocaleDateString() : '-'}
                     </td>
                     <td className="px-6 py-4 text-right">
                       <button

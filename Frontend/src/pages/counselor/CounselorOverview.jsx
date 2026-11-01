@@ -1,250 +1,342 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from '../../components/ui/Icon'
-import DashboardStatCard from '../../components/dashboard/DashboardStatCard'
 import { useAuth } from '../../context/AuthContext'
 import { apiGet } from '../../services/apiClient'
-import { fetchDropoutRiskSummary } from '../../services/dropoutRiskService'
+import { fetchAllDropoutAssessments, fetchDropoutRiskSummary } from '../../services/dropoutRiskService'
+import { FollowUp } from './DropoutRiskAssessment'
 
-const STATUS_STYLES = {
-  Critical: 'bg-error-container text-on-error-container',
-  High: 'bg-error-container text-on-error-container',
-  Moderate: 'bg-surface-variant text-on-surface-variant',
-  Low: 'bg-secondary-container text-on-secondary-container',
+const RISK_TOOL = '/dashboard/counselor/dropout-risk'
+
+const LEVEL_LABELS = { BASIC: 'Basic', JHS: 'JHS', SHS: 'SHS', TERTIARY: 'Tertiary' }
+
+const SHORTCUTS = [
+  ['Assigned youth', '/dashboard/counselor/youth'],
+  ['Counseling sessions', '/dashboard/counselor/sessions'],
+  ['Messages', '/dashboard/counselor/messages'],
+  ['Reports', '/dashboard/counselor/reports'],
+]
+
+const levelLabel = (level) => LEVEL_LABELS[level] ?? level
+
+// Mirrors DropoutRiskSummaryView: a model result above threshold, or a
+// checklist that recorded warning signs.
+function isFlagged(assessment) {
+  return assessment.assessment_status === 'MODEL_PREDICTION'
+    ? assessment.risk_category === 'ELEVATED'
+    : (assessment.observed_circumstances ?? []).length > 0
 }
 
-function StatusBadge({ status }) {
-  if (!status) return <span className="text-on-surface-variant text-xs">Not yet assessed</span>
+/** Each student's latest assessment that is flagged and has no follow-up yet. */
+function needingFollowUp(assessments) {
+  const latest = new Map()
+  assessments.forEach((a) => {
+    if (!latest.has(a.youth)) latest.set(a.youth, a) // list is newest first
+  })
+  return [...latest.values()].filter((a) => isFlagged(a) && !a.follow_up_recorded_at)
+}
+
+function Stat({ label, value, caption }) {
+  const empty = value === null || value === undefined
   return (
-    <span className={`${STATUS_STYLES[status] || STATUS_STYLES.Moderate} px-3 py-1 rounded-full text-xs font-bold uppercase`}>
-      {status}
-    </span>
+    <div className="px-5 py-4">
+      <p className="text-sm text-[#3a4232]">{label}</p>
+      {empty ? (
+        <span className="my-4 block h-1 w-7 rounded-full bg-[#b9bfae]" aria-label="No data" />
+      ) : (
+        <p className="mt-1 font-headline-lg text-[30px] font-bold leading-tight text-[#1a2614]">{value}</p>
+      )}
+      <p className="mt-1 text-[13px] text-on-surface-variant">{caption}</p>
+    </div>
   )
 }
 
-function initialsFor(name) {
-  if (!name) return '?'
-  return name.split(' ').map((part) => part[0]).join('').slice(0, 2).toUpperCase()
+function Card({ children, className = '' }) {
+  return <section className={`overflow-hidden rounded-2xl border border-[#e3e5dc] bg-white ${className}`}>{children}</section>
 }
 
-function formatDate(dateString) {
-  if (!dateString) return null
-  return new Date(dateString).toLocaleDateString('en-US', { month: 'short', day: '2-digit' })
+function FollowUpDialog({ assessment, onClose, onSaved }) {
+  useEffect(() => {
+    const onKey = (e) => e.key === 'Escape' && onClose()
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [onClose])
+
+  return (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#1a2614]/40 px-4" onClick={onClose}>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={`Record follow-up for ${assessment.youth_name}`}
+        className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-start justify-between gap-3 border-b border-[#ecede7] px-6 py-4">
+          <div>
+            <p className="font-semibold text-[#1a2614]">{assessment.youth_name}</p>
+            <p className="text-sm text-on-surface-variant">{levelLabel(assessment.education_level)} assessment</p>
+          </div>
+          <button type="button" onClick={onClose} aria-label="Close" className="rounded-lg p-1 text-on-surface-variant hover:bg-[#f4f5f0]">
+            <Icon name="close" />
+          </button>
+        </div>
+        <div className="p-4">
+          <FollowUp assessment={assessment} onSaved={onSaved} />
+        </div>
+      </div>
+    </div>
+  )
 }
 
 export default function CounselorOverview() {
   const { user } = useAuth()
-  const [search, setSearch] = useState('')
   const [roster, setRoster] = useState([])
-  const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState('')
-  const [dropoutSummary, setDropoutSummary] = useState(null)
+  const [summary, setSummary] = useState(null)
+  const [assessments, setAssessments] = useState([])
+  const [followUpTarget, setFollowUpTarget] = useState(null)
   const firstName = (user?.fullName || 'there').split(' ')[0]
 
   useEffect(() => {
     apiGet('/counselor-roster/')
       .then(setRoster)
       .catch(() => setLoadError('Could not load your roster right now.'))
-      .finally(() => setLoading(false))
   }, [])
 
-  useEffect(() => {
-    fetchDropoutRiskSummary().then(setDropoutSummary).catch(() => {})
+  const loadRisk = useCallback(() => {
+    fetchDropoutRiskSummary().then(setSummary).catch(() => {})
+    fetchAllDropoutAssessments().then(setAssessments).catch(() => {})
   }, [])
 
-  const atRiskStudents = useMemo(
-    () => roster.filter((r) => ['High', 'Critical'].includes(r.risk_level)),
-    [roster],
-  )
+  useEffect(loadRisk, [loadRisk])
 
+  const atRisk = roster.filter((r) => ['High', 'Critical'].includes(r.risk_level)).length
   const attendanceRates = roster.map((r) => r.attendance_rate_30d).filter((v) => v !== null && v !== undefined)
   const avgAttendance =
-    attendanceRates.length > 0
-      ? (attendanceRates.reduce((sum, v) => sum + v, 0) / attendanceRates.length).toFixed(1)
-      : null
-
+    attendanceRates.length > 0 ? `${(attendanceRates.reduce((sum, v) => sum + v, 0) / attendanceRates.length).toFixed(1)}%` : null
   const openInterventions = roster.reduce((sum, r) => sum + (r.open_interventions_count || 0), 0)
 
-  const priorityAlerts = useMemo(
-    () =>
-      [...atRiskStudents]
-        .sort((a, b) => new Date(b.assessed_at) - new Date(a.assessed_at))
-        .slice(0, 3),
-    [atRiskStudents],
-  )
+  const attention = useMemo(() => needingFollowUp(assessments), [assessments])
 
-  const filteredRoster = roster.filter((s) => s.full_name.toLowerCase().includes(search.toLowerCase()))
+  const levels = summary ? Object.entries(summary.by_education_level) : []
+  const totals = summary && {
+    assessed: summary.total_assessed,
+    with_warning_signs: summary.preliminary_checklists.with_warning_signs,
+    elevated: summary.model_predictions.elevated,
+    follow_up_recorded: summary.follow_up_recorded,
+  }
+  const todayLabel = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })
+
+  const cell = (counts, value, alert) =>
+    counts.assessed === 0 ? (
+      <span className="text-on-surface-variant">-</span>
+    ) : (
+      <span className={alert && value > 0 ? 'font-semibold text-[#b3261e]' : ''}>{value}</span>
+    )
 
   return (
     <>
-      <section className="mb-xl flex flex-col justify-between gap-5 md:flex-row md:items-end">
+      <header className="mb-6 flex flex-col gap-4 border-b border-[#e3e5dc] pb-6 md:flex-row md:items-end md:justify-between">
         <div>
-          <h2 className="font-headline-lg text-headline-lg text-primary mb-2">Akwaaba, {firstName}</h2>
-          <p className="font-body-lg text-body-lg text-on-surface-variant">
-            Here is a summary of student performance and alerts for today.
-          </p>
+          <p className="text-sm text-on-surface-variant">{todayLabel}</p>
+          <h1 className="mt-1 font-headline-lg text-[32px] font-bold leading-tight tracking-[-0.02em] text-[#1a2614] md:text-[36px]">
+            Akwaaba, {firstName}
+          </h1>
+          <p className="mt-1 text-[15px] text-on-surface-variant">Here is a summary of student performance and alerts for today.</p>
         </div>
-        <Link
-          to="/dashboard/counselor/dropout-risk"
-          className="inline-flex w-fit items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-bold text-on-primary shadow-sm hover:bg-primary/90"
-        >
-          <Icon name="add_circle" className="text-lg" />
-          New risk assessment
-        </Link>
-      </section>
+        <div className="flex flex-wrap gap-2.5">
+          <Link
+            to={RISK_TOOL}
+            className="inline-flex items-center rounded-xl border border-[#d5d9cc] bg-white px-4 py-2.5 text-sm font-medium text-[#1a2614] transition-colors hover:bg-[#f4f5f0]"
+          >
+            Open assessment tool
+          </Link>
+          <Link
+            to={RISK_TOOL}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#2d5a0e] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#244a0b]"
+          >
+            <Icon name="add" className="text-[18px]" />
+            New risk assessment
+          </Link>
+        </div>
+      </header>
 
-      {loadError && <p className="text-error mb-lg">{loadError}</p>}
+      {loadError && <p className="mb-4 text-sm text-error">{loadError}</p>}
 
-      <section className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <DashboardStatCard icon="warning" value={atRiskStudents.length} label="Students needing attention" tone="error" />
-        <DashboardStatCard icon="calendar_month" value={avgAttendance !== null ? `${avgAttendance}%` : '—'} label="Average attendance, last 30 days" tone="primary" />
-        <DashboardStatCard icon="history_edu" value={openInterventions} label="Open support interventions" tone="tertiary" />
-      </section>
+      <Card className="mb-6 grid grid-cols-1 divide-y divide-[#ecede7] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+        <Stat
+          label="Students needing attention"
+          value={atRisk}
+          caption={atRisk ? 'Flagged as high or critical risk' : 'No students flagged right now'}
+        />
+        <Stat label="Assessments completed" value={summary?.total_assessed ?? 0} caption="Across your assigned students" />
+        <Stat
+          label="Open support interventions"
+          value={openInterventions}
+          caption={openInterventions ? 'Across your caseload' : 'No open interventions'}
+        />
+        <Stat
+          label="Avg. attendance · 30 days"
+          value={avgAttendance}
+          caption={avgAttendance ? `${attendanceRates.length} students with records` : 'No attendance recorded yet'}
+        />
+      </Card>
 
-      {dropoutSummary && (
-        <section className="mb-8 overflow-hidden rounded-2xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm">
-          <div className="flex flex-col justify-between gap-4 border-b border-outline-variant/20 px-5 py-5 md:flex-row md:items-center md:px-6">
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-error-container text-error"><Icon name="health_and_safety" /></span>
-                <h3 className="font-headline-md text-headline-md font-bold text-on-surface">Dropout-risk early warning</h3>
-              </div>
-              <p className="mt-2 text-sm text-on-surface-variant">Latest assessments across your assigned students</p>
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_250px]">
+        <div className="space-y-6">
+          {/* Needs your attention */}
+          <Card>
+            <div className="flex items-center justify-between gap-3 border-b border-[#ecede7] px-5 py-4">
+              <h2 className="text-[17px] font-semibold text-[#1a2614]">Needs your attention</h2>
+              {attention.length > 0 && (
+                <span className="rounded-md bg-[#fdf3e1] px-2 py-0.5 text-xs font-semibold text-[#9c3412]">
+                  {attention.length} {attention.length === 1 ? 'item' : 'items'}
+                </span>
+              )}
             </div>
-            <Link to="/dashboard/counselor/dropout-risk" className="inline-flex items-center gap-1 text-sm font-bold text-primary hover:underline">Open assessment tool <Icon name="arrow_forward" className="text-lg" /></Link>
-          </div>
-          <div className="grid grid-cols-2 divide-x divide-y divide-outline-variant/20 md:grid-cols-5 md:divide-y-0">
-            {[['total_assessed', 'Assessed', 'text-on-surface'], ['low_risk', 'Low risk', 'text-secondary'], ['medium_risk', 'Medium risk', 'text-tertiary'], ['high_risk', 'High risk', 'text-error'], ['requiring_intervention', 'Needs support', 'text-error']].map(([key, label, color]) => (
-              <div key={key} className="px-5 py-4 md:px-4"><p className="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">{label}</p><p className={`mt-1 text-2xl font-bold ${color}`}>{dropoutSummary[key]}</p></div>
-            ))}
-          </div>
-          <div className="border-t border-outline-variant/20 bg-surface-container-low px-5 py-4 md:px-6">
-            <p className="mb-3 text-xs font-bold uppercase tracking-wider text-on-surface-variant">Risk distribution by level</p>
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {Object.entries(dropoutSummary.by_education_level).map(([educationLevel, counts]) => (
-                <div key={educationLevel} className="rounded-xl border border-outline-variant/30 bg-surface-container-lowest px-4 py-3">
-                  <p className="text-xs font-bold uppercase text-on-surface">{educationLevel}</p>
-                  <div className="mt-2 flex items-center gap-2 text-xs text-on-surface-variant"><span className="font-bold text-secondary">{counts.LOW} low</span><span>•</span><span className="font-bold text-tertiary">{counts.MEDIUM} medium</span><span>•</span><span className="font-bold text-error">{counts.HIGH} high</span></div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <section className="flex flex-col gap-4 lg:col-span-4">
-          <div className="flex items-center justify-between border-b border-outline-variant/30 pb-3">
-            <div><p className="text-xs font-bold uppercase tracking-wider text-error">Action queue</p><h3 className="mt-1 font-headline-md text-headline-md font-bold text-on-surface">Priority alerts</h3></div>
-            {priorityAlerts.length > 0 && (
-              <span className="bg-error text-on-error text-xs font-bold px-2 py-1 rounded-full">
-                {priorityAlerts.length}
-              </span>
+            {attention.length === 0 ? (
+              <p className="flex items-center gap-2 px-5 py-5 text-sm text-on-surface-variant">
+                <Icon name="check_circle" className="text-[18px] text-primary" />
+                Nothing needs a follow-up right now.
+              </p>
+            ) : (
+              <ul className="divide-y divide-[#ecede7]">
+                {attention.map((a) => {
+                  const model = a.assessment_status === 'MODEL_PREDICTION'
+                  return (
+                    <li key={a.id} className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#fdf3e1] text-[#9c3412]">
+                        <Icon name="error" className="text-[19px]" />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[15px] font-semibold text-[#1a2614]">
+                          {levelLabel(a.education_level)} {model ? 'model result is above threshold' : 'checklist shows warning signs'}
+                        </p>
+                        <p className="text-sm text-on-surface-variant">No follow-up recorded yet · {a.youth_name}</p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setFollowUpTarget(a)}
+                        className="w-fit shrink-0 rounded-xl bg-[#1a2614] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2b3a22]"
+                      >
+                        Record follow-up
+                      </button>
+                    </li>
+                  )
+                })}
+              </ul>
             )}
-          </div>
+          </Card>
 
-          {!loading && priorityAlerts.length === 0 && (
-            <p className="text-on-surface-variant font-body-md text-body-md">No high-risk students right now.</p>
-          )}
-
-          {priorityAlerts.map((alert) => (
-            <div
-              key={alert.id}
-              className="rounded-xl border border-outline-variant/30 border-l-4 border-l-error bg-surface-container-lowest p-4 shadow-sm transition-shadow hover:shadow-md"
-            >
-              <div className="flex gap-3">
-                <div className="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center flex-shrink-0 text-on-primary-container font-label-md text-label-md">
-                  {initialsFor(alert.full_name)}
-                </div>
+          {/* Dropout-risk table */}
+          {summary && (
+            <Card>
+              <div className="flex flex-wrap items-start justify-between gap-3 px-5 py-4">
                 <div>
-                  <h4 className="font-bold text-on-surface">{alert.full_name}</h4>
-                  <p className="text-sm text-on-surface-variant">{alert.risk_level} risk</p>
-                  <Link
-                    to={`/dashboard/counselor/youth/${alert.id}`}
-                    className="mt-3 text-primary font-bold text-sm flex items-center gap-1 hover:gap-2 transition-all w-fit"
-                  >
-                    View Details
-                    <Icon name="chevron_right" className="text-sm" />
-                  </Link>
+                  <h2 className="text-[17px] font-semibold text-[#1a2614]">Dropout-risk early warning</h2>
+                  <p className="text-sm text-on-surface-variant">Latest assessments by school level</p>
                 </div>
+                <Link to={RISK_TOOL} className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline underline-offset-4">
+                  View all assessments <Icon name="arrow_forward" className="text-[17px]" />
+                </Link>
               </div>
-            </div>
-          ))}
-        </section>
-
-        <section className="lg:col-span-8">
-          <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm">
-            <div className="flex flex-col justify-between gap-4 border-b border-outline-variant/20 p-5 md:flex-row md:items-center">
-              <div><p className="text-xs font-bold uppercase tracking-wider text-primary">Your caseload</p><h3 className="mt-1 font-headline-md text-headline-md font-bold text-on-surface">Student roster</h3></div>
-              <div className="relative w-full md:w-72">
-                <Icon
-                  name="search"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-xl"
-                />
-                <input
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  className="w-full rounded-lg border border-outline-variant bg-surface-container-low px-4 py-2 pl-10 text-sm outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20"
-                  placeholder="Search students..."
-                  type="text"
-                />
-              </div>
-            </div>
-            <div className="overflow-x-auto">
-              <table className="w-full text-left">
-                <thead className="border-b border-outline-variant/20 bg-surface-container-low text-on-surface-variant font-label-md text-label-md">
-                  <tr>
-                    <th className="px-6 py-4">Student Name</th>
-                    <th className="px-6 py-4">Risk Level</th>
-                    <th className="px-6 py-4">Attendance</th>
-                    <th className="px-6 py-4">Last Assessed</th>
-                    <th className="px-6 py-4"></th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-outline-variant/10">
-                  {filteredRoster.map((s) => (
-                    <tr key={s.id} className="transition-colors hover:bg-surface-container-low">
-                      <td className="px-6 py-4 font-bold text-on-surface">{s.full_name}</td>
-                      <td className="px-6 py-4">
-                        <StatusBadge status={s.risk_level} />
-                      </td>
-                      <td className="px-6 py-4 text-on-surface-variant">
-                        {s.attendance_rate_30d !== null ? `${s.attendance_rate_30d}%` : '—'}
-                      </td>
-                      <td className="px-6 py-4 text-on-surface-variant">{formatDate(s.assessed_at) || '—'}</td>
-                      <td className="px-6 py-4 text-right">
-                        <Link
-                          to={`/dashboard/counselor/youth/${s.id}`}
-                          aria-label={`View ${s.full_name}`}
-                          className="inline-flex text-on-surface-variant hover:text-primary transition-colors"
-                        >
-                          <Icon name="chevron_right" />
-                        </Link>
-                      </td>
-                    </tr>
-                  ))}
-                  {!loading && filteredRoster.length === 0 && (
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[560px] text-sm">
+                  <thead className="bg-[#f4f5f0] text-[11px] font-semibold uppercase tracking-[0.06em] text-on-surface-variant">
                     <tr>
-                      <td colSpan={5} className="px-6 py-10 text-center text-on-surface-variant">
-                        {roster.length === 0 ? 'No youth assigned to you yet.' : 'No students match your search.'}
-                      </td>
+                      <th scope="col" className="px-5 py-3 text-left">Level</th>
+                      <th scope="col" className="px-4 py-3 text-right">Assessed</th>
+                      <th scope="col" className="px-4 py-3 text-right">Checklist warnings</th>
+                      <th scope="col" className="px-4 py-3 text-right">Model above threshold</th>
+                      <th scope="col" className="px-5 py-3 text-right">Follow-up</th>
                     </tr>
-                  )}
-                </tbody>
-              </table>
-            </div>
-            <div className="mt-auto flex justify-center border-t border-outline-variant/20 bg-surface-container-low p-4">
-              <Link
-                to="/dashboard/counselor/youth"
-                className="text-primary font-bold hover:underline flex items-center gap-2"
-              >
-                View Full Roster
-                <Icon name="arrow_forward" />
-              </Link>
-            </div>
-          </div>
-        </section>
+                  </thead>
+                  <tbody className="divide-y divide-[#ecede7] text-[#1a2614]">
+                    {levels.map(([level, counts]) => {
+                      const review = counts.with_warning_signs > 0 || counts.elevated > 0
+                      return (
+                        <tr key={level} className={review ? 'bg-[#fdf7ec]' : ''}>
+                          <th scope="row" className="px-5 py-3.5 text-left font-semibold">
+                            {levelLabel(level)}
+                            {review && (
+                              <span className="ml-2 rounded-md bg-[#fdf3e1] px-1.5 py-0.5 text-[11px] font-semibold text-[#9c3412]">
+                                Review
+                              </span>
+                            )}
+                          </th>
+                          <td className="px-4 py-3.5 text-right">{counts.assessed}</td>
+                          <td className="px-4 py-3.5 text-right">{cell(counts, counts.with_warning_signs, true)}</td>
+                          <td className="px-4 py-3.5 text-right">{cell(counts, counts.elevated, true)}</td>
+                          <td className="px-5 py-3.5 text-right">{cell(counts, counts.follow_up_recorded ?? 0)}</td>
+                        </tr>
+                      )
+                    })}
+                  </tbody>
+                  <tfoot className="border-t border-[#c9cdbf] bg-[#fafaf7] font-semibold text-[#1a2614]">
+                    <tr>
+                      <th scope="row" className="px-5 py-3.5 text-left">Total</th>
+                      <td className="px-4 py-3.5 text-right">{totals.assessed}</td>
+                      <td className={`px-4 py-3.5 text-right ${totals.with_warning_signs > 0 ? 'text-[#b3261e]' : ''}`}>{totals.with_warning_signs}</td>
+                      <td className={`px-4 py-3.5 text-right ${totals.elevated > 0 ? 'text-[#b3261e]' : ''}`}>{totals.elevated}</td>
+                      <td className="px-5 py-3.5 text-right">{totals.follow_up_recorded}</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+              <p className="flex items-start gap-1.5 border-t border-[#ecede7] px-5 py-3.5 text-xs text-on-surface-variant">
+                <Icon name="info" className="mt-px text-[14px]" />
+                Checklist results are preliminary warning signs, not risk predictions; only approved-model results are compared with a
+                threshold.
+              </p>
+            </Card>
+          )}
+        </div>
+
+        <aside className="space-y-5">
+          <Card>
+            <h2 className="border-b border-[#ecede7] px-5 py-4 text-[17px] font-semibold text-[#1a2614]">Shortcuts</h2>
+            <ul className="divide-y divide-[#ecede7]">
+              {SHORTCUTS.map(([label, to]) => (
+                <li key={to}>
+                  <Link to={to} className="flex items-center justify-between px-5 py-3.5 text-[15px] text-[#1a2614] transition-colors hover:bg-[#fafaf7]">
+                    {label}
+                    <Icon name="chevron_right" className="text-[20px] text-on-surface-variant" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Card>
+
+          <section className="rounded-2xl bg-[#eceee6] p-5">
+            <h2 className="text-[15px] font-semibold text-[#1a2614]">Reading the results</h2>
+            <ul className="mt-3 space-y-2.5 text-sm text-[#3a4232]">
+              <li className="flex gap-2.5">
+                <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#e08a1e]" aria-hidden="true" />
+                <span>
+                  <strong className="font-semibold text-[#1a2614]">Checklist:</strong> early warning signs to discuss with the student.
+                </span>
+              </li>
+              <li className="flex gap-2.5">
+                <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#2d5a0e]" aria-hidden="true" />
+                <span>
+                  <strong className="font-semibold text-[#1a2614]">Model:</strong> approved risk score, compared with a threshold.
+                </span>
+              </li>
+            </ul>
+          </section>
+        </aside>
       </div>
+
+      {followUpTarget && (
+        <FollowUpDialog
+          assessment={followUpTarget}
+          onClose={() => setFollowUpTarget(null)}
+          onSaved={() => {
+            loadRisk()
+            setTimeout(() => setFollowUpTarget(null), 900)
+          }}
+        />
+      )}
     </>
   )
 }

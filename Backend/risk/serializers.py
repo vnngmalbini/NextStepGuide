@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from .dropout_schema import EDUCATION_LEVELS, LEVEL_FIELDS
+from .dropout_schema import EDUCATION_LEVELS, normalize_record
 from .models import (
     AcademicRecord,
     AttendanceRecord,
@@ -34,20 +34,77 @@ class RiskAssessmentSerializer(serializers.ModelSerializer):
         read_only_fields = ['id', 'counselor', 'assessed_at']
 
 
+# Text older rule-based rows stored when no warning sign applied.
+_LEGACY_NO_SIGNS = 'No major risk indicators identified'
+
+_STATUS_MESSAGES = {
+    'MODEL_PREDICTION': 'Estimate from an approved model for this education level.',
+    'PRELIMINARY_HEURISTIC': 'Preliminary checklist, not a machine learning prediction.',
+}
+
+
+def split_indicators(raw):
+    """Return (model_associations, observed_circumstances) from a stored
+    risk_factors list. Older rows hold plain strings from the rule scorer;
+    those are warning signs, never model explanations."""
+    associations, circumstances = [], []
+    for item in raw or []:
+        if isinstance(item, str):
+            if item != _LEGACY_NO_SIGNS:
+                circumstances.append({'key': None, 'label': item, 'kind': 'warning_sign'})
+        elif isinstance(item, dict) and item.get('kind') == 'model_association':
+            associations.append(item)
+        elif isinstance(item, dict):
+            circumstances.append(item)
+    return associations, circumstances
+
+
 class DropoutRiskAssessmentSerializer(serializers.ModelSerializer):
     youth_name = serializers.CharField(source='youth.full_name', read_only=True)
+    assessment_status = serializers.CharField(source='assessment_type', read_only=True)
+    risk_category = serializers.CharField(source='risk_level', read_only=True, allow_null=True)
+    risk_probability = serializers.SerializerMethodField()
+    contributing_indicators = serializers.SerializerMethodField()
+    observed_circumstances = serializers.SerializerMethodField()
+    model = serializers.SerializerMethodField()
+    status_message = serializers.SerializerMethodField()
 
     class Meta:
         model = DropoutRiskAssessment
         fields = [
-            'id', 'youth', 'youth_name', 'counselor', 'education_level', 'input_data',
-            'risk_probability', 'risk_level', 'risk_factors', 'recommendations',
-            'model_version', 'assessed_at',
+            'id', 'youth', 'youth_name', 'counselor', 'education_level', 'assessment_status', 'input_data',
+            'risk_probability', 'risk_category', 'prediction_horizon_days', 'contributing_indicators',
+            'observed_circumstances', 'recommendations', 'limitations', 'model', 'model_version',
+            'status_message', 'assessed_at', 'counselor_notes', 'intervention_appropriate',
+            'follow_up_recorded_at',
         ]
-        read_only_fields = [
-            'id', 'youth_name', 'counselor', 'risk_probability', 'risk_level',
-            'risk_factors', 'recommendations', 'model_version', 'assessed_at',
-        ]
+        read_only_fields = fields
+
+    def get_risk_probability(self, obj):
+        return float(obj.risk_probability) if obj.risk_probability is not None else None
+
+    def get_contributing_indicators(self, obj):
+        return split_indicators(obj.risk_factors)[0]
+
+    def get_observed_circumstances(self, obj):
+        return split_indicators(obj.risk_factors)[1]
+
+    def get_model(self, obj):
+        return (obj.assessment_metadata or {}).get('model')
+
+    def get_status_message(self, obj):
+        return _STATUS_MESSAGES.get(obj.assessment_type, '')
+
+
+class DropoutAssessmentFollowUpSerializer(serializers.ModelSerializer):
+    """The only fields a counsellor may change after an assessment: their
+    own context notes and whether the suggested support was appropriate."""
+
+    counselor_notes = serializers.CharField(max_length=5000, allow_blank=True, required=False)
+
+    class Meta:
+        model = DropoutRiskAssessment
+        fields = ['counselor_notes', 'intervention_appropriate']
 
 
 class DropoutPredictionSerializer(serializers.Serializer):
@@ -56,21 +113,10 @@ class DropoutPredictionSerializer(serializers.Serializer):
     data = serializers.DictField()
 
     def validate(self, attrs):
-        level = attrs['education_level']
-        allowed = set(LEVEL_FIELDS[level])
-        unknown = set(attrs['data']) - allowed
-        if unknown:
-            raise serializers.ValidationError({
-                'data': f'Fields not supported for {level}: {", ".join(sorted(unknown))}.'
-            })
-        for field, field_type in LEVEL_FIELDS[level].items():
-            if field not in attrs['data'] or attrs['data'][field] in ('', None):
-                raise serializers.ValidationError({'data': f'{field} is required for {level}.'})
-            if field_type == 'number':
-                try:
-                    float(attrs['data'][field])
-                except (TypeError, ValueError):
-                    raise serializers.ValidationError({'data': f'{field} must be a number.'})
+        clean, errors = normalize_record(attrs['education_level'], attrs['data'], require_all=True)
+        if errors:
+            raise serializers.ValidationError({'data': errors})
+        attrs['data'] = clean
         return attrs
 
 
@@ -103,3 +149,4 @@ class AcademicRecordSerializer(serializers.ModelSerializer):
         model = AcademicRecord
         fields = ['id', 'youth', 'youth_name', 'subject', 'score', 'recorded_at', 'created_at']
         read_only_fields = ['id', 'created_at']
+        

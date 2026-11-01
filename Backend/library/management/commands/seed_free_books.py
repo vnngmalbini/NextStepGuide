@@ -1,5 +1,5 @@
 """
-Seeds the Self Development Library — real, public-domain self-development
+Seeds the Self Development Library, real, public-domain self-development
 classics sourced from Project Gutenberg.
 
 Unlike seed_books.py (which curates commercially published, copyrighted
@@ -7,7 +7,7 @@ titles that can only ever be linked out to, never hosted), every book here
 is confirmed out-of-copyright ("copyright": false on Gutendex) so its full
 text is legally free to read on-platform and download. Each entry's
 gutenberg_id, title, author, and format URLs were hand-verified against the
-Gutendex API (https://gutendex.com/books/<id>) on 2026-08-09 — the same
+Gutendex API (https://gutendex.com/books/<id>) on 2026-08-09, the same
 "hand-verified, no guessing" approach as seed_books.py and
 accounts/management/commands/seed_institution_application_urls.py.
 
@@ -15,10 +15,10 @@ Safe to re-run: update_or_create keyed on gutenberg_id.
 
 Covers 13 of the 16 Book.Category buckets, several with multiple titles.
 Deliberately left empty: TECHNOLOGY, SCHOLARSHIP_PREPARATION, and
-WOMEN_IN_TECHNOLOGY — these are modern concepts with no genuine
+WOMEN_IN_TECHNOLOGY, these are modern concepts with no genuine
 public-domain equivalent on Gutenberg; every candidate found while
-researching them was too much of a stretch to tag honestly, so — same
-"real fit only, no forcing it" rule as the rest of this catalog — they're
+researching them was too much of a stretch to tag honestly, so, same
+"real fit only, no forcing it" rule as the rest of this catalog, they're
 left uncovered here rather than mistagged.
 
 Run with: python manage.py seed_free_books
@@ -36,7 +36,7 @@ FREE_BOOKS = [
         'category': Book.Category.PERSONAL_DEVELOPMENT,
         'description': (
             'A short, foundational self-help classic on how habitual thought shapes character and '
-            'circumstance — the root text behind most modern personal-development writing.'
+            'circumstance, the root text behind most modern personal-development writing.'
         ),
         'cover_url': 'https://www.gutenberg.org/cache/epub/4507/pg4507.cover.medium.jpg',
         'html_url': 'https://www.gutenberg.org/ebooks/4507.html.images',
@@ -49,7 +49,7 @@ FREE_BOOKS = [
         'author': 'Wallace D. Wattles',
         'category': Book.Category.FINANCIAL_LITERACY,
         'description': (
-            'A 1910 classic on building wealth through deliberate thought and action — a direct '
+            'A 1910 classic on building wealth through deliberate thought and action, a direct '
             'ancestor of much modern financial-mindset writing.'
         ),
         'cover_url': 'https://www.gutenberg.org/cache/epub/59844/pg59844.cover.medium.jpg',
@@ -64,7 +64,7 @@ FREE_BOOKS = [
         'category': Book.Category.EMOTIONAL_INTELLIGENCE,
         'description': (
             "The Roman emperor's private journal on self-discipline, resilience, and staying calm under "
-            'pressure — one of the most enduring texts on emotional self-mastery ever written.'
+            'pressure, one of the most enduring texts on emotional self-mastery ever written.'
         ),
         'cover_url': 'https://www.gutenberg.org/cache/epub/2680/pg2680.cover.medium.jpg',
         'html_url': 'https://www.gutenberg.org/ebooks/2680.html.images',
@@ -91,7 +91,7 @@ FREE_BOOKS = [
         'author': 'Russell H. Conwell',
         'category': Book.Category.ENTREPRENEURSHIP,
         'description': (
-            "A famous lecture-turned-book arguing that opportunity is usually already where you stand — "
+            "A famous lecture-turned-book arguing that opportunity is usually already where you stand, "
             'a classic on recognizing and acting on the potential in your own circumstances.'
         ),
         'cover_url': 'https://www.gutenberg.org/cache/epub/368/pg368.cover.medium.jpg',
@@ -105,7 +105,7 @@ FREE_BOOKS = [
         'author': 'Arnold Bennett',
         'category': Book.Category.PRODUCTIVITY_STUDY_SKILLS,
         'description': (
-            'A practical, still-relevant 1910 guide to using ordinary daily time well — an early classic '
+            'A practical, still-relevant 1910 guide to using ordinary daily time well, an early classic '
             'of what would now be called time management and productivity.'
         ),
         'cover_url': 'https://www.gutenberg.org/cache/epub/2274/pg2274.cover.medium.jpg',
@@ -119,7 +119,7 @@ FREE_BOOKS = [
         'author': 'Benjamin Franklin',
         'category': Book.Category.PROFESSIONAL_DEVELOPMENT,
         'description': (
-            "Franklin's own account of building his character, habits, and career from nothing — including "
+            "Franklin's own account of building his character, habits, and career from nothing, including "
             'his famous system for deliberately practicing thirteen virtues.'
         ),
         'cover_url': 'https://www.gutenberg.org/cache/epub/148/pg148.cover.medium.jpg',
@@ -133,7 +133,7 @@ FREE_BOOKS = [
         'author': 'Henry David Thoreau',
         'category': Book.Category.FAITH_CHARACTER_DEVELOPMENT,
         'description': (
-            "Thoreau's account of two years living simply and deliberately by Walden Pond — a foundational "
+            "Thoreau's account of two years living simply and deliberately by Walden Pond, a foundational "
             'reflection on character, purpose, and independence from convention.'
         ),
         'cover_url': 'https://www.gutenberg.org/cache/epub/205/pg205.cover.medium.jpg',
@@ -148,7 +148,7 @@ FREE_BOOKS = [
         'category': Book.Category.CAREER_DEVELOPMENT,
         'description': (
             'A hugely popular 1894 collection of success stories and principles about ambition, '
-            'self-reliance, and persistence — one of the founding texts of the self-help genre.'
+            'self-reliance, and persistence, one of the founding texts of the self-help genre.'
         ),
         'cover_url': 'https://www.gutenberg.org/cache/epub/21291/pg21291.cover.medium.jpg',
         'html_url': 'https://www.gutenberg.org/ebooks/21291.html.images',
@@ -157,7 +157,7 @@ FREE_BOOKS = [
     },
     {
         'gutenberg_id': 2944,
-        'title': 'Essays — First Series',
+        'title': 'Essays: First Series',
         'author': 'Ralph Waldo Emerson',
         'category': Book.Category.INNOVATION_CREATIVITY,
         'description': (
@@ -175,7 +175,7 @@ FREE_BOOKS = [
         'author': 'Samuel Smiles',
         'category': Book.Category.PERSONAL_DEVELOPMENT,
         'description': (
-            'The 1859 book that popularized the term "self-help" — biographical sketches of people who '
+            'The 1859 book that popularized the term "self-help", biographical sketches of people who '
             'achieved great things through persistence and character rather than privilege.'
         ),
         'cover_url': 'https://www.gutenberg.org/cache/epub/935/pg935.cover.medium.jpg',
@@ -190,7 +190,7 @@ FREE_BOOKS = [
         'category': Book.Category.PERSONAL_DEVELOPMENT,
         'description': (
             "Keller's own account of overcoming deaf-blindness to earn a university degree and become a "
-            'world figure — a direct, powerful account of persistence against real adversity.'
+            'world figure, a direct, powerful account of persistence against real adversity.'
         ),
         'cover_url': 'https://www.gutenberg.org/cache/epub/2397/pg2397.cover.medium.jpg',
         'html_url': 'https://www.gutenberg.org/ebooks/2397.html.images',
@@ -203,7 +203,7 @@ FREE_BOOKS = [
         'author': 'Augustine of Hippo',
         'category': Book.Category.PERSONAL_DEVELOPMENT,
         'description': (
-            "One of history's most honest personal memoirs — a candid account of Augustine's own moral "
+            "One of history's most honest personal memoirs, a candid account of Augustine's own moral "
             'struggle and transformation, still widely read as an early model of self-examination.'
         ),
         'cover_url': 'https://www.gutenberg.org/cache/epub/3296/pg3296.cover.medium.jpg',
@@ -217,7 +217,7 @@ FREE_BOOKS = [
         'author': 'Benjamin Franklin',
         'category': Book.Category.FINANCIAL_LITERACY,
         'description': (
-            'Franklin\'s own collection of "Poor Richard" proverbs on thrift, work, and saving — plain, '
+            'Franklin\'s own collection of "Poor Richard" proverbs on thrift, work, and saving, plain, '
             'quotable financial wisdom that has stayed in print for over 250 years.'
         ),
         'cover_url': 'https://www.gutenberg.org/cache/epub/43855/pg43855.cover.medium.jpg',
@@ -274,7 +274,7 @@ FREE_BOOKS = [
         'category': Book.Category.ENTREPRENEURSHIP,
         'description': (
             "Barnum's own rules for building a business, drawn from his career as a showman and "
-            'entrepreneur — blunt, practical advice on debt, focus, and reputation.'
+            'entrepreneur, blunt, practical advice on debt, focus, and reputation.'
         ),
         'cover_url': 'https://www.gutenberg.org/cache/epub/8581/pg8581.cover.medium.jpg',
         'html_url': 'https://www.gutenberg.org/ebooks/8581.html.images',
@@ -287,7 +287,7 @@ FREE_BOOKS = [
         'author': 'Booker T. Washington',
         'category': Book.Category.LEADERSHIP,
         'description': (
-            "Washington's autobiography of building Tuskegee Institute from nothing — a firsthand account "
+            "Washington's autobiography of building Tuskegee Institute from nothing, a firsthand account "
             'of leading an institution and a community against enormous odds.'
         ),
         'cover_url': 'https://www.gutenberg.org/cache/epub/2376/pg2376.cover.medium.jpg',
@@ -301,7 +301,7 @@ FREE_BOOKS = [
         'author': 'Elizabeth Cady Stanton',
         'category': Book.Category.LEADERSHIP,
         'description': (
-            "Stanton's memoir of leading the women's rights movement for decades — a firsthand account of "
+            "Stanton's memoir of leading the women's rights movement for decades, a firsthand account of "
             'building and sustaining a reform movement across a lifetime.'
         ),
         'cover_url': 'https://www.gutenberg.org/cache/epub/11982/pg11982.cover.medium.jpg',
@@ -315,7 +315,7 @@ FREE_BOOKS = [
         'author': 'Walter Dill Scott',
         'category': Book.Category.PRODUCTIVITY_STUDY_SKILLS,
         'description': (
-            'An early application of psychology to workplace habits and effectiveness — a more analytical '
+            'An early application of psychology to workplace habits and effectiveness, a more analytical '
             'companion to Deep Work-style advice, from one of the founders of industrial psychology.'
         ),
         'cover_url': 'https://www.gutenberg.org/cache/epub/1319/pg1319.cover.medium.jpg',
@@ -329,7 +329,7 @@ FREE_BOOKS = [
         'author': 'Epictetus',
         'category': Book.Category.EMOTIONAL_INTELLIGENCE,
         'description': (
-            'A short, direct Stoic handbook on distinguishing what you can and cannot control — one of the '
+            'A short, direct Stoic handbook on distinguishing what you can and cannot control, one of the '
             'clearest ancient texts on emotional self-regulation under pressure.'
         ),
         'cover_url': 'https://www.gutenberg.org/cache/epub/45109/pg45109.cover.medium.jpg',
@@ -343,7 +343,7 @@ FREE_BOOKS = [
         'author': 'Basil King',
         'category': Book.Category.EMOTIONAL_INTELLIGENCE,
         'description': (
-            'A widely-read early self-help book focused specifically on managing fear and anxiety — '
+            'A widely-read early self-help book focused specifically on managing fear and anxiety, '
             'practical strategies for staying steady under stress.'
         ),
         'cover_url': 'https://www.gutenberg.org/cache/epub/9944/pg9944.cover.medium.jpg',
@@ -357,7 +357,7 @@ FREE_BOOKS = [
         'author': 'J. Berg Esenwein and Dale Carnegie',
         'category': Book.Category.COMMUNICATION_PUBLIC_SPEAKING,
         'description': (
-            "Dale Carnegie's early, foundational textbook on public speaking — structure, delivery, and "
+            "Dale Carnegie's early, foundational textbook on public speaking, structure, delivery, and "
             'overcoming nervousness, written before his later, still-copyrighted bestsellers.'
         ),
         'cover_url': 'https://www.gutenberg.org/cache/epub/16317/pg16317.cover.medium.jpg',
@@ -371,7 +371,7 @@ FREE_BOOKS = [
         'author': 'Mary Owens Crowther',
         'category': Book.Category.COMMUNICATION_PUBLIC_SPEAKING,
         'description': (
-            'A practical guide to clear business and personal written correspondence — the written-word '
+            'A practical guide to clear business and personal written correspondence, the written-word '
             'counterpart to public speaking, still directly useful for emails and applications today.'
         ),
         'cover_url': 'https://www.gutenberg.org/cache/epub/22222/pg22222.cover.medium.jpg',
@@ -385,7 +385,7 @@ FREE_BOOKS = [
         'author': 'Arnold Bennett',
         'category': Book.Category.ACADEMIC_SUCCESS,
         'description': (
-            'Practical hints on concentration, memory, and organizing mental effort — directly useful for '
+            'Practical hints on concentration, memory, and organizing mental effort, directly useful for '
             'studying, from the same author as How to Live on 24 Hours a Day.'
         ),
         'cover_url': 'https://www.gutenberg.org/cache/epub/23347/pg23347.cover.medium.jpg',
@@ -400,7 +400,7 @@ FREE_BOOKS = [
         'category': Book.Category.GLOBAL_OPPORTUNITIES,
         'description': (
             'A Pulitzer Prize-winning autobiography of a Dutch immigrant boy who built a major career in a '
-            'new country from nothing — a firsthand account of turning global opportunity into a real life.'
+            'new country from nothing, a firsthand account of turning global opportunity into a real life.'
         ),
         'cover_url': 'https://www.gutenberg.org/cache/epub/3538/pg3538.cover.medium.jpg',
         'html_url': 'https://www.gutenberg.org/ebooks/3538.html.images',
@@ -414,7 +414,7 @@ FREE_BOOKS = [
         'category': Book.Category.FAITH_CHARACTER_DEVELOPMENT,
         'description': (
             "A companion to Smiles's Self Help focused specifically on integrity, duty, and moral "
-            'character — illustrated throughout with real historical examples.'
+            'character, illustrated throughout with real historical examples.'
         ),
         'cover_url': 'https://www.gutenberg.org/cache/epub/2541/pg2541.cover.medium.jpg',
         'html_url': 'https://www.gutenberg.org/ebooks/2541.html.images',
@@ -427,7 +427,7 @@ FREE_BOOKS = [
         'author': 'Thomas à Kempis',
         'category': Book.Category.FAITH_CHARACTER_DEVELOPMENT,
         'description': (
-            'One of the most widely read Christian devotional texts ever written — short reflections on '
+            'One of the most widely read Christian devotional texts ever written, short reflections on '
             'humility, discipline, and inner life, read across denominations for over 500 years.'
         ),
         'cover_url': 'https://www.gutenberg.org/cache/epub/1653/pg1653.cover.medium.jpg',
@@ -441,7 +441,7 @@ FREE_BOOKS = [
         'author': 'George Sharswood',
         'category': Book.Category.PROFESSIONAL_DEVELOPMENT,
         'description': (
-            'A classic treatment of professional conduct and integrity in the workplace — the responsibilities '
+            'A classic treatment of professional conduct and integrity in the workplace, the responsibilities '
             'that come with any professional role, not just the technical skills of it.'
         ),
         'cover_url': 'https://www.gutenberg.org/cache/epub/22359/pg22359.cover.medium.jpg',
@@ -455,7 +455,7 @@ FREE_BOOKS = [
         'author': 'William Walker Atkinson',
         'category': Book.Category.INNOVATION_CREATIVITY,
         'description': (
-            'A practical introduction to reasoning clearly and spotting flawed logic — the analytical '
+            'A practical introduction to reasoning clearly and spotting flawed logic, the analytical '
             'foundation underneath most creative problem-solving.'
         ),
         'cover_url': 'https://www.gutenberg.org/cache/epub/41838/pg41838.cover.medium.jpg',

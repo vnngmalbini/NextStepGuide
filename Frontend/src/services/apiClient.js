@@ -22,7 +22,7 @@ export function clearTokens() {
   // The service worker's runtime cache no longer stores authenticated
   // responses going forward (see vite.config.js), but this clears out
   // anything already cached under an older build before that fix shipped
-  // — otherwise it could keep serving this account's data (or, on a
+  // - otherwise it could keep serving this account's data (or, on a
   // shared device, the next account's requests could turn up a stale hit
   // from a previous user) until it naturally expires.
   if (typeof caches !== 'undefined') {
@@ -100,6 +100,34 @@ export const apiPatch = (path, body) => request('PATCH', path, body)
 export const apiDelete = (path) => request('DELETE', path)
 
 /**
+ * Authenticated POST whose response is read as a stream (e.g. a chat reply
+ * arriving word by word). Same token/refresh handling as `request`, but
+ * resolves with the raw Response so the caller can read `res.body`.
+ * Non-2xx responses are parsed and thrown as ApiError like everywhere else.
+ */
+export async function apiPostStream(path, body, { signal, retry = true } = {}) {
+  const headers = { 'Content-Type': 'application/json' }
+  const access = getAccessToken()
+  if (access) headers.Authorization = `Bearer ${access}`
+
+  const res = await fetch(`${BASE_URL}${path}`, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify(body),
+    signal,
+  })
+
+  if (res.status === 401 && retry && getRefreshToken()) {
+    const refreshed = await refreshAccessToken()
+    if (refreshed) return apiPostStream(path, body, { signal, retry: false })
+    clearTokens()
+  }
+
+  if (!res.ok) await parseResponse(res)
+  return res
+}
+
+/**
  * Multipart form submission (e.g. file uploads). Omits the JSON
  * Content-Type header so the browser can set the multipart boundary itself.
  */
@@ -151,7 +179,7 @@ export async function apiPatchForm(path, formData, { retry = true } = {}) {
 /**
  * Authenticated binary download. A plain <a href> can't carry the Bearer
  * token on browser navigation, so file downloads go through fetch() +
- * Blob instead — the caller turns the Blob into an object URL and clicks a
+ * Blob instead - the caller turns the Blob into an object URL and clicks a
  * temporary <a download> to save it under a real filename.
  */
 export async function apiGetBlob(path, { retry = true } = {}) {
@@ -174,7 +202,7 @@ export async function apiGetBlob(path, { retry = true } = {}) {
 }
 
 /**
- * Deliberately unauthenticated — never attaches an Authorization header,
+ * Deliberately unauthenticated - never attaches an Authorization header,
  * even if the caller happens to have a valid session elsewhere. Used only
  * for the anonymous Help Centre submission, to preserve anonymity end to
  * end rather than relying solely on the backend ignoring identity.

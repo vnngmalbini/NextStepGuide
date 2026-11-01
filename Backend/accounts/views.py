@@ -1,9 +1,11 @@
 from django.conf import settings
 from django.contrib.auth.tokens import PasswordResetTokenGenerator
 from django.core.mail import send_mail
+from django.db.models import Count
 from django.utils.encoding import force_bytes
 from django.utils.http import urlsafe_base64_encode
-from rest_framework import generics, permissions, viewsets
+from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework import filters, generics, permissions, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
@@ -76,9 +78,9 @@ class PasswordResetRequestView(generics.GenericAPIView):
             token = PasswordResetTokenGenerator().make_token(user)
             reset_url = f'{settings.FRONTEND_URL}/reset-password/{uid}/{token}'
             send_mail(
-                subject='Reset your DERA password',
+                subject='Reset your NextStepGuide password',
                 message=(
-                    f'Someone (hopefully you) asked to reset the password for this DERA account.\n\n'
+                    f'Someone (hopefully you) asked to reset the password for this NextStepGuide account.\n\n'
                     f'Reset it here: {reset_url}\n\n'
                     f"If you didn't request this, you can ignore this email."
                 ),
@@ -120,8 +122,10 @@ class UserViewSet(viewsets.ModelViewSet):
     account history/relations).
     """
 
+    # Profile serializers also show the institution and counsellor names.
     queryset = User.objects.select_related(
-        'youth_profile', 'counselor_profile', 'donor_profile'
+        'youth_profile__institution', 'youth_profile__assigned_counselor',
+        'counselor_profile__institution', 'donor_profile',
     ).all().order_by('-created_at')
     serializer_class = AdminUserSerializer
     permission_classes = [IsAdmin]
@@ -130,10 +134,12 @@ class UserViewSet(viewsets.ModelViewSet):
 
 
 class InstitutionViewSet(viewsets.ModelViewSet):
-    queryset = Institution.objects.all().order_by('name')
+    queryset = Institution.objects.annotate(courses_count=Count('courses', distinct=True)).order_by('name')
     serializer_class = InstitutionSerializer
     permission_classes = [IsAuthenticatedCreateOrAdminWrite]
+    filter_backends = [DjangoFilterBackend, filters.SearchFilter]
     filterset_fields = ['type', 'region']
+    search_fields = ['name', 'location', 'region', 'description']
     pagination_class = None  # frontend dropdowns need the complete filtered list, not one page of it
 
 

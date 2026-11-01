@@ -17,7 +17,7 @@ import {
   STUDY_LEVEL_LABELS,
 } from '../utils/scholarships'
 
-const NOT_PUBLISHED = 'Not currently published — check the official website.'
+const NOT_PUBLISHED = 'Not currently published. Check the official website.'
 
 // Same card surface as the Scholarship Hub's scholarship cards.
 function Block({ icon, title, children }) {
@@ -45,13 +45,13 @@ function IconList({ items, icon = 'check_circle' }) {
   )
 }
 
-/** Official dates in chronological order; approximate periods ("March–April
+/** Official dates in chronological order; approximate periods ("March-April
  * 2027") keep their published order after the dated ones. */
 function buildTimeline(s) {
   const entries = []
   if (s.opening_date) entries.push({ label: 'Applications open', date: parseDate(s.opening_date) })
   if (s.deadline_rounds?.length) {
-    s.deadline_rounds.forEach((r) => entries.push({ label: `Deadline — ${r.label}`, date: parseDate(r.date), isDeadline: true }))
+    s.deadline_rounds.forEach((r) => entries.push({ label: `Deadline: ${r.label}`, date: parseDate(r.date), isDeadline: true }))
   } else if (s.deadline) {
     entries.push({ label: 'Application deadline', date: parseDate(s.deadline), isDeadline: true, note: s.deadline_note })
   }
@@ -129,7 +129,6 @@ export default function ScholarshipDetail() {
   const closed = status === STATUS.CLOSED
   const next = getNextDeadline(s)
   const days = getDaysRemaining(s)
-  const verified = s.verification_status === 'verified' && s.last_verified_at
   const levels = (s.study_levels ?? []).map((l) => STUDY_LEVEL_LABELS[l]).filter(Boolean)
   const fields = (s.fields_of_study ?? []).map((f) => FIELD_LABELS[f]).filter(Boolean)
   const timeline = buildTimeline(s)
@@ -138,7 +137,7 @@ export default function ScholarshipDetail() {
     {
       icon: 'event',
       label: next?.label ? `Deadline (${next.label})` : 'Deadline',
-      value: next ? formatDate(next.date) : s.is_rolling ? 'Rolling — no fixed deadline' : 'Not currently published',
+      value: next ? formatDate(next.date) : s.is_rolling ? 'Rolling, no fixed deadline' : 'Not currently published',
       extra: next ? describeDaysRemaining(days) : '',
     },
     { icon: 'event_available', label: 'Opening date', value: s.opening_date ? formatDate(s.opening_date) : 'Not published' },
@@ -158,7 +157,7 @@ export default function ScholarshipDetail() {
     <div className="max-w-5xl mx-auto px-margin-mobile md:px-margin-desktop py-8 md:py-12">
       {backLink}
 
-      {/* Header — same treatment as the Scholarship Hub hero */}
+      {/* Header - same treatment as the Scholarship Hub hero */}
       <section className="mb-10 overflow-hidden rounded-[1.75rem] bg-primary px-6 py-8 text-on-primary shadow-[0_20px_50px_rgba(31,45,34,0.14)] md:px-10 md:py-10">
         <div className="mb-4 flex flex-wrap items-center gap-2">
           {levels.slice(0, 3).map((level) => (
@@ -176,10 +175,12 @@ export default function ScholarshipDetail() {
         </h1>
         {s.provider && <p className="mt-2 text-body-lg text-on-primary/85">{s.provider}</p>}
         <p className="mt-4 flex items-center gap-2 font-label-md text-label-md text-on-primary/85">
-          <Icon name={verified ? 'fact_check' : 'warning'} className="text-[18px]" />
-          {verified
-            ? `Last verified ${formatDate(s.last_verified_at)} on the official website`
-            : 'Needs verification — confirm details on the official website'}
+          <Icon name="event" className="text-[18px]" />
+          {next
+            ? `Deadline: ${formatDate(next.date)}${!closed && describeDaysRemaining(days) ? ` (${describeDaysRemaining(days)})` : ''}`
+            : s.is_rolling
+              ? 'Rolling, no fixed deadline'
+              : 'Deadline not currently published'}
         </p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
           {!closed && s.application_url && (
@@ -260,7 +261,7 @@ export default function ScholarshipDetail() {
             <p className="text-body-md text-on-surface-variant">
               {s.funding_type === 'full'
                 ? 'The provider describes this as fully funded but does not itemise the costs covered on its official page. Check the official website for details.'
-                : 'Covered costs are not itemised here — check the official website.'}
+                : 'Covered costs are not itemised here. Check the official website.'}
             </p>
           )}
         </Block>
@@ -322,7 +323,7 @@ export default function ScholarshipDetail() {
                   {s.application_url}
                 </a>
               ) : (
-                <p className="text-body-md text-on-surface-variant">Not listed — see the official website.</p>
+                <p className="text-body-md text-on-surface-variant">Not listed. See the official website.</p>
               )}
             </li>
             {s.source_url && (
@@ -340,7 +341,7 @@ export default function ScholarshipDetail() {
 
         <p className="flex items-start gap-3 rounded-2xl bg-surface-container p-5 text-body-md text-on-surface-variant">
           <Icon name="info" className="text-primary text-[20px] mt-0.5" />
-          DERA lists this opportunity to help you discover it; the provider decides who is eligible and who is selected.
+          NextStepGuide lists this opportunity to help you discover it; the provider decides who is eligible and who is selected.
           Confirm eligibility and the final deadline on the official website, and never pay anyone who promises a
           guaranteed scholarship.
         </p>

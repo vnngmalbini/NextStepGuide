@@ -2,14 +2,13 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>DERA - Every Young Person Belongs Here</title>
+    <title>NextStepGuide - Where Ambition Meets Direction</title>
     <meta
       name="description"
-      content="Empowering rural Ghanaian youth with the tools, scholarships, and career guidance needed to transform local communities into global hubs of innovation."
+      content="Discover careers that match your interests, then find the courses, schools, scholarships and mentors to get there. Free career guidance for young people in Ghana."
     />
 
     <!-- PWA / theme -->
@@ -17,12 +16,52 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="apple-mobile-web-app-title" content="DERA" />
+    <meta name="apple-mobile-web-app-title" content="NextStepGuide" />
+
+    <!-- The home hero is the largest thing on the landing page, but React
+         only creates its <img> after the JS bundle runs. Start downloading it
+         now, on "/" only. This sits above the stylesheets because an inline
+         script waits for any stylesheet before it to finish loading.
+         Keep in sync with HERO_WIDTHS in src/pages/Home.jsx. -->
+    <script>
+      (function () {
+        if (location.pathname !== '/') return
+        var link = document.createElement('link')
+        link.rel = 'preload'
+        link.as = 'image'
+        link.setAttribute('fetchpriority', 'high')
+        link.setAttribute('imagesizes', '(min-width: 768px) 48vw, 100vw')
+        link.setAttribute(
+          'imagesrcset',
+          [640, 960, 1152].map(function (w) { return '/images/home-hero-' + w + '.webp ' + w + 'w' }).join(', '),
+        )
+        document.head.appendChild(link)
+      })()
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Text fonts use display=swap and load without blocking first paint:
+         copy shows immediately in a fallback font and swaps when the webfont
+         arrives (media="print" + onload is the standard non-blocking pattern). -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Work+Sans:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <!-- Icons keep display=block (otherwise ligature names like "arrow_forward"
+         flash as text). Only weight 400 is requested: .material-symbols-outlined
+         always renders at font-weight normal, and the full 100..700 axis is
+         ~2.5x the download. FILL stays variable for <Icon filled />. -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@400,0..1&display=block"
       rel="stylesheet"
     />
   </head>

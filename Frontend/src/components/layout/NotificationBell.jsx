@@ -45,11 +45,22 @@ export default function NotificationBell() {
         .catch(() => {})
     }
 
+    // Skip polling while the tab is in the background (no one can see the
+    // bell), and catch up as soon as it is visible again.
+    const poll = () => {
+      if (!document.hidden) load()
+    }
+    const handleVisibilityChange = () => {
+      if (!document.hidden) load()
+    }
+
     load()
-    const interval = setInterval(load, POLL_INTERVAL_MS)
+    const interval = setInterval(poll, POLL_INTERVAL_MS)
+    document.addEventListener('visibilitychange', handleVisibilityChange)
     return () => {
       cancelled = true
       clearInterval(interval)
+      document.removeEventListener('visibilitychange', handleVisibilityChange)
     }
   }, [])
 

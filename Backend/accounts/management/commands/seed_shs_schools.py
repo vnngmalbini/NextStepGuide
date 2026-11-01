@@ -10,7 +10,7 @@ Entries whose region can't be determined from their own section header
 (the "Bono, Bono East & Ahafo Regions" combined section) are resolved by
 matching the district text against the already-seeded District table.
 
-Only the plain school name is stored — no location suffix or other
+Only the plain school name is stored, no location suffix or other
 disambiguation is appended to it. If two distinct schools happen to share
 an identical name, only the first one seen is kept (get_or_create matches
 on name alone), which is an accepted simplification.
@@ -29,7 +29,7 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         json_path = Path(__file__).resolve().parents[3] / 'data' / 'shs_parsed.json'
         if not json_path.exists():
-            raise CommandError(f'{json_path} not found — run parse_shs.py first.')
+            raise CommandError(f'{json_path} not found, run parse_shs.py first.')
 
         with open(json_path, encoding='utf-8') as f:
             entries = json.load(f)

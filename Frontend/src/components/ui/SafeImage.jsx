@@ -5,7 +5,7 @@ import { useState } from 'react'
  * fails to load, instead of leaving a broken-image icon (or, in browsers
  * that ORB-block the failed cross-origin request, the raw alt text)
  * sitting in the layout. A truthy `src` at render time only means a URL
- * was stored — it doesn't guarantee the file is still there.
+ * was stored - it doesn't guarantee the file is still there.
  */
 export default function SafeImage({ src, alt = '', fallback, className = '', ...props }) {
   const [failed, setFailed] = useState(false)

@@ -6,10 +6,10 @@ from django.utils import timezone
 
 class CareerPath(models.Model):
     class Trait(models.TextChoices):
-        """Matches the 5 result buckets the client-side quiz already scores
-        answers into (Frontend/src/pages/CareerQuiz.jsx RESULTS keys) — the
-        quiz itself stays client-side, this just gives the backend a way to
-        look up what to recommend for whichever trait a youth landed on.
+        """Legacy career-field buckets selected from the client's RIASEC
+        profile. The quiz scores Holland's six interest types client-side,
+        then cross-walks the strongest type to one of these fields so existing
+        career, course, institution and scholarship records remain compatible.
         """
 
         TECH = 'TECH', 'Technology & Computing'
@@ -37,7 +37,7 @@ class CareerPath(models.Model):
 
 class Career(models.Model):
     """A specific job/role within a CareerPath field (e.g. "Software Engineer"
-    under Technology & Computing) — what the quiz results screen counts and
+    under Technology & Computing), what the quiz results screen counts and
     lists under "careers available in this field", each with its own
     read-more detail page.
     """
@@ -59,7 +59,7 @@ class Career(models.Model):
 
 class Course(models.Model):
     """A real degree/diploma/certificate programme at a real institution that
-    prepares a youth for one or more Careers — what the quiz results screen
+    prepares a youth for one or more Careers, what the quiz results screen
     lists under "courses you can study to get there", each with its own
     read-more detail page.
     """
@@ -78,21 +78,30 @@ class Course(models.Model):
     careers = models.ManyToManyField(Career, related_name='courses', blank=True)
     level = models.CharField(max_length=20, choices=Level.choices, default=Level.BACHELORS)
     duration = models.CharField(max_length=50, blank=True, null=True)
+    faculty = models.CharField(max_length=255, blank=True, default='')
+    department = models.CharField(max_length=255, blank=True, default='')
     description = models.TextField(blank=True, null=True)
     entry_requirements = models.TextField(blank=True, null=True)
+    core_requirements = models.TextField(blank=True, default='')
+    elective_requirements = models.TextField(blank=True, default='')
+    additional_requirements = models.TextField(blank=True, default='')
+    cutoff_point = models.CharField(max_length=100, blank=True, default='')
+    cutoff_point_year = models.CharField(max_length=50, blank=True, default='')
+    cutoff_point_system = models.CharField(max_length=255, blank=True, default='')
+    career_opportunities = models.JSONField(blank=True, default=list)
 
     class Meta:
         db_table = 'courses'
         ordering = ['title']
 
     def __str__(self):
-        return f'{self.title} — {self.institution}'
+        return f'{self.title}, {self.institution}'
 
 
 class QuizResponse(models.Model):
     """Records that a youth submitted the career-discovery quiz.
 
-    The DBML schema stores no answer payload on this table — capturing raw
+    The DBML schema stores no answer payload on this table, capturing raw
     quiz answers and the interest-to-career matching algorithm are explicit
     follow-up work, not invented here.
     """
@@ -109,7 +118,7 @@ class QuizResponse(models.Model):
 
 
 class CareerMatch(models.Model):
-    """Server/algorithm-generated match — not user-submitted via the API."""
+    """Server/algorithm-generated match, not user-submitted via the API."""
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     quiz_response = models.ForeignKey(QuizResponse, on_delete=models.CASCADE, related_name='matches')
@@ -160,7 +169,7 @@ class CounsellorMessage(models.Model):
 
 
 class Opportunity(models.Model):
-    """An internship, fellowship, or competition surfaced to youth — same
+    """An internship, fellowship, or competition surfaced to youth, same
     content-card shape as Mentor/LearningResource so the frontend can render
     all three through the same ContentCard component.
     """
@@ -190,7 +199,7 @@ class Scholarship(models.Model):
 
     Only facts confirmed on the provider's official pages belong here.
     Unknown values stay empty (shown as "not currently published") rather
-    than guessed. Open/closing-soon/closed status is *not* stored — it's
+    than guessed. Open/closing-soon/closed status is *not* stored, it's
     derived from the dates on every read (see careers/scholarship_status.py)
     so a listing can never stay "open" after its deadline passes, even with
     no scheduler running. `status_override` exists only for an admin to close
@@ -273,7 +282,7 @@ class Scholarship(models.Model):
     # Multiple official rounds, e.g. [{"label": "Early decision", "date": "2026-10-15"}].
     deadline_rounds = models.JSONField(default=list, blank=True)
     is_rolling = models.BooleanField(default=False)
-    # Other officially published dates, e.g. [{"label": "Interviews", "when": "March–April 2027"}].
+    # Other officially published dates, e.g. [{"label": "Interviews", "when": "March-April 2027"}].
     important_dates = models.JSONField(default=list, blank=True)
     application_steps = models.JSONField(default=list, blank=True)
     application_url = models.URLField(max_length=500, blank=True, default='')
@@ -289,7 +298,7 @@ class Scholarship(models.Model):
     last_verified_at = models.DateField(blank=True, null=True)
     is_featured = models.BooleanField(default=False)
     # Set by the check_scholarship_sources command when an official link
-    # breaks or an official page changes — flags for human review, never
+    # breaks or an official page changes, flags for human review, never
     # rewrites the listing itself.
     needs_review = models.BooleanField(default=False)
     review_note = models.TextField(blank=True, default='')

@@ -10,12 +10,25 @@ const INITIAL_FORM = {
   terms: false,
 }
 
-const ELIGIBILITY_POINTS = [
-  'You are a young person who needs help paying for an official education or application form.',
-  'The form is listed in the DERA Forms Marketplace and the fee is confirmed by the institution.',
-  'You can provide accurate academic information and explain why financial support is needed.',
-  'You agree that DERA may review your request and share only the necessary details with a vetted sponsor.',
+const STEPS = [
+  {
+    icon: 'search',
+    title: 'Find your form',
+    body: 'Browse the Forms Marketplace and pick the application form you need help paying for.',
+  },
+  {
+    icon: 'description',
+    title: 'Apply for sponsorship',
+    body: 'Choose "Apply for Sponsorship" on that form. Tell us about your academic background and why you need support.',
+  },
+  {
+    icon: 'verified_user',
+    title: 'A sponsor pays the fee',
+    body: 'A vetted sponsor reviews your request and covers the form fee directly. No money passes through you.',
+  },
 ]
+
+const FOCUS_RING = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2'
 
 export default function Sponsorship() {
   const navigate = useNavigate()
@@ -41,13 +54,14 @@ export default function Sponsorship() {
   }, [formId])
 
   useEffect(() => {
+    if (!formId) return
     apiGet('/stories/')
       .then((data) => {
         const stories = data.results ?? data
         if (stories.length > 0) setStory(stories[Math.floor(Math.random() * stories.length)])
       })
       .catch(() => {})
-  }, [])
+  }, [formId])
 
   useEffect(() => {
     if (!submitted) return undefined
@@ -68,7 +82,7 @@ export default function Sponsorship() {
 
   if (authLoading) return null
   if (!isLoggedIn && !isEligibilityView) return <Navigate to="/login" replace />
-  if (isLoggedIn && user.role !== 'youth') {
+  if (isLoggedIn && user.role !== 'youth' && !isEligibilityView) {
     return (
       <>
         <div className="min-h-[60vh] flex items-center justify-center px-margin-mobile text-center">
@@ -94,7 +108,7 @@ export default function Sponsorship() {
     try {
       // Note: academicProfile/reason are collected for the review process
       // but there's no field on FormOrder to persist free-text narrative
-      // yet (schema gap) — only the structured order itself is recorded.
+      // yet (schema gap) - only the structured order itself is recorded.
       await apiPost('/form-orders/', { form: formId, order_type: 'sponsorship_request' })
       setSubmitted(true)
     } catch (err) {
@@ -103,6 +117,8 @@ export default function Sponsorship() {
       setSubmitting(false)
     }
   }
+
+  const sponsorLink = isLoggedIn && user.role === 'donor' ? '/dashboard/donor/projects' : '/signup'
 
   function handleReturnToDashboard() {
     setModalVisible(false)
@@ -113,71 +129,118 @@ export default function Sponsorship() {
 
   return (
     <>
-      {/* Hero Section / Encouragement */}
-        <section className="relative overflow-hidden pt-lg pb-xl px-margin-mobile md:px-margin-desktop bg-primary-container text-on-primary">
-          <div className="max-w-[800px] mx-auto text-center relative z-10">
-            <div className="inline-flex items-center justify-center p-3 rounded-full bg-secondary-container text-on-secondary-container mb-md">
-              <Icon name="volunteer_activism" filled />
-            </div>
-            <h1 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-sm">
-              Empowering Your Dreams
-            </h1>
-            <p className="font-body-lg text-body-lg text-on-primary-container max-w-[600px] mx-auto">
-              Don&apos;t let the cost of a form stop your future. Our sponsors are here to help students with
-              potential.
+      <div className="mx-auto max-w-7xl space-y-xl px-margin-mobile py-lg md:px-margin-desktop">
+        {/* Hero */}
+        <section className="relative overflow-hidden rounded-3xl bg-on-primary-fixed-variant px-6 py-10 text-white sm:px-10 sm:py-12">
+          <div className="relative z-10 max-w-xl">
+            <p className="mb-3 font-label-sm text-label-sm uppercase tracking-widest text-inverse-primary">
+              Form sponsorship
             </p>
+            <h1 className="mb-3 font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg">
+              {isEligibilityView ? 'Empowering your dreams' : 'Sponsorship application'}
+            </h1>
+            <p className="text-body-lg text-white/85">
+              {isEligibilityView
+                ? "Don't let the cost of a form stop your future. Our sponsors are here to help students with potential."
+                : 'Tell us about yourself so a vetted sponsor can review your request and cover the form fee.'}
+            </p>
+            {isEligibilityView && (
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Link
+                  to="/sponsorship/eligibility"
+                  className={`inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 font-label-lg text-label-lg text-on-primary-fixed-variant transition-colors hover:bg-white/90 ${FOCUS_RING} focus-visible:outline-white`}
+                >
+                  Browse forms to apply
+                  <Icon name="arrow_forward" className="text-lg" aria-hidden="true" />
+                </Link>
+                <a
+                  href="#how-it-works"
+                  className={`inline-flex h-11 items-center rounded-full border border-white/40 px-5 font-label-lg text-label-lg text-white transition-colors hover:bg-white/10 ${FOCUS_RING} focus-visible:outline-white`}
+                >
+                  How it works
+                </a>
+              </div>
+            )}
+          </div>
+          <div
+            className="pointer-events-none absolute right-10 top-1/2 hidden h-40 w-40 -translate-y-1/2 items-center justify-center rounded-full bg-white/5 md:flex lg:right-16"
+            aria-hidden="true"
+          >
+            <div className="flex h-24 w-24 items-center justify-center rounded-full bg-white/10">
+              <Icon name="volunteer_activism" className="text-5xl text-inverse-primary" />
+            </div>
           </div>
         </section>
 
-        {/* Application Form Content */}
-        <section className="px-margin-mobile md:px-margin-desktop -mt-12 relative z-20">
-          <div className="max-w-[800px] mx-auto">
-            {!formId ? (
-              <div className="space-y-md">
-                <div className="bg-surface-container-lowest rounded-xl p-md md:p-lg border border-outline-variant/30 shadow-[0px_4px_20px_rgba(13,31,8,0.05)]">
-                <div className="w-16 h-16 mx-auto bg-secondary-container text-on-secondary-container rounded-full flex items-center justify-center">
-                  <Icon name="volunteer_activism" filled className="text-3xl" />
-                </div>
-                <h2 className="font-headline-sm text-headline-sm text-on-surface">How Sponsorship Works</h2>
-                <p className="font-body-md text-body-md text-on-surface-variant max-w-lg mx-auto">
-                  Browse the Forms Marketplace, pick the application form you need help paying for, then choose
-                  &quot;Apply for Sponsorship&quot; on that form. Tell us about your academic background and why you
-                  need support, and a vetted sponsor can cover the fee directly.
-                </p>
-                <Link
-                  to="/forms"
-                  className="inline-flex items-center justify-center gap-2 bg-secondary-container text-on-secondary-container font-label-lg text-label-lg py-3 px-8 rounded-full shadow-sm hover:bg-secondary hover:text-on-secondary transition-all"
-                >
-                  Browse Forms to Apply
-                  <Icon name="arrow_forward" />
-                </Link>
-                </div>
-
-                <div className="bg-secondary-container/25 rounded-xl p-md md:p-lg border border-secondary/20 text-left">
-                  <div className="flex items-start gap-3 mb-4">
-                    <Icon name="fact_check" className="text-secondary text-2xl shrink-0" />
-                    <div>
-                      <h2 className="font-headline-sm text-headline-sm text-on-surface">Check your eligibility first</h2>
-                      <p className="font-body-md text-body-md text-on-surface-variant mt-1">
-                        Review these requirements before choosing a form. Meeting them does not guarantee funding, but it helps you submit a complete request.
-                      </p>
+        {isEligibilityView ? (
+          <>
+            {/* How it works */}
+            <section id="how-it-works" aria-labelledby="how-it-works-title" className="scroll-mt-24">
+              <h2 id="how-it-works-title" className="font-headline-sm text-headline-sm text-on-surface">
+                How sponsorship works
+              </h2>
+              <p className="mb-6 text-body-md text-on-surface-variant">
+                Three steps from finding a form to having the fee covered.
+              </p>
+              <ol className="grid gap-4 md:grid-cols-3">
+                {STEPS.map((step, i) => (
+                  <li
+                    key={step.title}
+                    className="rounded-2xl border border-outline-variant/40 bg-surface-container-lowest p-6"
+                  >
+                    <div className="mb-5 flex items-center justify-between">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                        <Icon name={step.icon} className="text-xl" aria-hidden="true" />
+                      </span>
+                      <span className="font-label-md text-label-md text-on-surface-variant" aria-hidden="true">
+                        {String(i + 1).padStart(2, '0')}
+                      </span>
                     </div>
-                  </div>
-                  <ul className="space-y-3">
-                    {ELIGIBILITY_POINTS.map((point) => (
-                      <li key={point} className="flex items-start gap-3">
-                        <Icon name="check_circle" className="text-secondary text-xl mt-0.5 shrink-0" filled />
-                        <span className="font-body-md text-body-md text-on-surface">{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="font-body-sm text-body-sm text-on-surface-variant mt-4">
-                    Not sure if you qualify? Use the DERA Guide button or contact the Help Centre before applying.
-                  </p>
-                </div>
+                    <h3 className="mb-2 font-label-lg text-base font-semibold text-on-surface">{step.title}</h3>
+                    <p className="text-body-md text-on-surface-variant">{step.body}</p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+
+            {/* Apply CTA */}
+            <section className="flex flex-col gap-5 rounded-2xl border border-outline-variant/40 bg-surface-container-lowest p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+              <div>
+                <h2 className="mb-1 font-headline-sm text-headline-sm text-on-surface">Ready to apply?</h2>
+                <p className="text-body-md text-on-surface-variant">
+                  Start by finding the form you need. You can request sponsorship in a few minutes.
+                </p>
               </div>
-            ) : (
-            <div className="bg-surface-container-lowest rounded-xl p-md md:p-lg border border-outline-variant/30 shadow-[0px_4px_20px_rgba(13,31,8,0.05)]">
+              <Link
+                to="/sponsorship/eligibility"
+                className={`inline-flex h-12 shrink-0 items-center justify-center gap-2 self-start rounded-full bg-primary px-6 font-label-lg text-label-lg text-on-primary transition-colors hover:bg-on-primary-fixed-variant sm:self-auto ${FOCUS_RING} focus-visible:outline-primary`}
+              >
+                Browse forms to apply
+                <Icon name="arrow_forward" className="text-lg" aria-hidden="true" />
+              </Link>
+            </section>
+
+            {/* Sponsor CTA */}
+            <section className="flex flex-col gap-5 rounded-2xl bg-primary/10 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+              <div>
+                <h2 className="mb-1 font-headline-sm text-headline-sm text-on-primary-fixed-variant">
+                  Want to sponsor a student?
+                </h2>
+                <p className="text-body-md text-on-surface-variant">
+                  Cover a form fee for a student with potential and help them take the next step.
+                </p>
+              </div>
+              <Link
+                to={sponsorLink}
+                className={`inline-flex h-12 shrink-0 items-center justify-center self-start rounded-full border border-on-primary-fixed-variant px-6 font-label-lg text-label-lg text-on-primary-fixed-variant transition-colors hover:bg-on-primary-fixed-variant hover:text-white sm:self-auto ${FOCUS_RING} focus-visible:outline-primary`}
+              >
+                Become a sponsor
+              </Link>
+            </section>
+          </>
+        ) : (
+          <div className="mx-auto max-w-3xl">
+            <div className="rounded-3xl border border-outline-variant/40 bg-surface-container-lowest p-5 sm:p-8">
               <form className="space-y-gutter" onSubmit={handleSubmit}>
                 <div className="bg-secondary-container/25 rounded-xl p-md border border-secondary/20 text-left">
                   <div className="flex items-start gap-3">
@@ -194,7 +257,7 @@ export default function Sponsorship() {
                 <div className="border-b border-outline-variant pb-md">
                   <h2 className="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
                     <Icon name="assignment" className="text-secondary" />
-                    Sponsorship Application
+                    Your details
                   </h2>
                   <p className="font-label-sm text-label-sm text-on-surface-variant mt-1">
                     Please provide accurate details to help our reviewers understand your situation.
@@ -284,7 +347,7 @@ export default function Sponsorship() {
                   />
                   <label className="font-label-sm text-label-sm text-on-surface-variant" htmlFor="terms">
                     I certify that the information provided is true. I understand that misrepresentation will lead
-                    to immediate disqualification and potential blacklisting from future DERA programs.
+                    to immediate disqualification and potential blacklisting from future NextStepGuide programs.
                   </label>
                 </div>
 
@@ -293,7 +356,7 @@ export default function Sponsorship() {
                   <button
                     type="submit"
                     disabled={submitting || !applicationForm}
-                    className="flex-1 bg-secondary-container text-on-secondary-container font-headline-sm text-label-lg py-4 px-lg rounded-lg shadow-sm hover:bg-secondary hover:text-on-secondary active:scale-[0.98] transition-all flex items-center justify-center gap-2 group disabled:opacity-70"
+                    className="group flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-primary px-6 font-label-lg text-label-lg text-on-primary transition-colors hover:bg-on-primary-fixed-variant disabled:opacity-70"
                   >
                     {submitting ? 'Submitting...' : 'Submit Application'}
                     <Icon name="send" className="group-hover:translate-x-1 transition-transform" />
@@ -301,14 +364,13 @@ export default function Sponsorship() {
                   <button
                     type="button"
                     onClick={() => navigate(-1)}
-                    className="md:w-auto px-lg py-4 border border-outline text-on-surface-variant rounded-lg font-label-lg text-label-lg hover:bg-surface-variant/50 transition-colors flex items-center justify-center gap-2"
+                    className="flex h-12 items-center justify-center rounded-full border border-outline px-6 font-label-lg text-label-lg text-on-surface-variant transition-colors hover:bg-surface-variant/50 md:w-auto"
                   >
                     Back
                   </button>
                 </div>
               </form>
             </div>
-            )}
 
             {/* Testimonial/Side Note Card */}
             <div className={`mt-lg grid grid-cols-1 gap-gutter ${story ? 'md:grid-cols-2' : ''}`}>
@@ -324,7 +386,7 @@ export default function Sponsorship() {
                   <div>
                     <p className="font-body-md text-on-surface italic line-clamp-3">&quot;{story.narrative}&quot;</p>
                     {story.speaker_name && (
-                      <p className="font-label-sm text-secondary font-bold">— {story.speaker_name}</p>
+                      <p className="font-label-sm text-secondary font-bold">{story.speaker_name}</p>
                     )}
                   </div>
                 </div>
@@ -342,7 +404,8 @@ export default function Sponsorship() {
               </div>
             </div>
           </div>
-        </section>
+        )}
+      </div>
 
       {/* Success Modal */}
       {submitted && (

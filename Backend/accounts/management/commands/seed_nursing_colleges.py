@@ -5,7 +5,7 @@ Wikipedia's "List of Nursing Training Colleges in Ghana" article (fetched
 
 Run with: python manage.py seed_nursing_colleges
 
-Modeled as type='college_of_education' — the closest fit in this project's
+Modeled as type='college_of_education', the closest fit in this project's
 Institution.Type enum, since there is no dedicated nursing-college type in
 the schema (matches the earlier seed of Tamale Nursing and Midwifery
 Training College).
@@ -29,7 +29,7 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         json_path = Path(__file__).resolve().parents[3] / 'data' / 'nursing_parsed.json'
         if not json_path.exists():
-            raise CommandError(f'{json_path} not found — run parse_nursing.py first.')
+            raise CommandError(f'{json_path} not found, run parse_nursing.py first.')
 
         with open(json_path, encoding='utf-8') as f:
             entries = json.load(f)

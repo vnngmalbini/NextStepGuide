@@ -7,9 +7,21 @@ from .models import CounselorProfile, District, DonorProfile, Institution, Notif
 
 
 class InstitutionSerializer(serializers.ModelSerializer):
+    courses_count = serializers.SerializerMethodField()
+
     class Meta:
         model = Institution
-        fields = ['id', 'name', 'type', 'region', 'application_url', 'logo_url', 'created_at']
+        fields = [
+            'id', 'name', 'type', 'region', 'application_url', 'logo_url',
+            'description', 'website_url', 'location', 'admissions_phone',
+            'admissions_email', 'verified_at', 'verification_source',
+            'courses_count', 'created_at',
+        ]
+
+    def get_courses_count(self, obj):
+        if hasattr(obj, 'courses_count'):
+            return obj.courses_count
+        return obj.courses.count()
 
 
 class DistrictSerializer(serializers.ModelSerializer):
@@ -77,7 +89,7 @@ class UserSerializer(serializers.ModelSerializer):
 class AdminUserSerializer(UserSerializer):
     """Same shape as UserSerializer but lets an admin toggle is_active.
 
-    Used only by the admin-only UserViewSet — never by MeView, so a user
+    Used only by the admin-only UserViewSet, never by MeView, so a user
     can never flip their own is_active flag through self-service /auth/me/.
     """
 

@@ -67,7 +67,7 @@ export default function SearchResults() {
     <>
       <div className="px-margin-mobile md:px-margin-desktop max-w-[900px] mx-auto py-lg">
         <h1 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-sm">
-          Search DERA
+          Search NextStepGuide
         </h1>
         <p className="font-body-md text-body-md text-on-surface-variant mb-md">
           Find scholarships, career paths, stories, forms, mentors, and learning resources.
@@ -82,7 +82,7 @@ export default function SearchResults() {
             autoFocus
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Search anything on DERA..."
+            placeholder="Search anything on NextStepGuide..."
             className="w-full bg-surface-container-low border-none rounded-full pl-12 pr-4 py-4 focus:ring-2 focus:ring-secondary-fixed transition-all text-on-surface"
           />
         </form>

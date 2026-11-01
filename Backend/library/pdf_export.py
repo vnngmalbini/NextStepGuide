@@ -9,7 +9,7 @@ from reportlab.lib.units import inch
 from reportlab.platypus import PageBreak, Paragraph, SimpleDocTemplate, Spacer
 
 # Gutenberg wraps every plain-text release with a standard legal preamble
-# and postamble around these markers — stripping them is explicitly
+# and postamble around these markers, stripping them is explicitly
 # permitted by their license as long as the result isn't redistributed
 # under the "Project Gutenberg" name, which this isn't: it's a personal
 # reading copy generated for one youth on our own platform.
@@ -47,8 +47,8 @@ def _draw_page_number(canvas, doc):
 
 
 def build_book_brief_pdf(book):
-    """Renders a one-page 'DERA Book Brief' for a curated, copyrighted book:
-    our own summary and recommendation notes, never the book's own text —
+    """Renders a one-page 'NextStepGuide Book Brief' for a curated, copyrighted book:
+    our own summary and recommendation notes, never the book's own text,
     we hold no rights to redistribute that. Clearly labelled as a brief, and
     points the reader to the real book via the platform's Start Reading
     link, so nobody mistakes it for a substitute for actually reading it.
@@ -61,7 +61,7 @@ def build_book_brief_pdf(book):
         bottomMargin=1 * inch,
         leftMargin=1.15 * inch,
         rightMargin=1.15 * inch,
-        title=f'{book.title} — DERA Book Brief',
+        title=f'{book.title}, NextStepGuide Book Brief',
         author=book.author,
     )
 
@@ -100,7 +100,7 @@ def build_book_brief_pdf(book):
         meta_bits.append(book.estimated_reading_time)
 
     story = [
-        Paragraph('DERA BOOK BRIEF', label_style),
+        Paragraph('NextStepGuide BOOK BRIEF', label_style),
         Paragraph(escape(book.title), title_style),
         Paragraph(f'by {escape(book.author)}', author_style),
         Paragraph(escape('  •  '.join(meta_bits)), meta_style),
@@ -120,7 +120,7 @@ def build_book_brief_pdf(book):
             story.append(Paragraph(f'•  {escape(str(lesson))}', bullet_style))
 
     story.append(Paragraph(
-        "This brief is DERA's own summary and recommendation notes — not the book's text, which we don't "
+        "This brief is NextStepGuide's own summary and recommendation notes, not the book's text, which we don't "
         'hold rights to distribute. Use the Start Reading link on the platform to get the real book.',
         footer_style,
     ))

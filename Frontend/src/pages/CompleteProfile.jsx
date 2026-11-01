@@ -109,7 +109,7 @@ export default function CompleteProfile() {
                     Complete Your Profile
                   </h1>
                   <p className="font-body-md text-body-md text-on-surface-variant">
-                    Just a few more details so we can personalize DERA for you.
+                    Just a few more details so we can personalize NextStepGuide for you.
                   </p>
                 </div>
 

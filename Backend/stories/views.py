@@ -1,5 +1,7 @@
+from django.db.models import Prefetch
 from rest_framework import permissions, viewsets
 
+from careers.models import Course
 from common.permissions import IsCounselorOrAdmin
 
 from .models import Story
@@ -18,5 +20,14 @@ class StoryViewSet(viewsets.ModelViewSet):
     def get_queryset(self):
         user = self.request.user
         if user.is_authenticated and getattr(user, 'role', None) in ('counselor', 'admin'):
-            return Story.objects.all().order_by('title')
-        return Story.objects.filter(consent_status=Story.ConsentStatus.GRANTED).order_by('title')
+            queryset = Story.objects.all()
+        else:
+            queryset = Story.objects.filter(consent_status=Story.ConsentStatus.GRANTED)
+        # StorySerializer nests the full CareerPathSerializer, so load its
+        # nested lists up front rather than per story.
+        return queryset.select_related('career_path').prefetch_related(
+            'career_path__institutions',
+            'career_path__scholarships',
+            'career_path__careers',
+            Prefetch('career_path__courses', queryset=Course.objects.select_related('institution')),
+        ).order_by('title')

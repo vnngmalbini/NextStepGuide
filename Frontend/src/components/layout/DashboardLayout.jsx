@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import Icon from '../ui/Icon'
+import BrandLogo from '../ui/BrandLogo'
 import NotificationBell from './NotificationBell'
 import ProfileMenu from './ProfileMenu'
 import GlobalAssistant from './GlobalAssistant'
@@ -11,7 +12,7 @@ function isActivePath(pathname, item) {
   return item.end ? pathname === item.to : pathname.startsWith(item.to)
 }
 
-// Shared across every role — these public pages aren't part of any role's
+// Shared across every role - these public pages aren't part of any role's
 // dashboard workflow, but still need to be reachable from the one sidebar
 // logged-in users see everywhere (see PageLayout.jsx).
 const GENERAL_LINKS = [
@@ -93,9 +94,8 @@ export default function DashboardLayout({ role, children }) {
   return (
     <div className="min-h-screen flex bg-surface-container-low">
       <aside className="hidden md:flex w-64 flex-col fixed top-0 left-0 h-screen bg-surface-container-lowest border-r border-outline-variant/30 px-md py-lg">
-        <Link to="/" className="flex items-center gap-2 mb-md px-sm">
-          <Icon name="spa" className="text-primary text-2xl" filled />
-          <span className="font-headline-md text-headline-md font-bold text-primary">DERA</span>
+        <Link to="/" className="flex min-w-0 items-center mb-md px-sm" aria-label="NextStepGuide home">
+          <BrandLogo size="sm" />
         </Link>
         <div className="px-sm mb-lg">
           <span className="inline-flex items-center gap-1.5 bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full font-label-sm text-label-sm">
@@ -112,9 +112,8 @@ export default function DashboardLayout({ role, children }) {
 
       <div className="flex-1 md:ml-64 flex flex-col min-h-screen min-w-0">
         <header className="md:hidden sticky top-0 z-40 bg-surface-container-lowest border-b border-outline-variant/30 flex items-center justify-between px-margin-mobile h-16">
-          <Link to="/" className="flex items-center gap-2">
-            <Icon name="spa" className="text-primary text-xl" filled />
-            <span className="font-headline-sm text-headline-sm font-bold text-primary">DERA</span>
+          <Link to="/" className="flex min-w-0 items-center" aria-label="NextStepGuide home">
+            <BrandLogo size="sm" />
           </Link>
           <div className="flex items-center gap-2">
             <span className="font-label-sm text-label-sm text-on-surface-variant hidden sm:inline">{label}</span>

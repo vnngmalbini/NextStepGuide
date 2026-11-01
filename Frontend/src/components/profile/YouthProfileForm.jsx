@@ -7,7 +7,7 @@ import { apiGet, apiPost } from '../../services/apiClient'
 
 const OTHER_INSTITUTION = '__other__'
 
-// Best-effort type for an institution the user typed in themselves — an
+// Best-effort type for an institution the user typed in themselves - an
 // admin can always correct it later via /admin/; this just needs to be a
 // reasonable default so the record isn't left untyped.
 function inferInstitutionType(educationLevel) {
@@ -55,10 +55,10 @@ function isActiveEducationLevel(educationLevel) {
   return EDUCATION_LEVELS.some((level) => level.value === educationLevel && level.isActive)
 }
 
-// Which Institution.type values are relevant for each education level —
+// Which Institution.type values are relevant for each education level -
 // drives the institution dropdown filtering below. Levels not listed here
 // (dropout re-entry, teen mother program) don't have an institution field
-// at all — those students aren't currently enrolled anywhere, so asking
+// at all - those students aren't currently enrolled anywhere, so asking
 // for one would block them from continuing.
 const TERTIARY_TYPES = ['university', 'technical_university', 'college_of_education', 'tvet_centre']
 const LEVEL_TO_INSTITUTION_TYPES = {
@@ -133,11 +133,11 @@ export default function YouthProfileForm({
     const value = e.target.value
     setValues((prev) => {
       if (field === 'region' && value !== prev.region) {
-        // District options depend on region — clear the stale selection.
+        // District options depend on region - clear the stale selection.
         return { ...prev, region: value, district: '' }
       }
       if (field === 'educationLevel' && value !== prev.educationLevel) {
-        // Institution options depend on education level — clear the stale selection.
+        // Institution options depend on education level - clear the stale selection.
         return { ...prev, educationLevel: value, institution: '', customInstitutionName: '' }
       }
       return { ...prev, [field]: value }
@@ -164,7 +164,7 @@ export default function YouthProfileForm({
     }
 
     if (values.educationLevel && !nextErrors.educationLevel && !isActiveEducationLevel(values.educationLevel)) {
-      nextErrors.educationLevel = 'This education level is coming soon — please choose another.'
+      nextErrors.educationLevel = 'This education level is coming soon. Please choose another.'
     }
 
     if (needsInstitution && !freeText && values.institution === OTHER_INSTITUTION && !values.customInstitutionName.trim()) {
@@ -194,7 +194,7 @@ export default function YouthProfileForm({
         })
         onSubmit({ ...values, institution: created.id })
       } catch {
-        const message = "Couldn't add that institution — please try again."
+        const message = "Couldn't add that institution. Please try again."
         setErrors(freeText ? { customInstitutionName: message } : { institution: message })
       } finally {
         setCreatingInstitution(false)
@@ -287,7 +287,7 @@ export default function YouthProfileForm({
                 error={errors.institution}
                 options={[
                   ...filteredInstitutions.map((inst) => ({ value: inst.id, label: inst.name })),
-                  { value: OTHER_INSTITUTION, label: "Other (not listed — type your own)" },
+                  { value: OTHER_INSTITUTION, label: "Other (not listed, type your own)" },
                 ]}
                 placeholder="Type to search institutions..."
               />

@@ -1,7 +1,13 @@
 from django.urls import path
 from rest_framework.routers import DefaultRouter
 
-from .views import AuntieChatView, ContactMessageViewSet, EscalationContactViewSet, HelpRequestViewSet
+from .views import (
+    AuntieChatView,
+    ContactMessageViewSet,
+    EscalationContactViewSet,
+    HelpRequestViewSet,
+    SiteAssistantChatView,
+)
 
 router = DefaultRouter()
 router.register('escalation-contacts', EscalationContactViewSet, basename='escalation-contact')
@@ -10,4 +16,5 @@ router.register('contact-messages', ContactMessageViewSet, basename='contact-mes
 
 urlpatterns = [
     path('auntie-chat/', AuntieChatView.as_view(), name='auntie-chat'),
+    path('assistant-chat/', SiteAssistantChatView.as_view(), name='assistant-chat'),
 ] + router.urls

@@ -1,8 +1,9 @@
 from datetime import timedelta
 
+from django.conf import settings
 from django.db.models import Avg, Count, Q
 from django.utils import timezone
-from rest_framework import status, viewsets
+from rest_framework import mixins, status, viewsets
 from rest_framework.exceptions import NotFound, PermissionDenied
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -11,7 +12,9 @@ from rest_framework.views import APIView
 from accounts.models import YouthProfile
 from common.permissions import IsCounselorOrAdmin
 
-from .dropout_model import predict_dropout
+from . import dropout_model
+from .dropout_schema import EDUCATION_LEVELS
+from .ml import registry
 from .models import (
     AcademicRecord,
     AttendanceRecord,
@@ -28,8 +31,10 @@ from .serializers import (
     InterventionSerializer,
     RiskAssessmentSerializer,
     RiskIndicatorSerializer,
+    DropoutAssessmentFollowUpSerializer,
     DropoutPredictionSerializer,
     DropoutRiskAssessmentSerializer,
+    split_indicators,
 )
 
 # Score bands used to translate a RiskAssessment's numeric risk_score into
@@ -149,7 +154,7 @@ def _roster_queryset(request):
 def _ensure_youth_in_roster(request, youth):
     """Guards every risk-data *write*. `get_queryset()` on these viewsets
     already scopes reads (and therefore retrieve/update/destroy, which go
-    through it via get_object()) to `_roster_queryset()` — but `create` has
+    through it via get_object()) to `_roster_queryset()`, but `create` has
     no existing row to filter against, so without this a counselor could
     POST a risk_score/attendance/academic record, or a RiskIndicator/
     Intervention, against a youth (or a youth's assessment) outside their
@@ -161,7 +166,7 @@ def _ensure_youth_in_roster(request, youth):
 
 class CounselorRosterView(APIView):
     """A counselor's real assigned-youth roster, enriched with their latest
-    risk level and attendance — backs the Counselor Overview and Assigned
+    risk level and attendance, backs the Counselor Overview and Assigned
     Youth pages, replacing what used to be hardcoded sample rows there.
     """
 
@@ -202,7 +207,7 @@ class CounselorRosterDetailView(APIView):
 
 class CounselorReportsView(APIView):
     """Aggregate, real numbers for the Counselor Reports page: subject-score
-    averages, risk-indicator category counts, and a daily attendance rate —
+    averages, risk-indicator category counts, and a daily attendance rate -
     all computed from this counselor's assigned youth rather than invented.
     """
 
@@ -245,41 +250,114 @@ class CounselorReportsView(APIView):
 
 
 class DropoutPredictionView(APIView):
+    """Run a dropout early-warning assessment for a youth on the requester's
+    roster. The response's `assessment_status` says whether it came from an
+    approved model, the preliminary checklist, or could not be produced."""
+
     permission_classes = [IsCounselorOrAdmin]
 
     def post(self, request):
         serializer = DropoutPredictionSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        youth_id = serializer.validated_data['youth_id']
-        youth = _roster_queryset(request).filter(id=youth_id).first()
+        youth = _roster_queryset(request).filter(id=serializer.validated_data['youth_id']).first()
         if youth is None:
             raise PermissionDenied("You don't have access to this youth's record.")
 
         level = serializer.validated_data['education_level']
-        prediction = predict_dropout(level, serializer.validated_data['data'])
+        data = serializer.validated_data['data']
+        result = dropout_model.assess(level, data)
+        if result['assessment_status'] == dropout_model.UNAVAILABLE:
+            # Nothing was assessed, so nothing is recorded.
+            return Response({**result, 'id': None, 'saved': False}, status=status.HTTP_200_OK)
+
         counselor = getattr(request.user, 'counselor_profile', None)
         if counselor is None:
             # Admins can review assessments but do not impersonate a counselor.
             counselor = youth.assigned_counselor
         if counselor is None:
             raise PermissionDenied('Assign a counselor before recording an assessment.')
+        if result['model']:
+            metadata = {'model': result['model']}
+        else:
+            metadata = {'checklist': result['model_version']}
         assessment = DropoutRiskAssessment.objects.create(
             youth=youth,
             counselor=counselor,
             education_level=level,
-            input_data=serializer.validated_data['data'],
-            **prediction,
+            assessment_type=result['assessment_status'],
+            input_data=data,
+            risk_probability=result['risk_probability'],
+            risk_level=result['risk_category'],
+            prediction_horizon_days=result['prediction_horizon_days'],
+            risk_factors=result['contributing_indicators'] + result['observed_circumstances'],
+            recommendations=result['recommendations'],
+            limitations=result['limitations'],
+            model_version=result['model_version'],
+            assessment_metadata=metadata,
         )
         response = DropoutRiskAssessmentSerializer(assessment).data
-        response['risk_probability'] = float(response['risk_probability'])
-        response['disclaimer'] = (
-            'This assessment is an early-warning tool and does not guarantee that a student will drop out. '
-            'Results should be used to guide appropriate support and intervention.'
-        )
+        response['status_message'] = result['status_message']
+        response['saved'] = True
         return Response(response, status=status.HTTP_201_CREATED)
 
 
+class DropoutAssessmentViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, mixins.UpdateModelMixin,
+                               viewsets.GenericViewSet):
+    """Assessment history for the requester's roster, plus counsellor
+    follow-up (notes and whether the suggested support was appropriate).
+    Assessments themselves are immutable; create them via dropout/predict/."""
+
+    permission_classes = [IsCounselorOrAdmin]
+    filterset_fields = ['youth', 'education_level', 'assessment_type']
+    http_method_names = ['get', 'patch', 'head', 'options']
+
+    def get_queryset(self):
+        return DropoutRiskAssessment.objects.filter(
+            youth__in=_roster_queryset(self.request)
+        ).select_related('youth').order_by('-assessed_at')
+
+    def get_serializer_class(self):
+        if self.request.method == 'PATCH':
+            return DropoutAssessmentFollowUpSerializer
+        return DropoutRiskAssessmentSerializer
+
+    def perform_update(self, serializer):
+        serializer.save(follow_up_recorded_at=timezone.now())
+
+    def update(self, request, *args, **kwargs):
+        super().update(request, *args, **kwargs)
+        return Response(DropoutRiskAssessmentSerializer(self.get_object()).data)
+
+
+class DropoutModelStatusView(APIView):
+    """Which kind of assessment each education level will currently get, so
+    the counsellor knows before entering any student data."""
+
+    permission_classes = [IsCounselorOrAdmin]
+
+    def get(self, request):
+        no_model_status = (dropout_model.PRELIMINARY_HEURISTIC if settings.DROPOUT_HEURISTIC_ENABLED
+                           else dropout_model.UNAVAILABLE)
+        levels = {}
+        for level in EDUCATION_LEVELS:
+            try:
+                _, metadata, approval = registry.load_approved_model(level)
+            except registry.NoApprovedModel:
+                levels[level] = {'status': no_model_status, 'model': None}
+            except registry.ModelLoadError:
+                levels[level] = {'status': dropout_model.UNAVAILABLE, 'model': None}
+            else:
+                levels[level] = {
+                    'status': dropout_model.MODEL_PREDICTION,
+                    'model': dropout_model.model_summary(metadata, approval),
+                }
+        return Response({'levels': levels})
+
+
 class DropoutRiskSummaryView(APIView):
+    """Latest assessment per rostered youth, counted by what produced it.
+    Checklist results are never counted as risk categories."""
+
     permission_classes = [IsCounselorOrAdmin]
 
     def get(self, request):
@@ -287,16 +365,30 @@ class DropoutRiskSummaryView(APIView):
         latest = {}
         for assessment in queryset.order_by('-assessed_at'):
             latest.setdefault(assessment.youth_id, assessment)
-        assessments = list(latest.values())
-        by_level = {level: {'LOW': 0, 'MEDIUM': 0, 'HIGH': 0} for level in ('BASIC', 'JHS', 'SHS', 'TERTIARY')}
-        for assessment in assessments:
-            by_level[assessment.education_level][assessment.risk_level] += 1
+
+        def empty():
+            return {'assessed': 0, 'model_predictions': 0, 'elevated': 0, 'not_elevated': 0,
+                    'preliminary_checklists': 0, 'with_warning_signs': 0, 'follow_up_recorded': 0}
+
+        totals = empty()
+        by_level = {level: empty() for level in EDUCATION_LEVELS}
+        for assessment in latest.values():
+            for bucket in (totals, by_level[assessment.education_level]):
+                bucket['assessed'] += 1
+                if assessment.assessment_type == DropoutRiskAssessment.AssessmentType.MODEL_PREDICTION:
+                    bucket['model_predictions'] += 1
+                    bucket['elevated' if assessment.risk_level == 'ELEVATED' else 'not_elevated'] += 1
+                else:
+                    bucket['preliminary_checklists'] += 1
+                    if split_indicators(assessment.risk_factors)[1]:
+                        bucket['with_warning_signs'] += 1
+                if assessment.follow_up_recorded_at:
+                    bucket['follow_up_recorded'] += 1
         return Response({
-            'total_assessed': len(assessments),
-            'low_risk': sum(a.risk_level == 'LOW' for a in assessments),
-            'medium_risk': sum(a.risk_level == 'MEDIUM' for a in assessments),
-            'high_risk': sum(a.risk_level == 'HIGH' for a in assessments),
-            'requiring_intervention': sum(a.risk_level == 'HIGH' for a in assessments),
+            'total_assessed': totals['assessed'],
+            'model_predictions': {k: totals[k] for k in ('model_predictions', 'elevated', 'not_elevated')},
+            'preliminary_checklists': {k: totals[k] for k in ('preliminary_checklists', 'with_warning_signs')},
+            'follow_up_recorded': totals['follow_up_recorded'],
             'by_education_level': by_level,
         })
 
@@ -376,11 +468,11 @@ class CounselingSessionViewSet(viewsets.ModelViewSet):
 
         youth = serializer.validated_data['youth']
         # An unassigned youth may be legitimately "claimed" by whichever
-        # counselor schedules their first session — that's the intended
+        # counselor schedules their first session, that's the intended
         # onboarding path, so it isn't gated by _roster_queryset (which
         # would only ever contain youth already assigned to this counselor,
         # rejecting every first session). What must be blocked is scheduling
-        # with — and thereby gaining standing access to — a youth who is
+        # with, and thereby gaining standing access to, a youth who is
         # already assigned to a *different* counselor.
         if youth.assigned_counselor_id not in (None, counselor_profile.id):
             raise PermissionDenied('This youth is already assigned to another counselor.')

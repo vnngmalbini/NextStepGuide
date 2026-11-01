@@ -1,10 +1,11 @@
 """
 Seeds the CareerPath fields that Frontend/src/pages/CareerQuiz.jsx
-recommends. The quiz scores answers into 5 trait buckets
-(TECH/PEOPLE/CREATIVE/BUSINESS/PRACTICAL), and each bucket can hold several
-career paths (e.g. PRACTICAL covers engineering, architecture/planning/
-surveying, and natural resources) so a result opens up the full range of
-tertiary fields that fit it. For each path this seeds:
+recommends. The quiz scores answers using Holland's RIASEC model, then
+cross-walks the strongest interest type to one of five existing field buckets
+(TECH/PEOPLE/CREATIVE/BUSINESS/PRACTICAL). Each bucket can hold several career
+paths (e.g. PRACTICAL covers engineering, architecture/planning/surveying, and
+natural resources) so a result opens up the full range of tertiary fields that
+fit it. For each path this seeds:
 - real institutions (accounts.seed_ghana_data) linked to the field,
 - the scholarships in our data that genuinely target that field,
 - specific Career roles within the field (what the quiz results screen
@@ -13,15 +14,15 @@ tertiary fields that fit it. For each path this seeds:
   (what the quiz results screen lists as "courses you can study"), so a
   young person can go from "you're a TECH person" all the way to "here's
   the actual degree, at this actual university, for this actual job" and
-  read more about each one — without this app inventing anything.
+  read more about each one, without this app inventing anything.
 
 Institution links use the exact names already seeded by
 accounts.seed_ghana_data (run that first) and are limited to associations
-verified via each institution's own site/Wikipedia (August 2026). Course
-entry requirements are described generally (WASSCE credit passes in the
-relevant subjects) rather than as a specific cut-off aggregate, since
-official cut-offs change every admissions cycle — youths are pointed to the
-institution's own admissions page to confirm current figures.
+verified via each institution's own site/Wikipedia (August 2026). KNUST
+course subject requirements and 2024/2025 cut-off aggregates come from
+KNUST's official undergraduate entry-requirements guide; cut-offs are a
+guide only and youths are still pointed to the admissions portal for the
+current cycle.
 
 Run with: python manage.py seed_career_paths (after seed_ghana_data and
 refresh_scholarships).
@@ -31,6 +32,7 @@ from django.core.management.base import BaseCommand
 
 from accounts.models import Institution
 from careers.models import Career, CareerPath, Course, Scholarship
+from careers.management.commands.knust_undergraduate_programs import match_knust_program
 
 CAREER_PATHS = [
     {
@@ -93,7 +95,7 @@ CAREER_PATHS = [
                 'level': Course.Level.BACHELORS,
                 'duration': '4 years',
                 'description': 'Covers programming, data structures and algorithms, databases, and software systems design.',
-                'entry_requirements': 'WASSCE credit passes (A1–C6) in English, Core Mathematics, Elective Mathematics, and Science; confirm the current cut-off aggregate on KNUST’s admissions page.',
+                'entry_requirements': 'WASSCE credit passes (A1-C6) in English, Core Mathematics, Elective Mathematics, and Science; confirm the current cut-off aggregate on KNUST’s admissions page.',
                 'related_careers': ['Software Engineer', 'Data Analyst', 'Mobile App Developer'],
             },
             {
@@ -585,16 +587,19 @@ CAREER_PATHS = [
 # result opens up several tertiary fields instead of just one. Programme
 # names and WASSCE subject requirements below are taken from KNUST's
 # official "Entry Requirements and Guidelines for Selecting an Undergraduate
-# Programme" (webapps.knust.edu.gh/check/forms/Admission_Requirement.pdf,
-# August 2026 edition) and, for Architectural Technology, Kumasi Technical
-# University's own programme page (fbne.kstu.edu.gh). Every KNUST programme
-# also requires credit passes in the three core subjects (English Language,
-# Mathematics, Integrated Science). Durations are only given where an
-# official page states them; cut-off aggregates are deliberately left out
-# since they change every admissions cycle.
+# Programme" (Admission_Requirement.pdf) and, for Architectural Technology,
+# Kumasi Technical University's own programme page (fbne.kstu.edu.gh). Every
+# KNUST programme also requires credit passes in the three core subjects
+# (English Language, Mathematics, Integrated Science). 2024/2025 cut-off
+# aggregates from the same guide are applied after each KNUST course is
+# saved and remain a guide only.
 # ---------------------------------------------------------------------------
 KNUST = 'Kwame Nkrumah University of Science and Technology'
-KNUST_CONFIRM = ' Per KNUST’s 2026 entry requirements guide; confirm current requirements with KNUST admissions.'
+KNUST_CONFIRM = (
+    ' Per KNUST’s official undergraduate entry-requirements guide '
+    '(2024/2025 cut-off aggregates are a guide only); confirm current '
+    'requirements with KNUST admissions.'
+)
 KNUST_CORE = 'WASSCE credit passes in English, Core Mathematics, and Integrated Science, plus '
 KNUST_CORE_WITH_SOCIAL_STUDIES = (
     'WASSCE credit passes in English, Core Mathematics, Integrated Science, and Social Studies, plus '
@@ -1371,9 +1376,14 @@ ADDITIONAL_CAREER_PATHS = [
         'scholarships': [],
         'careers': [
             {
-                'title': 'Translator / Interpreter',
-                'summary': 'Converts written or spoken communication from one language into another.',
-                'day_to_day': 'Translates documents, interprets at meetings and events, and checks that meaning and tone are accurate.',
+                'title': 'Translator',
+                'summary': 'Converts written content from one language into another while preserving its meaning and tone.',
+                'day_to_day': 'Translates documents, researches terminology, and reviews drafts for accuracy, clarity, and cultural context.',
+            },
+            {
+                'title': 'Interpreter',
+                'summary': 'Conveys spoken or signed communication between people who use different languages.',
+                'day_to_day': 'Interprets at meetings, events, and appointments while listening carefully and communicating meaning clearly in real time.',
             },
             {
                 'title': 'Editor / Publishing Professional',
@@ -1412,8 +1422,8 @@ ADDITIONAL_CAREER_PATHS = [
                 'level': Course.Level.BACHELORS,
                 'duration': None,
                 'description': 'Covers the French language and the cultures and literature of French-speaking countries.',
-                'entry_requirements': KNUST_CORE + 'a good pass in French (A1–B3) and any two of History, Religious Studies, Economics, Geography, Government, Literature in English, Business Management, a Ghanaian Language, or another General Arts elective.' + KNUST_CONFIRM,
-                'related_careers': ['Translator / Interpreter'],
+                'entry_requirements': KNUST_CORE + 'a good pass in French (A1-B3) and any two of History, Religious Studies, Economics, Geography, Government, Literature in English, Business Management, a Ghanaian Language, or another General Arts elective.' + KNUST_CONFIRM,
+                'related_careers': ['Translator', 'Interpreter'],
             },
             {
                 'title': 'BA Linguistics',
@@ -1426,7 +1436,7 @@ ADDITIONAL_CAREER_PATHS = [
                     'such as French), or two from Group A and one from Group B (History, Geography, Economics, '
                     'Religious Studies, Government, Business Management), or one from Group A and two from Group B.'
                 ) + KNUST_CONFIRM,
-                'related_careers': ['Linguist / Language Specialist', 'Translator / Interpreter'],
+                'related_careers': ['Linguist / Language Specialist', 'Translator', 'Interpreter'],
             },
             {
                 'title': 'BA Media and Communication Studies',
@@ -1560,6 +1570,15 @@ class Command(BaseCommand):
             if cp['scholarships']:
                 Scholarship.objects.filter(title__in=cp['scholarships']).update(career_path=career_path)
 
+            if cp['title'] == 'Languages, Media & Humanities':
+                legacy_role = Career.objects.filter(
+                    career_path=career_path,
+                    title='Translator / Interpreter',
+                ).first()
+                if legacy_role and not Career.objects.filter(career_path=career_path, title='Translator').exists():
+                    legacy_role.title = 'Translator'
+                    legacy_role.save(update_fields=['title'])
+
             careers_by_title = {}
             for role in cp.get('careers', []):
                 career, role_created = Career.objects.update_or_create(
@@ -1579,7 +1598,7 @@ class Command(BaseCommand):
                 institution = Institution.objects.filter(name=c['institution']).first()
                 if institution is None:
                     self.stdout.write(self.style.WARNING(
-                        f'  {career_path.title}: course "{c["title"]}" skipped — institution not found: {c["institution"]}'
+                        f'  {career_path.title}: course "{c["title"]}" skipped, institution not found: {c["institution"]}'
                     ))
                     continue
 
@@ -1594,6 +1613,23 @@ class Command(BaseCommand):
                         'entry_requirements': c.get('entry_requirements', ''),
                     },
                 )
+                official = match_knust_program(c['title']) if c['institution'] == KNUST else None
+                if official:
+                    course.title = official['title']
+                    course.faculty = official['faculty']
+                    course.department = official['department']
+                    course.duration = official.get('duration') or course.duration
+                    course.cutoff_point = official.get('cutoff_point', '')
+                    course.cutoff_point_year = official.get('cutoff_point_year', '')
+                    course.cutoff_point_system = official.get('cutoff_point_system', '')
+                    course.core_requirements = official.get('core_requirements', '')
+                    course.elective_requirements = official.get('elective_requirements', '')
+                    course.additional_requirements = official.get('additional_requirements', '')
+                    course.entry_requirements = (
+                        f"{official.get('core_requirements', '')} "
+                        f"{official.get('elective_requirements', '')}"
+                    ).strip()
+                    course.save()
                 if course_created:
                     course_count += 1
 

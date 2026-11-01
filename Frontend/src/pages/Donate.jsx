@@ -77,7 +77,7 @@ export default function Donate() {
         onClose: () => {
           if (paymentCompleted.current) return
           setStatus((current) => (current === 'processing' ? 'idle' : current))
-          // The popup was closed without completing payment — verify anyway
+          // The popup was closed without completing payment - verify anyway
           // so the backend resolves this reference to "failed" instead of
           // leaving it "pending" forever (Paystack reports it as not
           // successful, since no payment was actually completed).
@@ -108,7 +108,7 @@ export default function Donate() {
               <span className="font-label-md text-label-md text-on-secondary-container">GHS {Number(selectedAmount).toFixed(2)} · Paystack</span>
             </div>
             <p className="font-body-md text-body-md text-on-surface-variant max-w-md mx-auto mb-8">
-              Thank you for supporting DERA. Your transaction is being securely confirmed and your donation will be
+              Thank you for supporting NextStepGuide. Your transaction is being securely confirmed and your donation will be
               recorded once verification is complete.
             </p>
             <div className="flex flex-col sm:flex-row items-stretch justify-center gap-3">
@@ -153,7 +153,7 @@ export default function Donate() {
                 <div className="p-md rounded-lg bg-error-container flex items-start gap-2">
                   <Icon name="error" className="text-on-error-container" />
                   <p className="font-body-md text-body-md text-on-error-container">
-                    Your payment could not be confirmed. If you were charged, please contact us — otherwise, feel
+                    Your payment could not be confirmed. If you were charged, please contact us. Otherwise, feel
                     free to try again.
                   </p>
                 </div>
@@ -241,7 +241,7 @@ export default function Donate() {
                 )}
               </button>
               <p className="text-xs text-on-surface-variant/70 text-center italic">
-                Payments are securely processed by Paystack. DERA never sees or stores your card details.
+                Payments are securely processed by Paystack. NextStepGuide never sees or stores your card details.
               </p>
             </form>
           </div>
