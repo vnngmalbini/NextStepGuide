@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-const DISMISSED_KEY = 'dera_install_prompt_dismissed'
+const DISMISSED_KEY = 'nextstepguide_install_prompt_dismissed'
 
 function isStandaloneDisplay() {
   return (

@@ -1,0 +1,716 @@
+{
+  "checked_on": "2026-11-23",
+  "groups": [
+    {
+      "institutions": [
+        "Academic City University",
+        "Academic City University College"
+      ],
+      "defaults": {
+        "intake": "2026/2027",
+        "application_url": "https://admissions.acity.edu.gh/"
+      },
+      "fees": [
+        {
+          "applicant_category": "Undergraduate, Ghanaian",
+          "amount": "150",
+          "currency": "GHS",
+          "source_url": "https://acity.edu.gh/downloads/Fee-Policy-2026-2027-UG-Ghanaian-Students.pdf"
+        },
+        {
+          "applicant_category": "Undergraduate, international",
+          "amount": "30",
+          "currency": "USD",
+          "source_url": "https://acity.edu.gh/downloads/Fee-Policy-2026-2027-UG-International-Students.pdf"
+        },
+        {
+          "applicant_category": "Master’s programmes, international",
+          "amount": "30",
+          "currency": "USD",
+          "source_url": "https://acity.edu.gh/wp-content/uploads/2026/10/Fees-Policy_2026-2027_L100_Masters_International.pdf"
+        }
+      ]
+    },
+    {
+      "institutions": [
+        "University of Mines and Technology"
+      ],
+      "defaults": {
+        "intake": "2024/2025",
+        "status": "historical",
+        "source_url": "https://umat.edu.gh/programmes-undergraduate-essikado-campus?id=18&view=category",
+        "application_url": "https://apply.umat.edu.gh/"
+      },
+      "fees": [
+        {
+          "applicant_category": "BSc, Ghanaian",
+          "amount": "230",
+          "currency": "GHS"
+        },
+        {
+          "applicant_category": "Diploma, Ghanaian",
+          "amount": "200",
+          "currency": "GHS"
+        },
+        {
+          "applicant_category": "Certificate and Arts to Engineering, Ghanaian",
+          "amount": "180",
+          "currency": "GHS"
+        },
+        {
+          "applicant_category": "BSc, international",
+          "amount": "100",
+          "currency": "USD"
+        },
+        {
+          "applicant_category": "Diploma, international",
+          "amount": "85",
+          "currency": "USD"
+        },
+        {
+          "applicant_category": "Certificate and Arts to Engineering, international",
+          "amount": "75",
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "institutions": [
+        "Simon Diedong Dombo University for Business and Integrated Development Studies",
+        "Simon Diedong Dombo University of Business and Integrated Development Studies"
+      ],
+      "defaults": {
+        "intake": "2026/2027",
+        "source_url": "https://ubids.edu.gh/admissions/how-to-apply",
+        "application_url": "https://umis.ubids.edu.gh/admissionportal/",
+        "currency": "GHS"
+      },
+      "fees": [
+        {
+          "applicant_category": "Undergraduate, Ghanaian",
+          "amount": "120"
+        },
+        {
+          "applicant_category": "Postgraduate regular, Ghanaian",
+          "amount": "180"
+        },
+        {
+          "applicant_category": "Postgraduate weekend, Ghanaian",
+          "amount": "205"
+        }
+      ]
+    },
+    {
+      "institutions": [
+        "Ho Nurses' Training College",
+        "Korle Bu Nursing and Midwifery Training College"
+      ],
+      "defaults": {
+        "intake": "2026/2027",
+        "status": "historical",
+        "source_url": "https://psc.gov.gh/health-ministry-opens-admissions-for-2026-2027-public-health-training-institutions/",
+        "application_url": "https://register.healthtraining.gov.gh/dashboard"
+      },
+      "fees": [
+        {
+          "applicant_category": "Public health training degree, diploma and certificate voucher",
+          "amount": "150",
+          "currency": "GHS"
+        }
+      ]
+    },
+  {
+    "institutions": [
+      "Koforidua Technical University"
+    ],
+    "defaults": {
+      "intake": "2026/2027",
+      "source_url": "https://www.ktu.edu.gh/news/sale-of-application-forms-for-the-2026-2027-academic-year",
+      "application_url": "https://applyonline.ktu.edu.gh/login"
+    },
+    "fees": [
+      {
+        "applicant_category": "Postgraduate, Ghanaian",
+        "amount": "220",
+        "currency": "GHS"
+      },
+      {
+        "applicant_category": "Undergraduate and non-tertiary, Ghanaian",
+        "amount": "200",
+        "currency": "GHS"
+      },
+      {
+        "applicant_category": "International",
+        "amount": "50",
+        "currency": "USD"
+      }
+    ]
+  },
+  {
+    "institutions": [
+      "Catholic University of Ghana",
+      "Catholic University College of Ghana"
+    ],
+    "defaults": {
+      "source_url": "https://skulman.cug.edu.gh/apply",
+      "application_url": "https://skulman.cug.edu.gh/apply",
+      "currency": "GHS"
+    },
+    "fees": [
+      {
+        "intake": "August 2026",
+        "applicant_category": "Postgraduate",
+        "amount": "300"
+      },
+      {
+        "intake": "January 2026",
+        "applicant_category": "Undergraduate",
+        "amount": "250",
+        "status": "historical",
+        "notes": "The portal also publishes a January 2027 price for this route."
+      },
+      {
+          "intake": "January 2026",
+        "applicant_category": "Undergraduate, international",
+        "amount": "350"
+      },
+      {
+        "intake": "January 2027",
+        "applicant_category": "Undergraduate",
+        "amount": "250",
+        "notes": "Voucher sales open 1 January 2027."
+      }
+    ]
+  },
+  {
+    "institutions": [
+      "University of Education, Winneba"
+    ],
+    "defaults": {
+      "intake": "2025/2026",
+      "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+      "application_url": "https://suite.uew.edu.gh/application/auth",
+      "status": "historical"
+    },
+    "fees": [
+      {
+        "applicant_category": "Undergraduate (direct, awaiting results and mature), diploma and post-diploma",
+        "amount": "255",
+        "currency": "GHS"
+      },
+      {
+        "applicant_category": "Postgraduate",
+        "amount": "325",
+        "currency": "GHS"
+      },
+      {
+        "applicant_category": "International",
+        "amount": "100",
+        "currency": "USD"
+      }
+    ]
+  },
+  {
+    "institutions": [
+      "Bolgatanga Technical University"
+    ],
+    "defaults": {
+      "intake": "Intake not stated",
+      "source_url": "https://bolgatu.edu.gh/how-to-apply/",
+      "status": "conflict"
+    },
+    "fees": [
+      {
+        "applicant_category": "Diploma direct entry",
+        "notes": "The official admissions page lists both GHS 140 and GHS 150 for diploma direct entry and gives no intake for either amount."
+      }
+    ]
+  },
+    {
+      "institutions": [
+        "Accra College of Education",
+        "Peki College of Education",
+        "Mount Mary College of Education",
+        "Enchi College of Education",
+        "Evangelical Presbyterian College of Education",
+        "Gbewaa College of Education",
+        "Gbewaa College of Education, Pusiga constituency",
+        "Tumu College of Education",
+        "McCoy College of Education",
+        "Dambai College of Education",
+        "Gambaga College of Education",
+        "St. Vincent College of Education",
+        "Al-Faruq College of Education",
+        "Al-Faruq College of Education, Wenchi/Droboso (newly absorbed college",
+        "Foso College of Education",
+        "St. Francis College of Education",
+        "OLA College of Education",
+        "Our Lady of Apostles (OLA) College of Education",
+        "Kibi Presbyterian College of Education",
+        "Holy Child College of Education",
+        "St. Teresa's College of Education",
+        "Jasikan College of Education",
+        "Berekum College of Education",
+        "St. Monica's College of Education",
+        "Atebubu College of Education",
+        "Offinso College of Education",
+        "Agona SDA College of Education",
+        "Abetifi Presbyterian College of Education",
+        "St. Ambrose College of Education",
+        "Christ the Teacher College of Education",
+        "St. Louis College of Education",
+        "Presbyterian Women's College of Education",
+        "Presbyterian Women's College of Education, Aburi",
+        "SDA College of Education, Asokore",
+        "Agogo Presbyterian College of Education",
+        "Methodist College of Education",
+        "Bia Lamplighter College of Education",
+        "Presbyterian College of Education",
+        "Akropong Presbyterian College of Education",
+        "Savannah College of Education",
+        "Akrokerri College of Education",
+        "Wesley College of Education",
+        "St. Joseph’s College of Education",
+        "Tamale College of Education",
+        "Evangelical Presbyterian College of Education, Bimbilla",
+        "Ada College of Education",
+        "St. John Bosco's College of Education",
+        "St. John Bosco’s College of Education",
+        "Wiawso College of Education",
+        "Bagabaga College of Education",
+        "Mampong Technical College of Education",
+        "Komenda College of Education",
+        "Komenda College of Education, Kommenda",
+        "Akatsi College of Education",
+        "Nusrat Jahan Ahmadiyya College of Education",
+        "Ghana Muslim Mission College of Education"
+      ],
+      "defaults": {
+        "intake": "2026/2027",
+        "status": "historical",
+        "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+        "application_url": "https://admission.coeportal.edu.gh/"
+      },
+      "fees": [
+        {
+          "applicant_category": "Public college B.Ed application",
+          "amount": "350",
+          "currency": "GHS"
+        }
+      ]
+    },
+    {
+      "institutions": [
+        "Kwame Nkrumah University of Science and Technology"
+      ],
+      "defaults": {
+        "intake": "2026/2027",
+        "source_url": "https://www.knust.edu.gh/index.php/announcements/undergraduate-admissions/admission-candidates-undergraduate-degree-programmes-20262027-academic-year",
+        "application_url": "https://apps.knust.edu.gh/admissions/"
+      },
+      "fees": [
+        {
+          "applicant_category": "Undergraduate and top-up, Ghanaian",
+          "amount": "250",
+          "currency": "GHS"
+        },
+        {
+          "applicant_category": "Undergraduate and top-up, international",
+          "amount": "100",
+          "currency": "USD",
+          "notes": "The notice also allows the cedi equivalent."
+        }
+      ]
+    },
+    {
+      "institutions": [
+        "Kwame Nkrumah University of Science and Technology"
+      ],
+      "defaults": {
+        "intake": "2026/2027",
+        "source_url": "https://idl.knust.edu.gh/index.php/page/admissions/how-to-apply",
+        "application_url": "https://apps.knust.edu.gh/admissions/"
+      },
+      "fees": [
+        {
+          "applicant_category": "Distance diploma or certificate, Ghanaian",
+          "amount": "170",
+          "currency": "GHS"
+        },
+        {
+          "applicant_category": "Distance top-up undergraduate, Ghanaian",
+          "amount": "250",
+          "currency": "GHS"
+        },
+        {
+          "applicant_category": "Distance postgraduate, Ghanaian",
+          "amount": "350",
+          "currency": "GHS",
+          "notes": "The published voucher includes the entrance interview fee."
+        },
+        {
+          "applicant_category": "Distance diploma or certificate, international",
+          "amount": "100",
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "institutions": [
+        "Kwame Nkrumah University of Science and Technology"
+      ],
+      "defaults": {
+        "intake": "2026/2027",
+        "status": "historical",
+        "source_url": "https://www.knust.edu.gh/index.php/announcements/undergraduate-admissions/admission-candidates-graduate-entry-medical-programme-gemp-20262027-academic-year",
+        "application_url": "https://apps.knust.edu.gh/admissions/"
+      },
+      "fees": [
+        {
+          "applicant_category": "Graduate-entry medicine, Ghanaian",
+          "amount": "250",
+          "currency": "GHS"
+        },
+        {
+          "applicant_category": "Graduate-entry medicine, international",
+          "amount": "100",
+          "currency": "USD",
+          "notes": "The notice also lists GHS 1,550 as a payment option."
+        }
+      ]
+    },
+    {
+      "institutions": [
+        "Kwame Nkrumah University of Science and Technology"
+      ],
+      "defaults": {
+        "intake": "2026/2027",
+        "status": "historical",
+        "source_url": "https://www.knust.edu.gh/index.php/announcements/general/call-admission-graduate-entry-veterinary-medicine-programme-20262027-academic-year",
+        "application_url": "https://apps.knust.edu.gh/admissions/"
+      },
+      "fees": [
+        {
+          "applicant_category": "Graduate-entry veterinary medicine, Ghanaian",
+          "amount": "250",
+          "currency": "GHS"
+        },
+        {
+          "applicant_category": "Graduate-entry veterinary medicine, international",
+          "amount": "100",
+          "currency": "USD",
+          "notes": "The notice also lists GHS 1,550 as a payment option."
+        }
+      ]
+    },
+    {
+      "institutions": [
+        "University of Ghana"
+      ],
+      "defaults": {
+        "intake": "2026/2027",
+        "source_url": "https://admissions.ug.edu.gh/undergraduate/how-to-apply",
+        "application_url": "https://admissions.ug.edu.gh/undergraduate/how-to-apply"
+      },
+      "fees": [
+        {
+          "applicant_category": "Undergraduate, Ghanaian",
+          "amount": "220",
+          "currency": "GHS"
+        },
+        {
+          "applicant_category": "Undergraduate, international and Ghanaians applying from abroad",
+          "amount": "55",
+          "currency": "USD",
+          "source_url": "https://admissions.ug.edu.gh/index.php/international/how-to-apply",
+          "application_url": "https://admissions.ug.edu.gh/index.php/international/how-to-apply"
+        }
+      ]
+    },
+    {
+      "institutions": [
+        "University of Ghana"
+      ],
+      "defaults": {
+        "intake": "2026/2027",
+        "status": "historical",
+        "source_url": "https://sgs.ug.edu.gh/sites/sgs.ug.edu.gh/files/2026-02/2026-2027%20Academic%20Year%20Regular-Special%20Graduate%20Programmes%20Advert.pdf",
+        "application_url": "https://apply.ug.edu.gh/admissions/graduate/login"
+      },
+      "fees": [
+        {
+          "applicant_category": "Regular and special graduate programmes, Ghanaian",
+          "amount": "220",
+          "currency": "GHS"
+        },
+        {
+          "applicant_category": "Regular and special graduate programmes, international and Ghanaians applying from abroad",
+          "amount": "55",
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "institutions": [
+        "University of Cape Coast"
+      ],
+      "defaults": {
+        "intake": "2026/2027",
+        "status": "historical",
+        "source_url": "https://admissions.ucc.edu.gh/announcement/admission-of-regular-first-degree-students-20262027",
+        "application_url": "https://application.ucc.edu.gh/"
+      },
+      "fees": [
+        {
+          "applicant_category": "Regular first degree",
+          "amount": "220",
+          "currency": "GHS"
+        }
+      ]
+    },
+    {
+      "institutions": [
+        "University of Cape Coast"
+      ],
+      "defaults": {
+        "intake": "2026/2027",
+        "status": "historical",
+        "source_url": "https://sgs.ucc.edu.gh/sale-application-vouchers-admission-regular-graduate-degree-programmes-20262027-academic-year",
+        "application_url": "https://application.ucc.edu.gh/"
+      },
+      "fees": [
+        {
+          "applicant_category": "Regular graduate programmes, Ghanaian",
+          "amount": "320",
+          "currency": "GHS"
+        }
+      ]
+    },
+    {
+      "institutions": [
+        "University of Cape Coast"
+      ],
+      "defaults": {
+        "intake": "2026/2027",
+        "status": "historical",
+        "source_url": "https://admissions.ucc.edu.gh/announcement/admission-of-mature-candidates-20262027",
+        "application_url": "https://application.ucc.edu.gh/"
+      },
+      "fees": [
+        {
+          "applicant_category": "Mature application package",
+          "amount": "450",
+          "currency": "GHS",
+          "notes": "The notice publishes one bundle for the e-voucher, examination and preparatory classes. It does not itemise the voucher cost."
+        }
+      ]
+    },
+    {
+      "institutions": [
+        "University for Development Studies"
+      ],
+      "defaults": {
+        "intake": "2026/2027",
+        "status": "historical",
+        "source_url": "https://admissions.uds.edu.gh/application/user/home/undergraduate?subscr_id=2026",
+        "application_url": "https://admissions.uds.edu.gh/"
+      },
+      "fees": [
+        {
+          "applicant_category": "Undergraduate e-voucher",
+          "amount": "200",
+          "currency": "GHS"
+        },
+        {
+          "applicant_category": "Postgraduate e-voucher",
+          "amount": "250",
+          "currency": "GHS"
+        }
+      ]
+    },
+    {
+      "institutions": [
+        "Accra Technical University"
+      ],
+      "defaults": {
+        "intake": "2026/2027",
+        "status": "historical",
+        "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/05/ADMISSION-AD-2026-2027-ACADEMIC-YEAR.pdf",
+        "application_url": "https://application.atu.edu.gh/"
+      },
+      "fees": [
+        {
+          "applicant_category": "Master’s degree",
+          "amount": "250",
+          "currency": "GHS"
+        },
+        {
+          "applicant_category": "Bachelor of Technology",
+          "amount": "230",
+          "currency": "GHS"
+        },
+        {
+          "applicant_category": "HND",
+          "amount": "230",
+          "currency": "GHS"
+        },
+        {
+          "applicant_category": "Mature applicant",
+          "amount": "230",
+          "currency": "GHS",
+          "notes": "The separately published class and examination charge is excluded."
+        },
+        {
+          "applicant_category": "Diploma",
+          "amount": "230",
+          "currency": "GHS"
+        },
+        {
+          "applicant_category": "Non-tertiary",
+          "amount": "230",
+          "currency": "GHS"
+        },
+        {
+          "applicant_category": "CTVET Certificate II",
+          "amount": "230",
+          "currency": "GHS"
+        },
+        {
+          "applicant_category": "Professional programmes",
+          "amount": "230",
+          "currency": "GHS"
+        }
+      ]
+    },
+    {
+      "institutions": [
+        "Ho Technical University"
+      ],
+      "defaults": {
+        "intake": "2026/2027",
+        "source_url": "https://htu.edu.gh/admission-2026-2027-2/",
+        "application_url": "https://app.htu.edu.gh/admissions/"
+      },
+      "fees": [
+        {
+          "applicant_category": "Postgraduate (MTech, MSc)",
+          "amount": "240",
+          "currency": "GHS"
+        },
+        {
+          "applicant_category": "Undergraduate degree, HND, diploma and mature",
+          "amount": "180",
+          "currency": "GHS"
+        },
+        {
+          "applicant_category": "Non-tertiary",
+          "amount": "150",
+          "currency": "GHS"
+        }
+      ]
+    },
+    {
+      "institutions": [
+        "University of Health and Allied Sciences"
+      ],
+      "defaults": {
+        "intake": "2026/2027",
+        "source_url": "https://uhas.edu.gh/uhas/admission/application-guidelines",
+        "application_url": "https://uhas.edu.gh/uhas/admission/application-guidelines"
+      },
+      "fees": [
+        {
+          "applicant_category": "Local forms",
+          "amount": "230",
+          "currency": "GHS"
+        },
+        {
+          "applicant_category": "International forms",
+          "amount": "50",
+          "currency": "USD",
+          "notes": "The university indicates payment in the cedi equivalent."
+        }
+      ]
+    },
+    {
+      "institutions": [
+        "Ghana Communication Technology University"
+      ],
+      "defaults": {
+        "intake": "2026/2027",
+        "status": "historical",
+        "source_url": "https://site.gctu.edu.gh/2026-2027-admissions",
+        "application_url": "https://apply.gctu.edu.gh/"
+      },
+      "fees": [
+        {
+          "applicant_category": "Undergraduate e-voucher",
+          "amount": "250",
+          "currency": "GHS"
+        }
+      ]
+    },
+    {
+      "institutions": [
+        "Kumasi Technical University"
+      ],
+      "defaults": {
+        "intake": "2025/2026",
+        "source_url": "https://kstu.edu.gh/sites/default/files/2025-05/ADMISSION%20PROGRAMMES.pdf",
+        "application_url": "https://apply.kstu.edu.gh/",
+        "status": "historical"
+      },
+      "fees": [
+        {
+          "applicant_category": "Undergraduate",
+          "amount": "200",
+          "currency": "GHS"
+        },
+        {
+          "applicant_category": "Postgraduate",
+          "amount": "220",
+          "currency": "GHS"
+        },
+        {
+          "applicant_category": "International",
+          "amount": "0",
+          "currency": ""
+        }
+      ]
+    },
+    {
+      "institutions": [
+        "Sunyani Technical University"
+      ],
+      "defaults": {
+        "intake": "2025/2026",
+        "source_url": "https://www.stu.edu.gh/images/documents/admissions/STU_Admissions_2025-2026.pdf",
+        "application_url": "https://admission.stu.edu.gh/index.php",
+        "status": "historical"
+      },
+      "fees": [
+        {
+          "applicant_category": "Postgraduate",
+          "amount": "250",
+          "currency": "GHS"
+        },
+        {
+          "applicant_category": "Undergraduate (BTech, BSc, HND, diploma)",
+          "amount": "150",
+          "currency": "GHS"
+        },
+        {
+          "applicant_category": "Mature",
+          "amount": "250",
+          "currency": "GHS",
+          "notes": "The separate entrance examination charge is excluded."
+        },
+        {
+          "applicant_category": "Certificate",
+          "amount": "100",
+          "currency": "GHS"
+        }
+      ]
+    }
+  ]
+}

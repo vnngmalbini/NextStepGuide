@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import DashboardPageHeader from '../../components/dashboard/DashboardPageHeader'
 import ContentCard from '../../components/dashboard/ContentCard'
 import { apiGet } from '../../services/apiClient'
+import { ResourceGridSkeleton } from '../../components/ui/Skeleton'
 
 export default function Opportunities() {
   const [opportunities, setOpportunities] = useState([])
@@ -22,7 +23,7 @@ export default function Opportunities() {
         description="Internships, fellowships, and competitions curated for you."
       />
       {loading ? (
-        <p className="text-on-surface-variant">Loading…</p>
+        <ResourceGridSkeleton />
       ) : loadError ? (
         <p className="text-error">{loadError}</p>
       ) : opportunities.length === 0 ? (

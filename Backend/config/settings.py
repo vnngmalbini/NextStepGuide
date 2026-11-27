@@ -13,6 +13,7 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 
 import sys
 from datetime import timedelta
+import secrets
 from pathlib import Path
 
 import environ
@@ -27,7 +28,7 @@ environ.Env.read_env(BASE_DIR / '.env')
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
-_INSECURE_DEFAULT_SECRET_KEY = 'django-insecure-&vg(y**=0ic$)r9xx5eii1*)#%hf8er2gkxe^2p^81c%iqqao$'
+_INSECURE_DEFAULT_SECRET_KEY = secrets.token_urlsafe(50)
 
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = env('SECRET_KEY', default=_INSECURE_DEFAULT_SECRET_KEY)
@@ -76,6 +77,7 @@ INSTALLED_APPS = [
     'corsheaders',
     'django_filters',
     'accounts',
+    'workflows',
     'risk',
     'careers',
     'marketplace',
@@ -87,10 +89,12 @@ INSTALLED_APPS = [
     'search',
     'library',
     'common',
+    'programme_imports',
 ]
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'workflows.middleware.SystemErrorMiddleware',
     'corsheaders.middleware.CorsMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -162,6 +166,7 @@ if 'test' in sys.argv:
 
 
 AUTH_USER_MODEL = 'accounts.User'
+PROGRAMME_IMPORT_BROWSER_ENABLED = env.bool('PROGRAMME_IMPORT_BROWSER_ENABLED', default=False)
 
 # Dropout early-warning models (see risk/DROPOUT_MODEL.md). Trained
 # artifacts are written here and loaded only after an admin approves them;
@@ -210,6 +215,7 @@ STATIC_URL = 'static/'
 
 MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+PRIVATE_UPLOAD_ROOT = env('PRIVATE_UPLOAD_ROOT', default=str(BASE_DIR / 'private_uploads'))
 
 # ImageKit (imagekit.io -> Developer options). When both are set, uploaded
 # media goes straight to ImageKit and API responses return ImageKit URLs;
@@ -245,6 +251,7 @@ REST_FRAMEWORK = {
         'django_filters.rest_framework.DjangoFilterBackend',
     ),
     'DEFAULT_THROTTLE_RATES': {
+        'support_request': '10/hour',
         'auntie_chat': '20/min',
         'assistant_chat': '20/min',
         'password_reset': '5/hour',

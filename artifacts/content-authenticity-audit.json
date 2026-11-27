@@ -1,0 +1,205 @@
+{
+  "generated_at": "2026-11-15T19:03:46.052954+00:00",
+  "scope": "Database evidence inventory, not certification or independent verification of every factual claim.",
+  "courses": {
+    "total": 269,
+    "source_kinds": {
+      "document": 166,
+      "unrecorded": 103
+    },
+    "cutoffs_without_recorded_source": [
+      {
+        "institution": "University of Education, Winneba",
+        "title": "BEd Early Childhood Education"
+      },
+      {
+        "institution": "Accra College of Education",
+        "title": "BEd Primary Education"
+      },
+      {
+        "institution": "Wesley College of Education",
+        "title": "BEd Science and Mathematics Education (JHS)"
+      },
+      {
+        "institution": "University of Ghana",
+        "title": "BSc Administration (Accounting)"
+      },
+      {
+        "institution": "University for Development Studies",
+        "title": "BSc Agriculture Technology"
+      },
+      {
+        "institution": "Kwame Nkrumah University of Science and Technology",
+        "title": "BSc Architecture"
+      },
+      {
+        "institution": "Kwame Nkrumah University of Science and Technology",
+        "title": "BSc Civil Engineering"
+      },
+      {
+        "institution": "Kwame Nkrumah University of Science and Technology",
+        "title": "BSc Computer Engineering"
+      },
+      {
+        "institution": "Ashesi University",
+        "title": "BSc Computer Science"
+      },
+      {
+        "institution": "University of Education, Winneba",
+        "title": "BSc Information Technology Education"
+      },
+      {
+        "institution": "Ashesi University",
+        "title": "BSc Management Information Systems (MIS)"
+      },
+      {
+        "institution": "University of Professional Studies",
+        "title": "BSc Marketing"
+      },
+      {
+        "institution": "University of Mines and Technology",
+        "title": "BSc Mining Engineering"
+      },
+      {
+        "institution": "University of Mines and Technology",
+        "title": "BSc Petroleum Engineering"
+      },
+      {
+        "institution": "Ghana Institute of Management and Public Administration",
+        "title": "BSc Public Administration"
+      },
+      {
+        "institution": "Accra Technical University",
+        "title": "BTech Computer Science"
+      },
+      {
+        "institution": "Kumasi Technical University",
+        "title": "BTech Electrical & Electronic Engineering"
+      },
+      {
+        "institution": "Korle Bu Nursing and Midwifery Training College",
+        "title": "Diploma in Registered General Nursing (RGN)"
+      },
+      {
+        "institution": "Ho Nurses' Training College",
+        "title": "Diploma in Registered General Nursing (RGN)"
+      },
+      {
+        "institution": "Korle Bu Nursing and Midwifery Training College",
+        "title": "Diploma in Registered Midwifery (RM)"
+      },
+      {
+        "institution": "Kwame Nkrumah University of Science and Technology",
+        "title": "Doctor of Pharmacy (PharmD)"
+      },
+      {
+        "institution": "Accra Technical University",
+        "title": "HND Mechanical Engineering"
+      }
+    ],
+    "cutoffs_without_academic_year": [
+      "Bachelor of Arts (Accra City Campus)",
+      "Bachelor of Arts (Bouquets with a Business Subject)",
+      "Bachelor of Arts (Bouquets with a Business Subject) (Full-Fee Paying)",
+      "Bachelor of Arts (Business/Science/Vocational Background)",
+      "Bachelor of Arts (College of Education)",
+      "Bachelor of Arts (Distance Education)",
+      "Bachelor of Arts (Fee Paying)",
+      "Bachelor of Arts (General Arts Background)",
+      "Bachelor of Dental Surgery",
+      "Bachelor of Education (Early Grade Specialism)",
+      "Bachelor of Education (JHS Specialism)",
+      "Bachelor of Education (Upper Grade Specialism)",
+      "Bachelor of Education in Arabic",
+      "Bachelor of Education in Computer Science",
+      "Bachelor of Education in Consumer Sciences",
+      "Bachelor of Education in English",
+      "Bachelor of Education in French",
+      "Bachelor of Education in Information and Communication Technology",
+      "Bachelor of Education in Mathematics",
+      "Bachelor of Education in Performing Arts (Music, Dance, Theatre Arts)",
+      "Bachelor of Education in Physical Education and Health",
+      "Bachelor of Education in Science (Biology)",
+      "Bachelor of Education in Science (Chemistry)",
+      "Bachelor of Education in Science (Physics)",
+      "Bachelor of Education in Social Studies",
+      "Bachelor of Education in Spanish",
+      "Bachelor of Fine Arts",
+      "Bachelor of Laws",
+      "Bachelor of Medicine and Bachelor of Surgery",
+      "Bachelor of Music",
+      "Bachelor of Public Health",
+      "BSc. Actuarial Science",
+      "BSc. Administration",
+      "BSc. Administration (Accra City Campus)",
+      "BSc. Administration (Distance Education)",
+      "BSc. Administration (Fee Paying)",
+      "BSc. Administration (Kumasi and Takoradi City Campuses)",
+      "BSc. Agricultural Engineering",
+      "BSc. Agriculture Science",
+      "BSc. Biological Sciences",
+      "BSc. Biomedical Engineering",
+      "BSc. Computer Engineering",
+      "BSc. Computer Science",
+      "BSc. Diagnostic Radiography",
+      "BSc. Earth Science",
+      "BSc. Family and Consumer Sciences (Family & Child Studies)",
+      "BSc. Family and Consumer Sciences (Food & Clothing)",
+      "BSc. Food Process Engineering",
+      "BSc. Information Technology",
+      "BSc. Information Technology (Distance Education)",
+      "BSc. Materials Science & Engineering",
+      "BSc. Mathematical Sciences",
+      "BSc. Medical Laboratory Sciences",
+      "BSc. Midwifery",
+      "BSc. Nursing",
+      "BSc. Nutrition and Dietetics",
+      "BSc. Occupational Therapy",
+      "BSc. Physical Sciences",
+      "BSc. Physiotherapy",
+      "BSc. Psychology",
+      "BSc. Respiratory Therapy",
+      "Doctor of Pharmacy",
+      "Doctor of Veterinary Medicine"
+    ]
+  },
+  "institutions": {
+    "total": 792,
+    "note": "Legacy source descriptions and dates do not establish accreditation or verification of every program."
+  },
+  "scholarships": {
+    "total": 18,
+    "missing_source_or_review_date": [
+      "CAMFED Ghana Secondary School Bursary",
+      "Konson Aid Girls' STEM Scholarship",
+      "Ghana Gas 2026 Local Scholarship Programme",
+      "MTN Bright Scholarship",
+      "GNPC Foundation Scholarship",
+      "GREAT Scholarships \u2014 University of Manchester Award",
+      "Local Tertiary Scholarship Scheme"
+    ],
+    "marked_for_review": [
+      "CAMFED Ghana Secondary School Bursary",
+      "Konson Aid Girls' STEM Scholarship",
+      "Ghana Gas 2026 Local Scholarship Programme",
+      "MTN Bright Scholarship",
+      "GNPC Foundation Scholarship",
+      "GREAT Scholarships \u2014 University of Manchester Award",
+      "Local Tertiary Scholarship Scheme"
+    ]
+  },
+  "opportunities": {
+    "total": 1,
+    "without_provider_url": []
+  },
+  "stories": {
+    "total": 2,
+    "note": "Consent is tracked; independent identity, outcome, and image verification is not recorded in the story schema."
+  },
+  "remaining_review": [
+    "Check unsourced admissions claims, full subject requirements, program durations, and promotional descriptions against publisher documents.",
+    "Verify story authenticity and photo provenance before presenting stories as verified testimonials.",
+    "Verify career earnings, certification claims, mentor credentials, and institutional accreditation against dated primary sources.",
+    "Review scholarship availability, sponsorship eligibility, fees, external links, learning-resource availability, and all remaining public copy."
+  ]
+}

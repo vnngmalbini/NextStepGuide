@@ -13,6 +13,8 @@ class Story(models.Model):
     title = models.CharField(max_length=255)
     speaker_name = models.CharField(max_length=255, blank=True, null=True)
     narrative = models.TextField()
+    youtube_url = models.URLField(max_length=500, blank=True)
+    invitation = models.CharField(max_length=500, blank=True)
     photo = models.ImageField(upload_to='stories/', blank=True, null=True)
     region = models.CharField(max_length=100, blank=True, null=True)
     career_path = models.ForeignKey(

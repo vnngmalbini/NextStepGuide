@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import Icon from '../../components/ui/Icon'
 import { apiGet } from '../../services/apiClient'
+import { TableSkeleton } from '../../components/ui/Skeleton'
 
 const ROLE_META = {
   youth: 'Youth',
@@ -152,7 +153,7 @@ export default function AdminReports() {
       </header>
 
       {loading ? (
-        <p className="py-10 text-center text-on-surface-variant">Loading…</p>
+        <TableSkeleton className="my-10" />
       ) : loadError ? (
         <p className="py-10 text-center text-error">{loadError}</p>
       ) : (

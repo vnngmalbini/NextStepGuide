@@ -23,15 +23,28 @@ export default function Donate() {
   useEffect(() => {
     const params = new URLSearchParams(location.search)
     const payment = params.get('payment')
-    const reference = sessionStorage.getItem('dera_payment_reference')
-    const paidAmount = sessionStorage.getItem('dera_payment_amount')
+    const reference = sessionStorage.getItem('nextstepguide_payment_reference')
     if (payment !== 'success' || !reference) return
-
-    if (paidAmount) setAmount(Number(paidAmount))
-    setStatus('success')
-    sessionStorage.removeItem('dera_payment_reference')
-    sessionStorage.removeItem('dera_payment_amount')
-    verifyDonation(reference).catch(() => {})
+    let cancelled = false
+    setStatus('processing')
+    verifyDonation(reference).then((donation) => {
+      if (cancelled) return
+      if (donation.status !== 'success') {
+        setStatus('idle')
+        setError('Payment has not been confirmed. Check your transaction reference with support before trying again.')
+        return
+      }
+      setAmount(Number(donation.amount))
+      setCustomAmount('')
+      setStatus('success')
+      sessionStorage.removeItem('nextstepguide_payment_reference')
+      sessionStorage.removeItem('nextstepguide_payment_amount')
+    }).catch(() => {
+      if (cancelled) return
+      setStatus('idle')
+      setError('We could not confirm your payment. Contact support with your transaction reference before paying again.')
+    })
+    return () => { cancelled = true }
   }, [location.search])
 
   function handleQuickAmount(value) {
@@ -70,8 +83,8 @@ export default function Donate() {
         ref: donation.reference,
         callback: (response) => {
           paymentCompleted.current = true
-          sessionStorage.setItem('dera_payment_reference', response.reference)
-          sessionStorage.setItem('dera_payment_amount', String(selectedAmount))
+          sessionStorage.setItem('nextstepguide_payment_reference', response.reference)
+          sessionStorage.setItem('nextstepguide_payment_amount', String(selectedAmount))
           window.location.replace('/donate?payment=success')
         },
         onClose: () => {
@@ -108,8 +121,7 @@ export default function Donate() {
               <span className="font-label-md text-label-md text-on-secondary-container">GHS {Number(selectedAmount).toFixed(2)} · Paystack</span>
             </div>
             <p className="font-body-md text-body-md text-on-surface-variant max-w-md mx-auto mb-8">
-              Thank you for supporting NextStepGuide. Your transaction is being securely confirmed and your donation will be
-              recorded once verification is complete.
+              Thank you for supporting NextStepGuide. Your payment has been confirmed and your donation recorded.
             </p>
             <div className="flex flex-col sm:flex-row items-stretch justify-center gap-3">
               <Link to="/" className="h-12 flex-1 px-6 rounded-full bg-primary text-on-primary font-label-md inline-flex items-center justify-center gap-2 whitespace-nowrap">

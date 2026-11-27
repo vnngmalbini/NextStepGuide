@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import OverviewHeader from '../../components/dashboard/OverviewHeader'
 import DashboardStatCard from '../../components/dashboard/DashboardStatCard'
 import QuickActions from '../../components/dashboard/QuickActions'
 import ActivityFeed from '../../components/dashboard/ActivityFeed'
@@ -6,8 +7,6 @@ import DashboardSkeleton from '../../components/dashboard/DashboardSkeleton'
 import Icon from '../../components/ui/Icon'
 import { useAuth } from '../../context/AuthContext'
 import { useDashboardSummary } from '../../hooks/useDashboardSummary'
-import TeenMotherDashboard from './TeenMotherDashboard'
-import DropoutReentryDashboard from './DropoutReentryDashboard'
 
 const SESSION_TYPE_LABELS = {
   academic_checkin: 'Academic Check-in',
@@ -28,32 +27,34 @@ function formatSessionTime(iso) {
 
 export default function YouthOverview() {
   const { user } = useAuth()
-
-  if (user?.educationLevel === 'teen_mother_program') return <TeenMotherDashboard />
-  if (user?.educationLevel === 'dropout_re_entry') return <DropoutReentryDashboard />
-
-  return <StandardYouthOverview />
-}
-
-function StandardYouthOverview() {
-  const { user } = useAuth()
-  const { summary, loading } = useDashboardSummary('youth')
+  const { summary, loading, error, reload } = useDashboardSummary('youth')
   const firstName = (user?.fullName || 'there').split(' ')[0]
 
   return (
     <>
-      {loading || !summary ? (
+          <OverviewHeader
+            eyebrow="Your journey overview"
+            title={`Akwaaba, ${firstName}`}
+            description="Your next chapter starts with a small step. Explore opportunities, connect with support, and keep learning."
+            to="/dashboard/youth/opportunities"
+            action="Explore opportunities"
+          />
+      {!summary ? (
+        error ? (
+          <div className="rounded-2xl border border-red-200 bg-red-50 p-8 text-center text-error" role="alert">
+            <p>{error}</p>
+            <button type="button" onClick={reload} className="mt-3 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white">Try again</button>
+          </div>
+        ) : (
         <DashboardSkeleton />
+        )
       ) : (
         <>
-          <section className="mb-xl">
-            <h2 className="font-headline-lg text-headline-lg text-primary mb-2">Akwaaba, {firstName}</h2>
-            <p className="font-body-lg text-body-lg text-on-surface-variant">
-              Here&apos;s what&apos;s happening with your journey today.
-            </p>
-          </section>
+          {loading && <p role="status" className="mb-3 text-sm text-on-surface-variant">Updating dashboard...</p>}
+          {error && <div role="alert" className="mb-4 text-sm text-error">{error} <button onClick={reload} className="underline">Retry</button></div>}
 
-          <section className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-xl">
+
+          <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 mb-xl">
             {summary.stats.map((stat) => (
               <DashboardStatCard key={stat.label} {...stat} />
             ))}
@@ -99,17 +100,9 @@ function StandardYouthOverview() {
             <div className="bg-primary text-on-primary p-md rounded-xl shadow-sm flex flex-col justify-between">
               <div>
                 <h3 className="font-headline-md text-headline-md mb-2">Career Discovery Quiz</h3>
-                <p className="font-body-md text-body-md text-on-primary/90">
-                  Not sure what path fits you? Take the quiz to get personalized scholarship and career
-                  recommendations.
-                </p>
+                <p className="font-body-md text-body-md text-on-primary/90">Not sure what path fits you? Take the quiz to get personalized scholarship and career recommendations.</p>
               </div>
-              <Link
-                to="/career-quiz"
-                className="mt-lg inline-flex items-center justify-center gap-2 bg-white text-primary font-label-lg text-label-lg py-3 rounded-full hover:bg-primary-container transition-colors w-fit px-6"
-              >
-                Take the Quiz
-              </Link>
+              <Link to="/career-quiz" className="mt-6 inline-flex w-fit items-center rounded-xl bg-white px-5 py-3 text-sm font-semibold text-primary hover:bg-primary-container">Take the Quiz</Link>
             </div>
           </section>
         </>

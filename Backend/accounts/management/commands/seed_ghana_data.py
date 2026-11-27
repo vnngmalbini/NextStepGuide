@@ -209,8 +209,8 @@ class Command(BaseCommand):
 
         institution_count = 0
         for name, itype, region in INSTITUTIONS:
-            _, created = Institution.objects.get_or_create(
-                name=name, defaults={'type': itype, 'region': region}
+            _, created = Institution.objects.get_or_create_by_name(
+                name, defaults={'type': itype, 'region': region}
             )
             if created:
                 institution_count += 1

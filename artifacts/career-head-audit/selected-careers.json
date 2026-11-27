@@ -1,0 +1,354 @@
+[
+  [
+    "Accountant",
+    "accountant"
+  ],
+  [
+    "Actuary",
+    "actuary"
+  ],
+  [
+    "Bank / Finance Officer",
+    "finance-officer"
+  ],
+  [
+    "Entrepreneur / Business Owner",
+    "entrepreneur"
+  ],
+  [
+    "Human Resource Officer",
+    "human-resources"
+  ],
+  [
+    "Marketing Officer",
+    "marketing-officer"
+  ],
+  [
+    "Project / Operations Manager",
+    "project-operations-manager"
+  ],
+  [
+    "Risk Analyst",
+    "data-analyst"
+  ],
+  [
+    "Agribusiness Manager",
+    "shea-processing"
+  ],
+  [
+    "Hotel / Hospitality Manager",
+    "hospitality-manager"
+  ],
+  [
+    "Logistics / Supply Chain Officer",
+    "logistics-supply-chain"
+  ],
+  [
+    "Procurement Officer",
+    "procurement"
+  ],
+  [
+    "Tourism / Travel Officer",
+    "tour-guide"
+  ],
+  [
+    "Fashion Designer",
+    "fashion-designer"
+  ],
+  [
+    "Film & TV Producer / Videographer",
+    "videographer"
+  ],
+  [
+    "Fine Artist",
+    "artist-canvas"
+  ],
+  [
+    "Graphic Designer",
+    "graphics-designer"
+  ],
+  [
+    "Journalist / Broadcaster",
+    "journalist-interview"
+  ],
+  [
+    "Photographer",
+    "photographer"
+  ],
+  [
+    "Editor / Publishing Professional",
+    "editor-publishing"
+  ],
+  [
+    "Historian / Heritage Professional",
+    "historian-heritage"
+  ],
+  [
+    "Linguist / Language Specialist",
+    "sign-interpreter"
+  ],
+  [
+    "Public Relations / Communications Officer",
+    "marketing-officer"
+  ],
+  [
+    "Translator",
+    "translator"
+  ],
+  [
+    "Interpreter",
+    "interpreter"
+  ],
+  [
+    "Translator / Interpreter",
+    "translator"
+  ],
+  [
+    "Dentist",
+    "dentist-navy"
+  ],
+  [
+    "Dietitian / Nutritionist",
+    "nutrition-students"
+  ],
+  [
+    "Medical Imaging Technologist / Radiographer",
+    "radiographer"
+  ],
+  [
+    "Medical Laboratory Scientist",
+    "scientist-lab"
+  ],
+  [
+    "Optometrist",
+    "eye-test"
+  ],
+  [
+    "Physiotherapist",
+    "physio-adult"
+  ],
+  [
+    "Rehabilitation & Disability Support Professional",
+    "physio-adult"
+  ],
+  [
+    "Veterinarian",
+    "vet-team"
+  ],
+  [
+    "Basic School Teacher",
+    "basic-school-teacher"
+  ],
+  [
+    "Community / Social Worker",
+    "community-social-worker"
+  ],
+  [
+    "Guidance Counsellor",
+    "guidance-counsellor"
+  ],
+  [
+    "Medical Doctor",
+    "radiographer"
+  ],
+  [
+    "Midwife",
+    "midwife-care"
+  ],
+  [
+    "Pharmacist",
+    "pharmacist"
+  ],
+  [
+    "Registered Nurse",
+    "nurse-care"
+  ],
+  [
+    "Economist",
+    "economist-susan-athey"
+  ],
+  [
+    "Lawyer",
+    "lawyers-group"
+  ],
+  [
+    "Policy Analyst",
+    "policy-meeting"
+  ],
+  [
+    "Public Administrator / Civil Servant",
+    "public-administrator"
+  ],
+  [
+    "Rural Development Officer",
+    "water-pump"
+  ],
+  [
+    "Social Researcher / Sociologist",
+    "community-meeting"
+  ],
+  [
+    "Development Planner",
+    "development-planner"
+  ],
+  [
+    "Town / Urban Planner",
+    "urban-planner"
+  ],
+  [
+    "Architect",
+    "architect"
+  ],
+  [
+    "Architectural Technologist",
+    "construction"
+  ],
+  [
+    "Construction Manager",
+    "construction-manager"
+  ],
+  [
+    "Land Surveyor / Geomatic Engineer",
+    "land-surveyor"
+  ],
+  [
+    "Quantity Surveyor",
+    "quantity-surveyor"
+  ],
+  [
+    "Estate Surveyor / Valuer",
+    "estate-surveyor"
+  ],
+  [
+    "Agricultural Extension Officer",
+    "agricultural-extension-officer"
+  ],
+  [
+    "Building / Construction Technician",
+    "construction"
+  ],
+  [
+    "Civil Engineer",
+    "construction"
+  ],
+  [
+    "Geological Engineer",
+    "geological-engineer-field"
+  ],
+  [
+    "Marine Engineer",
+    "mechanic-engine"
+  ],
+  [
+    "Petroleum Engineer",
+    "petroleum-engineer-refinery"
+  ],
+  [
+    "Electrical Engineer",
+    "electrical-engineer"
+  ],
+  [
+    "Mechanical Engineer / Fitter",
+    "mechanical-engineer-fitter"
+  ],
+  [
+    "Mining Engineer",
+    "mining-engineer"
+  ],
+  [
+    "Environmental Scientist / Officer",
+    "water-sampling"
+  ],
+  [
+    "Fisheries & Aquaculture Officer",
+    "fish-farmer"
+  ],
+  [
+    "Food Scientist / Technologist",
+    "food-processing"
+  ],
+  [
+    "Forester / Forest Resources Technologist",
+    "tree-nursery"
+  ],
+  [
+    "Natural Resource / Wildlife Conservation Officer",
+    "ranger-field"
+  ],
+  [
+    "Aerospace Engineer",
+    "aircraft-tech"
+  ],
+  [
+    "Agricultural Engineer",
+    "agricultural-engineer"
+  ],
+  [
+    "Automobile Engineer",
+    "mechanic-car"
+  ],
+  [
+    "Biomedical Engineer",
+    "biomedical-engineer"
+  ],
+  [
+    "Chemical Engineer",
+    "chemical-engineer-process"
+  ],
+  [
+    "Industrial Engineer",
+    "factory-line"
+  ],
+  [
+    "Materials / Metallurgical Engineer",
+    "metallurgical-engineer"
+  ],
+  [
+    "Data Scientist",
+    "data-analyst"
+  ],
+  [
+    "Statistician",
+    "statistician-analytics"
+  ],
+  [
+    "Chemist / Laboratory Analyst",
+    "scientist-lab"
+  ],
+  [
+    "Meteorologist / Climate Scientist",
+    "meteorologist-climate-scientist"
+  ],
+  [
+    "Science Laboratory Technologist",
+    "science-laboratory-technologist"
+  ],
+  [
+    "Cybersecurity Analyst",
+    "cybersecurity-analyst"
+  ],
+  [
+    "Data Analyst",
+    "data-analyst"
+  ],
+  [
+    "IT Support Specialist",
+    "it-support-specialist"
+  ],
+  [
+    "Mobile App Developer",
+    "software-engineer"
+  ],
+  [
+    "Network Engineer",
+    "network-engineer"
+  ],
+  [
+    "Software Engineer",
+    "software-engineer"
+  ],
+  [
+    "UI/UX Designer",
+    "computer-class"
+  ]
+]

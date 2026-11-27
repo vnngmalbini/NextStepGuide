@@ -1,0 +1,200 @@
+[
+  {
+    "title": "BBA in Accounting",
+    "faculty": "Faculty of Business Administration & Communication Arts",
+    "department": "Department of Business Administration & Entrepreneurship",
+    "wassce": "36 or better",
+    "sssce": "24 or better",
+    "aggregate_stated": true,
+    "source_url": "https://acity.edu.gh/undergraduate/bachelor-of-business-administration-accounting/"
+  },
+  {
+    "title": "BBA in Banking & Finance",
+    "faculty": "Faculty of Business Administration & Communication Arts",
+    "department": "Department of Business Administration & Entrepreneurship",
+    "wassce": "36 or better",
+    "sssce": "24 or better",
+    "aggregate_stated": true,
+    "source_url": "https://acity.edu.gh/undergraduate/bachelor-of-business-administration-banking-finance/"
+  },
+  {
+    "title": "BBA in Entrepreneurship",
+    "faculty": "Faculty of Business Administration & Communication Arts",
+    "department": "Department of Business Administration & Entrepreneurship",
+    "wassce": "36 or better",
+    "sssce": "24 or better",
+    "aggregate_stated": true,
+    "source_url": "https://acity.edu.gh/undergraduate/bachelor-of-business-administration-entrepreneurship/"
+  },
+  {
+    "title": "BBA in Human Resource Management",
+    "faculty": "Faculty of Business Administration & Communication Arts",
+    "department": "Department of Business Administration & Entrepreneurship",
+    "wassce": "36 or better",
+    "sssce": "24 or better",
+    "aggregate_stated": true,
+    "source_url": "https://acity.edu.gh/undergraduate/bba-human-resource-management/"
+  },
+  {
+    "title": "BBA in Marketing",
+    "faculty": "Faculty of Business Administration & Communication Arts",
+    "department": "Department of Business Administration & Entrepreneurship",
+    "wassce": "36 or better",
+    "sssce": "24 or better",
+    "aggregate_stated": true,
+    "source_url": "https://acity.edu.gh/undergraduate/bba-marketing/"
+  },
+  {
+    "title": "BA in Advertising & Public Relations",
+    "faculty": "Faculty of Business Administration & Communication Arts",
+    "department": "Department of Communication Arts",
+    "wassce": "36 or better",
+    "sssce": "24 or better",
+    "aggregate_stated": true,
+    "source_url": "https://acity.edu.gh/undergraduate/ba-advertising-and-public-relations/"
+  },
+  {
+    "title": "BA in Film and Digital Technologies",
+    "faculty": "Faculty of Business Administration & Communication Arts",
+    "department": "Department of Communication Arts",
+    "wassce": "36 or better",
+    "sssce": "24 or better",
+    "aggregate_stated": true,
+    "source_url": "https://acity.edu.gh/undergraduate/bachelor-of-arts-in-film-and-digital-technologies/"
+  },
+  {
+    "title": "BA in Journalism & Mass Communication",
+    "faculty": "Faculty of Business Administration & Communication Arts",
+    "department": "Department of Communication Arts",
+    "wassce": "36 or better",
+    "sssce": "24 or better",
+    "aggregate_stated": true,
+    "source_url": "https://acity.edu.gh/undergraduate/ba-in-journalism-mass-communication/"
+  },
+  {
+    "title": "BSc in Artificial Intelligence",
+    "faculty": "Faculty of Computational Sciences & Informatics",
+    "department": "Department of Computational Sciences",
+    "wassce": "36 or better",
+    "sssce": "24 or better",
+    "aggregate_stated": true,
+    "source_url": "https://acity.edu.gh/undergraduate/bsc-artificial-intelligence/"
+  },
+  {
+    "title": "BSc in Computer Science",
+    "faculty": "Faculty of Computational Sciences & Informatics",
+    "department": "Department of Computational Sciences",
+    "wassce": "C6 or better in six required subjects",
+    "sssce": "D or better in six required subjects",
+    "aggregate_stated": false,
+    "source_url": "https://acity.edu.gh/undergraduate/bsc-computer-science/"
+  },
+  {
+    "title": "BSc in Data Science & Artificial Intelligence",
+    "faculty": "Faculty of Computational Sciences & Informatics",
+    "department": "Department of Computational Sciences",
+    "wassce": "C6 or better in six required subjects",
+    "sssce": "D or better in six required subjects",
+    "aggregate_stated": false,
+    "source_url": "https://acity.edu.gh/undergraduate/bsc-data-science-artificial-intelligence/"
+  },
+  {
+    "title": "BSc in Information Technology",
+    "faculty": "Faculty of Computational Sciences & Informatics",
+    "department": "Department of Informatics",
+    "wassce": "C6 or better in six required subjects",
+    "sssce": "D or better in six required subjects",
+    "aggregate_stated": false,
+    "source_url": "https://acity.edu.gh/undergraduate/bsc-information-technology/"
+  },
+  {
+    "title": "BSc in Biomedical Engineering",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Biomedical Engineering",
+    "wassce": "C6 or better in six required subjects",
+    "sssce": "D or better in six required subjects",
+    "aggregate_stated": false,
+    "source_url": "https://acity.edu.gh/undergraduate/bsc-biomedical-engineering/"
+  },
+  {
+    "title": "BSc in Computer Engineering",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical, Electronics & Computer Engineering",
+    "wassce": "C6 or better in six required subjects",
+    "sssce": "D or better in six required subjects",
+    "aggregate_stated": false,
+    "source_url": "https://acity.edu.gh/undergraduate/bsc-computer-engineering/"
+  },
+  {
+    "title": "BSc in Electrical & Electronics Engineering",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical, Electronics & Computer Engineering",
+    "wassce": "C6 or better in six required subjects",
+    "sssce": "D or better in six required subjects",
+    "aggregate_stated": false,
+    "source_url": "https://acity.edu.gh/undergraduate/bsc-electrical-electronics-engineering/"
+  },
+  {
+    "title": "BSc in Electric Vehicle Engineering",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical, Electronics & Computer Engineering",
+    "wassce": "36 or better",
+    "sssce": "24 or better",
+    "aggregate_stated": true,
+    "source_url": "https://acity.edu.gh/undergraduate/bachelor-of-science-in-electric-vehicle-engineering/"
+  },
+  {
+    "title": "BSc in Electronics & Communication Engineering",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical, Electronics & Computer Engineering",
+    "wassce": "C6 or better in six required subjects",
+    "sssce": "D or better in six required subjects",
+    "aggregate_stated": false,
+    "source_url": "https://acity.edu.gh/undergraduate/bsc-electronics-communication-engineering/"
+  },
+  {
+    "title": "BSc in Unmanned Aerial Systems (UAS) Engineering",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical, Electronics & Computer Engineering",
+    "wassce": "36 or better",
+    "sssce": "24 or better",
+    "aggregate_stated": true,
+    "source_url": "https://acity.edu.gh/undergraduate/bsc-unmanned-aerial-systems-uas-engineering/"
+  },
+  {
+    "title": "BSc in Industrial & Systems Engineering",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Mechanical, Industrial & Systems Engineering",
+    "wassce": "C6 or better in six required subjects",
+    "sssce": "D or better in six required subjects",
+    "aggregate_stated": false,
+    "source_url": "https://acity.edu.gh/undergraduate/bachelor-of-science-in-industrial-systems-engineering/"
+  },
+  {
+    "title": "BSc in Mechanical Engineering",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Mechanical, Industrial & Systems Engineering",
+    "wassce": "C6 or better in six required subjects",
+    "sssce": "D or better in six required subjects",
+    "aggregate_stated": false,
+    "source_url": "https://acity.edu.gh/undergraduate/bsc-mechanical-engineering/"
+  },
+  {
+    "title": "BSc in Nuclear Engineering",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Mechanical, Industrial & Systems Engineering",
+    "wassce": "C6 or better in six required subjects",
+    "sssce": "D or better in six required subjects",
+    "aggregate_stated": false,
+    "source_url": "https://acity.edu.gh/undergraduate/bsc-nuclear-engineering/"
+  },
+  {
+    "title": "BSc in Robotics Engineering",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Mechanical, Industrial & Systems Engineering",
+    "wassce": "36 or better",
+    "sssce": "24 or better",
+    "aggregate_stated": true,
+    "source_url": "https://acity.edu.gh/undergraduate/bsc-robotics-engineering/"
+  }
+]

@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
+import { LEVEL_GROUPS, levelGroupsOf, matchesScholarship, scholarshipOptions } from '../utils/scholarshipFilters'
 import Icon from '../components/ui/Icon'
 import { useAuth } from '../context/AuthContext'
-import { apiGet } from '../services/apiClient'
+import { useApiResource } from '../hooks/useApiResource'
+import { CardGridSkeleton } from '../components/ui/Skeleton'
 import {
   CLOSING_SOON_DAYS,
   DESTINATION_LABELS,
-  FIELD_LABELS,
   formatShortDate,
   FUNDING_LABELS,
   getDaysRemaining,
@@ -14,7 +15,6 @@ import {
   getProfileLevels,
   getStatus,
   mayMatchProfile,
-  startOfToday,
   STATUS,
   STUDY_LEVEL_LABELS,
 } from '../utils/scholarships'
@@ -50,47 +50,6 @@ function byUrgency(a, b) {
   if (da) return -1
   if (db) return 1
   return a.title.localeCompare(b.title)
-}
-
-function matchesDeadlineFilter(scholarship, filter) {
-  if (filter === ALL) return true
-  const next = getNextDeadline(scholarship)
-  const days = getDaysRemaining(scholarship)
-  if (!next || days === null || days < 0) return false
-  if (filter === 'closing_soon') return getStatus(scholarship) === STATUS.CLOSING_SOON
-  const today = startOfToday()
-  const diff =
-    next.date.getFullYear() * 12 + next.date.getMonth() - (today.getFullYear() * 12 + today.getMonth())
-  if (filter === 'this_month') return diff === 0
-  if (filter === 'next_month') return diff === 1
-  return diff > 1 // later
-}
-
-// The three groups the hub is organised into. Everything after SHS
-// (TVET, diploma, HND, degree, master's, PhD) counts as tertiary.
-const LEVEL_GROUPS = [
-  { key: 'jhs', label: 'JHS', levels: ['jhs'] },
-  { key: 'shs', label: 'SHS', levels: ['shs'] },
-  { key: 'tertiary', label: 'Tertiary', levels: ['tvet', 'diploma', 'hnd', 'undergraduate', 'masters', 'phd'] },
-]
-
-/** Groups a scholarship belongs to. A listing that names no study level
- * falls back to its free-text level, and otherwise counts as tertiary,
- * since every such listing so far is for university study. */
-function levelGroupsOf(s) {
-  const levels = s.study_levels ?? []
-  if (levels.length) return LEVEL_GROUPS.filter((g) => g.levels.some((l) => levels.includes(l))).map((g) => g.key)
-  const text = (s.education_level ?? '').toLowerCase()
-  if (text.includes('jhs')) return ['jhs']
-  if (text.includes('shs')) return ['shs']
-  return ['tertiary']
-}
-
-/** Only offer filter options that at least one listing actually has, in
- * the canonical order of `labels`. */
-function presentOptions(labels, values) {
-  const present = new Set(values)
-  return Object.entries(labels).filter(([key]) => present.has(key))
 }
 
 /** Left/right text for a card's deadline strip, e.g. ["4 days left", "15 Oct 2026"]. */
@@ -230,6 +189,7 @@ function ScholarshipCard({ s }) {
           </Link>
         </h3>
         {s.provider && <p className="mt-1 text-sm text-on-surface-variant">{s.provider}</p>}
+        <p className="mt-2 text-xs text-on-surface-variant">{s.verification_status === 'verified' && s.source_url && s.last_verified_at ? `Source review recorded: ${formatShortDate(s.last_verified_at)}` : 'Source review pending — confirm with provider'}</p>
 
         <div className="mt-4 grid grid-cols-2 gap-2">
           <InfoTile label="Funding" value={FUNDING_LABELS[s.funding_type] ?? 'Not specified'} />
@@ -330,82 +290,57 @@ function CardGrid({ items }) {
 
 export default function ScholarshipHub() {
   const { user } = useAuth()
-  const [scholarships, setScholarships] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [loadError, setLoadError] = useState('')
-  const [reloadKey, setReloadKey] = useState(0)
-  const [search, setSearch] = useState('')
-  const [level, setLevel] = useState(ALL)
-  const [location, setLocation] = useState(ALL)
-  const [funding, setFunding] = useState(ALL)
-  const [field, setField] = useState(ALL)
-  const [deadline, setDeadline] = useState(ALL)
+  const { data, loading, error: loadError, reload } = useApiResource('/scholarships/')
+  const scholarships = useMemo(() => data?.results ?? data ?? [], [data])
+  const [searchParams, setSearchParams] = useSearchParams()
+  const search = searchParams.get('search') || ''
+  const level = searchParams.get('level') || ALL
+  const location = searchParams.get('location') || ALL
+  const funding = searchParams.get('funding') || ALL
+  const field = searchParams.get('field') || ALL
+  const deadline = searchParams.get('deadline') || ALL
+  const updateFilter = (key, value) => setSearchParams(previous => {
+    const next = new URLSearchParams(previous)
+    if (!value || value === ALL) next.delete(key)
+    else next.set(key, value)
+    return next
+  }, { replace: key === 'search' })
+  const [draft, setDraft] = useState({ source: search, value: search })
+  if (draft.source !== search) setDraft({ source: search, value: search })
+  const searchInput = draft.source === search ? draft.value : search
+  useEffect(() => {
+    if (searchInput === search) return
+    const timer = setTimeout(() => {
+      setSearchParams(previous => {
+        const next = new URLSearchParams(previous)
+        const value = searchInput.trim()
+        if (value) next.set('search', value)
+        else next.delete('search')
+        return next
+      }, { replace: true })
+    }, 250)
+    return () => clearTimeout(timer)
+  }, [search, searchInput, setSearchParams])
+  const setLevel = value => updateFilter('level', value)
+  const setLocation = value => updateFilter('location', value)
+  const setFunding = value => updateFilter('funding', value)
+  const setField = value => updateFilter('field', value)
+  const setDeadline = value => updateFilter('deadline', value)
   const [showFilters, setShowFilters] = useState(false)
   const [showClosed, setShowClosed] = useState(false)
-  const [email, setEmail] = useState('')
-  const [subscribed, setSubscribed] = useState(false)
 
-  useEffect(() => {
-    let cancelled = false
-    setLoading(true)
-    setLoadError('')
-    apiGet('/scholarships/')
-      .then((data) => {
-        if (!cancelled) setScholarships(data.results ?? data)
-      })
-      .catch(() => {
-        if (!cancelled) setLoadError('Could not load scholarships right now. Please try again later.')
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false)
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [reloadKey])
-
-  const locationOptions = useMemo(() => presentOptions(DESTINATION_LABELS, scholarships.map((s) => s.destination)), [scholarships])
-  const fundingOptions = useMemo(
-    () => presentOptions({ full: 'Fully funded', partial: 'Partially funded', tuition: 'Tuition', stipend: 'Stipend', other: 'Other' }, scholarships.map((s) => s.funding_type)),
-    [scholarships],
-  )
-  const fieldOptions = useMemo(() => {
-    const { any: _any, ...specific } = FIELD_LABELS
-    return presentOptions(specific, scholarships.flatMap((s) => s.fields_of_study ?? []))
-  }, [scholarships])
+  const options = useMemo(() => scholarshipOptions(scholarships), [scholarships])
+  const locationOptions = options.locations
+  const fundingOptions = options.funding
+  const fieldOptions = options.fields
 
   const q = search.trim().toLowerCase()
   const extraFilterCount = [location, funding, field, deadline].filter((v) => v !== ALL).length
   const filtering = !!q || level !== ALL || extraFilterCount > 0
 
-  const matches = useMemo(() => {
-    return scholarships
-      .filter((s) => {
-        const matchesSearch =
-          !q ||
-          [
-            s.title,
-            s.provider,
-            s.description,
-            s.eligibility_criteria,
-            s.destination_detail,
-            DESTINATION_LABELS[s.destination],
-            ...(s.fields_of_study ?? []).map((f) => FIELD_LABELS[f]),
-            ...(s.eligibility ?? []),
-          ]
-            .filter(Boolean)
-            .some((text) => text.toLowerCase().includes(q))
-        const matchesLevel = level === ALL || levelGroupsOf(s).includes(level)
-        const matchesLocation = location === ALL || s.destination === location
-        const matchesFunding = funding === ALL || s.funding_type === funding
-        const fields = s.fields_of_study ?? []
-        const matchesField = field === ALL || fields.includes(field) || fields.includes('any')
-        return (
-          matchesSearch && matchesLevel && matchesLocation && matchesFunding && matchesField && matchesDeadlineFilter(s, deadline)
-        )
-      })
-      .sort(byUrgency)
-  }, [scholarships, q, level, location, funding, field, deadline])
+  const matches = useMemo(() => scholarships.filter(s => matchesScholarship(s, {
+    search, level, location, funding, field, deadline,
+  })).sort(byUrgency), [scholarships, search, level, location, funding, field, deadline])
 
   const active = matches.filter((s) => getStatus(s) !== STATUS.CLOSED)
   const closed = matches
@@ -420,18 +355,12 @@ export default function ScholarshipHub() {
   const shownGroups = level === ALL ? LEVEL_GROUPS : LEVEL_GROUPS.filter((g) => g.key === level)
 
   const clearFilters = () => {
-    setSearch('')
-    setLevel(ALL)
-    setLocation(ALL)
-    setFunding(ALL)
-    setField(ALL)
-    setDeadline(ALL)
-  }
-
-  const handleSubscribe = (e) => {
-    e.preventDefault()
-    if (!email.trim()) return
-    setSubscribed(true)
+    setDraft({ source: search, value: '' })
+    setSearchParams(previous => {
+      const next = new URLSearchParams(previous)
+      for (const key of ['search', 'level', 'location', 'funding', 'field', 'deadline']) next.delete(key)
+      return next
+    })
   }
 
   return (
@@ -444,8 +373,7 @@ export default function ScholarshipHub() {
             Funding that moves you forward
           </h1>
           <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-on-surface-variant">
-            Verified opportunities for every stage of your journey. Each listing is checked against the provider's
-            official website.
+            Explore scholarship listings and their source and review details. Confirm availability, deadlines, and eligibility on the provider’s website before applying.
           </p>
         </div>
         <div className="relative w-full lg:w-[270px] lg:shrink-0">
@@ -455,8 +383,8 @@ export default function ScholarshipHub() {
             placeholder="Search by name, country or field"
             aria-label="Search scholarships"
             type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            value={searchInput}
+            onChange={(e) => setDraft({ source: search, value: e.target.value })}
           />
         </div>
       </header>
@@ -489,7 +417,7 @@ export default function ScholarshipHub() {
 
         {filtering && (
           <div className="mt-4 flex items-center justify-between gap-3">
-            <p className="text-sm text-on-surface-variant">
+            <p role="status" aria-live="polite" className="text-sm text-on-surface-variant">
               {matches.length} {matches.length === 1 ? 'result' : 'results'}
             </p>
             <button type="button" onClick={clearFilters} className="flex items-center gap-1 text-sm font-medium text-primary hover:underline">
@@ -499,17 +427,23 @@ export default function ScholarshipHub() {
         )}
       </div>
 
-      {loading ? (
-        <p className="py-12 text-center text-sm text-on-surface-variant">Loading…</p>
-      ) : loadError ? (
+      {loading && scholarships.length === 0 ? (
+        <CardGridSkeleton count={6} variant="scholarship" className="gap-5" />
+      ) : loadError && scholarships.length === 0 ? (
         <div className="py-12 text-center">
           <p className="text-sm font-medium text-error">{loadError}</p>
-          <button type="button" onClick={() => setReloadKey((k) => k + 1)} className="mt-3 text-sm font-medium text-primary hover:underline">
+          <button type="button" onClick={reload} className="mt-3 text-sm font-medium text-primary hover:underline">
             Try again
           </button>
         </div>
       ) : (
         <>
+          {loadError && (
+            <div className="mb-6 flex items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="alert">
+              <span>{loadError} Showing the last available scholarships.</span>
+              <button type="button" onClick={reload} className="font-semibold underline">Retry</button>
+            </div>
+          )}
           {!filtering && closingSoon.length > 0 && (
             <section className="mb-14">
               <SectionHeading dot title="Closing soon" right={`${closingSoon.length} closing within ${CLOSING_SOON_DAYS} days`} />
@@ -541,7 +475,11 @@ export default function ScholarshipHub() {
             </section>
           )}
 
-          <section className="mb-14">
+          {filtering && <section className="mb-14" aria-label="Filtered scholarships">
+            <SectionHeading title="Matching scholarships" right={`${matches.length} results`}><p className="mt-2 text-sm text-on-surface-variant">Results match your selected filters. Closed listings are marked so you can plan for future application rounds.</p></SectionHeading>
+            {matches.length ? <CardGrid items={matches} /> : <div className="rounded-xl bg-surface-container-low p-8 text-center"><p>No scholarships match these filters.</p><button type="button" onClick={clearFilters} className="mt-3 font-semibold text-primary underline">Clear filters</button></div>}
+          </section>}
+          {!filtering && <section className="mb-14">
             <SectionHeading title={filtering ? 'Results' : 'All open scholarships'} right={`${active.length} open`} />
             {active.length === 0 ? (
               <p className="py-12 text-center text-sm text-on-surface-variant">
@@ -556,7 +494,7 @@ export default function ScholarshipHub() {
                 emptyText={(label) => `No open ${label} scholarships right now.`}
               />
             )}
-          </section>
+          </section>}
 
           {!filtering && active.length > 3 && (
             <section className="mb-14">
@@ -565,7 +503,7 @@ export default function ScholarshipHub() {
             </section>
           )}
 
-          {closed.length > 0 && (
+          {!filtering && closed.length > 0 && (
             <section className="mb-14">
               <SectionHeading
                 title="Closed"
@@ -596,35 +534,6 @@ export default function ScholarshipHub() {
         </>
       )}
 
-      {/* Alerts signup */}
-      <section className="flex flex-col gap-6 rounded-2xl bg-[#1a2614] px-6 py-8 text-white md:flex-row md:items-center md:justify-between md:px-10">
-        <div className="max-w-md">
-          <h2 className="font-headline-md text-[22px] font-semibold">Never miss a deadline</h2>
-          <p className="mt-1.5 text-sm text-white/70">Get weekly scholarship alerts and career tips in your inbox.</p>
-        </div>
-        {subscribed ? (
-          <p className="rounded-xl bg-white/10 px-5 py-3 text-sm">
-            Thanks! Your email has been saved. Confirmation emails will start once the mail service is connected.
-          </p>
-        ) : (
-          <form className="flex w-full flex-col gap-2.5 sm:flex-row md:w-auto" onSubmit={handleSubscribe}>
-            <input
-              className="w-full rounded-xl border-none bg-white px-4 py-3 text-sm text-[#1a2614] focus:outline-none focus:ring-2 focus:ring-primary-fixed md:w-64"
-              placeholder="Your email address"
-              aria-label="Email address"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-            <button
-              type="submit"
-              className="rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-container"
-            >
-              Subscribe
-            </button>
-          </form>
-        )}
-      </section>
     </div>
   )
 }

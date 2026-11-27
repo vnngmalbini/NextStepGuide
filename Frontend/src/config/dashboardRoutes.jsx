@@ -7,15 +7,11 @@
 import { lazy } from 'react'
 
 const YouthOverview = lazy(() => import('../pages/youth/YouthOverview'))
-const TeenMotherDashboard = lazy(() => import('../pages/youth/TeenMotherDashboard'))
-const DropoutReentryDashboard = lazy(() => import('../pages/youth/DropoutReentryDashboard'))
 const Mentorship = lazy(() => import('../pages/youth/Mentorship'))
 const Opportunities = lazy(() => import('../pages/youth/Opportunities'))
 const LearningResources = lazy(() => import('../pages/youth/LearningResources'))
 const ReadingTracker = lazy(() => import('../pages/youth/ReadingTracker'))
 const SelfDevelopmentLibrary = lazy(() => import('../pages/youth/SelfDevelopmentLibrary'))
-const TeenMotherSupport = lazy(() => import('../pages/youth/TeenMotherSupport'))
-const DropoutReentry = lazy(() => import('../pages/youth/DropoutReentry'))
 
 const CounselorOverview = lazy(() => import('../pages/counselor/CounselorOverview'))
 const AssignedYouth = lazy(() => import('../pages/counselor/AssignedYouth'))
@@ -32,6 +28,7 @@ const SponsoredProjects = lazy(() => import('../pages/donor/SponsoredProjects'))
 const AdminOverview = lazy(() => import('../pages/admin/AdminOverview'))
 const UserManagement = lazy(() => import('../pages/admin/UserManagement'))
 const InstitutionManagement = lazy(() => import('../pages/admin/InstitutionManagement'))
+const ProgrammeImports = lazy(() => import('../pages/admin/ProgrammeImports'))
 const AdminReports = lazy(() => import('../pages/admin/AdminReports'))
 const AdminDonations = lazy(() => import('../pages/admin/AdminDonations'))
 const AdminScholarships = lazy(() => import('../pages/admin/AdminScholarships'))
@@ -44,14 +41,15 @@ const DashboardMessages = lazy(() => import('../pages/dashboard/DashboardMessage
 const DashboardProfile = lazy(() => import('../pages/dashboard/DashboardProfile'))
 const DashboardSettings = lazy(() => import('../pages/dashboard/DashboardSettings'))
 
+const FormSponsorships = lazy(() => import('../pages/dashboard/FormSponsorships'))
+const ExpertDesk = lazy(() => import('../pages/dashboard/ExpertDesk'))
+const PlatformActivity = lazy(() => import('../pages/admin/PlatformActivity'))
+
 export const DASHBOARD_PAGES = {
   youth: {
+    '/dashboard/youth/sponsorships': FormSponsorships,
     '/dashboard/youth': YouthOverview,
-    '/dashboard/youth/teen-mother': TeenMotherDashboard,
-    '/dashboard/youth/dropout-re-entry': DropoutReentryDashboard,
-    '/dashboard/youth/dropout-re-entry-support': DropoutReentry,
     '/dashboard/youth/mentorship': Mentorship,
-    '/dashboard/youth/teen-mother-support': TeenMotherSupport,
     '/dashboard/youth/opportunities': Opportunities,
     '/dashboard/youth/learning': LearningResources,
     '/dashboard/youth/reading-tracker': ReadingTracker,
@@ -61,6 +59,7 @@ export const DASHBOARD_PAGES = {
     '/dashboard/youth/settings': DashboardSettings,
   },
   counselor: {
+    '/dashboard/counselor/expert-desk': ExpertDesk,
     '/dashboard/counselor': CounselorOverview,
     '/dashboard/counselor/youth': AssignedYouth,
     '/dashboard/counselor/youth/:youthId': YouthDetails,
@@ -72,6 +71,7 @@ export const DASHBOARD_PAGES = {
     '/dashboard/counselor/settings': DashboardSettings,
   },
   donor: {
+    '/dashboard/donor/sponsorships': FormSponsorships,
     '/dashboard/donor': DonorOverview,
     '/dashboard/donor/donations': Donations,
     '/dashboard/donor/impact': ImpactReports,
@@ -81,9 +81,14 @@ export const DASHBOARD_PAGES = {
     '/dashboard/donor/settings': DashboardSettings,
   },
   admin: {
+    '/dashboard/admin/activity': PlatformActivity,
+    '/dashboard/admin/messages': DashboardMessages,
+    '/dashboard/admin/expert-desk': ExpertDesk,
+    '/dashboard/admin/sponsorships': FormSponsorships,
     '/dashboard/admin': AdminOverview,
     '/dashboard/admin/users': UserManagement,
     '/dashboard/admin/institutions': InstitutionManagement,
+    '/dashboard/admin/programme-imports': ProgrammeImports,
     '/dashboard/admin/reports': AdminReports,
     '/dashboard/admin/donations': AdminDonations,
     '/dashboard/admin/scholarships': AdminScholarships,

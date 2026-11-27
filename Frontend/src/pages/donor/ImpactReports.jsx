@@ -3,6 +3,7 @@ import DashboardPageHeader from '../../components/dashboard/DashboardPageHeader'
 import ContentCard from '../../components/dashboard/ContentCard'
 import Modal from '../../components/ui/Modal'
 import { apiGet } from '../../services/apiClient'
+import { ResourceGridSkeleton } from '../../components/ui/Skeleton'
 
 export default function ImpactReports() {
   const [reports, setReports] = useState([])
@@ -25,7 +26,7 @@ export default function ImpactReports() {
       />
 
       {loading ? (
-        <p className="text-on-surface-variant">Loading…</p>
+        <ResourceGridSkeleton />
       ) : loadError ? (
         <p className="text-error">{loadError}</p>
       ) : reports.length === 0 ? (

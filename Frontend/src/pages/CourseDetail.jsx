@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import CareerRoleLinks from '../components/career/CareerRoleLinks'
 import {
   DetailBanner,
   DetailColumns,
@@ -7,13 +7,14 @@ import {
   DetailSection,
   DetailStatus,
   HelpCard,
-  LINK_LIST,
-  LinkRow,
   SideCard,
 } from '../components/career/DetailPage'
 import Icon from '../components/ui/Icon'
 import NextStep from '../components/ui/NextStep'
-import { apiGet } from '../services/apiClient'
+import { useApiResource } from '../hooks/useApiResource'
+import { DetailSkeleton } from '../components/ui/Skeleton'
+import AdmissionSource from '../components/institution/AdmissionSource'
+import ProgrammeOfferings from '../components/institution/ProgrammeOfferings'
 
 const LEVEL_LABELS = {
   certificate: 'Certificate',
@@ -37,29 +38,19 @@ function Fact({ icon, label, value }) {
 
 export default function CourseDetail() {
   const { courseId } = useParams()
-  const [course, setCourse] = useState(null)
-  const [loading, setLoading] = useState(true)
-  const [loadError, setLoadError] = useState('')
+  const { data: course, loading, error: loadError, reload } = useApiResource(`/courses/${courseId}/`)
 
-  useEffect(() => {
-    setLoading(true)
-    setLoadError('')
-    apiGet(`/courses/${courseId}/`)
-      .then(setCourse)
-      .catch(() => setLoadError("We couldn't load this course. It may have been removed."))
-      .finally(() => setLoading(false))
-  }, [courseId])
-
-  const fieldLink = course ? `/career-fields/${course.career_path.id}` : '/career-quiz'
+  const fieldLink = course?.qualification ? '/programmes' : course ? `/career-fields/${course.career_path.id}` : '/career-quiz'
 
   return (
-    <DetailContainer backTo={fieldLink} backLabel={course ? course.career_path.title : 'courses'}>
-      {loading ? (
-        <DetailStatus>Loading course…</DetailStatus>
-      ) : loadError || !course ? (
-        <DetailStatus>{loadError || 'Course not found.'}</DetailStatus>
+    <DetailContainer backTo={fieldLink} backLabel={course?.qualification ? 'programmes' : course ? course.career_path.title : 'courses'}>
+      {loading && !course ? (
+        <DetailSkeleton />
+      ) : !course ? (
+        <DetailStatus>{loadError || 'Course not found.'}<button onClick={reload} className="ml-3 underline">Retry</button></DetailStatus>
       ) : (
         <>
+          {loadError && <p role="alert">{loadError} <button onClick={reload} className="underline">Retry</button></p>}
           <DetailBanner
             eyebrow={[course.career_path.title, LEVEL_LABELS[course.level] || course.level].filter(Boolean).join(' · ')}
             title={course.title}
@@ -109,9 +100,9 @@ export default function CourseDetail() {
                     {course.duration && <Fact icon="schedule" label="Duration" value={course.duration} />}
                     {course.cutoff_point && (
                       <Fact
-                        icon="verified"
-                        label="Cut-off Point"
-                        value={`Aggregate ${course.cutoff_point} (${course.cutoff_point_year || 'Latest'})`}
+                        icon="info"
+                        label="Reported cut-off"
+                        value={`Aggregate ${course.cutoff_point} (${course.cutoff_point_year || 'Academic year not recorded'})`}
                       />
                     )}
                   </div>
@@ -145,13 +136,14 @@ export default function CourseDetail() {
                 <p className="text-body-lg leading-relaxed text-on-surface-variant">{course.description}</p>
               </DetailSection>
             )}
+            <ProgrammeOfferings course={course} />
 
             {course.cutoff_point && (
               <DetailSection icon="analytics" title="Cut-off Point & Admission Standards">
                 <div className="bg-amber-50/60 border border-amber-200/80 rounded-2xl p-4 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-amber-950 text-base">
-                      Required Cut-off: Aggregate {course.cutoff_point}
+                      Reported cut-off: Aggregate {course.cutoff_point}
                     </span>
                     {course.cutoff_point_year && (
                       <span className="text-xs font-semibold text-amber-800 bg-amber-100/80 px-2.5 py-0.5 rounded-full">
@@ -161,14 +153,22 @@ export default function CourseDetail() {
                   </div>
                   <p className="text-sm text-amber-900/80 leading-relaxed">
                     {course.cutoff_point_system ||
-                      'WASSCE Aggregate (Best 3 Core subjects + Best 3 Electives). Lower aggregate scores reflect higher academic competitiveness.'}
+                      'Confirm the scoring system and applicant category with the institution.'}
                   </p>
+                  <AdmissionSource course={course} />
                 </div>
+              </DetailSection>
+            )}
+
+            {!course.cutoff_point && course.cutoff_source_name && course.cutoff_source_kind !== 'unrecorded' && (
+              <DetailSection icon="source" title="Admission Source">
+                <AdmissionSource course={course} />
               </DetailSection>
             )}
 
             {(course.core_requirements || course.elective_requirements || course.additional_requirements || course.entry_requirements) && (
               <DetailSection icon="checklist" title="Entry & Subject Requirements">
+                <p className="mb-3 text-sm text-stone-600">Confirm full requirements with the institution. A recorded cut-off source does not verify every subject requirement or assessment listed below.</p>
                 <div className="space-y-3">
                   {course.core_requirements && (
                     <div className="bg-white p-3.5 rounded-xl border border-stone-200">
@@ -184,7 +184,7 @@ export default function CourseDetail() {
                   )}
                   {course.additional_requirements && (
                     <div className="bg-white p-3.5 rounded-xl border border-stone-200">
-                      <span className="font-bold text-stone-900 block text-sm mb-1">Additional Conditions & Interviews:</span>
+                      <span className="font-bold text-stone-900 block text-sm mb-1">Source Notes & Additional Conditions:</span>
                       <p className="text-stone-700 text-sm leading-relaxed">{course.additional_requirements}</p>
                     </div>
                   )}
@@ -195,56 +195,7 @@ export default function CourseDetail() {
               </DetailSection>
             )}
 
-            {Array.isArray(course.career_opportunities) && course.career_opportunities.length > 0 && (
-              <DetailSection icon="rocket_launch" title="What Careers Can You Pursue?">
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {course.career_opportunities.map((job, idx) => (
-                    <div key={idx} className="bg-white p-4 rounded-xl border border-emerald-200/80 shadow-sm flex flex-col justify-between">
-                      <div>
-                        <h4 className="font-bold text-stone-900 text-sm mb-1">{job.job_title}</h4>
-                        {job.job_description && <p className="text-xs text-stone-600 mb-2 leading-relaxed">{job.job_description}</p>}
-                        {job.target_industries && job.target_industries.length > 0 && (
-                          <div className="mb-2">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-stone-400 block mb-0.5">Industries</span>
-                            <div className="flex flex-wrap gap-1">
-                              {job.target_industries.map((ind, i) => (
-                                <span key={i} className="text-[10px] bg-stone-100 text-stone-700 px-1.5 py-0.5 rounded font-medium">
-                                  {ind}
-                                </span>
-                              ))}
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                      {job.certifications_prerequisites && (
-                        <div className="mt-2 pt-2 border-t border-stone-100 text-[11px] text-stone-600">
-                          <span className="font-bold text-amber-800 block text-[10px] uppercase">Prerequisites / Licensure:</span>
-                          {job.certifications_prerequisites}
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </DetailSection>
-            )}
-
-            <DetailSection icon="work" title="Related Career Roles">
-              {course.careers.length === 0 ? (
-                <p className="text-body-md text-on-surface-variant">
-                  Explore the{' '}
-                  <Link to={fieldLink} className="text-primary hover:underline">
-                    field&apos;s full career list
-                  </Link>
-                  .
-                </p>
-              ) : (
-                <ul className={LINK_LIST}>
-                  {course.careers.map((career) => (
-                    <LinkRow key={career.id} to={`/careers/${career.id}`} title={career.title} subtitle={career.summary} />
-                  ))}
-                </ul>
-              )}
-            </DetailSection>
+            <CareerRoleLinks careers={course.careers} headingAs="h2" />
           </DetailColumns>
 
           <div className="mt-12">

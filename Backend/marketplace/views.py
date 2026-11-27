@@ -4,7 +4,7 @@ from django.conf import settings
 from django.utils import timezone
 from rest_framework import permissions, viewsets
 from rest_framework.decorators import action
-from rest_framework.exceptions import PermissionDenied
+from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.response import Response
 
 from common.permissions import IsAdmin, IsAdminOrReadOnly, IsOwnerDonorOrAdmin, IsOwnerYouthOrAdmin
@@ -58,10 +58,12 @@ class FormOrderViewSet(viewsets.ModelViewSet):
         # charges order.form.price_ghs). Sponsorship requests don't, the
         # donor decides the amount when they fund it, so those are fine
         # to submit even for forms we don't have a confirmed fee for yet.
-        if form is not None and form.price_ghs is None and order_type == FormOrder.OrderType.DIRECT_PURCHASE:
+        if form is not None and form.public_price_ghs is None and order_type == FormOrder.OrderType.DIRECT_PURCHASE:
             raise PermissionDenied(
                 'This form has no listed price yet. Apply directly on the institution\'s official site instead.'
             )
+        if order_type == FormOrder.OrderType.SPONSORSHIP_REQUEST:
+            raise ValidationError('Use School Form Sponsorships to submit supporting information and contact details.')
         serializer.save(youth=youth_profile)
 
     @action(detail=True, methods=['post'], url_path='simulate-payment')
@@ -81,11 +83,14 @@ class FormOrderViewSet(viewsets.ModelViewSet):
             return Response(
                 {'detail': 'Only direct-purchase orders can be paid.'}, status=400
             )
+        price = order.form.public_price_ghs
+        if price is None:
+            raise PermissionDenied('Check the official admissions page for the current application fee.')
         payment, _ = Payment.objects.update_or_create(
             order=order,
             defaults={
                 'momo_reference': f'SIM-{uuid.uuid4().hex[:12].upper()}',
-                'amount': order.form.price_ghs,
+                'amount': price,
                 'status': Payment.Status.SUCCESS,
                 'paid_at': timezone.now(),
             },
@@ -120,7 +125,7 @@ class PaymentViewSet(viewsets.ModelViewSet):
         return Payment.objects.filter(order__youth=youth_profile).order_by('-paid_at')
 
 
-class SponsorshipViewSet(viewsets.ModelViewSet):
+class SponsorshipViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = SponsorshipSerializer
     permission_classes = [permissions.IsAuthenticated, IsOwnerDonorOrAdmin]
     filterset_fields = ['order', 'donor']

@@ -1,7 +1,9 @@
+import SafeImage from '../components/ui/SafeImage'
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from '../components/ui/Icon'
 import { apiGet } from '../services/apiClient'
+import { CardGridSkeleton } from '../components/ui/Skeleton'
 
 const ALL = 'all'
 
@@ -52,7 +54,7 @@ function InstitutionLogo({ institution }) {
 
   return (
     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#e3e5dc] bg-white p-1">
-      <img
+      <SafeImage
         src={logoUrl}
         alt={`${institution.name} logo`}
         loading="lazy"
@@ -113,6 +115,9 @@ function FormCard({ form }) {
             <span className="text-on-surface-variant">Application fee</span>
             <span className="font-semibold text-[#1a2614]">GHS {Number(form.price_ghs).toFixed(0)}</span>
           </p>
+        )}
+        {!hasPrice && officialUrl && (
+          <p className="px-1 text-sm text-on-surface-variant">Check the official admissions page for the current application fee.</p>
         )}
       </div>
 
@@ -210,14 +215,13 @@ export default function FormsMarketplace() {
           <div className="max-w-xl">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-white/85">
               <Icon name="verified_user" className="text-[14px]" />
-              Verified institutions only
+              Institution application listings
             </span>
             <h1 className="mt-4 font-headline-lg text-[30px] font-bold leading-[1.1] tracking-[-0.02em] md:text-[38px]">
               Apply directly to Ghana&apos;s top institutions.
             </h1>
             <p className="mt-4 text-[15px] leading-relaxed text-white/75">
-              Every listing links straight to the institution&apos;s own official admissions portal, never a third-party
-              form. Need help with the fee? Apply for a sponsorship on any listing.
+              Check each listing for the institution’s application link and fee information. Confirm the destination and current fee before paying. Sponsorship requests are subject to review and available funding.
             </p>
           </div>
           <ul className="space-y-2 lg:w-[230px] lg:shrink-0">
@@ -277,7 +281,7 @@ export default function FormsMarketplace() {
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {loading ? (
-            <p className="col-span-full py-8 text-center text-sm text-on-surface-variant">Loading…</p>
+            <CardGridSkeleton count={6} className="col-span-full" />
           ) : loadError ? (
             <p className="col-span-full py-8 text-center text-sm font-medium text-error">{loadError}</p>
           ) : filteredForms.length > 0 ? (

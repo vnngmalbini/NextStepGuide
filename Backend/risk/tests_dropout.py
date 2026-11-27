@@ -304,7 +304,7 @@ class ModelArtifactMixin:
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.model_dir = tempfile.mkdtemp(prefix='dera-dropout-test-')
+        cls.model_dir = tempfile.mkdtemp(prefix='nextstepguide-dropout-test-')
         cls._settings = override_settings(DROPOUT_MODEL_DIR=cls.model_dir)
         cls._settings.enable()
         shs = validated(fixture_rows()).levels['SHS']
@@ -606,8 +606,8 @@ class LegacyRelabelMigrationTests(TestCase):
 
 class TrainingCommandTests(TestCase):
     def setUp(self):
-        self.model_dir = tempfile.mkdtemp(prefix='dera-dropout-cmd-')
-        self.work = Path(tempfile.mkdtemp(prefix='dera-dropout-data-'))
+        self.model_dir = tempfile.mkdtemp(prefix='nextstepguide-dropout-cmd-')
+        self.work = Path(tempfile.mkdtemp(prefix='nextstepguide-dropout-data-'))
         self._settings = override_settings(DROPOUT_MODEL_DIR=self.model_dir)
         self._settings.enable()
 

@@ -1,10 +1,14 @@
+import SafeImage from '../components/ui/SafeImage'
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import Icon from '../components/ui/Icon'
 import { useAuth } from '../context/AuthContext'
 import { apiGet, apiPost, ApiError } from '../services/apiClient'
+import { DetailSkeleton } from '../components/ui/Skeleton'
+import BackButton from '../components/ui/BackButton'
 
 const INITIAL_FORM = {
+  contactDetails: '',
   academicProfile: '',
   reason: '',
   terms: false,
@@ -106,10 +110,8 @@ export default function Sponsorship() {
     setErrorMessage('')
     setSubmitting(true)
     try {
-      // Note: academicProfile/reason are collected for the review process
-      // but there's no field on FormOrder to persist free-text narrative
-      // yet (schema gap) - only the structured order itself is recorded.
-      await apiPost('/form-orders/', { form: formId, order_type: 'sponsorship_request' })
+      // Academic background and reason are stored privately for administrator review.
+      await apiPost('/form-sponsorships/', { form: formId, supporting_information: `Academic background: ${formData.academicProfile}\nReason: ${formData.reason}`, contact_details: formData.contactDetails || user.email })
       setSubmitted(true)
     } catch (err) {
       setErrorMessage(err instanceof ApiError ? err.message : 'Something went wrong. Please try again.')
@@ -118,7 +120,7 @@ export default function Sponsorship() {
     }
   }
 
-  const sponsorLink = isLoggedIn && user.role === 'donor' ? '/dashboard/donor/projects' : '/signup'
+  const sponsorLink = isLoggedIn && user.role === 'donor' ? '/dashboard/donor/sponsorships' : '/signup'
 
   function handleReturnToDashboard() {
     setModalVisible(false)
@@ -277,7 +279,7 @@ export default function Sponsorship() {
                   {loadError ? (
                     <p className="text-error font-label-md text-label-md">{loadError}</p>
                   ) : !applicationForm ? (
-                    <p className="text-on-surface-variant font-label-md text-label-md">Loading…</p>
+                    <DetailSkeleton />
                   ) : (
                     <div className="flex items-center gap-3 p-4 rounded-lg bg-surface-container-low border border-outline-variant/30">
                       <Icon name="account_balance" className="text-secondary" />
@@ -298,6 +300,7 @@ export default function Sponsorship() {
                 <div className="grid grid-cols-1 gap-gutter">
                   {/* Academic Profile */}
                   <div className="space-y-xs">
+                    <label className="block mb-4">Private contact details (administrators only)<input required name="contactDetails" value={formData.contactDetails} onChange={e=>setFormData({...formData, contactDetails:e.target.value})} className="w-full border rounded-xl p-3" placeholder="Phone or email for application follow-up" /></label>
                     <label className="font-label-lg text-label-lg text-on-surface-variant" htmlFor="academicProfile">
                       Academic Profile (WASSCE Grades)
                     </label>
@@ -361,13 +364,12 @@ export default function Sponsorship() {
                     {submitting ? 'Submitting...' : 'Submit Application'}
                     <Icon name="send" className="group-hover:translate-x-1 transition-transform" />
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => navigate(-1)}
+                  <BackButton
+                    to="/forms"
                     className="flex h-12 items-center justify-center rounded-full border border-outline px-6 font-label-lg text-label-lg text-on-surface-variant transition-colors hover:bg-surface-variant/50 md:w-auto"
                   >
                     Back
-                  </button>
+                  </BackButton>
                 </div>
               </form>
             </div>
@@ -378,7 +380,7 @@ export default function Sponsorship() {
                 <div className="bg-secondary/10 p-md rounded-xl flex items-center gap-4">
                   <div className="w-16 h-16 rounded-full overflow-hidden flex-shrink-0 bg-secondary-container flex items-center justify-center">
                     {story.photo ? (
-                      <img className="w-full h-full object-cover" alt={story.title} src={story.photo} loading="lazy" decoding="async" />
+                      <SafeImage className="w-full h-full object-contain" alt={story.title} src={story.photo} loading="lazy" decoding="async" />
                     ) : (
                       <Icon name="person" className="text-secondary text-2xl" />
                     )}
@@ -396,9 +398,9 @@ export default function Sponsorship() {
                   <Icon name="verified_user" filled />
                 </div>
                 <div>
-                  <h4 className="font-label-lg text-label-lg text-on-surface">Secure &amp; Confidential</h4>
+                  <h4 className="font-label-lg text-label-lg text-on-surface">Share only what is needed</h4>
                   <p className="font-label-sm text-on-surface-variant">
-                    Your personal story is safe with us and only shared with vetted sponsors.
+                    Your request is processed by the platform team. Avoid including sensitive personal details. Sponsorship is subject to review and available funding.
                   </p>
                 </div>
               </div>

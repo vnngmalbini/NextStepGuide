@@ -20,7 +20,7 @@ export default function useMyBooks() {
         setMyBooks(res.results ?? res)
         setLoadError('')
       })
-      .catch(() => setLoadError('Could not load your reading tracker right now.'))
+      .catch((error) => setLoadError(error.message || 'Could not load your reading tracker right now.'))
       .finally(() => setLoading(false))
   }, [])
 

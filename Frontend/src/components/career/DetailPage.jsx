@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import Icon from '../ui/Icon'
 import CareerPhoto from './CareerPhoto'
+import BackButton from '../ui/BackButton'
 
 /**
  * Shared shell for the career field, career and course detail pages:
@@ -10,13 +11,12 @@ import CareerPhoto from './CareerPhoto'
 export function DetailContainer({ backTo, backLabel, children }) {
   return (
     <div className="mx-auto max-w-7xl px-margin-mobile py-lg md:px-margin-desktop">
-      <Link
+      <BackButton
         to={backTo}
         className="mb-6 inline-flex items-center gap-2 font-label-md text-label-md text-on-surface-variant hover:text-primary hover:underline"
       >
-        <Icon name="arrow_back" className="text-xl" aria-hidden="true" />
         Back to {backLabel}
-      </Link>
+      </BackButton>
       {children}
     </div>
   )
@@ -120,7 +120,7 @@ export function HelpCard() {
     <div className="rounded-2xl bg-primary/10 p-5">
       <p className="mb-1 font-label-lg text-base font-semibold text-on-primary-fixed-variant">Want to talk it through?</p>
       <p className="mb-3 text-body-md text-on-surface-variant">
-        Auntie DERA can help you weigh up careers, courses and next steps.
+        Auntie NextStepGuide can help you weigh up careers, courses and next steps.
       </p>
       <Link to="/help" className="read-more-link -ml-3">
         Go to the Help Centre <Icon name="arrow_forward" className="text-base" aria-hidden="true" />

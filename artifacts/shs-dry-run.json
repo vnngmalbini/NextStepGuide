@@ -1,0 +1,801 @@
+{
+  "matched": 401,
+  "schools_to_add": 502,
+  "schools_to_update": 401,
+  "programme_links_to_add": 6055,
+  "schools_needing_review": 53,
+  "reviews": [
+    {
+      "school": "Accra STEM Academy",
+      "location": "East Legon, Ayawaso West, Greater Accra",
+      "page": 4,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "dbfda40e-ea4f-41b1-8d25-2e8ee6147270",
+          "name": "Accra Academy",
+          "location": "",
+          "region": "Greater Accra",
+          "locality_key": "bubuashi accra"
+        }
+      ]
+    },
+    {
+      "school": "Accra Wesley Girls High",
+      "location": "Kaneshie, Accra, Greater Accra",
+      "page": 5,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "305674c9-4144-4f58-98a5-43a4b8af2991",
+          "name": "Accra Girls Senor High School",
+          "location": "",
+          "region": "Greater Accra",
+          "locality_key": "maamobi"
+        }
+      ]
+    },
+    {
+      "school": "Asesewa Senior High/Tech",
+      "location": "Asesewa, Upper Manya Krobo, Eastern",
+      "page": 26,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "ae694b08-0784-465c-a21e-d614affd4615",
+          "name": "Asesewa Day Senior High School",
+          "location": "",
+          "region": "Eastern",
+          "locality_key": "odumase krobo"
+        },
+        {
+          "id": "3c7cb153-b7f6-42c9-bbd4-61662977d680",
+          "name": "Asesewa Senior High School",
+          "location": "",
+          "region": "Eastern",
+          "locality_key": "asesewa"
+        }
+      ]
+    },
+    {
+      "school": "Battor Senior High",
+      "location": "Battor, North Tongu, Volta",
+      "page": 34,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "9a881bca-c828-4014-b46c-84f43ba7382b",
+          "name": "Aveyime Battor Senior High School",
+          "location": "",
+          "region": "Volta",
+          "locality_key": "aveyime battor"
+        }
+      ]
+    },
+    {
+      "school": "Bolga Tech. Inst.",
+      "location": "Bolgatanga, Bolgatanga Municipal, Upper East",
+      "page": 41,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "ea2990f9-e986-4da8-abbb-d162abfe0456",
+          "name": "Bolgatanga Technical Institute",
+          "location": "",
+          "region": "Upper East",
+          "locality_key": "bolgatanga"
+        },
+        {
+          "id": "fd1b3831-deee-4804-b550-2c68ca3cc305",
+          "name": "Bolgatanga Technical College",
+          "location": "",
+          "region": "Upper East",
+          "locality_key": "yikene bolgatanga"
+        }
+      ]
+    },
+    {
+      "school": "Bolgatanga Central Technical Institute",
+      "location": "Bolgatanga, Bolgatanga Municipal, Upper East",
+      "page": 41,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "ea2990f9-e986-4da8-abbb-d162abfe0456",
+          "name": "Bolgatanga Technical Institute",
+          "location": "",
+          "region": "Upper East",
+          "locality_key": "bolgatanga"
+        },
+        {
+          "id": "fd1b3831-deee-4804-b550-2c68ca3cc305",
+          "name": "Bolgatanga Technical College",
+          "location": "",
+          "region": "Upper East",
+          "locality_key": "yikene bolgatanga"
+        }
+      ]
+    },
+    {
+      "school": "Bosomtwe Senior High/Tech",
+      "location": "Ankaase Lakeside, Bosome Freho, Ashanti",
+      "page": 44,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "56ba7e90-398a-4ce4-91d0-64cb99dbddb1",
+          "name": "Bosome Senior High Technical School",
+          "location": "",
+          "region": "Ashanti",
+          "locality_key": "asiwa"
+        }
+      ]
+    },
+    {
+      "school": "Denyaseman Cath.Senior High",
+      "location": "Poano, Bekwai, Ashanti",
+      "page": 52,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "8300b05c-4ad6-458d-8f24-9f414d4100d3",
+          "name": "Danyaseman Catholic Senior High School",
+          "location": "",
+          "region": "Ashanti",
+          "locality_key": "huntado amansie east district"
+        }
+      ]
+    },
+    {
+      "school": "E.P. Tech/Voc Inst",
+      "location": "Alavanyo, Hohoe Municipal, Volta",
+      "page": 57,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "5489b83b-6486-4666-8f54-def5c2158a17",
+          "name": "E. P. Senior High School",
+          "location": "",
+          "region": "Volta",
+          "locality_key": "hohoe"
+        }
+      ]
+    },
+    {
+      "school": "Effiduase Senior High/Com",
+      "location": "Effiduase, Sekyere East, Ashanti",
+      "page": 58,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "5e8c6bd7-7011-41db-89a4-881770794f3d",
+          "name": "Effiduase Senior High School",
+          "location": "",
+          "region": "Ashanti",
+          "locality_key": "effiduase"
+        }
+      ]
+    },
+    {
+      "school": "Fomena T.I. Ahmadiyya Senior High",
+      "location": "Fomena, Adansi North, Ashanti",
+      "page": 63,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "9ad29fe1-76cd-4ae0-882f-c5d79364389e",
+          "name": "T.I. Ahmadiyya Senior High School",
+          "location": "",
+          "region": "Ashanti",
+          "locality_key": ""
+        }
+      ]
+    },
+    {
+      "school": "Islamic Senior High, Wa",
+      "location": "Wa, Wa Municipal, Upper West",
+      "page": 73,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "765fb3aa-ae3f-4051-87e1-c63195977f2c",
+          "name": "Islamic Senior High School",
+          "location": "",
+          "region": "Ashanti",
+          "locality_key": "abrepo kumasi"
+        }
+      ]
+    },
+    {
+      "school": "Kete Krachi Senior High/Tech.",
+      "location": "Kete-Krachi, Krachi West, Oti",
+      "page": 80,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "f77919ed-5fef-47a0-970e-8d07c45e5b2a",
+          "name": "Kete-Krachi Senior High School",
+          "location": "",
+          "region": "Oti",
+          "locality_key": "kete krachi"
+        },
+        {
+          "id": "45504653-fe45-446e-b998-330acebe703c",
+          "name": "Krachi Senior High School",
+          "location": "",
+          "region": "Oti",
+          "locality_key": "kete krachi"
+        }
+      ]
+    },
+    {
+      "school": "Koforidua GRATIS Technical Institute",
+      "location": "Koforidua, New Juaben South Municipal, Eastern",
+      "page": 83,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "f2017793-b119-4cae-8d2b-6eaed070ccbe",
+          "name": "Koforidua Technical Institute",
+          "location": "",
+          "region": "Eastern",
+          "locality_key": "koforidua"
+        }
+      ]
+    },
+    {
+      "school": "Konadu Yiadom Catholic Senior High",
+      "location": "Asamang, Sekyere South, Ashanti",
+      "page": 84,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "96803e11-6c41-4ac3-ae7c-0845c7c3b457",
+          "name": "Konadu Yiadom Senior High School",
+          "location": "",
+          "region": "Ashanti",
+          "locality_key": "asaman"
+        }
+      ]
+    },
+    {
+      "school": "Kumasi Tech. Inst.",
+      "location": "Kumasi, Kumasi Metro, Ashanti",
+      "page": 89,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "c856f4d1-5276-4c4a-8140-fd5a0d133e55",
+          "name": "Kumasi High School",
+          "location": "",
+          "region": "Ashanti",
+          "locality_key": "atonsu gyenase kumasi"
+        }
+      ]
+    },
+    {
+      "school": "Kumasi Wesley Girls High Sch",
+      "location": "Old Tafo - Kumasi, Kumasi Metro, Ashanti",
+      "page": 89,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "ac3e0972-a24e-4e11-b24a-08b72cc52397",
+          "name": "Kumasi Girls Senior High School",
+          "location": "",
+          "region": "Ashanti",
+          "locality_key": "abrepo kumasi kumasi"
+        }
+      ]
+    },
+    {
+      "school": "Mafi-Kumasi Senior High/Tech",
+      "location": "Mafi-Kumasi, Central Tongu, Volta",
+      "page": 96,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "1955e99e-7b09-40f9-88d1-a7d6b0e54401",
+          "name": "Mafi-Kumase Senior High School",
+          "location": "",
+          "region": "Volta",
+          "locality_key": "mafi kumase"
+        },
+        {
+          "id": "d723d98c-f151-4ee2-970c-a75930d6d6ca",
+          "name": "Mafi Kumase Senior High Technical School",
+          "location": "",
+          "region": "Volta",
+          "locality_key": "mafi kumasi"
+        },
+        {
+          "id": "a4a99180-b605-4226-8b14-ad0c30f85705",
+          "name": "Mafi-Kumasi Comm. Senior High School",
+          "location": "",
+          "region": "Volta",
+          "locality_key": "mafi kumasi"
+        }
+      ]
+    },
+    {
+      "school": "Ofoase Kokoben Senior High",
+      "location": "Ofoase Kokobin, Bekwai, Ashanti",
+      "page": 117,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "a87117e9-7b0b-47af-86cc-ebac627cd9e7",
+          "name": "Ofoase Senior High School",
+          "location": "",
+          "region": "Ashanti",
+          "locality_key": "ofoase"
+        }
+      ]
+    },
+    {
+      "school": "OLA Girls Senior High, Kenyasi",
+      "location": "Kenyasi, Asutifi North, Ahafo",
+      "page": 119,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "b1a7b19b-ab4d-496e-8ef9-8eefcc77fb1e",
+          "name": "OLA Girls Senior High School",
+          "location": "",
+          "region": "Volta",
+          "locality_key": "ho"
+        }
+      ]
+    },
+    {
+      "school": "Pentecost Senior High,Koforidua",
+      "location": "Koforidua, New Juaben North Municipal, Eastern",
+      "page": 124,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "de77083e-dff9-43cf-9526-cd948b85a6d0",
+          "name": "Pentecost Senior High School",
+          "location": "",
+          "region": "Ashanti",
+          "locality_key": "breman kumasi kumasi"
+        }
+      ]
+    },
+    {
+      "school": "Presby Senior High, Bompata",
+      "location": "Bompata, Asante Akim South, Ashanti",
+      "page": 127,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "c191aee7-a9b6-49ea-a8d0-63df6bf5822d",
+          "name": "Presbyterian Senior High School",
+          "location": "",
+          "region": "Eastern",
+          "locality_key": "akuapim mampong"
+        }
+      ]
+    },
+    {
+      "school": "Presby Senior High, Osu",
+      "location": "Osu, Korle Klottey, Greater Accra",
+      "page": 127,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "c191aee7-a9b6-49ea-a8d0-63df6bf5822d",
+          "name": "Presbyterian Senior High School",
+          "location": "",
+          "region": "Eastern",
+          "locality_key": "akuapim mampong"
+        }
+      ]
+    },
+    {
+      "school": "Presby Senior High, Tamale",
+      "location": "Tamale, Tamale Metro, Northern",
+      "page": 127,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "c191aee7-a9b6-49ea-a8d0-63df6bf5822d",
+          "name": "Presbyterian Senior High School",
+          "location": "",
+          "region": "Eastern",
+          "locality_key": "akuapim mampong"
+        }
+      ]
+    },
+    {
+      "school": "Presby Senior High, Tema",
+      "location": "Tema Community 11, Tema, Greater Accra",
+      "page": 128,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "c191aee7-a9b6-49ea-a8d0-63df6bf5822d",
+          "name": "Presbyterian Senior High School",
+          "location": "",
+          "region": "Eastern",
+          "locality_key": "akuapim mampong"
+        }
+      ]
+    },
+    {
+      "school": "Presby Senior High, Teshie",
+      "location": "Teshie, Ledzokuku, Greater Accra",
+      "page": 128,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "c191aee7-a9b6-49ea-a8d0-63df6bf5822d",
+          "name": "Presbyterian Senior High School",
+          "location": "",
+          "region": "Eastern",
+          "locality_key": "akuapim mampong"
+        }
+      ]
+    },
+    {
+      "school": "Presby Senior High/Tech, Adukrom",
+      "location": "Adukrom, Okere, Eastern",
+      "page": 128,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "c84b09e7-b304-4f9c-91f8-54e6fff7dced",
+          "name": "Presbyterian Senior High Technical School",
+          "location": "",
+          "region": "Eastern",
+          "locality_key": "aburi"
+        },
+        {
+          "id": "d3c8b05c-5dbf-45bc-9b26-772491d15a52",
+          "name": "Presby Senior High Technical School",
+          "location": "",
+          "region": "Eastern",
+          "locality_key": "nsawam"
+        }
+      ]
+    },
+    {
+      "school": "Presby Senior High/Tech, Kwamang",
+      "location": "Kwamang, Sekyere Central, Ashanti",
+      "page": 128,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "c84b09e7-b304-4f9c-91f8-54e6fff7dced",
+          "name": "Presbyterian Senior High Technical School",
+          "location": "",
+          "region": "Eastern",
+          "locality_key": "aburi"
+        },
+        {
+          "id": "d3c8b05c-5dbf-45bc-9b26-772491d15a52",
+          "name": "Presby Senior High Technical School",
+          "location": "",
+          "region": "Eastern",
+          "locality_key": "nsawam"
+        }
+      ]
+    },
+    {
+      "school": "Presby Senior High/Tech, Larteh",
+      "location": "Larteh-Kubease, Akwapim North Municipal, Eastern",
+      "page": 129,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "c84b09e7-b304-4f9c-91f8-54e6fff7dced",
+          "name": "Presbyterian Senior High Technical School",
+          "location": "",
+          "region": "Eastern",
+          "locality_key": "aburi"
+        },
+        {
+          "id": "d3c8b05c-5dbf-45bc-9b26-772491d15a52",
+          "name": "Presby Senior High Technical School",
+          "location": "",
+          "region": "Eastern",
+          "locality_key": "nsawam"
+        }
+      ]
+    },
+    {
+      "school": "Presby SHTS, Nankpanduri",
+      "location": "Nakpanduri, Bunkpurugu-Nakpanduri, North East",
+      "page": 129,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "c84b09e7-b304-4f9c-91f8-54e6fff7dced",
+          "name": "Presbyterian Senior High Technical School",
+          "location": "",
+          "region": "Eastern",
+          "locality_key": "aburi"
+        },
+        {
+          "id": "d3c8b05c-5dbf-45bc-9b26-772491d15a52",
+          "name": "Presby Senior High Technical School",
+          "location": "",
+          "region": "Eastern",
+          "locality_key": "nsawam"
+        }
+      ]
+    },
+    {
+      "school": "S.D.A Senior High School, Gomoa Jukwa",
+      "location": "Gomoa Jukwa, Gomoa Central, Central",
+      "page": 130,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "63c7c1a5-23ea-455b-8428-17edbd625fef",
+          "name": "S.D.A.  Senior High School",
+          "location": "",
+          "region": "Ashanti",
+          "locality_key": "agona"
+        }
+      ]
+    },
+    {
+      "school": "S.D.A Senior High, Koforidua",
+      "location": "Asokore-Koforidua, New Juaben North Municipal, Eastern",
+      "page": 130,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "63c7c1a5-23ea-455b-8428-17edbd625fef",
+          "name": "S.D.A.  Senior High School",
+          "location": "",
+          "region": "Ashanti",
+          "locality_key": "agona"
+        }
+      ]
+    },
+    {
+      "school": "S.D.A Senior High, Sunyani",
+      "location": "Sunyani, Sunyani, Bono",
+      "page": 130,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "63c7c1a5-23ea-455b-8428-17edbd625fef",
+          "name": "S.D.A.  Senior High School",
+          "location": "",
+          "region": "Ashanti",
+          "locality_key": "agona"
+        }
+      ]
+    },
+    {
+      "school": "Sawla Girls Vocational Institute",
+      "location": "Sawla, Sawla Tuna Kalba, Savannah",
+      "page": 134,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "39e0ceaa-f19e-4577-905f-87bf86e83f8c",
+          "name": "Sawla Senior High School",
+          "location": "",
+          "region": "Savannah",
+          "locality_key": "sawla"
+        }
+      ]
+    },
+    {
+      "school": "Sekondi Takoradi Technical Institute",
+      "location": "Takoradi, Sekondi Takoradi, Western",
+      "page": 135,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "abbdd8bd-9739-47b2-8399-f73ea7d46ca3",
+          "name": "Takoradi Technical Institute",
+          "location": "",
+          "region": "Western",
+          "locality_key": "takoradi"
+        }
+      ]
+    },
+    {
+      "school": "Sekondi Technical Institute",
+      "location": "Sekondi, Sekondi Takoradi, Western",
+      "page": 136,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "10f1816a-c801-4c74-a891-b8118fe666fc",
+          "name": "Sekondi College",
+          "location": "",
+          "region": "Western",
+          "locality_key": "sekondi"
+        }
+      ]
+    },
+    {
+      "school": "Simms Senior High/Com.",
+      "location": "Fawoade, Kwabre East, Ashanti",
+      "page": 137,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "99bb771f-4708-4c03-8f05-3ebcc4bd92b1",
+          "name": "Simms Senior High School",
+          "location": "",
+          "region": "Ashanti",
+          "locality_key": "fawoade"
+        }
+      ]
+    },
+    {
+      "school": "St. Joseph Sem/Senior High, Mampong",
+      "location": "Mampong, Mampong, Ashanti",
+      "page": 145,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "47208b3b-94e2-4a09-845c-e278818f5f6c",
+          "name": "Saint Joseph Senior High School",
+          "location": "",
+          "region": "Ashanti",
+          "locality_key": ""
+        }
+      ]
+    },
+    {
+      "school": "St. Joseph Senior High, Sefwi Wiawso",
+      "location": "Sefwi Wiawso, Sefwi Wiawso, Western North",
+      "page": 145,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "47208b3b-94e2-4a09-845c-e278818f5f6c",
+          "name": "Saint Joseph Senior High School",
+          "location": "",
+          "region": "Ashanti",
+          "locality_key": ""
+        }
+      ]
+    },
+    {
+      "school": "St. Paul's Senior High, Denu",
+      "location": "Hatsukope/ Denu, Ketu South, Volta",
+      "page": 149,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "9db152c9-756d-40de-964e-68be7ecc34cc",
+          "name": "St. Paul's Senior High School",
+          "location": "",
+          "region": "Eastern",
+          "locality_key": "asakraka abetifi"
+        }
+      ]
+    },
+    {
+      "school": "T. I. Ahmadiyya Senior High, Wa",
+      "location": "Wa, Wa Municipal, Upper West",
+      "page": 152,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "9ad29fe1-76cd-4ae0-882f-c5d79364389e",
+          "name": "T.I. Ahmadiyya Senior High School",
+          "location": "",
+          "region": "Ashanti",
+          "locality_key": ""
+        }
+      ]
+    },
+    {
+      "school": "Takoradi Community Technical Institute",
+      "location": "Anaji, Effia Kwesimintsim Municipal, Western",
+      "page": 152,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "abbdd8bd-9739-47b2-8399-f73ea7d46ca3",
+          "name": "Takoradi Technical Institute",
+          "location": "",
+          "region": "Western",
+          "locality_key": "takoradi"
+        }
+      ]
+    },
+    {
+      "school": "Tema Mission Technical Institute",
+      "location": "Tema, Tema, Greater Accra",
+      "page": 156,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "eec0a54d-585a-4aee-b41d-f11160c0da6b",
+          "name": "Tema International College",
+          "location": "",
+          "region": "Greater Accra",
+          "locality_key": "tema"
+        }
+      ]
+    },
+    {
+      "school": "Wesley Senior High, Konongo .",
+      "location": "Konongo, Asante Akim Central Municipal, Ashanti",
+      "page": 169,
+      "reason": "Possible existing match",
+      "candidates": [
+        {
+          "id": "bfcae3a6-c893-4a9d-a837-fb61ecf6592e",
+          "name": "Wesley High School",
+          "location": "",
+          "region": "Ashanti",
+          "locality_key": "bekwai"
+        }
+      ]
+    },
+    {
+      "school": "Nkwanta Comm.Senior High/Tech",
+      "page": 111,
+      "reason": "Multiple PDF entries claim the same existing school",
+      "candidate": "Nkwanta Senior High School"
+    },
+    {
+      "school": "Nkwanta Senior High",
+      "page": 111,
+      "reason": "Multiple PDF entries claim the same existing school",
+      "candidate": "Nkwanta Senior High School"
+    },
+    {
+      "school": "Presby Senior High, Begoro",
+      "page": 127,
+      "reason": "Multiple PDF entries claim the same existing school",
+      "candidate": "Presbyterian Senior High School"
+    },
+    {
+      "school": "Presby Senior High, Mampong Akwapim",
+      "page": 127,
+      "reason": "Multiple PDF entries claim the same existing school",
+      "candidate": "Presbyterian Senior High School"
+    },
+    {
+      "school": "Presby Senior High, Suhum",
+      "page": 127,
+      "reason": "Multiple PDF entries claim the same existing school",
+      "candidate": "Presbyterian Senior High School"
+    },
+    {
+      "school": "S.D.A. Senior High, Agona",
+      "page": 130,
+      "reason": "Multiple PDF entries claim the same existing school",
+      "candidate": "S.D.A.  Senior High School"
+    },
+    {
+      "school": "S.D.A. Senior High, Bekwai",
+      "page": 131,
+      "reason": "Multiple PDF entries claim the same existing school",
+      "candidate": "S.D.A.  Senior High School"
+    },
+    {
+      "school": "Sefwi-Wiawso Senior High",
+      "page": 135,
+      "reason": "Multiple PDF entries claim the same existing school",
+      "candidate": "Sefwi Wiawso Senior High School (SEWASS)"
+    },
+    {
+      "school": "Sefwi-Wiawso Senior High/Tech",
+      "page": 135,
+      "reason": "Multiple PDF entries claim the same existing school",
+      "candidate": "Sefwi Wiawso Senior High School (SEWASS)"
+    }
+  ],
+  "numbered_programme_labels_preserved": [
+    "Building Construction Technology (1)",
+    "Building Construction Technology (2)",
+    "Electrical Engineering Technology (1)",
+    "Electrical Engineering Technology (2)",
+    "Welding & Fabrication Technology (1)",
+    "Welding & Fabrication Technology (2)"
+  ]
+}

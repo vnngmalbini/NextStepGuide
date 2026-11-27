@@ -1,0 +1,21 @@
+Verification completed 2026-11-17
+
+Backend command:
+Backend/venv/Scripts/python.exe Backend/manage.py test accounts risk careers marketplace stories helpcentre mentorship learning donations search library programme_imports workflows --settings=config.test_settings --noinput
+Result: 194 tests passed; Django system check reported no issues.
+
+Frontend commands (from Frontend):
+npm.cmd run build
+npm.cmd run lint
+node scripts/check-career-quiz.mjs
+Results: production build passed; lint passed with advisory warnings; quiz content/scoring/image checks passed.
+
+Configured database:
+Reviewed migration plan contained only new additive workflow, quiz, notification, and story migrations.
+All migrations applied successfully.
+Read-only verify_platform_workflows command passed for youth, donor, counselor, and admin accounts.
+Counts retained: 12 youth, 2 counselor, 1 donor, 1 admin; 2 stories; 0 existing form orders.
+No real sponsorships, messages, purchases, or accounts were created by verification.
+
+Browser/device visual check:
+Attempted through browser tool; browser access host unavailable. Visual mobile/tablet/desktop checks remain unverified.

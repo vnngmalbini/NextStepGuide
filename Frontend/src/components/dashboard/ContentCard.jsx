@@ -2,7 +2,7 @@ import Icon from '../ui/Icon'
 
 export default function ContentCard({ icon, title, subtitle, description, tag, actionLabel = 'View Details', url, onAction }) {
   return (
-    <div className="bg-surface-container-lowest p-md rounded-xl border border-outline-variant/30 shadow-sm flex flex-col gap-3 hover:shadow-md transition-shadow">
+    <div className="bg-surface-container-lowest p-md rounded-xl border border-outline-variant/30 shadow-sm h-full min-w-0 flex flex-col gap-3 hover:shadow-md transition-shadow">
       <div className="flex items-start justify-between gap-2">
         <div className="w-11 h-11 rounded-xl bg-primary-fixed flex items-center justify-center text-primary shrink-0">
           <Icon name={icon} />

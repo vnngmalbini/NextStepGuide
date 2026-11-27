@@ -1,0 +1,1414 @@
+[
+  {
+    "name": "University of Ghana",
+    "aliases": [],
+    "type": "university",
+    "region": "Greater Accra",
+    "logo_url": "/institution-logos/nursing-training/nmc-001.png",
+    "directory_entries": [
+      1
+    ],
+    "source_label": "University of Ghana, Legon, Accra"
+  },
+  {
+    "name": "Valley View University",
+    "aliases": [],
+    "type": "university",
+    "region": "Eastern",
+    "logo_url": "/institution-logos/nursing-training/nmc-002.png",
+    "directory_entries": [
+      2,
+      133,
+      139
+    ],
+    "source_label": "Valley View University, Oyibi, Accra"
+  },
+  {
+    "name": "St. Karol School of Nursing",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": null,
+    "logo_url": "/institution-logos/nursing-training/nmc-004.png",
+    "directory_entries": [
+      4
+    ],
+    "source_label": "St. Karol Sch. of Nursing, Weija, Accra"
+  },
+  {
+    "name": "Pentecost University",
+    "aliases": [],
+    "type": "university",
+    "region": "Greater Accra",
+    "logo_url": "/institution-logos/nursing-training/nmc-005.png",
+    "directory_entries": [
+      5
+    ],
+    "source_label": "Pentecost University College, Sowutuom Accra"
+  },
+  {
+    "name": "West End University College",
+    "aliases": [],
+    "type": "university",
+    "region": "Greater Accra",
+    "logo_url": "/institution-logos/nursing-training/nmc-006.png",
+    "directory_entries": [
+      6
+    ],
+    "source_label": "West End University College, Weija Accra"
+  },
+  {
+    "name": "Korle Bu Nursing and Midwifery Training College",
+    "aliases": [
+      "Korle-Bu Nurses Training College"
+    ],
+    "type": "nursing_training_college",
+    "region": "Greater Accra",
+    "logo_url": "/institution-logos/nursing-training/nmc-007.png",
+    "directory_entries": [
+      7
+    ],
+    "source_label": "Nursing & Midwifery Training School, Korle-Bu, Accra"
+  },
+  {
+    "name": "37 Military Hospital School of Nursing",
+    "aliases": [
+      "37 Military Hospital Nurses Training College"
+    ],
+    "type": "nursing_training_college",
+    "region": "Greater Accra",
+    "logo_url": "/institution-logos/nursing-training/nmc-008.png",
+    "directory_entries": [
+      8
+    ],
+    "source_label": "Ghana Arm Forces College of Nursing and Midwifery"
+  },
+  {
+    "name": "Western Hills Nurses’ Training College",
+    "aliases": [
+      "Westernhill School of Nursing",
+      "Westhill Nursing School"
+    ],
+    "type": "nursing_training_college",
+    "region": null,
+    "logo_url": "/institution-logos/nursing-training/nmc-009.png",
+    "directory_entries": [
+      9
+    ],
+    "source_label": "Western Hills School of Nursing, Accra"
+  },
+  {
+    "name": "Nightingale School Of Nursing",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": null,
+    "logo_url": "/institution-logos/nursing-training/nmc-010.png",
+    "directory_entries": [
+      10
+    ],
+    "source_label": "Nightingale School of Nursing, Accra"
+  },
+  {
+    "name": "Narh-Bita School of Nursing",
+    "aliases": [
+      "Narhbita School of Nursing"
+    ],
+    "type": "nursing_training_college",
+    "region": "Greater Accra",
+    "logo_url": "/institution-logos/nursing-training/nmc-011.png",
+    "directory_entries": [
+      11
+    ],
+    "source_label": "Narh Bita College, Tema"
+  },
+  {
+    "name": "Pantang Nurses Training College",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": null,
+    "logo_url": "/institution-logos/nursing-training/nmc-012.png",
+    "directory_entries": [
+      12
+    ],
+    "source_label": "Nurses Training College, Pantang"
+  },
+  {
+    "name": "Nursing and Midwifery Training College, Pantang",
+    "aliases": [
+      "Nursing and Midwifery Training College-Pantang"
+    ],
+    "type": "nursing_training_college",
+    "region": "Greater Accra",
+    "logo_url": "/institution-logos/nursing-training/nmc-013.png",
+    "directory_entries": [
+      13
+    ],
+    "source_label": "Nursing & Midwifery Training College, Pantang"
+  },
+  {
+    "name": "Nursing and Midwifery Training College, Teshie",
+    "aliases": [
+      "Nursing and Midwifery Training College - Teshie"
+    ],
+    "type": "nursing_training_college",
+    "region": "Greater Accra",
+    "logo_url": "/institution-logos/nursing-training/nmc-014.png",
+    "directory_entries": [
+      14
+    ],
+    "source_label": "Nursing & Midwifery Training College, Teshie"
+  },
+  {
+    "name": "Martin Luther Health Training School",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Greater Accra",
+    "logo_url": "/institution-logos/nursing-training/nmc-015.png",
+    "directory_entries": [
+      15
+    ],
+    "source_label": "Martin Luther Health Training School"
+  },
+  {
+    "name": "Family Health University School of Nursing and Midwifery, Teshie",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Greater Accra",
+    "logo_url": "/institution-logos/nursing-training/nmc-016.png",
+    "directory_entries": [
+      16
+    ],
+    "source_label": "Family Health University College School of Nursing and Midwifery, Teshie- Nungua, Accra"
+  },
+  {
+    "name": "Health Concern Ghana, Accra",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Greater Accra",
+    "logo_url": "/institution-logos/nursing-training/nmc-017.png",
+    "directory_entries": [
+      17
+    ],
+    "source_label": "Health Concern Ghana, Accra"
+  },
+  {
+    "name": "Nyaniba Health College",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": null,
+    "logo_url": "/institution-logos/nursing-training/nmc-018.png",
+    "directory_entries": [
+      18
+    ],
+    "source_label": "Nyaniba Health Assistant Training School, Kasoa"
+  },
+  {
+    "name": "Ophthalmic Nursing School, Korle-Bu",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Greater Accra",
+    "logo_url": "/institution-logos/nursing-training/nmc-019.png",
+    "directory_entries": [
+      19
+    ],
+    "source_label": "Ophthalmic Nursing School, Korle-Bu"
+  },
+  {
+    "name": "Peri-Operative and Critical Care Nursing School, Korle Bu",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Greater Accra",
+    "logo_url": "/institution-logos/nursing-training/nmc-020.png",
+    "directory_entries": [
+      20
+    ],
+    "source_label": "Critical Care Nursing & Peri Operative Nursing School"
+  },
+  {
+    "name": "Public Health Nurses Training School, Korle-Bu",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Greater Accra",
+    "logo_url": "/institution-logos/nursing-training/nmc-021.png",
+    "directory_entries": [
+      21
+    ],
+    "source_label": "Public Health Nurses Training School, Korle-Bu"
+  },
+  {
+    "name": "Golden Sunbeam International College of Science and Technology, Ayikuma-Accra",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Greater Accra",
+    "logo_url": "/institution-logos/nursing-training/nmc-022.png",
+    "directory_entries": [
+      22
+    ],
+    "source_label": "Golden Sunbeam International College of Science and Technology, Ayikuma-Accra"
+  },
+  {
+    "name": "Ghana Christian University College",
+    "aliases": [],
+    "type": "university",
+    "region": "Ashanti",
+    "logo_url": "/institution-logos/nursing-training/nmc-023.png",
+    "directory_entries": [
+      23
+    ],
+    "source_label": "Ghana Christian University College, Adenta-Accra"
+  },
+  {
+    "name": "Wisconsin International University College",
+    "aliases": [],
+    "type": "university",
+    "region": "Greater Accra",
+    "logo_url": "/institution-logos/nursing-training/nmc-024.png",
+    "directory_entries": [
+      24,
+      131
+    ],
+    "source_label": "Wisconsin International University College, Accra"
+  },
+  {
+    "name": "Oak City International College Madina-Accra",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Greater Accra",
+    "logo_url": "/institution-logos/nursing-training/nmc-025.png",
+    "directory_entries": [
+      25
+    ],
+    "source_label": "Oak City International College Madina-Accra"
+  },
+  {
+    "name": "Knutsford University College",
+    "aliases": [],
+    "type": "university",
+    "region": "Greater Accra",
+    "logo_url": "/institution-logos/nursing-training/nmc-026.png",
+    "directory_entries": [
+      26
+    ],
+    "source_label": "Knutsford University College"
+  },
+  {
+    "name": "Kwame Nkrumah University of Science and Technology",
+    "aliases": [],
+    "type": "university",
+    "region": "Ashanti",
+    "logo_url": "/institution-logos/nursing-training/nmc-027.png",
+    "directory_entries": [
+      27
+    ],
+    "source_label": "KNUST, Kumasi"
+  },
+  {
+    "name": "Presbyterian University, Ghana",
+    "aliases": [
+      "Presbyterian University College"
+    ],
+    "type": "university",
+    "region": "Eastern",
+    "logo_url": "/institution-logos/nursing-training/nmc-028.png",
+    "directory_entries": [
+      28
+    ],
+    "source_label": "Presby University Agogo"
+  },
+  {
+    "name": "Christian Service University College",
+    "aliases": [],
+    "type": "university",
+    "region": "Ashanti",
+    "logo_url": "/institution-logos/nursing-training/nmc-029.png",
+    "directory_entries": [
+      29
+    ],
+    "source_label": "Christian Service University College, Kumasi"
+  },
+  {
+    "name": "Garden City University College",
+    "aliases": [],
+    "type": "university",
+    "region": "Ashanti",
+    "logo_url": "/institution-logos/nursing-training/nmc-030.png",
+    "directory_entries": [
+      30
+    ],
+    "source_label": "Garden City University College, Kumasi (Dip. & BSc)"
+  },
+  {
+    "name": "Presbyterian Nursing and Midwifery Training College, Agogo",
+    "aliases": [
+      "Agogo Nursing Training College"
+    ],
+    "type": "nursing_training_college",
+    "region": "Ashanti",
+    "logo_url": "/institution-logos/nursing-training/nmc-031.png",
+    "directory_entries": [
+      31
+    ],
+    "source_label": "Presby Nursing and Midwifery Training College, Agogo"
+  },
+  {
+    "name": "Kumasi Nursing and Midwifery Training College",
+    "aliases": [
+      "Kumasi Nurses' Training College"
+    ],
+    "type": "nursing_training_college",
+    "region": "Ashanti",
+    "logo_url": "/institution-logos/nursing-training/nmc-032.png",
+    "directory_entries": [
+      32
+    ],
+    "source_label": "Nursing & Midwifery Training College, Kumasi"
+  },
+  {
+    "name": "Seventh-day Adventist Nursing and Midwifery Training College, Kwadaso",
+    "aliases": [
+      "Seventh Day Adventist Nursing Training College"
+    ],
+    "type": "nursing_training_college",
+    "region": "Ashanti",
+    "logo_url": "/institution-logos/nursing-training/nmc-033.png",
+    "directory_entries": [
+      33
+    ],
+    "source_label": "SDA Nurses Training College, Kwadaso"
+  },
+  {
+    "name": "Premier Nurses Training College",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": null,
+    "logo_url": "/institution-logos/nursing-training/nmc-034.png",
+    "directory_entries": [
+      34
+    ],
+    "source_label": "Premier School of Nursing, Moshie Zongo-Kumasi"
+  },
+  {
+    "name": "Mampong Nursing and Midwifery Training College",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Ashanti",
+    "logo_url": "/institution-logos/nursing-training/nmc-035.png",
+    "directory_entries": [
+      35
+    ],
+    "source_label": "Nursing and Midwifery Training College, Ashanti Mampong"
+  },
+  {
+    "name": "St. Patrick's Nursing and Midwifery Training College, Offinso",
+    "aliases": [
+      "St. Patrick's Midwifery Training School",
+      "Offinso Midwifery Training School"
+    ],
+    "type": "nursing_training_college",
+    "region": "Ashanti",
+    "logo_url": "/institution-logos/nursing-training/nmc-036.png",
+    "directory_entries": [
+      36
+    ],
+    "source_label": "Nursing and Midwifery Training College, Maase Offinso"
+  },
+  {
+    "name": "Samlee Nursing and Midwifery Training College, Kumasi",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Ashanti",
+    "logo_url": "/institution-logos/nursing-training/nmc-038.png",
+    "directory_entries": [
+      38
+    ],
+    "source_label": "Samlee Nursing and Midwifery Training College, Kumasi"
+  },
+  {
+    "name": "Nurses Training College, Kokofu",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Ashanti",
+    "logo_url": "/institution-logos/nursing-training/nmc-040.png",
+    "directory_entries": [
+      40
+    ],
+    "source_label": "Nurses Training College, Kokofu"
+  },
+  {
+    "name": "Tepa Health Assistant Training",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": null,
+    "logo_url": "/institution-logos/nursing-training/nmc-041.png",
+    "directory_entries": [
+      41
+    ],
+    "source_label": "Nursing and Midwifery Training College, Tepa"
+  },
+  {
+    "name": "ENT Nurses Training School, Kumasi",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Ashanti",
+    "logo_url": "/institution-logos/nursing-training/nmc-042.png",
+    "directory_entries": [
+      42
+    ],
+    "source_label": "ENT Nurses Training School, Kumasi"
+  },
+  {
+    "name": "Abot College of Health Sciences and Technology, Kumasi",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Ashanti",
+    "logo_url": "/institution-logos/nursing-training/nmc-043.png",
+    "directory_entries": [
+      43
+    ],
+    "source_label": "Abot College of Health Sciences and Technology, Kumasi"
+  },
+  {
+    "name": "College of Integrated Healthcare",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": null,
+    "logo_url": "/institution-logos/nursing-training/nmc-044.png",
+    "directory_entries": [
+      44
+    ],
+    "source_label": "College of Integrated Healthcare, Obuasi"
+  },
+  {
+    "name": "Ghana Baptist University College",
+    "aliases": [],
+    "type": "university",
+    "region": "Ashanti",
+    "logo_url": "/institution-logos/nursing-training/nmc-045.png",
+    "directory_entries": [
+      45
+    ],
+    "source_label": "Ghana Baptist University College, Kumasi"
+  },
+  {
+    "name": "Royal Ann College of Health, Kumasi",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Ashanti",
+    "logo_url": "/institution-logos/nursing-training/nmc-046.png",
+    "directory_entries": [
+      46
+    ],
+    "source_label": "Royal Ann College of Health, Kumasi"
+  },
+  {
+    "name": "SDA Midwifery Training College, Asamang",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Ashanti",
+    "logo_url": "/institution-logos/nursing-training/nmc-047.png",
+    "directory_entries": [
+      47
+    ],
+    "source_label": "SDA Midwifery Training College, Asamang"
+  },
+  {
+    "name": "Neumann College, Kumasi",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Ashanti",
+    "logo_url": "/institution-logos/nursing-training/nmc-048.png",
+    "directory_entries": [
+      48
+    ],
+    "source_label": "Neumann College, Kumasi"
+  },
+  {
+    "name": "Withrow College",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Ashanti",
+    "logo_url": "/institution-logos/nursing-training/nmc-049.png",
+    "directory_entries": [
+      49
+    ],
+    "source_label": "Withrow College"
+  },
+  {
+    "name": "Methodist University Ghana",
+    "aliases": [],
+    "type": "university",
+    "region": "Greater Accra",
+    "logo_url": "/institution-logos/nursing-training/nmc-052.png",
+    "directory_entries": [
+      52,
+      152
+    ],
+    "source_label": "Methodist University College, Wenchi"
+  },
+  {
+    "name": "Catholic University of Ghana",
+    "aliases": [
+      "Catholic University College of Ghana"
+    ],
+    "type": "university",
+    "region": "Bono",
+    "logo_url": "/institution-logos/nursing-training/nmc-053.png",
+    "directory_entries": [
+      53
+    ],
+    "source_label": "Catholic University College, Fiapre"
+  },
+  {
+    "name": "Sunyani Nursing and Midwifery Training College",
+    "aliases": [
+      "Sunyani Nurses' Training College"
+    ],
+    "type": "nursing_training_college",
+    "region": "Bono",
+    "logo_url": "/institution-logos/nursing-training/nmc-054.png",
+    "directory_entries": [
+      54
+    ],
+    "source_label": "Nursing and Midwifery Training College, Sunyani"
+  },
+  {
+    "name": "Berekum Nursing and Midwifery Training College",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Bono",
+    "logo_url": "/institution-logos/nursing-training/nmc-055.png",
+    "directory_entries": [
+      55
+    ],
+    "source_label": "Holy Family Nursing and Midwifery Training College, Berekum"
+  },
+  {
+    "name": "Presbyterian Nursing and Midwifery Training College, Dormaa Ahenkro",
+    "aliases": [
+      "Presbyterian Nursing And Midwifery Training College"
+    ],
+    "type": "nursing_training_college",
+    "region": "Bono",
+    "logo_url": "/institution-logos/nursing-training/nmc-056.png",
+    "directory_entries": [
+      56
+    ],
+    "source_label": "Nursing and Midwifery Training School, Dormaa Ahenkro"
+  },
+  {
+    "name": "Nursing and Midwifery Training College, Seikwa",
+    "aliases": [
+      "Nursing and Midwifery Training College Seikwa"
+    ],
+    "type": "nursing_training_college",
+    "region": "Bono",
+    "logo_url": "/institution-logos/nursing-training/nmc-057.png",
+    "directory_entries": [
+      57
+    ],
+    "source_label": "Nurses Training College, Seikwa"
+  },
+  {
+    "name": "Nurses’ Training College, Sampa",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Bono",
+    "logo_url": "/institution-logos/nursing-training/nmc-058.png",
+    "directory_entries": [
+      58
+    ],
+    "source_label": "Nurses’ Training College, Sampa"
+  },
+  {
+    "name": "Nurses Training College, Techiman-Krobo",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Bono East",
+    "logo_url": "/institution-logos/nursing-training/nmc-059.png",
+    "directory_entries": [
+      59
+    ],
+    "source_label": "Nurses Training College, Techiman Krobo"
+  },
+  {
+    "name": "Holy Family Nursing and Midwifery Training College, Techiman",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Bono East",
+    "logo_url": "/institution-logos/nursing-training/nmc-060.png",
+    "directory_entries": [
+      60
+    ],
+    "source_label": "Holy Family NMTC, Kenten, Techiman"
+  },
+  {
+    "name": "Anglican University College of Technology",
+    "aliases": [],
+    "type": "university",
+    "region": "Bono East",
+    "logo_url": "/institution-logos/nursing-training/nmc-061.png",
+    "directory_entries": [
+      61
+    ],
+    "source_label": "Anglican University College of Technology, Nkoranza"
+  },
+  {
+    "name": "Midwifery Training School, Goaso",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Ahafo",
+    "logo_url": "/institution-logos/nursing-training/nmc-063.png",
+    "directory_entries": [
+      63
+    ],
+    "source_label": "Midwifery Training School, Goaso"
+  },
+  {
+    "name": "Community Health Nurses Training School, Tanoso",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Ahafo",
+    "logo_url": "/institution-logos/nursing-training/nmc-064.png",
+    "directory_entries": [
+      64
+    ],
+    "source_label": "Community Health Nurses Training School, Tanoso"
+  },
+  {
+    "name": "College of Nursing, Ntotroso",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Ahafo",
+    "logo_url": "/institution-logos/nursing-training/nmc-065.png",
+    "directory_entries": [
+      65
+    ],
+    "source_label": "College of Nursing, Ntotroso"
+  },
+  {
+    "name": "Nursing Training College, Kwapong",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Ahafo",
+    "logo_url": "/institution-logos/nursing-training/nmc-066.png",
+    "directory_entries": [
+      66
+    ],
+    "source_label": "Nursing Training College, Kwapong"
+  },
+  {
+    "name": "Nursing and Midwifery Training College, Dadiesoaba",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Ahafo",
+    "logo_url": "/institution-logos/nursing-training/nmc-067.png",
+    "directory_entries": [
+      67
+    ],
+    "source_label": "Nursing and Midwifery Training College, Dadiesoaba"
+  },
+  {
+    "name": "Presbyterian Midwifery Training College, Duayaw-Nkwanta",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Ahafo",
+    "logo_url": "/institution-logos/nursing-training/nmc-068.png",
+    "directory_entries": [
+      68
+    ],
+    "source_label": "Presbyterian Midwifery Training College, Duayaw-Nkwanta"
+  },
+  {
+    "name": "Koforidua Nursing and Midwifery Training College",
+    "aliases": [
+      "Koforidua Nurses and Midwives Training College"
+    ],
+    "type": "nursing_training_college",
+    "region": "Eastern",
+    "logo_url": "/institution-logos/nursing-training/nmc-069.png",
+    "directory_entries": [
+      69
+    ],
+    "source_label": "Nursing and Midwifery Training College, Koforidua"
+  },
+  {
+    "name": "Holy Family Nursing and Midwifery Training College, Nkawkaw",
+    "aliases": [
+      "Nkawkaw Nurses Training College",
+      "Holy Family Nursing Midwifery Training School"
+    ],
+    "type": "nursing_training_college",
+    "region": "Eastern",
+    "logo_url": "/institution-logos/nursing-training/nmc-070.png",
+    "directory_entries": [
+      70
+    ],
+    "source_label": "Holy Family Nurses Training College, Nkawkaw"
+  },
+  {
+    "name": "Community Health Nurses Training School, Akim Oda",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Eastern",
+    "logo_url": "/institution-logos/nursing-training/nmc-072.png",
+    "directory_entries": [
+      72
+    ],
+    "source_label": "Community Health Nurses Training School, Akim Oda"
+  },
+  {
+    "name": "Saviour Church Nursing and Midwifery Training College, Osiem",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Eastern",
+    "logo_url": "/institution-logos/nursing-training/nmc-073.png",
+    "directory_entries": [
+      73
+    ],
+    "source_label": "Nurses Training College, Osiem"
+  },
+  {
+    "name": "Nursing and Midwifery Training College, Afosu",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Eastern",
+    "logo_url": "/institution-logos/nursing-training/nmc-074.png",
+    "directory_entries": [
+      74
+    ],
+    "source_label": "Nursing and Midwifery Training College, Afosu"
+  },
+  {
+    "name": "All Nations University",
+    "aliases": [],
+    "type": "university",
+    "region": "Eastern",
+    "logo_url": "/institution-logos/nursing-training/nmc-077.png",
+    "directory_entries": [
+      77
+    ],
+    "source_label": "All Nations university College"
+  },
+  {
+    "name": "Nursing and Midwifery Training College, Odumase-Krobo",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Eastern",
+    "logo_url": "/institution-logos/nursing-training/nmc-078.png",
+    "directory_entries": [
+      78
+    ],
+    "source_label": "Nursing and Midwifery Training College, Odumase-Krobo"
+  },
+  {
+    "name": "University of Health and Allied Sciences",
+    "aliases": [],
+    "type": "university",
+    "region": "Volta",
+    "logo_url": "/institution-logos/nursing-training/nmc-079.png",
+    "directory_entries": [
+      79
+    ],
+    "source_label": "University of Health & Allied Sciences, Ho"
+  },
+  {
+    "name": "Ho Nursing and Midwifery Training College",
+    "aliases": [
+      "Ho Nurses' Training College"
+    ],
+    "type": "nursing_training_college",
+    "region": "Volta",
+    "logo_url": "/institution-logos/nursing-training/nmc-080.png",
+    "directory_entries": [
+      80
+    ],
+    "source_label": "Nurses Training College, Ho"
+  },
+  {
+    "name": "Hohoe Midwifery Training College",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Volta",
+    "logo_url": "/institution-logos/nursing-training/nmc-081.png",
+    "directory_entries": [
+      81
+    ],
+    "source_label": "Midwifery Training School, Hohoe"
+  },
+  {
+    "name": "Nurses Training College, Keta",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Volta",
+    "logo_url": "/institution-logos/nursing-training/nmc-082.png",
+    "directory_entries": [
+      82
+    ],
+    "source_label": "Nurses Training College, Keta"
+  },
+  {
+    "name": "Modal College, Sogakope",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Volta",
+    "logo_url": "/institution-logos/nursing-training/nmc-083.png",
+    "directory_entries": [
+      83
+    ],
+    "source_label": "Modal College, Sgakope"
+  },
+  {
+    "name": "Midwifery Training School, Kete Krachi",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Oti",
+    "logo_url": "/institution-logos/nursing-training/nmc-084.png",
+    "directory_entries": [
+      84
+    ],
+    "source_label": "Midwifery Training School, Kete Krachi"
+  },
+  {
+    "name": "University of Cape Coast",
+    "aliases": [],
+    "type": "university",
+    "region": "Central",
+    "logo_url": "/institution-logos/nursing-training/nmc-085.png",
+    "directory_entries": [
+      85
+    ],
+    "source_label": "University of Cape Coast"
+  },
+  {
+    "name": "KAAF University",
+    "aliases": [],
+    "type": "university",
+    "region": "Central",
+    "logo_url": "/institution-logos/nursing-training/nmc-086.png",
+    "directory_entries": [
+      86
+    ],
+    "source_label": "KAAF University College, Kasoa"
+  },
+  {
+    "name": "Cape Coast Nursing and Midwifery Training College",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Central",
+    "logo_url": "/institution-logos/nursing-training/nmc-087.png",
+    "directory_entries": [
+      87
+    ],
+    "source_label": "Nursing and Midwifery Training College Cape Coast"
+  },
+  {
+    "name": "Ankaful Nursing and Midwifery Training College",
+    "aliases": [
+      "Ankaful Nursing Training College"
+    ],
+    "type": "nursing_training_college",
+    "region": "Central",
+    "logo_url": "/institution-logos/nursing-training/nmc-088.png",
+    "directory_entries": [
+      88
+    ],
+    "source_label": "Nurses Training College, Ankaful, Cape Coast"
+  },
+  {
+    "name": "Community Health Nurses' Training College, Winneba",
+    "aliases": [
+      "Community Health Training College Winneba",
+      "Winneba Community Nursing Training College"
+    ],
+    "type": "nursing_training_college",
+    "region": "Central",
+    "logo_url": "/institution-logos/nursing-training/nmc-089.png",
+    "directory_entries": [
+      89
+    ],
+    "source_label": "Community Health Nurses Training College, Winneba"
+  },
+  {
+    "name": "Nursing and Midwifery Training College, Twifo Praso",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Central",
+    "logo_url": "/institution-logos/nursing-training/nmc-090.png",
+    "directory_entries": [
+      90
+    ],
+    "source_label": "Nursing and Midwifery Training College, Twifo Praso"
+  },
+  {
+    "name": "Nursing and Midwifery Training College, Dunkwa-on-Offin",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Central",
+    "logo_url": "/institution-logos/nursing-training/nmc-091.png",
+    "directory_entries": [
+      91
+    ],
+    "source_label": "Nursing and Midwifery Training College, Dunkwa -On-Offin"
+  },
+  {
+    "name": "BIMAKS College of Business and Health Sciences, Agona Swedru",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Central",
+    "logo_url": "/institution-logos/nursing-training/nmc-092.png",
+    "directory_entries": [
+      92
+    ],
+    "source_label": "BIMAKS College of Business and Health Sciences, Agona Swedru"
+  },
+  {
+    "name": "Sekondi Nursing and Midwifery Training College",
+    "aliases": [
+      "Sekondi Nurses' Training College"
+    ],
+    "type": "nursing_training_college",
+    "region": "Western",
+    "logo_url": "/institution-logos/nursing-training/nmc-094.png",
+    "directory_entries": [
+      94
+    ],
+    "source_label": "Nursing and Midwifery Training College Sekondi"
+  },
+  {
+    "name": "Midwifery Training School, Tarkwa",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Western",
+    "logo_url": "/institution-logos/nursing-training/nmc-095.png",
+    "directory_entries": [
+      95
+    ],
+    "source_label": "Midwifery Training School, Tarkwa"
+  },
+  {
+    "name": "Nursing and Midwifery Training College, Asakrangwa",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Western",
+    "logo_url": "/institution-logos/nursing-training/nmc-096.png",
+    "directory_entries": [
+      96
+    ],
+    "source_label": "Nursing and Midwifery Training College, Asakrangwa"
+  },
+  {
+    "name": "Community Health Nurses' Training College, Esiama",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Western",
+    "logo_url": "/institution-logos/nursing-training/nmc-097.png",
+    "directory_entries": [
+      97
+    ],
+    "source_label": "Nursing and Midwifery Training College, Esiama"
+  },
+  {
+    "name": "Nursing and Midwifery Training College, Asanta",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Western",
+    "logo_url": "/institution-logos/nursing-training/nmc-098.png",
+    "directory_entries": [
+      98
+    ],
+    "source_label": "Nursing and Midwifery Training College, Asanta"
+  },
+  {
+    "name": "Potters College, School of Nursing",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Western",
+    "logo_url": "/institution-logos/nursing-training/nmc-099.png",
+    "directory_entries": [
+      99
+    ],
+    "source_label": "Porters College, SON"
+  },
+  {
+    "name": "Bibiani College of Health Science",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Western North",
+    "logo_url": "/institution-logos/nursing-training/nmc-100.png",
+    "directory_entries": [
+      100
+    ],
+    "source_label": "Bibiani College of Health Science"
+  },
+  {
+    "name": "Nursing and Midwifery Training College, Sefwi Wiawso",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Western North",
+    "logo_url": "/institution-logos/nursing-training/nmc-101.png",
+    "directory_entries": [
+      101
+    ],
+    "source_label": "Nursing and Midwifery Training College, Sefwi Wiawso"
+  },
+  {
+    "name": "College of Health, Sefwi Asafo",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Western North",
+    "logo_url": "/institution-logos/nursing-training/nmc-102.png",
+    "directory_entries": [
+      102
+    ],
+    "source_label": "College of Health, Sefwi Asafo"
+  },
+  {
+    "name": "University for Development Studies",
+    "aliases": [],
+    "type": "university",
+    "region": "Northern",
+    "logo_url": "/institution-logos/nursing-training/nmc-103.png",
+    "directory_entries": [
+      103
+    ],
+    "source_label": "University for Development Studies, Tamale"
+  },
+  {
+    "name": "Nurses and Midwifery Training College, Tamale",
+    "aliases": [
+      "Tamale Nurses' Training College"
+    ],
+    "type": "nursing_training_college",
+    "region": "Northern",
+    "logo_url": "/institution-logos/nursing-training/nmc-104.png",
+    "directory_entries": [
+      104
+    ],
+    "source_label": "Nursing and Midwifery Training School, Tamale"
+  },
+  {
+    "name": "Community Health Nurses Training School, Tamale",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Northern",
+    "logo_url": "/institution-logos/nursing-training/nmc-105.png",
+    "directory_entries": [
+      105
+    ],
+    "source_label": "Community Health Nurses Training School, Tamale"
+  },
+  {
+    "name": "Nursing and Midwifery Training School, Gushegu",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Northern",
+    "logo_url": "/institution-logos/nursing-training/nmc-106.png",
+    "directory_entries": [
+      106
+    ],
+    "source_label": "Nursing and Midwifery Training School, Gushegu"
+  },
+  {
+    "name": "New Life College, Tamale",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Northern",
+    "logo_url": "/institution-logos/nursing-training/nmc-108.png",
+    "directory_entries": [
+      108
+    ],
+    "source_label": "New Life College, Tamale"
+  },
+  {
+    "name": "College of Health Sciences, Yendi",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Northern",
+    "logo_url": "/institution-logos/nursing-training/nmc-109.png",
+    "directory_entries": [
+      109
+    ],
+    "source_label": "Nursing and Midwifery Training College, Yendi"
+  },
+  {
+    "name": "College of Nursing and Midwifery, Nalerigu",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "North East",
+    "logo_url": "/institution-logos/nursing-training/nmc-110.png",
+    "directory_entries": [
+      110
+    ],
+    "source_label": "College of Nursing and Midwifery, Nalerigu"
+  },
+  {
+    "name": "Community Health Nurses Training College, Bole",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Savannah",
+    "logo_url": "/institution-logos/nursing-training/nmc-111.png",
+    "directory_entries": [
+      111
+    ],
+    "source_label": "Community Health Nurses Training School, Bole"
+  },
+  {
+    "name": "Nursing and Midwifery Training College, Kpembe",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Savannah",
+    "logo_url": "/institution-logos/nursing-training/nmc-112.png",
+    "directory_entries": [
+      112
+    ],
+    "source_label": "Nursing and Midwifery Training College, Kpembe"
+  },
+  {
+    "name": "Bolgatanga Midwifery Training College",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": null,
+    "logo_url": "/institution-logos/nursing-training/nmc-114.png",
+    "directory_entries": [
+      114
+    ],
+    "source_label": "Nurses Training College Bolgatanga",
+    "review_note": "The crest reads Midwifery Training School, Bolgatanga. Applied to the midwifery school listed separately as directory entry 117."
+  },
+  {
+    "name": "Bawku Nursing and Midwifery Training College",
+    "aliases": [
+      "Bawku Nurses' Training College"
+    ],
+    "type": "nursing_training_college",
+    "region": "Upper East",
+    "logo_url": "/institution-logos/nursing-training/nmc-115.png",
+    "directory_entries": [
+      115
+    ],
+    "source_label": "Presbyterian Nurses Training College, Bawku"
+  },
+  {
+    "name": "Nursing and Midwifery Training College, Zuarungu",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Upper East",
+    "logo_url": "/institution-logos/nursing-training/nmc-116.png",
+    "directory_entries": [
+      116
+    ],
+    "source_label": "Nursing and Midwifery Training College, Zuarungu"
+  },
+  {
+    "name": "Community Health Nurses' Training College, Navrongo",
+    "aliases": [
+      "Navorongo community Heath Nurses Training College"
+    ],
+    "type": "nursing_training_college",
+    "region": "Upper East",
+    "logo_url": "/institution-logos/nursing-training/nmc-118.png",
+    "directory_entries": [
+      118
+    ],
+    "source_label": "Community Health Nurses Training College, Navrongo"
+  },
+  {
+    "name": "Midwifery Training School, Tumu",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Upper West",
+    "logo_url": "/institution-logos/nursing-training/nmc-121.png",
+    "directory_entries": [
+      121
+    ],
+    "source_label": "Midwifery Training School, Tumu"
+  },
+  {
+    "name": "Midwifery Training School, Nandom",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Upper West",
+    "logo_url": "/institution-logos/nursing-training/nmc-122.png",
+    "directory_entries": [
+      122
+    ],
+    "source_label": "Midwifery Training School, Nandom"
+  },
+  {
+    "name": "Community Health Nursing Training College, Jirapa",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Upper West",
+    "logo_url": "/institution-logos/nursing-training/nmc-123.png",
+    "directory_entries": [
+      123
+    ],
+    "source_label": "Community Health Nurses Training School, Jirapa"
+  },
+  {
+    "name": "Nurses Training College, Wa",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Upper West",
+    "logo_url": "/institution-logos/nursing-training/nmc-124.png",
+    "directory_entries": [
+      124
+    ],
+    "source_label": "Nurses Training College, Wa"
+  },
+  {
+    "name": "Nurses Training College, Lawra",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Upper West",
+    "logo_url": "/institution-logos/nursing-training/nmc-125.png",
+    "directory_entries": [
+      125
+    ],
+    "source_label": "Nurses Training College, Lawra"
+  },
+  {
+    "name": "Flosam Institute of Nursing, Midwifery and Allied Health Sciences, Suhum",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Eastern",
+    "logo_url": "/institution-logos/nursing-training/nmc-128.png",
+    "directory_entries": [
+      128
+    ],
+    "source_label": "Flosam Institute of Nursing, Midwifery and Allied Health Sciences, Suhum"
+  },
+  {
+    "name": "Miezah University College, Kumasi",
+    "aliases": [],
+    "type": "university",
+    "region": "Ashanti",
+    "logo_url": "/institution-logos/nursing-training/nmc-130.png",
+    "directory_entries": [
+      130
+    ],
+    "source_label": "Miezah College of Health, Kumasi"
+  },
+  {
+    "name": "University of Energy and Natural Resources",
+    "aliases": [],
+    "type": "university",
+    "region": "Bono",
+    "logo_url": "/institution-logos/nursing-training/nmc-134.png",
+    "directory_entries": [
+      134
+    ],
+    "source_label": "University of Energy and Natural Resources, Sunyani"
+  },
+  {
+    "name": "College of Community Health Nursing, Nkanchina/Kpandai",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Northern",
+    "logo_url": "/institution-logos/nursing-training/nmc-135.png",
+    "directory_entries": [
+      135
+    ],
+    "source_label": "College of Community Health Nursing, Nkanchina/Kpandai"
+  },
+  {
+    "name": "Heritage Christian University",
+    "aliases": [],
+    "type": "university",
+    "region": "Greater Accra",
+    "logo_url": "/institution-logos/nursing-training/nmc-137.png",
+    "directory_entries": [
+      137
+    ],
+    "source_label": "HERITAGE CHRISTIAN COLLEGE, AMASAMAN"
+  },
+  {
+    "name": "St. Mary's College of Health Sciences, Baatsona",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Greater Accra",
+    "logo_url": "/institution-logos/nursing-training/nmc-140.png",
+    "directory_entries": [
+      140
+    ],
+    "source_label": "St. Mary's College of Health, Baatsona"
+  },
+  {
+    "name": "Holy Eucharist University College, Half Assini",
+    "aliases": [],
+    "type": "university",
+    "region": "Western",
+    "logo_url": "/institution-logos/nursing-training/nmc-141.png",
+    "directory_entries": [
+      141
+    ],
+    "source_label": "Holy Eucharist University College, Half Assini"
+  },
+  {
+    "name": "Entrance University of Health Sciences, Accra",
+    "aliases": [],
+    "type": "university",
+    "region": "Greater Accra",
+    "logo_url": "/institution-logos/nursing-training/nmc-144.png",
+    "directory_entries": [
+      144
+    ],
+    "source_label": "Entrance University College, Spintex Accra"
+  },
+  {
+    "name": "SDA College of Health, Barekese",
+    "aliases": [],
+    "type": "nursing_training_college",
+    "region": "Ashanti",
+    "logo_url": "/institution-logos/nursing-training/nmc-145.png",
+    "directory_entries": [
+      145
+    ],
+    "source_label": "SDA College of Health, Barekese"
+  },
+  {
+    "name": "Kessben University College, Kumasi",
+    "aliases": [],
+    "type": "university",
+    "region": "Ashanti",
+    "logo_url": "/institution-logos/nursing-training/nmc-146.png",
+    "directory_entries": [
+      146
+    ],
+    "source_label": "Kessben Iniversity College, Adum-Kumasi"
+  },
+  {
+    "name": "Greenfield University College, Sunyani",
+    "aliases": [],
+    "type": "university",
+    "region": "Bono",
+    "logo_url": "/institution-logos/nursing-training/nmc-150.png",
+    "directory_entries": [
+      150
+    ],
+    "source_label": "Greenfield University College, Sunyani"
+  },
+  {
+    "name": "CK Tedam University for Technology and Applied Sciences",
+    "aliases": [
+      "University of Technology and Applied Sciences, Navrongo (UTAS)"
+    ],
+    "type": "university",
+    "region": "Upper East",
+    "logo_url": "/institution-logos/nursing-training/nmc-156.png",
+    "directory_entries": [
+      156
+    ],
+    "source_label": "CK Tedam University of Technology and Applied Science"
+  },
+  {
+    "name": "Regentropfen College of Applied Science, Kanzoe-Bongo",
+    "aliases": [],
+    "type": "university",
+    "region": "Upper East",
+    "logo_url": "/institution-logos/nursing-training/nmc-157.png",
+    "directory_entries": [
+      157
+    ],
+    "source_label": "Regentropfen College of Applied Science, Kanzoe-Bongo"
+  }
+]

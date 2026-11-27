@@ -9,8 +9,6 @@ const EDUCATION_LEVEL_LABELS = {
   shs: 'SHS',
   shs_graduate: 'SHS Graduate',
   tertiary: 'Tertiary',
-  dropout_re_entry: 'Dropout Re-entry',
-  teen_mother_program: 'Teen Mother Program',
 }
 
 const RISK_STYLES = {

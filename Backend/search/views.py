@@ -3,7 +3,8 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from careers.models import CareerPath, Scholarship
+from careers.models import CareerPath, Scholarship, Course
+from programme_imports.visibility import public_course_query
 from learning.models import LearningResource
 from marketplace.models import ApplicationForm
 from mentorship.models import Mentor
@@ -35,14 +36,14 @@ class SearchView(APIView):
         query = request.query_params.get('q', '').strip()
         empty = {
             'career_paths': [], 'scholarships': [], 'stories': [],
-            'forms': [], 'mentors': [], 'learning_resources': [],
+            'forms': [], 'mentors': [], 'learning_resources': [], 'programmes': [], 'institutions': [],
         }
         if not query:
             return Response(empty)
 
         career_paths = CareerPath.objects.filter(
             Q(title__icontains=query) | Q(description__icontains=query)
-        )[:RESULT_LIMIT]
+        ).exclude(title='Institution programme listings', trait__isnull=True)[:RESULT_LIMIT]
 
         scholarships = Scholarship.objects.filter(
             Q(title__icontains=query) | Q(provider__icontains=query) | Q(education_level__icontains=query)
@@ -67,6 +68,8 @@ class SearchView(APIView):
         )[:RESULT_LIMIT]
 
         return Response({
+            'programmes': [{'id': str(c.pk), 'type': 'Programme', 'title': c.title, 'subtitle': c.institution.name, 'url': f'/courses/{c.pk}'} for c in Course.objects.select_related('institution').filter(public_course_query()).filter(Q(title__icontains=query) | Q(faculty__icontains=query) | Q(department__icontains=query) | Q(institution__name__icontains=query)).distinct().order_by('title')[:RESULT_LIMIT]],
+            'institutions': self.institution_results(query),
             'career_paths': _as_results(career_paths, 'Career Path', '/career-quiz'),
             'scholarships': _as_results(scholarships, 'Scholarship', '/scholarships', 'provider'),
             'stories': _as_results(stories, 'Story', '/stories', 'speaker_name'),
@@ -76,3 +79,7 @@ class SearchView(APIView):
                 learning_resources, 'Learning Resource', '/dashboard/youth/learning', 'subtitle'
             ),
         })
+
+    def institution_results(self, query):
+        from accounts.models import Institution
+        return [{'id': str(i.pk), 'type': 'Institution', 'title': i.name, 'subtitle': i.region or '', 'url': f'/institutions/{i.pk}'} for i in Institution.objects.filter(Q(name__icontains=query) | Q(location__icontains=query)).order_by('name')[:RESULT_LIMIT]]

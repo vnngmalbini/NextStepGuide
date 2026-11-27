@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import Icon from '../components/ui/Icon'
+import BackButton from '../components/ui/BackButton'
+import { DetailSkeleton } from '../components/ui/Skeleton'
 import { ApiError, apiGet } from '../services/apiClient'
 import {
   describeDaysRemaining,
@@ -92,13 +94,12 @@ export default function ScholarshipDetail() {
   }, [scholarshipId, reloadKey])
 
   const backLink = (
-    <Link
+    <BackButton
       to="/scholarships"
       className="mb-6 inline-flex items-center gap-2 font-label-md text-label-md text-primary hover:underline"
     >
-      <Icon name="arrow_back" className="text-[20px]" />
       All scholarships
-    </Link>
+    </BackButton>
   )
 
   if (loading || loadError || !scholarship) {
@@ -106,7 +107,7 @@ export default function ScholarshipDetail() {
       <div className="max-w-5xl mx-auto px-margin-mobile md:px-margin-desktop py-8 md:py-12">
         {backLink}
         {loading ? (
-          <p className="text-on-surface-variant font-label-md text-label-md py-12 text-center">Loading…</p>
+          <DetailSkeleton className="py-8" />
         ) : (
           <div className="py-12 text-center">
             <p className="text-error font-label-md text-label-md">{loadError || 'Scholarship not found.'}</p>
@@ -214,6 +215,11 @@ export default function ScholarshipDetail() {
         )}
       </section>
 
+      <p className="mb-6 rounded-xl border border-stone-200 bg-stone-50 p-4 text-sm text-stone-600">
+        {s.verification_status === 'verified' && s.source_url && s.last_verified_at
+          ? `Source review recorded: ${formatDate(s.last_verified_at)}. Confirm the current cycle and deadline with the provider.`
+          : 'A complete source and review date are not recorded for this listing. Confirm all details with the provider before applying.'}
+      </p>
       {/* Key facts */}
       <div className="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
         {facts.map((fact) => (

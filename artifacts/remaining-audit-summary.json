@@ -1,0 +1,190 @@
+[
+  {
+    "id": "527074db-cfa7-409b-912f-d330de1ec9e0",
+    "name": "College of Health and Well-Being, Kintampo",
+    "type": "nursing_training_college",
+    "website_url": null,
+    "application_url": null,
+    "region": "Bono East",
+    "domains": [],
+    "match_evidence": [],
+    "pages_considered": 0,
+    "pages_scanned": 0,
+    "programmes": 0,
+    "offerings": 0,
+    "issues": {}
+  },
+  {
+    "id": "749c6949-cab1-4741-93e8-e284ff0e44ac",
+    "name": "Ho Nursing and Midwifery Training College",
+    "type": "nursing_training_college",
+    "website_url": null,
+    "application_url": null,
+    "region": "Volta",
+    "domains": [],
+    "match_evidence": [],
+    "pages_considered": 0,
+    "pages_scanned": 0,
+    "programmes": 0,
+    "offerings": 0,
+    "issues": {}
+  },
+  {
+    "id": "e6d59390-3a1e-4dfb-94de-2924314845ef",
+    "name": "University of Mines and Technology",
+    "type": "university",
+    "website_url": "https://umat.edu.gh",
+    "application_url": "https://apply.umat.edu.gh/",
+    "region": "Western",
+    "domains": [
+      "umat.edu.gh"
+    ],
+    "match_evidence": [
+      {
+        "method": "website_url",
+        "domain": "umat.edu.gh",
+        "value": "https://umat.edu.gh"
+      },
+      {
+        "method": "application_url",
+        "domain": "umat.edu.gh",
+        "value": "https://apply.umat.edu.gh/"
+      }
+    ],
+    "pages_considered": 1122,
+    "pages_scanned": 1106,
+    "programmes": 137,
+    "offerings": 139,
+    "issues": {
+      "javascript_rendering_or_manual_source_required": 30
+    }
+  },
+  {
+    "id": "4adbb391-c731-4847-bb69-76cad836536f",
+    "name": "University for Development Studies",
+    "type": "university",
+    "website_url": "https://uds.edu.gh",
+    "application_url": "https://admissions.uds.edu.gh/application/user/login",
+    "region": "Northern",
+    "domains": [
+      "uds.edu.gh"
+    ],
+    "match_evidence": [
+      {
+        "method": "website_url",
+        "domain": "uds.edu.gh",
+        "value": "https://uds.edu.gh"
+      },
+      {
+        "method": "application_url",
+        "domain": "uds.edu.gh",
+        "value": "https://admissions.uds.edu.gh/application/user/login"
+      }
+    ],
+    "pages_considered": 489,
+    "pages_scanned": 428,
+    "programmes": 340,
+    "offerings": 390,
+    "issues": {}
+  },
+  {
+    "id": "a44de4a4-445f-4acf-bcf1-80125d74989e",
+    "name": "Ghana Institute of Management and Public Administration",
+    "type": "university",
+    "website_url": "https://www.gimpa.edu.gh",
+    "application_url": "https://apply.gimpa.edu.gh/start",
+    "region": "Greater Accra",
+    "domains": [
+      "gimpa.edu.gh"
+    ],
+    "match_evidence": [
+      {
+        "method": "website_url",
+        "domain": "gimpa.edu.gh",
+        "value": "https://www.gimpa.edu.gh"
+      },
+      {
+        "method": "application_url",
+        "domain": "gimpa.edu.gh",
+        "value": "https://apply.gimpa.edu.gh/start"
+      }
+    ],
+    "pages_considered": 135,
+    "pages_scanned": 135,
+    "programmes": 20,
+    "offerings": 20,
+    "issues": {
+      "javascript_rendering_or_manual_source_required": 1
+    }
+  },
+  {
+    "id": "e472256b-10d4-4b32-836b-d794afce9c52",
+    "name": "University of Professional Studies",
+    "type": "university",
+    "website_url": "https://upsa.edu.gh",
+    "application_url": "https://upsasip.com/adm-area",
+    "region": "Greater Accra",
+    "domains": [
+      "upsa.edu.gh"
+    ],
+    "match_evidence": [
+      {
+        "method": "website_url",
+        "domain": "upsa.edu.gh",
+        "value": "https://upsa.edu.gh"
+      }
+    ],
+    "pages_considered": 592,
+    "pages_scanned": 589,
+    "programmes": 77,
+    "offerings": 77,
+    "issues": {
+      "javascript_rendering_or_manual_source_required": 269
+    }
+  },
+  {
+    "id": "d09cc0b7-fcd1-419d-b495-37d226f4d310",
+    "name": "Accra College of Education",
+    "type": "college_of_education",
+    "website_url": "https://acce.edu.gh",
+    "application_url": "https://admission.coeportal.edu.gh",
+    "region": "Greater Accra",
+    "domains": [],
+    "match_evidence": [],
+    "pages_considered": 0,
+    "pages_scanned": 0,
+    "programmes": 0,
+    "offerings": 0,
+    "issues": {}
+  },
+  {
+    "id": "49a91df8-564b-4561-8fe6-9454f490959b",
+    "name": "Wesley College of Education",
+    "type": "college_of_education",
+    "website_url": "https://wesco.edu.gh",
+    "application_url": "https://admission.coeportal.edu.gh",
+    "region": "Ashanti",
+    "domains": [],
+    "match_evidence": [],
+    "pages_considered": 0,
+    "pages_scanned": 0,
+    "programmes": 0,
+    "offerings": 0,
+    "issues": {}
+  },
+  {
+    "id": "5c9de569-b7a1-4cea-8850-fbdc9e59cc0b",
+    "name": "Ho Nurses' Training College",
+    "type": "college_of_education",
+    "website_url": "https://nmtcho.edu.gh",
+    "application_url": "https://healthtraining.gov.gh",
+    "region": "Volta",
+    "domains": [],
+    "match_evidence": [],
+    "pages_considered": 0,
+    "pages_scanned": 0,
+    "programmes": 0,
+    "offerings": 0,
+    "issues": {}
+  }
+]

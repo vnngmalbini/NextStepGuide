@@ -1,3 +1,4 @@
+import SafeImage from '../ui/SafeImage'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
@@ -108,12 +109,12 @@ export default function ProfileMenu({
         }
       >
         {profilePicture ? (
-          <img
+          <SafeImage
             src={profilePicture}
             alt=""
             loading="lazy"
             decoding="async"
-            className={`${variant === 'sidebar' ? 'w-10 h-10' : 'w-8 h-8'} rounded-full object-cover shrink-0`}
+            className={`${variant === 'sidebar' ? 'w-10 h-10' : 'w-8 h-8'} rounded-lg bg-surface-container-low object-contain shrink-0`}
           />
         ) : (
           <div

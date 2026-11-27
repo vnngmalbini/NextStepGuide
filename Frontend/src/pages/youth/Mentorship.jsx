@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import DashboardPageHeader from '../../components/dashboard/DashboardPageHeader'
 import ContentCard from '../../components/dashboard/ContentCard'
 import { apiGet } from '../../services/apiClient'
+import { ResourceGridSkeleton } from '../../components/ui/Skeleton'
 
 export default function Mentorship() {
   const [mentors, setMentors] = useState([])
@@ -22,7 +23,7 @@ export default function Mentorship() {
         description="Connect with mentors matched to your interests and career goals."
       />
       {loading ? (
-        <p className="text-on-surface-variant">Loading…</p>
+        <ResourceGridSkeleton />
       ) : loadError ? (
         <p className="text-error">{loadError}</p>
       ) : mentors.length === 0 ? (

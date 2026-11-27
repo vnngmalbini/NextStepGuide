@@ -40,8 +40,6 @@ const EDUCATION_LEVELS = [
   { value: 'shs', label: 'Senior High School (SHS)', isActive: true },
   { value: 'shs_graduate', label: 'SHS Graduate', isActive: true },
   { value: 'tertiary', label: 'Tertiary', isActive: true },
-  { value: 'dropout_re_entry', label: 'Dropout Re-entry', isActive: false },
-  { value: 'teen_mother_program', label: 'Teen Mother Program', isActive: false },
 ]
 
 // Inactive levels stay visible so users know they're planned, but can't be picked yet.
@@ -57,12 +55,13 @@ function isActiveEducationLevel(educationLevel) {
 
 // Which Institution.type values are relevant for each education level -
 // drives the institution dropdown filtering below. Levels not listed here
-// (dropout re-entry, teen mother program) don't have an institution field
+// do not have an institution field
 // at all - those students aren't currently enrolled anywhere, so asking
 // for one would block them from continuing.
-const TERTIARY_TYPES = ['university', 'technical_university', 'college_of_education', 'tvet_centre']
+const SHS_TYPES = ['school']
+const TERTIARY_TYPES = ['university', 'technical_university', 'college_of_education', 'nursing_training_college', 'tvet_centre']
 const LEVEL_TO_INSTITUTION_TYPES = {
-  shs: ['school'],
+  shs: SHS_TYPES,
   shs_graduate: TERTIARY_TYPES,
   tertiary: TERTIARY_TYPES,
 }
@@ -280,7 +279,7 @@ export default function YouthProfileForm({
             <>
               <Combobox
                 id="institution"
-                label="Institution"
+                label={values.educationLevel === 'shs' ? 'SHS School' : 'Institution'}
                 required
                 value={values.institution}
                 onChange={handleChange('institution')}
@@ -289,7 +288,7 @@ export default function YouthProfileForm({
                   ...filteredInstitutions.map((inst) => ({ value: inst.id, label: inst.name })),
                   { value: OTHER_INSTITUTION, label: "Other (not listed, type your own)" },
                 ]}
-                placeholder="Type to search institutions..."
+                placeholder={values.educationLevel === 'shs' ? 'Type to search SHS schools...' : 'Type to search institutions...'}
               />
 
               {values.institution === OTHER_INSTITUTION && (

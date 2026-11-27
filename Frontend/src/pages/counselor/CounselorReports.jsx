@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import DashboardPageHeader from '../../components/dashboard/DashboardPageHeader'
 import Icon from '../../components/ui/Icon'
 import { apiGet } from '../../services/apiClient'
+import { DetailSkeleton } from '../../components/ui/Skeleton'
 
 const RISK_CATEGORY_LABELS = {
   academic_decline: 'Academic Decline',
@@ -47,7 +48,7 @@ export default function CounselorReports() {
   if (loading) {
     return (
       <>
-        <p className="text-on-surface-variant">Loading…</p>
+        <DetailSkeleton />
       </>
     )
   }

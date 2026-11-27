@@ -2,8 +2,11 @@ import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import Icon from '../components/ui/Icon'
 import { search } from '../services/searchService'
+import { ListSkeleton } from '../components/ui/Skeleton'
 
 const SECTIONS = [
+  { key: 'institutions', label: 'Institutions', icon: 'account_balance' },
+  { key: 'programmes', label: 'Programmes', icon: 'menu_book' },
   { key: 'career_paths', label: 'Career Paths', icon: 'psychology' },
   { key: 'scholarships', label: 'Scholarships', icon: 'school' },
   { key: 'stories', label: 'Real Stories', icon: 'auto_stories' },
@@ -28,6 +31,8 @@ export default function SearchResults() {
   const [results, setResults] = useState(EMPTY_RESULTS)
   const [loading, setLoading] = useState(!!initialQuery)
   const [loadError, setLoadError] = useState('')
+  const [retryKey, setRetryKey] = useState(0)
+  const [hasResults, setHasResults] = useState(false)
 
   const query = searchParams.get('q') || ''
 
@@ -42,7 +47,7 @@ export default function SearchResults() {
     setLoadError('')
     search(query)
       .then((data) => {
-        if (!cancelled) setResults(data)
+        if (!cancelled) { setResults(data); setHasResults(true) }
       })
       .catch(() => {
         if (!cancelled) setLoadError('Could not search right now. Please try again.')
@@ -53,7 +58,7 @@ export default function SearchResults() {
     return () => {
       cancelled = true
     }
-  }, [query])
+  }, [query, retryKey])
 
   function handleSubmit(e) {
     e.preventDefault()
@@ -87,11 +92,13 @@ export default function SearchResults() {
           />
         </form>
 
+        {loading && hasResults && <p role="status" className="mb-4 text-sm text-on-surface-variant">Updating search results...</p>}
+        {loadError && <p role="alert" className="mb-4 text-error">{loadError} <button onClick={() => setRetryKey(n => n + 1)} className="underline">Retry</button></p>}
         {!query.trim() ? (
           <p className="text-on-surface-variant text-center py-xl">Type something above to start searching.</p>
-        ) : loading ? (
-          <p className="text-on-surface-variant text-center py-xl">Searching…</p>
-        ) : loadError ? (
+        ) : loading && !hasResults ? (
+          <ListSkeleton className="py-xl" />
+        ) : loadError && !hasResults ? (
           <p className="text-error text-center py-xl">{loadError}</p>
         ) : totalResults === 0 ? (
           <p className="text-on-surface-variant text-center py-xl">

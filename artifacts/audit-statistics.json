@@ -1,0 +1,27 @@
+{
+  "institutions": 792,
+  "matched": 45,
+  "with_programmes": 41,
+  "pages_scanned": 17467,
+  "programme_titles_per_institution": 5087,
+  "offering_candidates": 5699,
+  "exact_existing_title_matches": 404,
+  "with_conflicts": 524,
+  "match_methods": {
+    "homepage_name_match": 27,
+    "homepage_body_name_match_requires_review": 6,
+    "website_url": 12,
+    "application_url": 11
+  },
+  "review_flags": {
+    "short_or_ambiguous_title": 679,
+    "conflicting_extracted_fields": 524,
+    "historical_archive_source": 620,
+    "title_needs_cleanup": 120,
+    "possible_module_instead_of_programme": 25,
+    "calendar_text_in_title": 27
+  },
+  "distinct_existing_institution_title_matches": 333,
+  "distinct_matched_domain_groups": 39,
+  "distinct_domain_and_title_candidates": 4644
+}

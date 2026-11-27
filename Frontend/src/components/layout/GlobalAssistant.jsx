@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import Icon from '../ui/Icon'
-import AssistantMessage from '../assistant/AssistantMessage'
 import { BrandMark } from '../ui/BrandLogo'
 import {
   ASSISTANT_NAME,
@@ -15,11 +14,13 @@ import { useAuth } from '../../context/AuthContext'
 import { ApiError } from '../../services/apiClient'
 import { AssistantTimeoutError, streamAssistantMessage } from '../../services/assistantService'
 
+const AssistantMessage = lazy(() => import('../assistant/AssistantMessage'))
+
 // The conversation is kept for this browser tab only (sessionStorage) so it
 // survives moving between pages - PageLayout and DashboardLayout each mount
 // their own copy of this component. It's keyed by account, so logging out
 // or switching accounts starts a fresh conversation.
-const STORAGE_KEY = 'dera_assistant_conversation'
+const STORAGE_KEY = 'nextstepguide_assistant_conversation'
 const MAX_STORED_MESSAGES = 60
 let openAcrossPages = false
 let nextId = Date.now()
@@ -281,7 +282,7 @@ export default function GlobalAssistant() {
           ref={panelRef}
           role="dialog"
           aria-modal={isMobile ? 'true' : undefined}
-          aria-labelledby="dera-assistant-title"
+          aria-labelledby="nextstepguide-assistant-title"
           tabIndex={-1}
           onKeyDown={handlePanelKeyDown}
           style={panelStyle}
@@ -292,7 +293,7 @@ export default function GlobalAssistant() {
               <BrandMark className="h-7 w-7" />
             </div>
             <div className="min-w-0 flex-1">
-              <h2 id="dera-assistant-title" className="font-label-md text-label-md font-bold">
+              <h2 id="nextstepguide-assistant-title" className="font-label-md text-label-md font-bold">
                 {ASSISTANT_NAME}
               </h2>
               <p className="truncate font-label-sm text-label-sm opacity-85">AI-powered guide</p>
@@ -328,7 +329,7 @@ export default function GlobalAssistant() {
             className="flex-1 overflow-y-auto overflow-x-hidden overscroll-contain bg-background px-3 py-4"
           >
             <div className="space-y-3">
-              <AssistantMessage message={{ from: 'bot', text: WELCOME_MESSAGE }} />
+              <Suspense fallback={<p className="text-sm text-on-surface-variant" role="status">Loading assistant...</p>}><AssistantMessage message={{ from: 'bot', text: WELCOME_MESSAGE }} /></Suspense>
 
               {messages.length === 0 && (
                 <div className="flex flex-col items-start gap-2 pl-1" role="group" aria-label="Suggested questions">
@@ -347,7 +348,7 @@ export default function GlobalAssistant() {
               )}
 
               {messages.map((message) => (
-                <AssistantMessage key={message.id} message={message} onNavigate={handleLinkNavigate} />
+                <Suspense key={message.id} fallback={<p role="status" className="text-sm text-on-surface-variant">Loading message...</p>}><AssistantMessage message={message} onNavigate={handleLinkNavigate} /></Suspense>
               ))}
 
               {isSending && messages.at(-1)?.from === 'user' && (
@@ -370,17 +371,17 @@ export default function GlobalAssistant() {
                 overLimit ? 'border-error' : 'border-outline-variant'
               }`}
             >
-              <label htmlFor="dera-assistant-input" className="sr-only">
+              <label htmlFor="nextstepguide-assistant-input" className="sr-only">
                 Message {ASSISTANT_NAME}
               </label>
               <textarea
-                id="dera-assistant-input"
+                id="nextstepguide-assistant-input"
                 ref={inputRef}
                 rows={1}
                 value={input}
                 onChange={handleInputChange}
                 onKeyDown={handleInputKeyDown}
-                aria-describedby={showCounter ? 'dera-assistant-counter' : undefined}
+                aria-describedby={showCounter ? 'nextstepguide-assistant-counter' : undefined}
                 placeholder="Ask me anything about NextStepGuide…"
                 className="max-h-32 min-w-0 flex-1 resize-none bg-transparent px-2 py-2 text-base leading-6 text-on-surface outline-none focus-visible:outline-none placeholder:text-on-surface-variant/70 sm:font-body-sm sm:text-body-sm"
               />
@@ -396,7 +397,7 @@ export default function GlobalAssistant() {
             <div className="mt-1.5 flex items-center justify-between gap-2 px-1 font-label-sm text-label-sm text-on-surface-variant/80">
               <span>AI can make mistakes. Chats clear when you close this tab.</span>
               {showCounter && (
-                <span id="dera-assistant-counter" className={overLimit ? 'font-semibold text-error' : undefined}>
+                <span id="nextstepguide-assistant-counter" className={overLimit ? 'font-semibold text-error' : undefined}>
                   {input.trim().length}/{MAX_MESSAGE_LENGTH}
                 </span>
               )}

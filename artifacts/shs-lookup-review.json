@@ -1,0 +1,519 @@
+{
+  "matched": 52,
+  "schools_to_update": 0,
+  "programme_links_to_add": 0,
+  "records_needing_review": 85,
+  "applied": false,
+  "reviews": [
+    {
+      "record": 1,
+      "name": "Abetifi Senior High Technical School",
+      "region": "Eastern",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 3,
+      "name": "Accra Grammar School",
+      "region": "Greater Accra",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 6,
+      "name": "Adansi Technical Institute",
+      "region": "Ashanti",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 10,
+      "name": "Akim State College",
+      "region": "Eastern",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 16,
+      "name": "American Curriculum International School",
+      "region": "Greater Accra",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 17,
+      "name": "Andam Senior High & Technical School",
+      "region": "Central",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 18,
+      "name": "Angel Educational Complex - Kronom",
+      "region": "Ashanti",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 19,
+      "name": "Annor Agyei Senior High School",
+      "region": "Western",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 21,
+      "name": "Apostle Safo School of Arts and Sciences",
+      "region": "Greater Accra",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 23,
+      "name": "Asesewa Agriculture Senior High School",
+      "region": "Eastern",
+      "reason": "The PDF flags multiple directory records for the same source school."
+    },
+    {
+      "record": 24,
+      "name": "Asesewa Day Senior High School",
+      "region": "Eastern",
+      "reason": "The PDF flags multiple directory records for the same source school."
+    },
+    {
+      "record": 25,
+      "name": "Asesewa Senior High School",
+      "region": "Eastern",
+      "reason": "The PDF flags multiple directory records for the same source school."
+    },
+    {
+      "record": 26,
+      "name": "Ashanti Kingdom Senior High School",
+      "region": "Ashanti",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 29,
+      "name": "Bolgatanga Technical College",
+      "region": "Upper East",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 32,
+      "name": "Brifor Senior High School",
+      "region": "Upper West",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 33,
+      "name": "Business College International",
+      "region": "Northern",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 34,
+      "name": "Christ International Senior High Secondary School",
+      "region": "Greater Accra",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 35,
+      "name": "Christian Heritage Senior High Technical School",
+      "region": "Eastern",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 36,
+      "name": "Commercial Service Institute",
+      "region": "Central",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 37,
+      "name": "Corpus Christi Senior High School",
+      "region": "Greater Accra",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 38,
+      "name": "Crystal Heights International School",
+      "region": "Greater Accra",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 39,
+      "name": "Danquah International School",
+      "region": "Greater Accra",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 40,
+      "name": "Dansoman Senior High School",
+      "region": "Greater Accra",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 42,
+      "name": "Dei Technical Institute",
+      "region": "Eastern",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 44,
+      "name": "Duayaw Nkwanta Senior High School",
+      "region": "Ahafo",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 45,
+      "name": "Edge Hill Senior High School",
+      "region": "Greater Accra",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 46,
+      "name": "Excellence Senior High",
+      "region": "Northern",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 48,
+      "name": "Father Augustine Murphy Commercial School",
+      "region": "Ashanti",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 49,
+      "name": "Forever Young Senior High School",
+      "region": "Central",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 50,
+      "name": "Gafad Afonope Senior High School",
+      "region": "Eastern",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 52,
+      "name": "Genesis Senior High School",
+      "region": "Western",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 56,
+      "name": "GIU International Christian Academy",
+      "region": "Greater Accra",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 57,
+      "name": "Glorious Step Senior High",
+      "region": "Northern",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 58,
+      "name": "Haavad's Senior High School",
+      "region": "Greater Accra",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 59,
+      "name": "Have Senior High School",
+      "region": "Volta",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 60,
+      "name": "Ho School of Business",
+      "region": "Upper East",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 62,
+      "name": "Ideal College",
+      "region": "Ashanti",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 63,
+      "name": "Just Love Senior High School",
+      "region": "Ashanti",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 64,
+      "name": "Kete-Krachi Senior High School",
+      "region": "Oti",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 66,
+      "name": "Koforidua Senior High School",
+      "region": "Eastern",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 68,
+      "name": "Liberty American School(LAS)",
+      "region": "Greater Accra",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 70,
+      "name": "Lydia Memorial School",
+      "region": "Eastern",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 71,
+      "name": "Madina Senior High School",
+      "region": "Greater Accra",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 73,
+      "name": "Mafi-Kumase Senior High School",
+      "region": "Volta",
+      "reason": "The PDF flags multiple directory records for the same source school."
+    },
+    {
+      "record": 74,
+      "name": "Mafi-Kumasi Comm. Senior High School",
+      "region": "Volta",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 75,
+      "name": "Manchester Senior High School",
+      "region": "Eastern",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 76,
+      "name": "Marakaz Islamic Senior High",
+      "region": "Northern",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 77,
+      "name": "Ming Daw Senior High School",
+      "region": "Western",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 78,
+      "name": "Mmofraturo Girls Secondary School",
+      "region": "Ashanti",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 80,
+      "name": "Naana Khadijah Islamic Girls School",
+      "region": "Central",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 82,
+      "name": "Nalerigu Youth Leadership Vocational Training Centre",
+      "region": "Northern",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 83,
+      "name": "Nattan Senior High School",
+      "region": "Oti",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 84,
+      "name": "Nero Senior High School",
+      "region": "Eastern",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 86,
+      "name": "Nkwatia Senior High School",
+      "region": "Eastern",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 87,
+      "name": "North Legon Little Campus",
+      "region": "Greater Accra",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 88,
+      "name": "Nsawam Business College",
+      "region": "Eastern",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 92,
+      "name": "Oxford Senior High School",
+      "region": "Central",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 93,
+      "name": "Pank Senior High School",
+      "region": "Central",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 94,
+      "name": "Peace Hill Senior High School",
+      "region": "Eastern",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 96,
+      "name": "Presby Senior High Technical School",
+      "region": "Eastern",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 98,
+      "name": "Presbyterian Senior High School",
+      "region": "Eastern",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 100,
+      "name": "Reverend John Teye Memorial Institute",
+      "region": "Greater Accra",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 101,
+      "name": "Roman Girls Nursing Training School",
+      "region": "Ashanti",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 102,
+      "name": "S.D.A. Senior High School",
+      "region": "Ashanti",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 103,
+      "name": "Saint Prosper's College",
+      "region": "Volta",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 104,
+      "name": "Saint Stephen's International school",
+      "region": "Greater Accra",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 107,
+      "name": "SDA Senior High School",
+      "region": "Ashanti",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 108,
+      "name": "Sedzordzi Shaker Anthony's School Complex",
+      "region": "Volta",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 112,
+      "name": "Somanya Senior High Technical School",
+      "region": "Eastern",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 114,
+      "name": "St Francis Xavier Senior High School",
+      "region": "Upper West",
+      "reason": "The PDF asks for confirmation of the offerings reported in 2023."
+    },
+    {
+      "record": 115,
+      "name": "St. Andrew's College",
+      "region": "Central",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 117,
+      "name": "St. Francis Xavier Senior High School",
+      "region": "Greater Accra",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 118,
+      "name": "St. Joseph's Senior High Technical School",
+      "region": "Northern",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 119,
+      "name": "St. Margaret High School",
+      "region": "Ashanti",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 120,
+      "name": "St. Margaret Senior High School",
+      "region": "Ashanti",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 122,
+      "name": "St. Peter's Mission Schools (Day & Boarding)",
+      "region": "Greater Accra",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 123,
+      "name": "Star Senior High School",
+      "region": "Volta",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 124,
+      "name": "Suhum Senior High School",
+      "region": "Eastern",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 127,
+      "name": "Tema International College",
+      "region": "Greater Accra",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 129,
+      "name": "Torkuase Senior High School",
+      "region": "Greater Accra",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 130,
+      "name": "Universal Girls Senior High School",
+      "region": "Eastern",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 132,
+      "name": "Wadud Senior High School",
+      "region": "Greater Accra",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 135,
+      "name": "Wallahs Academy Senior High School",
+      "region": "Volta",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 136,
+      "name": "Witsands International Senior High School",
+      "region": "Greater Accra",
+      "reason": "Programme list unverified in the supplied lookup."
+    },
+    {
+      "record": 137,
+      "name": "Zion Methodist Secondary Technical School",
+      "region": "Greater Accra",
+      "reason": "Programme list unverified in the supplied lookup."
+    }
+  ]
+}

@@ -1023,6 +1023,10 @@ class Command(BaseCommand):
                         break
 
                 defaults = {
+                    # Replacing admissions data must also replace its evidence; never retain a stale source label.
+                    'cutoff_source_name': prog.get('cutoff_source_name', ''),
+                    'cutoff_source_url': prog.get('cutoff_source_url', ''),
+                    'cutoff_source_kind': prog.get('cutoff_source_kind', 'unrecorded'),
                     "faculty": prog.get("faculty", ""),
                     "department": prog.get("department", ""),
                     "level": prog.get("level", Course.Level.BACHELORS),

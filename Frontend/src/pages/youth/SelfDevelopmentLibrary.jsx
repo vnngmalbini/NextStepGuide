@@ -4,6 +4,7 @@ import DownloadPdfButton from '../../components/library/DownloadPdfButton'
 import FreeBookReaderModal from '../../components/library/FreeBookReaderModal'
 import useMyBooks from '../../hooks/useMyBooks'
 import { fetchFreeBooks } from '../../services/libraryService'
+import { CardGridSkeleton } from '../../components/ui/Skeleton'
 
 // Cover colours for the generated book covers; each title always gets the
 // same one so a book is recognisable between visits.
@@ -165,10 +166,7 @@ export default function SelfDevelopmentLibrary() {
       </header>
 
       {loading ? (
-        <div className="flex items-center justify-center gap-2 py-xl text-on-surface-variant">
-          <Icon name="progress_activity" className="animate-spin" />
-          Loading the library…
-        </div>
+        <CardGridSkeleton count={6} className="py-2" />
       ) : loadError ? (
         <p className="text-error">{loadError}</p>
       ) : (

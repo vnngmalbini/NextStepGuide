@@ -1,0 +1,460 @@
+{
+  "checked_on": "2026-11-26",
+  "profiles": [
+    {
+      "title": "Robotics Engineer",
+      "aliases": ["Robotics Engineers", "Robotic Systems Engineer", "Robotics Systems Engineer"],
+      "field": "Engineering, Construction & Agriculture",
+      "summary": "Designs, develops, and tests robots and automated systems for tasks such as manufacturing, inspection, and research.",
+      "day_to_day": "Builds and configures prototypes, writes and debugs control software, reviews sensor readings, tests how robots behave, and documents design changes.",
+      "source_url": "https://www.onetonline.org/link/summary/17-2199.08"
+    },
+    {
+      "title": "Clinical Psychologist",
+      "aliases": ["Licensed Clinical Psychologist", "Clinical and Counseling Psychologist", "Clinical / Counselling Psychologist"],
+      "field": "Healthcare, Education & Social Services",
+      "summary": "Assesses and treats mental health difficulties using psychological interviews, assessment tools, and evidence-based interventions.",
+      "day_to_day": "Meets with clients, gathers case histories, carries out assessments, plans and delivers therapy, documents progress, and coordinates care with other professionals when needed.",
+      "source_url": "https://www.onetonline.org/link/summary/19-3033.00"
+    }
+  ],
+  "groups": [
+    {
+      "institutions": ["Kwame Nkrumah University of Science and Technology"],
+      "programmes": ["BA English"],
+      "level": "bachelors",
+      "careers": ["Editor / Publishing Professional", "Public Relations / Communications Officer"],
+      "source_url": "https://english.knust.edu.gh/node/9",
+      "evidence": "KNUST's Department of English identifies publishing, editing, communications and public relations as employment fields for its graduates."
+    },
+    {
+      "institutions": ["Kwame Nkrumah University of Science and Technology"],
+      "programmes": ["BA French and Francophone Studies"],
+      "level": "bachelors",
+      "careers": ["Translator / Interpreter"],
+      "source_url": "https://languages.knust.edu.gh/undergraduate/ba-french",
+      "evidence": "The BA curriculum includes translation and develops French and English language skills used in this career pathway."
+    },
+    {
+      "institutions": ["Kwame Nkrumah University of Science and Technology"],
+      "programmes": ["BA French and Francophone Studies"],
+      "level": "bachelors",
+      "careers": ["Public Administrator / Civil Servant"],
+      "source_url": "https://languages.knust.edu.gh/about-us/programmes",
+      "evidence": "The department identifies foreign affairs, customs and immigration among the sectors employing modern-language graduates."
+    },
+    {
+      "institutions": ["Kwame Nkrumah University of Science and Technology"],
+      "programmes": ["BA History"],
+      "level": "bachelors",
+      "careers": ["Historian / Heritage Professional"],
+      "source_url": "https://histpol.knust.edu.gh/about",
+      "evidence": "The department trains students in historical methods and research, providing a foundation for work in historical research and heritage."
+    },
+    {
+      "institutions": ["Kwame Nkrumah University of Science and Technology"],
+      "programmes": ["BA Integrated Rural Art and Industry"],
+      "level": "bachelors",
+      "careers": ["Entrepreneur / Business Owner", "Rural Development Officer"],
+      "source_url": "https://cabe.knust.edu.gh/career-options",
+      "evidence": "The College of Art and Built Environment identifies art-based enterprise and community and rural development through craft as career pathways for this programme."
+    },
+    {
+      "institutions": ["University of Ghana"],
+      "programmes": ["BSc. Psychology"],
+      "level": "bachelors",
+      "careers": ["Clinical Psychologist"],
+      "source_url": "https://www.ug.edu.gh/psychology/node/40",
+      "evidence": "A first degree in psychology is an entry route to the university's MPhil in Clinical Psychology, which provides clinical assessment and intervention training.",
+      "requirement": "After this degree, complete a recognised postgraduate qualification in clinical psychology and meet the Ghana Psychology Council’s training, registration and licensing requirements before practising as a clinical psychologist.",
+      "requirement_url": "https://www.ghanapsychologycouncil.gov.gh/licensing-registration.html"
+    },
+    {
+      "institutions": ["Nurses and Midwifery Training College, Tamale"],
+      "programmes": ["Diploma in Midwifery"],
+      "level": "diploma",
+      "careers": ["Midwife"],
+      "source_url": "https://www.nmc.gov.gh/web/online-accreditation",
+      "evidence": "The Nursing and Midwifery Council lists the institution as accredited for Registered Midwifery.",
+      "requirement": "Complete the Nursing and Midwifery Council of Ghana licensing and registration requirements before practising.",
+      "requirement_url": "https://www.nmc.gov.gh/web/online-licensing-examination"
+    },
+    {
+      "institutions": ["Korle Bu Nursing and Midwifery Training College"],
+      "programmes": ["Diploma in Registered Midwifery (RM)"],
+      "level": "diploma",
+      "careers": ["Midwife"],
+      "source_url": "https://www.nmc.gov.gh/web/online-accreditation",
+      "evidence": "Ghana’s Nursing and Midwifery Council lists the Korle Bu school as accredited for diploma-level Registered Midwifery.",
+      "requirement": "Complete the Nursing and Midwifery Council of Ghana licensing and registration requirements before practising.",
+      "requirement_url": "https://www.nmc.gov.gh/web/online-licensing-examination"
+    },
+    {
+      "institutions": ["Korle Bu Nursing and Midwifery Training College"],
+      "programmes": ["Diploma in Registered General Nursing (RGN)"],
+      "level": "diploma",
+      "careers": ["Registered Nurse"],
+      "source_url": "https://www.nmc.gov.gh/web/online-accreditation",
+      "evidence": "Ghana’s Nursing and Midwifery Council lists the Korle Bu school as accredited for diploma-level Registered General Nursing.",
+      "requirement": "Complete the Nursing and Midwifery Council of Ghana licensing and registration requirements before practising.",
+      "requirement_url": "https://www.nmc.gov.gh/web/online-licensing-examination"
+    },
+    {
+      "institutions": ["Academic City University"],
+      "programmes": ["BSc in Biomedical Engineering"],
+      "level": "bachelors",
+      "careers": ["Biomedical Engineer"],
+      "source_url": "https://acity.edu.gh/undergraduate/bsc-biomedical-engineering/",
+      "evidence": "The curriculum includes medical-device design, biomechanics, prototyping and testing. Published pathways include medical-device and rehabilitation engineering.",
+      "requirement": "To practise engineering or offer engineering services in Ghana, obtain certification through a licensed body and register with the Engineering Council.",
+      "requirement_url": "https://engcouncil.gov.gh/frequently-asked-questions/"
+    },
+    {
+      "institutions": ["Academic City University"],
+      "programmes": ["BSc in Mechanical Engineering"],
+      "level": "bachelors",
+      "careers": ["Mechanical Engineer / Fitter", "Automobile Engineer", "Biomedical Engineer", "Robotics Engineer", "Materials / Metallurgical Engineer"],
+      "source_url": "https://acity.edu.gh/undergraduate/bsc-mechanical-engineering/",
+      "evidence": "The degree uses design-and-build projects to teach mechanical systems. The university identifies mechanical, automotive, biomedical, robotics and materials engineering as related career paths.",
+      "requirement": "To practise engineering or offer engineering services in Ghana, obtain certification through a licensed body and register with the Engineering Council.",
+      "requirement_url": "https://engcouncil.gov.gh/frequently-asked-questions/"
+    },
+    {
+      "institutions": ["Academic City University"],
+      "programmes": ["BSc in Robotics Engineering"],
+      "level": "bachelors",
+      "careers": ["Robotics Engineer"],
+      "source_url": "https://acity.edu.gh/undergraduate/bsc-robotics-engineering/",
+      "evidence": "The curriculum covers robot design, modelling, control and deployment, and the university lists robotics engineering as a graduate pathway.",
+      "requirement": "To practise engineering or offer engineering services in Ghana, obtain certification through a licensed body and register with the Engineering Council.",
+      "requirement_url": "https://engcouncil.gov.gh/frequently-asked-questions/"
+    },
+    {
+      "institutions": [
+        "Accra College of Education",
+        "Peki College of Education",
+        "Enchi College of Education",
+        "Evangelical Presbyterian College of Education",
+        "Dambai College of Education",
+        "Gambaga College of Education",
+        "St. Vincent College of Education",
+        "Al-Faruq College of Education",
+        "OLA College of Education",
+        "Kibi Presbyterian College of Education",
+        "Holy Child College of Education",
+        "St. Teresa's College of Education",
+        "Jasikan College of Education",
+        "Berekum College of Education",
+        "St. Monica's College of Education",
+        "Atebubu College of Education",
+        "Agona SDA College of Education",
+        "Abetifi Presbyterian College of Education",
+        "St. Louis College of Education",
+        "Agogo Presbyterian College of Education",
+        "Methodist College of Education",
+        "Bia Lamplighter College of Education",
+        "Savannah College of Education",
+        "Akrokerri College of Education",
+        "Bagabaga College of Education",
+        "Wiawso College of Education",
+        "Ghana Muslim Mission College of Education",
+        "Presbyterian Women's College of Education, Aburi",
+        "SDA College of Education, Asokore",
+        "Evangelical Presbyterian College of Education, Bimbilla",
+        "St. John Bosco’s College of Education"
+      ],
+      "programmes": [
+        "BEd Primary Education",
+        "BEd Early Grade Education",
+        "BEd JHS Education"
+      ],
+      "level": "bachelors",
+      "careers": [
+        "Basic School Teacher"
+      ],
+      "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+      "evidence": "The national Colleges of Education admissions notice lists these teacher-education specialisms for the named colleges.",
+      "requirement": "Professional teaching requires registration and licensing by Ghana’s National Teaching Council. This includes meeting the Council’s current licensure and training requirements.",
+      "requirement_url": "https://ntc.gov.gh/wp-content/uploads/2021/12/Education-Regulatory-Bodies-Act-1.pdf"
+    },
+    {
+      "institutions": [
+        "Mount Mary College of Education",
+        "Gbewaa College of Education",
+        "McCoy College of Education",
+        "Foso College of Education",
+        "St. Francis College of Education",
+        "Offinso College of Education",
+        "St. Ambrose College of Education",
+        "Christ the Teacher College of Education",
+        "Akropong Presbyterian College of Education",
+        "Wesley College of Education",
+        "Tamale College of Education",
+        "Ada College of Education",
+        "Akatsi College of Education",
+        "St. Joseph’s College of Education"
+      ],
+      "programmes": [
+        "BEd Primary Education",
+        "BEd JHS Education"
+      ],
+      "level": "bachelors",
+      "careers": [
+        "Basic School Teacher"
+      ],
+      "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+      "evidence": "The national Colleges of Education admissions notice lists these teacher-education specialisms for the named colleges.",
+      "requirement": "Professional teaching requires registration and licensing by Ghana’s National Teaching Council. This includes meeting the Council’s current licensure and training requirements.",
+      "requirement_url": "https://ntc.gov.gh/wp-content/uploads/2021/12/Education-Regulatory-Bodies-Act-1.pdf"
+    },
+    {
+      "institutions": [
+        "Tumu College of Education"
+      ],
+      "programmes": [
+        "BEd Primary Education",
+        "BEd Early Grade Education"
+      ],
+      "level": "bachelors",
+      "careers": [
+        "Basic School Teacher"
+      ],
+      "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+      "evidence": "The national Colleges of Education admissions notice lists these teacher-education specialisms for the named colleges.",
+      "requirement": "Professional teaching requires registration and licensing by Ghana’s National Teaching Council. This includes meeting the Council’s current licensure and training requirements.",
+      "requirement_url": "https://ntc.gov.gh/wp-content/uploads/2021/12/Education-Regulatory-Bodies-Act-1.pdf"
+    },
+    {
+      "institutions": [
+        "Nusrat Jahan Ahmadiyya College of Education"
+      ],
+      "programmes": [
+        "BEd Early Grade Education",
+        "BEd JHS Education"
+      ],
+      "level": "bachelors",
+      "careers": [
+        "Basic School Teacher"
+      ],
+      "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+      "evidence": "The national Colleges of Education admissions notice lists these teacher-education specialisms for the named colleges.",
+      "requirement": "Professional teaching requires registration and licensing by Ghana’s National Teaching Council. This includes meeting the Council’s current licensure and training requirements.",
+      "requirement_url": "https://ntc.gov.gh/wp-content/uploads/2021/12/Education-Regulatory-Bodies-Act-1.pdf"
+    },
+    {
+      "institutions": [
+        "Mampong Technical College of Education"
+      ],
+      "programmes": [
+        "BEd JHS Education"
+      ],
+      "level": "bachelors",
+      "careers": [
+        "Basic School Teacher"
+      ],
+      "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+      "evidence": "The national Colleges of Education admissions notice lists these teacher-education specialisms for the named colleges.",
+      "requirement": "Professional teaching requires registration and licensing by Ghana’s National Teaching Council. This includes meeting the Council’s current licensure and training requirements.",
+      "requirement_url": "https://ntc.gov.gh/wp-content/uploads/2021/12/Education-Regulatory-Bodies-Act-1.pdf"
+    },
+    {
+      "institutions": [
+        "Komenda College of Education"
+      ],
+      "programmes": [
+        "BEd Primary Education",
+        "BEd Early Grade Education",
+        "BEd JHS Education"
+      ],
+      "level": "bachelors",
+      "careers": [
+        "Basic School Teacher"
+      ],
+      "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+      "evidence": "The national Colleges of Education admissions notice lists these teacher-education specialisms for the named colleges.",
+      "requirement": "Professional teaching requires registration and licensing by Ghana’s National Teaching Council. This includes meeting the Council’s current licensure and training requirements.",
+      "requirement_url": "https://ntc.gov.gh/wp-content/uploads/2021/12/Education-Regulatory-Bodies-Act-1.pdf"
+    },
+    {
+      "institutions": [
+        "University of Ghana"
+      ],
+      "programmes": [
+        "BSc. Computer Science"
+      ],
+      "level": "bachelors",
+      "careers": [
+        "Software Engineer",
+        "Mobile App Developer",
+        "Cybersecurity Analyst"
+      ],
+      "source_url": "https://ipo.ug.edu.gh/academics/programmes/computer-science-bsc",
+      "evidence": "The programme covers software engineering and identifies software engineering, application development and information security as graduate prospects."
+    },
+    {
+      "institutions": [
+        "University of Ghana"
+      ],
+      "programmes": [
+        "BSc. Nursing"
+      ],
+      "level": "bachelors",
+      "careers": [
+        "Registered Nurse"
+      ],
+      "source_url": "https://ipo.ug.edu.gh/node/322",
+      "evidence": "The degree offers professional nursing specialisations, including general nursing.",
+      "requirement": "Complete the Nursing and Midwifery Council of Ghana licensing and registration requirements before practising.",
+      "requirement_url": "https://www.nmc.gov.gh/web/online-licensing-examination"
+    },
+    {
+      "institutions": [
+        "University of Ghana"
+      ],
+      "programmes": [
+        "BSc. Midwifery"
+      ],
+      "level": "bachelors",
+      "careers": [
+        "Midwife"
+      ],
+      "source_url": "https://ug.edu.gh/programme-catalogue",
+      "evidence": "The programme catalogue describes the degree as professional preparation in midwifery.",
+      "requirement": "Complete the Nursing and Midwifery Council of Ghana licensing and registration requirements before practising.",
+      "requirement_url": "https://www.nmc.gov.gh/web/online-licensing-examination"
+    },
+    {
+      "institutions": [
+        "Ho Nurses' Training College"
+      ],
+      "programmes": [
+        "Diploma in Registered General Nursing (RGN)"
+      ],
+      "level": "diploma",
+      "careers": [
+        "Registered Nurse"
+      ],
+      "source_url": "https://www.nmc.gov.gh/web/online-accreditation",
+      "evidence": "The Nursing and Midwifery Council lists Nurses Training College, Ho as accredited for Registered General Nursing and identifies the three-year diploma as a route to RGN licensing.",
+      "requirement": "Complete the Nursing and Midwifery Council of Ghana licensing and registration requirements before practising.",
+      "requirement_url": "https://www.nmc.gov.gh/web/online-licensing-examination"
+    },
+    {
+      "institutions": [
+        "Academic City University"
+      ],
+      "programmes": [
+        "BSc in Computer Science"
+      ],
+      "level": "bachelors",
+      "careers": [
+        "Software Engineer",
+        "Mobile App Developer",
+        "Data Analyst",
+        "Data Scientist"
+      ],
+      "source_url": "https://acity.edu.gh/undergraduate/bsc-computer-science/",
+      "evidence": "The programme curriculum includes software engineering, and its career section lists software development, mobile application development and data science and analytics."
+    },
+    {
+      "institutions": [
+        "Academic City University"
+      ],
+      "programmes": [
+        "BSc in Data Science & Artificial Intelligence"
+      ],
+      "level": "bachelors",
+      "careers": [
+        "Data Scientist",
+        "Data Analyst"
+      ],
+      "source_url": "https://acity.edu.gh/undergraduate/bsc-data-science-artificial-intelligence/",
+      "evidence": "The programme lists data scientist and data analyst as graduate pathways and teaches statistics, analytics and predictive modelling."
+    },
+    {
+      "institutions": [
+        "Academic City University"
+      ],
+      "programmes": [
+        "MSc Cyber Security Masters of Science"
+      ],
+      "level": "masters",
+      "careers": [
+        "Cybersecurity Analyst"
+      ],
+      "source_url": "https://acity.edu.gh/masters-programmes-landing/",
+      "evidence": "The graduate programme develops skills in network protection and cyber defence relevant to cybersecurity analysis."
+    },
+    {
+      "institutions": [
+        "Academic City University"
+      ],
+      "programmes": [
+        "MSc Data Science & Analytics Masters of Science"
+      ],
+      "level": "masters",
+      "careers": [
+        "Data Scientist",
+        "Data Analyst"
+      ],
+      "source_url": "https://acity.edu.gh/masters/msc-data-science-and-analytics/",
+      "evidence": "The MSc prepares graduates to apply data mining, machine learning and analytics to practical problems."
+    },
+    {
+      "institutions": [
+        "Academic City University"
+      ],
+      "programmes": [
+        "BSc in Robotics Engineering"
+      ],
+      "level": "bachelors",
+      "careers": [
+        "Software Engineer"
+      ],
+      "source_url": "https://acity.edu.gh/undergraduate/bsc-robotics-engineering/",
+      "evidence": "The university lists software engineering as a pathway and describes the degree’s robot programming and control curriculum."
+    },
+    {
+      "institutions": [
+        "Ashesi University"
+      ],
+      "programmes": [
+        "BSc Computer Science"
+      ],
+      "level": "bachelors",
+      "careers": [
+        "Software Engineer"
+      ],
+      "source_url": "https://ashesi.edu.gh/computer-science/",
+      "evidence": "The programme teaches software engineering through a computer science curriculum with applied software development."
+    },
+    {
+      "institutions": [
+        "Accra Technical University"
+      ],
+      "programmes": [
+        "HND Computer Science"
+      ],
+      "level": "hnd",
+      "careers": [
+        "IT Support Specialist"
+      ],
+      "source_url": "https://atu.edu.gh/wp-content/uploads/2024/12/ATU-RESEARCH-REPORT.pdf",
+      "evidence": "ATU identifies the HND as competency-based training in setting up computer system software for individuals and organisations."
+    },
+    {
+      "institutions": [
+        "Accra Technical University"
+      ],
+      "programmes": [
+        "BTech Computer Science"
+      ],
+      "level": "bachelors",
+      "careers": [
+        "IT Support Specialist"
+      ],
+      "source_url": "https://atu.edu.gh/wp-content/uploads/2024/12/ATU-RESEARCH-REPORT.pdf",
+      "evidence": "ATU identifies the BTech top-up as competency-based training in setting up computer system software for individuals and organisations."
+    }
+  ]
+}

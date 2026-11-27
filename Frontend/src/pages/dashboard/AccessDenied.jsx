@@ -1,7 +1,7 @@
-import { Link } from 'react-router-dom'
 import PageLayout from '../../components/layout/PageLayout'
 import SideNav from '../../components/layout/SideNav'
 import Icon from '../../components/ui/Icon'
+import BackButton from '../../components/ui/BackButton'
 
 export default function AccessDenied() {
   return (
@@ -18,13 +18,12 @@ export default function AccessDenied() {
             <p className="font-body-md text-body-md text-on-surface-variant mb-lg">
               You don&apos;t have permission to view this page, or your account role couldn&apos;t be determined.
             </p>
-            <Link
+            <BackButton
               to="/"
               className="inline-flex items-center gap-2 bg-primary text-on-primary font-label-lg text-label-lg px-6 py-3 rounded-full hover:shadow-lg transition-all"
             >
-              <Icon name="home" />
               Back to Home
-            </Link>
+            </BackButton>
           </div>
         </div>
       </SideNav>

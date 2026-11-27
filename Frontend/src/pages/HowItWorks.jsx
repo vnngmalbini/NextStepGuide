@@ -84,7 +84,7 @@ export default function HowItWorks() {
           </div>
           <div className="relative h-[300px] md:h-[450px] rounded-xl overflow-hidden shadow-sm">
             <div
-              className="w-full h-full bg-cover bg-center"
+              className="w-full h-full bg-contain bg-no-repeat bg-center bg-surface-container-low"
               style={{
                 backgroundImage:
                   'url(/images/how-it-works.webp)',
@@ -106,7 +106,7 @@ export default function HowItWorks() {
           <div className="md:col-span-2 md:row-span-2 bg-primary-container rounded-3xl p-lg relative overflow-hidden flex flex-col justify-end">
             <div className="absolute inset-0 opacity-40">
               <div
-                className="w-full h-full bg-cover bg-center"
+                className="w-full h-full bg-contain bg-no-repeat bg-center bg-surface-container-low"
                 style={{
                   backgroundImage:
                     `url(${imagekitUrl('site/how-it-works-2-1528901166007-3784c7dd3653.jpg', 'w-1200,q-80')})`,
@@ -139,7 +139,7 @@ export default function HowItWorks() {
           <div className="md:col-span-1 bg-secondary-fixed rounded-xl p-md flex flex-col justify-between">
             <Icon name="forum" className="text-[32px] text-on-secondary-fixed" />
             <p className="font-label-lg text-label-lg text-on-secondary-fixed-variant font-bold leading-tight">
-              24/7 Anonymous Support Available
+              AI support without an account
             </p>
           </div>
           <div className="md:col-span-1 bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col justify-between">

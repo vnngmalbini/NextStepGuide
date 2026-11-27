@@ -9,13 +9,13 @@ const TONES = {
 
 export default function DashboardStatCard({ icon, value, label, tone = 'primary' }) {
   return (
-    <div className="bg-surface-container-lowest p-md rounded-xl border border-outline-variant/30 shadow-sm flex flex-col gap-3">
+    <div className="relative overflow-hidden bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/40 shadow-sm flex flex-col gap-5">
       <div className={`w-11 h-11 rounded-xl flex items-center justify-center ${TONES[tone] ?? TONES.primary}`}>
         <Icon name={icon} />
       </div>
       <div>
-        <p className="font-headline-md text-headline-md text-on-surface">{value}</p>
-        <p className="font-label-sm text-label-sm text-on-surface-variant">{label}</p>
+        <p className="text-3xl md:text-4xl font-semibold tracking-tight tabular-nums text-on-surface break-words">{value}</p>
+        <p className="mt-2 text-sm font-medium text-on-surface-variant">{label}</p>
       </div>
     </div>
   )

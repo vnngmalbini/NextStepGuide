@@ -84,8 +84,8 @@ class Command(BaseCommand):
 
         with transaction.atomic():
             for name, region in COLLEGES:
-                institution, was_created = Institution.objects.get_or_create(
-                    name=name, type=NTC, defaults={'region': region}
+                institution, was_created = Institution.objects.get_or_create_by_name(
+                    name, defaults={'type': NTC, 'region': region}
                 )
                 if was_created:
                     created_institutions.append(f'{name} ({region})')

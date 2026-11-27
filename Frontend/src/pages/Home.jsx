@@ -105,9 +105,26 @@ export default function Home() {
   const [logoPartners, setLogoPartners] = useState([])
 
   useEffect(() => {
-    getPartners()
-      .then((partners) => setLogoPartners(partners.filter((p) => p.logo)))
-      .catch(() => {})
+    let cancelled = false
+    const load = () =>
+      getPartners()
+        .then((partners) => {
+          if (!cancelled) setLogoPartners(partners.filter((p) => p.logo))
+        })
+        .catch(() => {})
+    const idleId =
+      typeof window.requestIdleCallback === 'function'
+        ? window.requestIdleCallback(load, { timeout: 1500 })
+        : window.setTimeout(load, 200)
+
+    return () => {
+      cancelled = true
+      if (typeof window.cancelIdleCallback === 'function' && typeof idleId === 'number') {
+        window.cancelIdleCallback(idleId)
+      } else {
+        window.clearTimeout(idleId)
+      }
+    }
   }, [])
 
   return (
@@ -123,8 +140,7 @@ export default function Home() {
               Where Ambition <span className="block text-primary">Meets Direction.</span>
             </h1>
             <p className="mt-6 max-w-lg font-body-lg text-[18px] leading-relaxed text-[#2b3a2f]">
-              Discover your strengths, explore career opportunities, find the right educational pathways, and take
-              meaningful steps toward your future.
+              Find careers that fit your interests, then explore schools, programmes and scholarships in Ghana.
             </p>
             <p className="mt-3 max-w-lg font-body-md text-body-md text-on-surface-variant">
               Helping young people across northern Ghana access the guidance and educational opportunities they need
@@ -132,46 +148,43 @@ export default function Home() {
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link to="/career-quiz" className={`${btnBase} bg-primary text-on-primary shadow-md hover:shadow-lg`}>
-                Discover Your Career
+                Take the career quiz
                 <Icon name="arrow_forward" className="text-[18px]" />
               </Link>
               <Link
                 to="/institutions"
                 className={`${btnBase} border border-outline-variant bg-white text-[#14231a] hover:border-primary/50 hover:bg-[#f1f4ee]`}
               >
-                Explore Educational Institutions
+                Find a school
               </Link>
               <Link
                 to="/scholarships"
                 className={`${btnBase} border border-outline-variant bg-white text-[#14231a] hover:border-primary/50 hover:bg-[#f1f4ee]`}
               >
-                Find Scholarships
+                Find scholarships
               </Link>
               <Link
                 to="/learning"
                 className={`${btnBase} border border-outline-variant bg-white text-[#14231a] hover:border-primary/50 hover:bg-[#f1f4ee]`}
               >
-                Explore Learning Opportunities
+                Explore learning resources
               </Link>
             </div>
           </div>
 
           <div className="relative overflow-hidden rounded-3xl bg-surface-container-high shadow-[0_24px_48px_rgba(20,35,26,0.14)]">
-            <img
-              className="aspect-[1/1] h-full w-full object-cover object-center sm:aspect-[16/15]"
+            <SafeImage
+              className="aspect-[16/15] w-full object-contain object-center"
               alt="Schoolchildren working together on a practical activity in a classroom."
               width="1152"
               height="1080"
+              loading="eager"
               fetchPriority="high"
               decoding="async"
               sizes="(min-width: 768px) 48vw, 100vw"
               srcSet={HERO_WIDTHS.map((w) => `${heroSrc(w)} ${w}w`).join(', ')}
               src={heroSrc(1152)}
             />
-            <div className="absolute right-4 top-4 flex items-center gap-2 rounded-full bg-[#14231a]/80 px-3 py-1.5 backdrop-blur-md">
-              <span className="h-1.5 w-1.5 rounded-full bg-primary-fixed" />
-              <span className="font-label-sm text-label-sm text-white">Discover. Learn. Grow.</span>
-            </div>
           </div>
         </div>
       </section>
@@ -285,7 +298,7 @@ export default function Home() {
         <Reveal className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-14">
           <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-3xl bg-secondary-container">
             <SafeImage
-              className="absolute inset-0 h-full w-full object-cover"
+              className="h-full w-full object-contain p-3"
               alt="Portrait of Veronica Nakol Ngmalbini, who found her way into tech."
               loading="lazy"
               decoding="async"
@@ -333,7 +346,7 @@ export default function Home() {
                   key={partner.id}
                   className="flex h-16 items-center justify-center rounded-xl border border-outline-variant/50 bg-white px-4"
                 >
-                  <img src={partner.logo} alt={partner.name} loading="lazy" className="max-h-9 max-w-full object-contain" />
+                  <SafeImage src={partner.logo} alt={partner.name} loading="lazy" className="max-h-9 max-w-full object-contain" />
                 </div>
               ))}
             </div>

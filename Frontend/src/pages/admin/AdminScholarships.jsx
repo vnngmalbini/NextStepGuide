@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import DashboardPageHeader from '../../components/dashboard/DashboardPageHeader'
 import Icon from '../../components/ui/Icon'
 import { apiDelete, apiGet, apiPatch, apiPost, ApiError } from '../../services/apiClient'
+import { TableSkeleton } from '../../components/ui/Skeleton'
 import {
   describeDaysRemaining,
   DESTINATION_LABELS,
@@ -553,7 +554,7 @@ export default function AdminScholarships() {
               {loading ? (
                 <tr>
                   <td colSpan={7} className="px-6 py-10 text-center text-on-surface-variant">
-                    Loading…
+                    <TableSkeleton />
                   </td>
                 </tr>
               ) : loadError ? (

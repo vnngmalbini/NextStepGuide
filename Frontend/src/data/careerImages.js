@@ -1,6 +1,7 @@
 // Photos of people at work, used by the Career Discovery Quiz (answer cards)
 // and the career results (field + career cards). Files live in
-// public/images/careers/<slug>-{384,640}.webp, cropped to 4:3. Every photo
+// public/images/careers/<slug>-{384,640}.webp. Responsive variants preserve
+// the full 640px source composition and aspect ratio. Every photo
 // is CC0 / public domain / CC BY / CC BY-SA from Wikimedia Commons or
 // Openverse; creator + licence for each slug is in imageCredits.json and
 // shown on /image-credits (attribution is a licence requirement - keep that
@@ -15,6 +16,9 @@ import credits from './imageCredits.json'
 
 // What each photo shows - used as its alt text.
 export const PHOTO_ALT = {
+  'lawyer-jackson': 'Portrait of legal professional Ketanji Brown Jackson, with her full head visible',
+  'dentist-navy': 'Dentist Nancy Okeke examining a patient, with her full head and dental equipment visible',
+  'economist-susan-athey': 'Economist Susan Athey in an outdoor portrait, with her full head visible',
   'agric-team': 'Young agricultural workers in matching shirts standing in a green crop field',
   'agricultural-engineer': 'An agricultural engineer inspecting crops and recording field measurements',
   'aircraft-tech': 'An aircraft technician inspecting equipment inside an aircraft',
@@ -45,6 +49,7 @@ export const PHOTO_ALT = {
   'civil-engineer': 'A civil engineer reviewing plans at a construction site',
   electrician: 'An electrician in a safety helmet installing ceiling wiring',
   'electronics-repair': 'A technician repairing electronic circuit boards at a workbench',
+  'biomedical-engineer': 'A biomedical engineer repairing and testing electronic medical equipment',
   'it-support-specialist': 'An IT support specialist working at a desktop computer',
   'engineers-hivis': 'Three young engineers in high-visibility vests on site',
   'eye-test': 'An optometrist examining a patient using trial lenses',
@@ -235,7 +240,7 @@ const CAREER_PHOTOS = {
   'Aerospace Engineer': 'aircraft-tech',
   'Agricultural Engineer': 'agricultural-engineer',
   'Automobile Engineer': 'mechanic-car',
-  'Biomedical Engineer': 'electronics-repair',
+  'Biomedical Engineer': 'biomedical-engineer',
   'Chemical Engineer': 'chemical-engineer-process',
   'Industrial Engineer': 'factory-line',
   'Materials / Metallurgical Engineer': 'metallurgical-engineer',
@@ -258,7 +263,7 @@ const CAREER_PHOTOS = {
 
 // CareerPath.title -> cover photo for the field.
 const FIELD_PHOTOS = {
-  'Business, Finance & Entrepreneurship': 'shopkeeper',
+  'Business, Finance & Entrepreneurship': 'entrepreneur',
   'Logistics, Hospitality & Agribusiness': 'shea-processing',
   'Arts, Media & Design Careers': 'artist-canvas',
   'Languages, Media & Humanities': 'journalist-interview',
@@ -278,16 +283,39 @@ const norm = (s) => (s || '').trim().toLowerCase()
 const byTitle = (map) => Object.fromEntries(Object.entries(map).map(([k, v]) => [norm(k), v]))
 const CAREERS = byTitle(CAREER_PHOTOS)
 const FIELDS = byTitle(FIELD_PHOTOS)
+// Reviewed alternatives for source files that excluded heads before rendering.
+const SOURCE_REPLACEMENTS = {
+  "dentist": "dentist-navy",
+  "lawyers-group": "lawyer-jackson",
+  "basic-school-teacher": "teacher",
+  "architect-cad": "architect",
+  "building-construction-technician": "construction",
+  "chemist-laboratory-analyst": "scientist-lab",
+  "lab-microscope": "scientist-lab",
+  "doctor-exam": "nurse-care",
+  "film-crew": "videographer",
+  "linguist-language": "sign-interpreter",
+  "man-computer": "economist-susan-athey",
+  "medical-doctor": "radiographer",
+  "mobile-app-developer": "software-engineer",
+  "physio-child": "physio-adult",
+  "public-relations": "marketing-officer",
+  "registered-nurse": "nurse-care",
+  "tailor": "fashion-designer",
+  "woman-drone": "students-robotics",
+  "coders-team": "computer-class"
+}
 
 /** { src, srcSet, alt, credit } for a photo slug, or null. */
 export function photo(slug) {
   if (!slug || !PHOTO_ALT[slug]) return null
-  const base = `/images/careers/${slug}`
+  const resolvedSlug = SOURCE_REPLACEMENTS[slug] || slug
+  const base = `/images/careers/${resolvedSlug}`
   return {
     src: `${base}-640.webp`,
     srcSet: `${base}-384.webp 384w, ${base}-640.webp 640w`,
-    alt: PHOTO_ALT[slug],
-    credit: credits[slug] ?? null,
+    alt: PHOTO_ALT[resolvedSlug],
+    credit: credits[resolvedSlug] ?? null,
   }
 }
 

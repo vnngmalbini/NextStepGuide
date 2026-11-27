@@ -26,16 +26,12 @@ from .site_assistant import (
 
 class AuntieUnavailable(APIException):
     status_code = 503
-    default_detail = 'Auntie DERA is temporarily unavailable. Please try again in a moment.'
+    default_detail = 'Auntie NextStepGuide is temporarily unavailable. Please try again in a moment.'
     default_code = 'auntie_unavailable'
 
 
 class AuntieChatView(APIView):
-    """Anonymous, stateless chat with Auntie DERA (SRS NFR-2.3: no identity attached or stored).
-
-    The conversation lives entirely in the frontend's memory; each request sends the prior
-    turns as `history` for context and nothing is persisted server-side.
-    """
+    """Compatibility endpoint that routes older anonymous clients to human support."""
 
     permission_classes = [permissions.AllowAny]
     throttle_classes = [ScopedRateThrottle]
@@ -50,10 +46,7 @@ class AuntieChatView(APIView):
         if not isinstance(history, list):
             raise ValidationError({'history': 'Must be a list.'})
 
-        try:
-            reply = get_auntie_reply(history, message)
-        except AuntieServiceError as exc:
-            raise AuntieUnavailable() from exc
+        reply = 'I am the automated routing assistant. Please sign in and use the Help Centre to send a tracked request to a human expert. For anonymous support, you can still submit an anonymous Help Centre request. I do not provide expert advice.'
 
         return Response({'reply': reply}, status=status.HTTP_200_OK)
 

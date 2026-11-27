@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import ContentCard from '../components/dashboard/ContentCard'
 import NextStep from '../components/ui/NextStep'
 import { apiGet } from '../services/apiClient'
+import { ResourceGridSkeleton } from '../components/ui/Skeleton'
 
 export default function OpportunitiesHub() {
   const [opportunities, setOpportunities] = useState([])
@@ -23,11 +24,11 @@ export default function OpportunitiesHub() {
       </h1>
       <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-on-surface-variant">
         Internships, fellowships, competitions, and other programmes currently listed on the platform. You can
-        revisit these whenever you are ready.
+        check the provider’s website for current availability, eligibility, and deadlines before applying.
       </p>
 
       {loading ? (
-        <p className="mt-10 text-on-surface-variant">Loading opportunities…</p>
+        <ResourceGridSkeleton />
       ) : loadError ? (
         <p className="mt-10 text-error">{loadError}</p>
       ) : opportunities.length === 0 ? (

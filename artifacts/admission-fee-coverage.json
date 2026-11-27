@@ -1,0 +1,1300 @@
+{
+  "directory_records": 254,
+  "with_current_fee": 73,
+  "with_historical_fee": 6,
+  "with_conflict": 1,
+  "no_fee_evidence": 176,
+  "fees_to_add": 0,
+  "fees_to_update": 0,
+  "applied": false,
+  "institutions": {
+    "unavailable": [
+      {
+        "institution": "37 Military Hospital Nurses Training College",
+        "type": "college_of_education",
+        "id": "c9ba1561-33d1-4948-9f46-e9fe34f90cfa"
+      },
+      {
+        "institution": "37 Military Hospital School of Nursing",
+        "type": "nursing_training_college",
+        "id": "e26b6635-b61d-430c-b022-2d869468b6a8"
+      },
+      {
+        "institution": "Accra Institute of Technology",
+        "type": "university",
+        "id": "4449e8e3-f9a7-4c3e-ae28-2472702fc067"
+      },
+      {
+        "institution": "Advanced Business University College",
+        "type": "university",
+        "id": "ee1a21f3-0321-4938-9f1d-59441ec080a9"
+      },
+      {
+        "institution": "African University College of Communications",
+        "type": "university",
+        "id": "4a384311-ad9a-4131-b051-e3ee62d72c15"
+      },
+      {
+        "institution": "Agogo Nursing Training College",
+        "type": "college_of_education",
+        "id": "cf515920-9f85-47a0-a8ec-e59d21defb19"
+      },
+      {
+        "institution": "Akenten Appiah Menkah University of Skills Training and Entrepreneurial Development, Kumasi",
+        "type": "university",
+        "id": "cb917eb2-9a65-4400-9856-edf950f672c3"
+      },
+      {
+        "institution": "Akrofi-Christaller Institute of Theology, Mission and Culture",
+        "type": "university",
+        "id": "780567ff-0165-4888-b1ce-8b1c52e92d50"
+      },
+      {
+        "institution": "All Nations University",
+        "type": "university",
+        "id": "2b4569d4-dc78-4282-9cf9-bedf14707938"
+      },
+      {
+        "institution": "Anglican University College of Technology",
+        "type": "university",
+        "id": "4ec63df2-e409-49a1-b12b-0e32e219a654"
+      },
+      {
+        "institution": "Ankaful Nursing and Midwifery Training College",
+        "type": "nursing_training_college",
+        "id": "ba1aa1a0-9947-4310-ba24-2b6ffd415432"
+      },
+      {
+        "institution": "Ankaful Nursing Training College",
+        "type": "college_of_education",
+        "id": "1ecb568f-b7e2-4d12-8193-6774c91ad03d"
+      },
+      {
+        "institution": "Asanteman Nursing and Midwifery Training College",
+        "type": "college_of_education",
+        "id": "b090facc-c20c-4604-af37-7d0e1977059b"
+      },
+      {
+        "institution": "Ashesi University",
+        "type": "university",
+        "id": "4aa527dc-601f-44d4-bf16-de196141db09"
+      },
+      {
+        "institution": "Bawku Nurses' Training College",
+        "type": "college_of_education",
+        "id": "738d1e1e-51fb-42f6-b740-05a9494b9c4d"
+      },
+      {
+        "institution": "Bawku Nursing and Midwifery Training College",
+        "type": "nursing_training_college",
+        "id": "11cb0dc4-e115-4fc8-bbd6-6ea96700dda3"
+      },
+      {
+        "institution": "Berekum Nursing and Midwifery Training College",
+        "type": "college_of_education",
+        "id": "d36cadf9-4e27-44d8-a3ba-c4bd31b8ad0f"
+      },
+      {
+        "institution": "Berekum Nursing and Midwifery Training College",
+        "type": "nursing_training_college",
+        "id": "05f8dff4-f94d-4bd0-bf89-02069500e8e8"
+      },
+      {
+        "institution": "BlueCrest College,",
+        "type": "university",
+        "id": "77c1a818-64e1-4434-b3b6-4d83bbc1a6b7"
+      },
+      {
+        "institution": "BlueCrest University College",
+        "type": "university",
+        "id": "906e6f7d-565c-4a8a-9d62-57674272328c"
+      },
+      {
+        "institution": "Bolgatanga Midwifery Training College",
+        "type": "college_of_education",
+        "id": "1b3a0bcf-fb96-4de2-8500-52a65306c32d"
+      },
+      {
+        "institution": "Bolgatanga Nursing Training College",
+        "type": "college_of_education",
+        "id": "c826d581-c994-44a2-ab6d-8f261fb9e141"
+      },
+      {
+        "institution": "Cape Coast Nursing and Midwifery Training College",
+        "type": "college_of_education",
+        "id": "1a525f8f-e56e-47d4-ab9e-63342c028ed1"
+      },
+      {
+        "institution": "Cape Coast Nursing and Midwifery Training College",
+        "type": "nursing_training_college",
+        "id": "f1fed808-a88b-47b8-bcd5-9a439c52e949"
+      },
+      {
+        "institution": "Cape Coast Technical University",
+        "type": "technical_university",
+        "id": "e5d77579-1a41-4783-a90e-76acaf5c7aa7"
+      },
+      {
+        "institution": "Catholic Institute of Business and Technology",
+        "type": "university",
+        "id": "27f1dcb8-f123-40e3-8d5f-ddbe10b6f3e3"
+      },
+      {
+        "institution": "Central University",
+        "type": "university",
+        "id": "5009b647-a128-4b14-8211-bd3aedeafbdd"
+      },
+      {
+        "institution": "Central University College",
+        "type": "university",
+        "id": "7cc4f5ec-04c8-4ba7-b326-54ee7bbeebec"
+      },
+      {
+        "institution": "China Europe International Business School",
+        "type": "university",
+        "id": "85434235-3a4e-4b92-9694-376803575a98"
+      },
+      {
+        "institution": "Christ Apostolic University College",
+        "type": "university",
+        "id": "dd4e62c9-d409-435e-9ac4-ed5f4f2bbee5"
+      },
+      {
+        "institution": "Christian Healthcare Training School",
+        "type": "college_of_education",
+        "id": "890f109b-b9dd-4655-877f-faa47c1bf798"
+      },
+      {
+        "institution": "Christian Service University College",
+        "type": "university",
+        "id": "25e49542-cef5-46ef-a2bf-28c88b6f55fc"
+      },
+      {
+        "institution": "CK Tedam University for Technology and Applied Sciences",
+        "type": "university",
+        "id": "196e221b-af14-43af-be87-796db27599c4"
+      },
+      {
+        "institution": "College of Health and Well-Being, Kintampo",
+        "type": "nursing_training_college",
+        "id": "527074db-cfa7-409b-912f-d330de1ec9e0"
+      },
+      {
+        "institution": "College of Integrated Healthcare",
+        "type": "college_of_education",
+        "id": "122c1642-6c1d-4292-aab2-476519a04117"
+      },
+      {
+        "institution": "College of Science, Arts and Education",
+        "type": "university",
+        "id": "3f47a1a4-57b6-46ec-bbde-e816534a0a0d"
+      },
+      {
+        "institution": "Community Health Nurses' Training College, Esiama",
+        "type": "nursing_training_college",
+        "id": "8a5e64a9-fb51-4735-93b9-b0bae46c9e4f"
+      },
+      {
+        "institution": "Community Health Nurses' Training College, Fomena",
+        "type": "nursing_training_college",
+        "id": "042da83b-2ee6-49b7-86c1-33bf26a4e86e"
+      },
+      {
+        "institution": "Community Health Nurses' Training College, Navrongo",
+        "type": "nursing_training_college",
+        "id": "bda95a30-7c21-4982-9c19-a2ffece18e0e"
+      },
+      {
+        "institution": "Community Health Nurses' Training College, Winneba",
+        "type": "nursing_training_college",
+        "id": "c61b01e4-405f-4f46-86fb-79991ade75ea"
+      },
+      {
+        "institution": "Community Health Training College Winneba",
+        "type": "college_of_education",
+        "id": "8a8daac4-a92d-4172-b72b-68ca7f9074b1"
+      },
+      {
+        "institution": "Consular and Diplomatic Service University (CDSU)",
+        "type": "university",
+        "id": "1c9fc7d4-6630-49ed-90d9-18d115a0cdd0"
+      },
+      {
+        "institution": "Data Link University College",
+        "type": "university",
+        "id": "3415ee2c-8989-4506-a593-5ee00e741317"
+      },
+      {
+        "institution": "Deltas University College",
+        "type": "university",
+        "id": "31c6c55b-dbac-4048-a295-5a555fc8dbf5"
+      },
+      {
+        "institution": "Ensign Global University",
+        "type": "university",
+        "id": "24af6b42-6d0c-4aef-b1a4-76bbf92c3861"
+      },
+      {
+        "institution": "Entrepreneurship Training Institute",
+        "type": "university",
+        "id": "1bcb4684-a05a-4d65-805e-f5d9feb52ac4"
+      },
+      {
+        "institution": "Evangelical Presbyterian University College",
+        "type": "university",
+        "id": "656ce9d9-0f18-4363-9ff8-5b999deb4773"
+      },
+      {
+        "institution": "Family Health Medical School",
+        "type": "university",
+        "id": "44d3611d-6b91-4b32-9864-7a65aa3a5284"
+      },
+      {
+        "institution": "Fomena Community Health Training College",
+        "type": "college_of_education",
+        "id": "f220796b-4c95-4bc2-b6df-9a18f226086c"
+      },
+      {
+        "institution": "Garden City University College",
+        "type": "university",
+        "id": "34de0175-be50-43cc-8ed4-4e07018a2c67"
+      },
+      {
+        "institution": "Ghana Armed Forces Command and Staff College",
+        "type": "university",
+        "id": "7656d53a-ee6d-40d4-b1f2-96b5436022fd"
+      },
+      {
+        "institution": "Ghana Armed Forces Command and Staff College - Master's degree",
+        "type": "university",
+        "id": "8eeeba8b-dc28-4118-ae78-6c18c4348194"
+      },
+      {
+        "institution": "Ghana Baptist University College",
+        "type": "university",
+        "id": "a9d6950d-7a07-425a-8215-ebf48bb1f16e"
+      },
+      {
+        "institution": "Ghana Christian University College",
+        "type": "university",
+        "id": "701c6f63-6aae-4ae8-a2e3-7000a1231ecf"
+      },
+      {
+        "institution": "Ghana Institute of Journalism",
+        "type": "university",
+        "id": "73d018e6-d282-456a-be55-65b5ba3c1f55"
+      },
+      {
+        "institution": "Ghana Institute of Languages",
+        "type": "university",
+        "id": "1335f369-0db4-4051-a212-d6d4dc586d0f"
+      },
+      {
+        "institution": "Ghana Institute of Management and Public Administration",
+        "type": "university",
+        "id": "a44de4a4-445f-4acf-bcf1-80125d74989e"
+      },
+      {
+        "institution": "Ghana Institute of Surveying and Mapping",
+        "type": "university",
+        "id": "9d168357-c07b-4c20-b3c2-93dce668824c"
+      },
+      {
+        "institution": "Good News Theological Seminary",
+        "type": "university",
+        "id": "e5aa7b2e-67ee-4e93-91ac-19f018d02d3d"
+      },
+      {
+        "institution": "Heritage Christian University",
+        "type": "university",
+        "id": "7bf84502-849e-4c66-b611-061fe6f05919"
+      },
+      {
+        "institution": "Ho Nursing and Midwifery Training College",
+        "type": "nursing_training_college",
+        "id": "749c6949-cab1-4741-93e8-e284ff0e44ac"
+      },
+      {
+        "institution": "Hohoe Midwifery Training College",
+        "type": "nursing_training_college",
+        "id": "3aae3472-c927-4091-b39f-7e52fcddbf3b"
+      },
+      {
+        "institution": "Holy Family Nurses Training College",
+        "type": "college_of_education",
+        "id": "8d523e6d-fb12-4423-8a42-9022bf856f0e"
+      },
+      {
+        "institution": "Holy Family Nursing and Midwifery Training College, Nkawkaw",
+        "type": "nursing_training_college",
+        "id": "ed78547e-499f-460d-9147-1e1a7066a993"
+      },
+      {
+        "institution": "Holy Family Nursing Midwifery Training School",
+        "type": "college_of_education",
+        "id": "bdf9e5ec-ebbf-41aa-9691-853d6714cc4f"
+      },
+      {
+        "institution": "Institute Of Accountancy Training",
+        "type": "university",
+        "id": "34bc9b3c-f4b8-4664-9517-c357013b6baf"
+      },
+      {
+        "institution": "Institution of Local Government Studies",
+        "type": "university",
+        "id": "a73f9e48-878b-4b46-941e-296a20bf18f5"
+      },
+      {
+        "institution": "Islamic University College, Ghana",
+        "type": "university",
+        "id": "4d196576-79f7-4f2f-a7a8-13dbfc6811dd"
+      },
+      {
+        "institution": "Islamic University College<ref name=\"UG\">{{cite web",
+        "type": "university",
+        "id": "73992c4a-f701-49c8-89f8-eecb7370ffb3"
+      },
+      {
+        "institution": "Jayee University College",
+        "type": "university",
+        "id": "15c83436-9a38-46b0-b33a-85811c63f037"
+      },
+      {
+        "institution": "Jirapa Nurses Training College",
+        "type": "college_of_education",
+        "id": "fc4392de-4086-4178-8259-aa5b666513a2"
+      },
+      {
+        "institution": "Jirapa Nursing and Midwifery Training College",
+        "type": "nursing_training_college",
+        "id": "afee51f7-b969-44f8-90b4-96dcbe0905fd"
+      },
+      {
+        "institution": "Jomkionr",
+        "type": "college_of_education",
+        "id": "c709fba6-a24d-47be-9ad9-0da845914b5e"
+      },
+      {
+        "institution": "KAAF University",
+        "type": "university",
+        "id": "75406882-edbd-4f99-80a5-7f053370e06c"
+      },
+      {
+        "institution": "KATH Nursing & Midwifery Training College",
+        "type": "college_of_education",
+        "id": "4f29b3c9-5081-43f4-82a2-2f7dfca57f2b"
+      },
+      {
+        "institution": "Kings University College",
+        "type": "university",
+        "id": "b5bfc930-69e1-4063-933d-e4c9cb750da8"
+      },
+      {
+        "institution": "Knutsford University College",
+        "type": "university",
+        "id": "a7140b5a-4bb5-4230-881c-a39fc323bb3a"
+      },
+      {
+        "institution": "Kofi Annan International Peacekeeping Training Centre",
+        "type": "university",
+        "id": "e859cb03-9fc9-4c26-854d-d7af94a594ed"
+      },
+      {
+        "institution": "Koforidua Nurses and Midwives Training College",
+        "type": "college_of_education",
+        "id": "d0c3fd43-d641-43bb-be4d-4f86628f384d"
+      },
+      {
+        "institution": "Koforidua Nursing and Midwifery Training College",
+        "type": "nursing_training_college",
+        "id": "58c8ec72-f2d9-41cc-9fdb-a79f809c48dd"
+      },
+      {
+        "institution": "Komfo Anokye Nursing and Midwifery Training College",
+        "type": "nursing_training_college",
+        "id": "9db61417-b461-4931-838a-d48db93215de"
+      },
+      {
+        "institution": "Korle-Bu Nurses Training College",
+        "type": "college_of_education",
+        "id": "112d1ded-0086-40d6-ae84-a9bcc8d232f5"
+      },
+      {
+        "institution": "Kumasi Nurses' Training College",
+        "type": "college_of_education",
+        "id": "204b82dc-b019-46ce-b4c1-5d3b8fea661b"
+      },
+      {
+        "institution": "Kumasi Nursing and Midwifery Training College",
+        "type": "nursing_training_college",
+        "id": "e859fefd-2396-4394-9c10-c3e45742e217"
+      },
+      {
+        "institution": "Lancaster University",
+        "type": "university",
+        "id": "639bc5cf-5139-4913-9ccf-a1d03d4a1ec2"
+      },
+      {
+        "institution": "Mampong Nursing and Midwifery Training College",
+        "type": "college_of_education",
+        "id": "5ce20398-1125-4ced-81d0-7aaa32188208"
+      },
+      {
+        "institution": "Mampong Nursing and Midwifery Training College",
+        "type": "nursing_training_college",
+        "id": "e358ba69-21a0-4df0-b70f-1926c3c13033"
+      },
+      {
+        "institution": "Maranatha University College",
+        "type": "university",
+        "id": "4d56896b-6d9a-4321-81f8-2c847f0c9869"
+      },
+      {
+        "institution": "Meridian (Insaaniyya) University College",
+        "type": "university",
+        "id": "8b14fbf0-e03e-4562-a4f5-ffbe2e649e52"
+      },
+      {
+        "institution": "Methodist University Ghana",
+        "type": "university",
+        "id": "33591379-8b74-4e03-a4da-8b9492ddaa7b"
+      },
+      {
+        "institution": "Midwifery Training College",
+        "type": "college_of_education",
+        "id": "74eeaf63-0799-4a5a-9df1-4202234bc705"
+      },
+      {
+        "institution": "Mountcrest University College",
+        "type": "university",
+        "id": "c6e41e55-5c6b-44e0-8ce2-f2a4a9285093"
+      },
+      {
+        "institution": "My Play Room School",
+        "type": "college_of_education",
+        "id": "1623b180-8b8d-4c46-ae69-25321b4254d4"
+      },
+      {
+        "institution": "Narh-Bita School of Nursing",
+        "type": "university",
+        "id": "7eafe2c9-168c-40d3-9002-c1ec1708dcca"
+      },
+      {
+        "institution": "Narhbita School of Nursing",
+        "type": "college_of_education",
+        "id": "a6ebe2a9-9ae7-47f9-bb09-af8c77d10c91"
+      },
+      {
+        "institution": "National Film and Television Institute",
+        "type": "university",
+        "id": "999eca75-623f-4195-ade8-1450528a58dc"
+      },
+      {
+        "institution": "Navorongo community Heath Nurses Training College",
+        "type": "college_of_education",
+        "id": "f031a0b5-8160-481d-9a9c-00de9371ff56"
+      },
+      {
+        "institution": "Navrongo Nurses Training College",
+        "type": "college_of_education",
+        "id": "a0d12352-9e1a-4d81-9915-1abb687e19c5"
+      },
+      {
+        "institution": "Navrongo Nursing and Midwifery Training College",
+        "type": "nursing_training_college",
+        "id": "aa95b388-c0d3-4125-9fad-f6721e83fae3"
+      },
+      {
+        "institution": "Nightingale School Of Nursing",
+        "type": "college_of_education",
+        "id": "ed6571fb-4f74-448d-a058-8a7cbc4c1a21"
+      },
+      {
+        "institution": "Nkawkaw Nurses Training College",
+        "type": "college_of_education",
+        "id": "5a5d6871-9507-4eca-9607-13212e255d45"
+      },
+      {
+        "institution": "North American Center for Professional Studies",
+        "type": "university",
+        "id": "1ac11268-3fe9-4825-a252-cdd9e9ba1d5d"
+      },
+      {
+        "institution": "Nurses and Midwifery Training College, Bolgatanga",
+        "type": "nursing_training_college",
+        "id": "19d33bae-d2c1-4726-adb5-abeb337302fa"
+      },
+      {
+        "institution": "Nurses and Midwifery Training College, Tamale",
+        "type": "nursing_training_college",
+        "id": "d87cd34a-8527-4bf1-bad0-bb3a0546dfc4"
+      },
+      {
+        "institution": "Nursing and Midwifery Training College - Teshie",
+        "type": "college_of_education",
+        "id": "2152899e-be43-43fd-927b-80d4c6fd0bb7"
+      },
+      {
+        "institution": "Nursing and Midwifery Training College Seikwa",
+        "type": "college_of_education",
+        "id": "79d59456-9d5d-4a2f-ad8e-b59aba7c42c2"
+      },
+      {
+        "institution": "Nursing and Midwifery Training College-Pantang",
+        "type": "college_of_education",
+        "id": "ed08f0b2-d78f-471b-a0e6-da6ee357a44a"
+      },
+      {
+        "institution": "Nursing and Midwifery Training College, Pantang",
+        "type": "nursing_training_college",
+        "id": "53cbced1-b232-447a-a3c5-0c212f5ca184"
+      },
+      {
+        "institution": "Nursing and Midwifery Training College, Seikwa",
+        "type": "nursing_training_college",
+        "id": "9c98139e-0630-4f46-ba12-4035b2a9f42f"
+      },
+      {
+        "institution": "Nursing and Midwifery Training College, Teshie",
+        "type": "nursing_training_college",
+        "id": "b5f3cd9c-864e-4fe0-b068-153d9b48bbd3"
+      },
+      {
+        "institution": "Nyaniba Health College",
+        "type": "college_of_education",
+        "id": "99c3cbb0-80db-410e-9606-8df01ccae755"
+      },
+      {
+        "institution": "Offinso Midwifery Training School",
+        "type": "college_of_education",
+        "id": "ccd71265-3ab1-48d4-9e38-dea48031db73"
+      },
+      {
+        "institution": "Open University of West Africa",
+        "type": "university",
+        "id": "48867c4e-2074-4959-b1e8-4c8c8b32e329"
+      },
+      {
+        "institution": "Osei Tutu II Institute for Advanced ICT Studies",
+        "type": "university",
+        "id": "e79b5dd4-d8f0-49c9-a669-8031f0ee3b1c"
+      },
+      {
+        "institution": "Palm University College",
+        "type": "university",
+        "id": "c4e3cf30-8eb9-40c0-bec0-7fe50cf8c98f"
+      },
+      {
+        "institution": "Pan African Christian University College",
+        "type": "university",
+        "id": "4124264b-3095-4835-a971-0f5abd8cd3bd"
+      },
+      {
+        "institution": "Pantang Nurses Training College",
+        "type": "college_of_education",
+        "id": "98d5d944-70b9-44be-ad37-2218983bd424"
+      },
+      {
+        "institution": "Pentecost University",
+        "type": "university",
+        "id": "ef47d688-5733-45c5-b39e-268fd02541fc"
+      },
+      {
+        "institution": "Pneuma Exousia College",
+        "type": "college_of_education",
+        "id": "ce4a5e57-8de0-4f6a-b7b0-7af7fe80132c"
+      },
+      {
+        "institution": "Premier Institute of Law Enforcement Management and Administration",
+        "type": "university",
+        "id": "d77bfbe5-002b-4306-b40c-d87fe4aa5035"
+      },
+      {
+        "institution": "Premier Nurses Training College",
+        "type": "college_of_education",
+        "id": "f3642cdd-53aa-4701-9a72-e69f5a4d536a"
+      },
+      {
+        "institution": "Presbyterian Nursing And Midwifery Training College",
+        "type": "college_of_education",
+        "id": "cb14db55-2a5d-4ed9-b6c6-9968e1314a27"
+      },
+      {
+        "institution": "Presbyterian Nursing and Midwifery Training College, Agogo",
+        "type": "nursing_training_college",
+        "id": "154cd42f-dc49-4cdf-ae50-27bcc38f2af5"
+      },
+      {
+        "institution": "Presbyterian Nursing and Midwifery Training College, Dormaa Ahenkro",
+        "type": "nursing_training_college",
+        "id": "4aa23857-fb20-43ee-9c24-96a436e619dc"
+      },
+      {
+        "institution": "Presbyterian University College",
+        "type": "university",
+        "id": "902d94c1-1e72-4e82-9902-a613fe9fa2e8"
+      },
+      {
+        "institution": "Presbyterian University, Ghana",
+        "type": "university",
+        "id": "d98e854f-1e76-4dd1-8071-2eafba1f0a46"
+      },
+      {
+        "institution": "Radford University College",
+        "type": "university",
+        "id": "4b298da6-f1b2-46aa-83a6-74ad56af25cc"
+      },
+      {
+        "institution": "Regent University College of Science and Technology",
+        "type": "university",
+        "id": "189c5c9b-2f31-4b10-85e8-e95d4d6eb837"
+      },
+      {
+        "institution": "Regional Maritime University",
+        "type": "university",
+        "id": "836fed2b-91c9-4e06-a1ed-7db69b0f8427"
+      },
+      {
+        "institution": "Richben School of Nursing",
+        "type": "college_of_education",
+        "id": "2c0b25fb-f431-4a73-a0e9-12396d03c151"
+      },
+      {
+        "institution": "Roman Girls Nursing and Midwifery Training College",
+        "type": "college_of_education",
+        "id": "3d18e1b5-9079-4fa5-8db0-50dc9993827c"
+      },
+      {
+        "institution": "Royals School of Nursing",
+        "type": "college_of_education",
+        "id": "1f513c38-af9d-454a-aa7a-70ad22169ce5"
+      },
+      {
+        "institution": "Sefwi Wiawso Health Assistant School",
+        "type": "college_of_education",
+        "id": "c9aad4f5-91d6-42d6-8c6a-edc3fec3fab0"
+      },
+      {
+        "institution": "Sekondi Nurses' Training College",
+        "type": "college_of_education",
+        "id": "4e8d28e9-0276-4c29-99c5-9a24e4469bf4"
+      },
+      {
+        "institution": "Sekondi Nursing and Midwifery Training College",
+        "type": "nursing_training_college",
+        "id": "1621d8af-121d-4792-9787-c3bcaf49c022"
+      },
+      {
+        "institution": "Seventh Day Adventist (SDA) College of Education",
+        "type": "college_of_education",
+        "id": "9da6db9e-d28b-4725-be42-d03ae73b027e"
+      },
+      {
+        "institution": "Seventh Day Adventist Nursing Training College",
+        "type": "college_of_education",
+        "id": "01a26b4c-d0c0-4660-b91a-61306bf8a3f4"
+      },
+      {
+        "institution": "Seventh-day Adventist Nursing and Midwifery Training College, Kwadaso",
+        "type": "nursing_training_college",
+        "id": "bbacf662-ec53-44f8-8940-c6c5ba7f134e"
+      },
+      {
+        "institution": "Sikkim Manipal University, Kumasi",
+        "type": "university",
+        "id": "484b7a3d-12d2-4bf4-bc1a-f9390e02a7f1"
+      },
+      {
+        "institution": "Spiritan University College",
+        "type": "university",
+        "id": "edaf4bf1-6216-4ff0-8ca5-a7e4582cb9b7"
+      },
+      {
+        "institution": "St. Karol School of Nursing",
+        "type": "college_of_education",
+        "id": "2c2c37a0-7222-48af-84fe-8c996a39c44b"
+      },
+      {
+        "institution": "St. Patrick's Midwifery Training School",
+        "type": "college_of_education",
+        "id": "2c0e21e6-ba44-41b2-8491-dfb79a1ffe97"
+      },
+      {
+        "institution": "St. Patrick's Nursing and Midwifery Training College, Offinso",
+        "type": "nursing_training_college",
+        "id": "6c66ada4-d566-485d-9db2-6b77fc52c2d5"
+      },
+      {
+        "institution": "St. Paul Seminary",
+        "type": "university",
+        "id": "6217cf8b-f70a-402f-8d61-4f82eda2e64b"
+      },
+      {
+        "institution": "St. Peters Seminary",
+        "type": "university",
+        "id": "06099324-c214-4dc6-a772-7a79db05e226"
+      },
+      {
+        "institution": "St. Victor's Seminary",
+        "type": "university",
+        "id": "e97da2a0-c07d-44f7-bbfe-f0bea9a923b7"
+      },
+      {
+        "institution": "Sunyani Nurses' Training College",
+        "type": "college_of_education",
+        "id": "f185290d-15e5-427d-9a31-10380e2a2a8a"
+      },
+      {
+        "institution": "Sunyani Nursing and Midwifery Training College",
+        "type": "nursing_training_college",
+        "id": "ec2d1e1f-527f-4909-ad57-a7c5e2396f2b"
+      },
+      {
+        "institution": "Surebaby Nursing Training College",
+        "type": "college_of_education",
+        "id": "69c04af4-9b38-4dd6-b758-9092db3d7496"
+      },
+      {
+        "institution": "Takoradi Technical University",
+        "type": "technical_university",
+        "id": "3cd68f0e-9dd9-48c3-a408-64ccebf5b7bc"
+      },
+      {
+        "institution": "Tamale Nurses' Training College",
+        "type": "college_of_education",
+        "id": "cec95cbd-7a27-430c-b4d6-8aa37965f03e"
+      },
+      {
+        "institution": "Tamale Technical University",
+        "type": "technical_university",
+        "id": "aa376388-eead-4679-b608-06ca6f1e4dd4"
+      },
+      {
+        "institution": "Technical University College",
+        "type": "technical_university",
+        "id": "9e847ece-7ceb-4259-8dfc-f8d50088209c"
+      },
+      {
+        "institution": "Tepa Health Assistant Training",
+        "type": "college_of_education",
+        "id": "484ee084-753c-4075-be8b-5af518c57f00"
+      },
+      {
+        "institution": "The Bible University College of Ghana",
+        "type": "university",
+        "id": "2b0020c9-b73b-4028-9a71-f164a5a3be26"
+      },
+      {
+        "institution": "Trinity Theological Seminary, Legon",
+        "type": "university",
+        "id": "6d2cd676-bf62-417e-bbea-046b5e407c94"
+      },
+      {
+        "institution": "Universal Development Learning College & affiliate",
+        "type": "college_of_education",
+        "id": "935d8846-a775-4bee-8955-b5636a275191"
+      },
+      {
+        "institution": "University College of Agriculture and Environmental Studies",
+        "type": "university",
+        "id": "ddc9567c-7298-43ce-8f27-38e3b48dc503"
+      },
+      {
+        "institution": "University College of Design and Technology",
+        "type": "university",
+        "id": "2a2d4b34-1749-41da-9fc0-9e55cab20418"
+      },
+      {
+        "institution": "University College of Management Studies",
+        "type": "university",
+        "id": "5068d98e-7b13-4c2e-8fbc-59ffa4d1a853"
+      },
+      {
+        "institution": "University of Energy and Natural Resources",
+        "type": "university",
+        "id": "2b0f5718-417f-492d-bf08-5c9652e8d0c7"
+      },
+      {
+        "institution": "University of Environment and Sustainable Development",
+        "type": "university",
+        "id": "13091e6a-a8b7-43fa-92e0-d7ba68b800b6"
+      },
+      {
+        "institution": "University of Jesus of Nazareth Nursing Training Centre",
+        "type": "college_of_education",
+        "id": "77da42c2-044d-44d7-8942-6afcc4bab751"
+      },
+      {
+        "institution": "University of Professional Studies",
+        "type": "university",
+        "id": "e472256b-10d4-4b32-836b-d794afce9c52"
+      },
+      {
+        "institution": "University of Professional Studies, Accra",
+        "type": "university",
+        "id": "f74f6f3f-fb8a-484f-9efa-504efb71a8af"
+      },
+      {
+        "institution": "University of Technology and Applied Sciences, Navrongo (UTAS)",
+        "type": "university",
+        "id": "7d74b05f-1830-4e8c-ab15-daa1e73c705f"
+      },
+      {
+        "institution": "Valley View University",
+        "type": "university",
+        "id": "4e2c60e9-b732-47d1-b282-7fb715f1fe0c"
+      },
+      {
+        "institution": "Wa Technical University",
+        "type": "technical_university",
+        "id": "08bea9f6-f0c1-4f75-b9b4-cee46831e7dc"
+      },
+      {
+        "institution": "Webster University Ghana",
+        "type": "university",
+        "id": "38d18d82-eb37-40a0-9acb-ee126ae9987b"
+      },
+      {
+        "institution": "Webster University Ghana Campus",
+        "type": "university",
+        "id": "10d875e6-9d5a-43f8-add3-ece297620d3a"
+      },
+      {
+        "institution": "Western Hills Nurses’ Training College",
+        "type": "college_of_education",
+        "id": "5f3f9447-ac39-4667-a252-392dc2f80752"
+      },
+      {
+        "institution": "Westernhill School of Nursing",
+        "type": "college_of_education",
+        "id": "624e769a-5a7c-4e2e-ba14-5cb5e5acc31b"
+      },
+      {
+        "institution": "Westhill Nursing School",
+        "type": "college_of_education",
+        "id": "c2523e99-c47a-4c14-8559-bd2f9fbf89e4"
+      },
+      {
+        "institution": "Winneba Community Nursing Training College",
+        "type": "college_of_education",
+        "id": "f0d096b8-9fb7-47c6-ab4f-8eac37fe9b97"
+      },
+      {
+        "institution": "Wisconsin International University College",
+        "type": "university",
+        "id": "2c81a19a-4cc1-497b-8f57-c468b93918cf"
+      },
+      {
+        "institution": "Zenith University College",
+        "type": "university",
+        "id": "78f0ca90-a9e2-489b-921d-c5f79c1b3175"
+      }
+    ],
+    "current": [
+      {
+        "institution": "Abetifi Presbyterian College of Education",
+        "type": "college_of_education",
+        "id": "ab4d9964-6097-4f20-95d5-59d4f25bebbf"
+      },
+      {
+        "institution": "Academic City University",
+        "type": "university",
+        "id": "1aee6c15-621e-4fc0-abbf-22ed1a1dba89"
+      },
+      {
+        "institution": "Academic City University College",
+        "type": "university",
+        "id": "4cdda9a9-cf1a-42e5-98ea-73a92cf1fb2d"
+      },
+      {
+        "institution": "Accra College of Education",
+        "type": "college_of_education",
+        "id": "d09cc0b7-fcd1-419d-b495-37d226f4d310"
+      },
+      {
+        "institution": "Accra Technical University",
+        "type": "technical_university",
+        "id": "2defbbde-a1dc-4504-9e23-ea7ab914c1f9"
+      },
+      {
+        "institution": "Ada College of Education",
+        "type": "college_of_education",
+        "id": "b7dd6a82-7d54-4f15-9e66-7d06b1ce5e13"
+      },
+      {
+        "institution": "Agogo Presbyterian College of Education",
+        "type": "college_of_education",
+        "id": "6645a578-1512-4952-8c03-d33c79f55e2b"
+      },
+      {
+        "institution": "Agona SDA College of Education",
+        "type": "college_of_education",
+        "id": "94f71ad9-fb4d-4295-84a7-d2deaa774608"
+      },
+      {
+        "institution": "Akatsi College of Education",
+        "type": "college_of_education",
+        "id": "30620387-5ab8-49b5-a75b-d37ffef69826"
+      },
+      {
+        "institution": "Akrokerri College of Education",
+        "type": "college_of_education",
+        "id": "8d0db633-8cab-4826-890c-63e91574aa4d"
+      },
+      {
+        "institution": "Akropong Presbyterian College of Education",
+        "type": "college_of_education",
+        "id": "efa32e8b-0f0c-4a56-90e8-a330ca56ac1c"
+      },
+      {
+        "institution": "Al-Faruq College of Education",
+        "type": "college_of_education",
+        "id": "2eea2257-b2c7-4143-981b-0ac4c77d1445"
+      },
+      {
+        "institution": "Al-Faruq College of Education, Wenchi/Droboso (newly absorbed college",
+        "type": "college_of_education",
+        "id": "e3ebb1a5-ae2a-4b4c-a1b5-c0156e04300c"
+      },
+      {
+        "institution": "Atebubu College of Education",
+        "type": "college_of_education",
+        "id": "92f0ded3-5b1d-48b0-a7a8-01d2f5b89350"
+      },
+      {
+        "institution": "Bagabaga College of Education",
+        "type": "college_of_education",
+        "id": "8f8c57f7-bd7c-4c7f-a47f-04bc9c8269fc"
+      },
+      {
+        "institution": "Berekum College of Education",
+        "type": "college_of_education",
+        "id": "0fbf736c-d326-442a-be84-94a6431684b6"
+      },
+      {
+        "institution": "Bia Lamplighter College of Education",
+        "type": "college_of_education",
+        "id": "faaed94f-28fe-4575-9fcf-4610d8867f9f"
+      },
+      {
+        "institution": "Catholic University College of Ghana",
+        "type": "university",
+        "id": "1c30573d-2640-422c-846a-771dec590b8d"
+      },
+      {
+        "institution": "Catholic University of Ghana",
+        "type": "university",
+        "id": "6ca9e52f-f628-4e14-802a-b5e2980df18e"
+      },
+      {
+        "institution": "Christ the Teacher College of Education",
+        "type": "college_of_education",
+        "id": "9bcea34e-be87-4fe1-8a98-28fd35c9059e"
+      },
+      {
+        "institution": "Dambai College of Education",
+        "type": "college_of_education",
+        "id": "fd492998-7577-42b2-add2-c0d6759bbaf9"
+      },
+      {
+        "institution": "Enchi College of Education",
+        "type": "college_of_education",
+        "id": "ae1890d8-df72-4f37-a95a-6661c1feb185"
+      },
+      {
+        "institution": "Evangelical Presbyterian College of Education",
+        "type": "college_of_education",
+        "id": "121842ec-babb-4298-b9ea-ca8359bf6120"
+      },
+      {
+        "institution": "Evangelical Presbyterian College of Education, Bimbilla",
+        "type": "college_of_education",
+        "id": "c575b761-cabc-46b5-bffa-2d344dc3030d"
+      },
+      {
+        "institution": "Foso College of Education",
+        "type": "college_of_education",
+        "id": "cd17e222-ca4f-4eb5-b10e-ed805edaf7ae"
+      },
+      {
+        "institution": "Gambaga College of Education",
+        "type": "college_of_education",
+        "id": "cf1768b8-8253-4932-9413-12ebdcad350f"
+      },
+      {
+        "institution": "Gbewaa College of Education",
+        "type": "college_of_education",
+        "id": "f50b7966-36c8-4fa9-a0a8-d8e6b7dd000c"
+      },
+      {
+        "institution": "Gbewaa College of Education, Pusiga constituency",
+        "type": "college_of_education",
+        "id": "5509128f-b505-4291-9c74-02ee0beeb920"
+      },
+      {
+        "institution": "Ghana Communication Technology University",
+        "type": "university",
+        "id": "23b1bb7a-3d6f-42a5-89c0-63cce6cb7d31"
+      },
+      {
+        "institution": "Ghana Muslim Mission College of Education",
+        "type": "college_of_education",
+        "id": "93e19659-99a6-490f-94c4-fbcfcd78343a"
+      },
+      {
+        "institution": "Ho Nurses' Training College",
+        "type": "college_of_education",
+        "id": "5c9de569-b7a1-4cea-8850-fbdc9e59cc0b"
+      },
+      {
+        "institution": "Ho Technical University",
+        "type": "technical_university",
+        "id": "9bcdda98-975f-4120-85d5-2874a57b2885"
+      },
+      {
+        "institution": "Holy Child College of Education",
+        "type": "college_of_education",
+        "id": "09a93efb-291a-4e72-bdf1-f5ea2a6b242b"
+      },
+      {
+        "institution": "Jasikan College of Education",
+        "type": "college_of_education",
+        "id": "244724a0-ef72-4789-8cca-bba38e44c0da"
+      },
+      {
+        "institution": "Kibi Presbyterian College of Education",
+        "type": "college_of_education",
+        "id": "b018903e-6b7f-472d-a04e-e9f1b5fa5fce"
+      },
+      {
+        "institution": "Koforidua Technical University",
+        "type": "technical_university",
+        "id": "5a9c2fb5-03c7-43cb-bf8b-182947c7f39c"
+      },
+      {
+        "institution": "Komenda College of Education",
+        "type": "college_of_education",
+        "id": "79e374e2-ada9-40a7-b6f3-b826e44b4566"
+      },
+      {
+        "institution": "Komenda College of Education, Kommenda",
+        "type": "college_of_education",
+        "id": "e322127f-684d-4da1-b9f1-49759275cc54"
+      },
+      {
+        "institution": "Korle Bu Nursing and Midwifery Training College",
+        "type": "nursing_training_college",
+        "id": "30b747b8-18f4-47f8-abb5-00c9fce900c7"
+      },
+      {
+        "institution": "Kwame Nkrumah University of Science and Technology",
+        "type": "university",
+        "id": "0760cea8-97fb-4a42-b062-f91cdfa58858"
+      },
+      {
+        "institution": "Mampong Technical College of Education",
+        "type": "college_of_education",
+        "id": "c8fbbde9-554f-4f65-926e-5ba7fed142b3"
+      },
+      {
+        "institution": "McCoy College of Education",
+        "type": "college_of_education",
+        "id": "81bd3818-8fe8-4dc4-99e4-1ff8f3c17b2f"
+      },
+      {
+        "institution": "Methodist College of Education",
+        "type": "college_of_education",
+        "id": "35f77439-1aa6-431f-914a-78037c922e9f"
+      },
+      {
+        "institution": "Mount Mary College of Education",
+        "type": "college_of_education",
+        "id": "5baa4ca6-2a72-4c09-a7bc-b35eae3b1afa"
+      },
+      {
+        "institution": "Nusrat Jahan Ahmadiyya College of Education",
+        "type": "college_of_education",
+        "id": "cd36434e-e3b8-4585-8aca-5bb4cb12b79c"
+      },
+      {
+        "institution": "Offinso College of Education",
+        "type": "college_of_education",
+        "id": "c282e199-7a05-4079-b86a-a53f9c4ae4c3"
+      },
+      {
+        "institution": "OLA College of Education",
+        "type": "college_of_education",
+        "id": "1d3c411e-42d9-455f-ae91-134f4df4b13a"
+      },
+      {
+        "institution": "Our Lady of Apostles (OLA) College of Education",
+        "type": "college_of_education",
+        "id": "75ccbaba-6dba-4034-8195-2ab35b41f5f1"
+      },
+      {
+        "institution": "Peki College of Education",
+        "type": "college_of_education",
+        "id": "eb7e4d2b-d154-434f-a3c5-8ecd06bf7d25"
+      },
+      {
+        "institution": "Presbyterian College of Education",
+        "type": "college_of_education",
+        "id": "43014369-1010-4573-8a21-24c8eabc1910"
+      },
+      {
+        "institution": "Presbyterian Women's College of Education",
+        "type": "college_of_education",
+        "id": "33dc7c25-995b-4d3d-a28a-089f8c05f08b"
+      },
+      {
+        "institution": "Presbyterian Women's College of Education, Aburi",
+        "type": "college_of_education",
+        "id": "5228c567-9f4e-4196-b43d-2c7546be2a5a"
+      },
+      {
+        "institution": "Savannah College of Education",
+        "type": "college_of_education",
+        "id": "edddb5e1-a1d9-456b-8490-6c1129e62d36"
+      },
+      {
+        "institution": "SDA College of Education, Asokore",
+        "type": "college_of_education",
+        "id": "bb4e29da-dc33-4c8c-9f56-eae86e90280c"
+      },
+      {
+        "institution": "Simon Diedong Dombo University for Business and Integrated Development Studies",
+        "type": "university",
+        "id": "14f723f2-2ce1-49f6-af96-6974efde1404"
+      },
+      {
+        "institution": "Simon Diedong Dombo University of Business and Integrated Development Studies",
+        "type": "university",
+        "id": "6d2f5b35-76b9-46e8-95b0-aad844ecc603"
+      },
+      {
+        "institution": "St. Ambrose College of Education",
+        "type": "college_of_education",
+        "id": "41f43085-7d12-4713-a445-bcd4ce469bec"
+      },
+      {
+        "institution": "St. Francis College of Education",
+        "type": "college_of_education",
+        "id": "79a8dab9-e526-43bd-85f4-765eb33cef04"
+      },
+      {
+        "institution": "St. John Bosco's College of Education",
+        "type": "college_of_education",
+        "id": "91bcf751-21e1-4c90-b632-fb8d33b6ef32"
+      },
+      {
+        "institution": "St. John Bosco’s College of Education",
+        "type": "college_of_education",
+        "id": "e23b6b83-973d-418e-8e72-f54bcd878b1d"
+      },
+      {
+        "institution": "St. Joseph’s College of Education",
+        "type": "college_of_education",
+        "id": "120643cc-f0a6-4e1a-a0ca-361579729d72"
+      },
+      {
+        "institution": "St. Louis College of Education",
+        "type": "college_of_education",
+        "id": "c7c40fb5-6b31-4859-9d1c-c16fbb303aab"
+      },
+      {
+        "institution": "St. Monica's College of Education",
+        "type": "college_of_education",
+        "id": "d9969743-04a0-44fc-bf63-825963b5f480"
+      },
+      {
+        "institution": "St. Teresa's College of Education",
+        "type": "college_of_education",
+        "id": "77f38843-f62c-4f88-9202-17f0ac7a16c1"
+      },
+      {
+        "institution": "St. Vincent College of Education",
+        "type": "college_of_education",
+        "id": "65da68c1-1b24-464e-8454-e637af26e6f0"
+      },
+      {
+        "institution": "Tamale College of Education",
+        "type": "college_of_education",
+        "id": "50b9ce28-ee22-419a-b217-65f09abf2f75"
+      },
+      {
+        "institution": "Tumu College of Education",
+        "type": "college_of_education",
+        "id": "4f83fdaa-b05a-4240-b5eb-cbf2eb9e00a6"
+      },
+      {
+        "institution": "University for Development Studies",
+        "type": "university",
+        "id": "4adbb391-c731-4847-bb69-76cad836536f"
+      },
+      {
+        "institution": "University of Cape Coast",
+        "type": "university",
+        "id": "9cc1896e-dc5d-49f7-841a-9c7ca0287b37"
+      },
+      {
+        "institution": "University of Ghana",
+        "type": "university",
+        "id": "ab384db1-7cbf-46e5-9832-73c9007af41b"
+      },
+      {
+        "institution": "University of Health and Allied Sciences",
+        "type": "university",
+        "id": "aa164128-3a1c-4ddb-af11-ee546d2e9887"
+      },
+      {
+        "institution": "Wesley College of Education",
+        "type": "college_of_education",
+        "id": "49a91df8-564b-4561-8fe6-9454f490959b"
+      },
+      {
+        "institution": "Wiawso College of Education",
+        "type": "college_of_education",
+        "id": "11fb8eb7-083d-42ab-b8f1-892dcc578387"
+      }
+    ],
+    "conflict": [
+      {
+        "institution": "Bolgatanga Technical University",
+        "type": "technical_university",
+        "id": "c29d0bfd-8f6f-4980-881e-ab5b353f68df"
+      }
+    ],
+    "historical": [
+      {
+        "institution": "Catholic University College of Ghana",
+        "type": "university",
+        "id": "1c30573d-2640-422c-846a-771dec590b8d"
+      },
+      {
+        "institution": "Catholic University of Ghana",
+        "type": "university",
+        "id": "6ca9e52f-f628-4e14-802a-b5e2980df18e"
+      },
+      {
+        "institution": "Kumasi Technical University",
+        "type": "technical_university",
+        "id": "dce74fb6-e123-4347-9692-3ea264b86d9f"
+      },
+      {
+        "institution": "Sunyani Technical University",
+        "type": "technical_university",
+        "id": "a00d9c19-a430-47e2-8f57-0c2fe25f4de4"
+      },
+      {
+        "institution": "University of Education, Winneba",
+        "type": "university",
+        "id": "b11f1b29-ff93-4216-8ff4-eea595a1a75b"
+      },
+      {
+        "institution": "University of Mines and Technology",
+        "type": "university",
+        "id": "e6d59390-3a1e-4dfb-94de-2924314845ef"
+      }
+    ]
+  }
+}

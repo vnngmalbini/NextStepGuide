@@ -1,0 +1,506 @@
+[
+  {
+    "title": "BSc. Agricultural Engineering",
+    "faculty": "College of Basic & Applied Sciences",
+    "first_choice": "16",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": "B3 in Elective Maths"
+  },
+  {
+    "title": "BSc. Biomedical Engineering",
+    "faculty": "College of Basic & Applied Sciences",
+    "first_choice": "7",
+    "fee_paying": "8",
+    "second_choice": "",
+    "subjects": "B3 in Elective Maths"
+  },
+  {
+    "title": "BSc. Computer Engineering",
+    "faculty": "College of Basic & Applied Sciences",
+    "first_choice": "7 (8)",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": "B3 in Elective Maths"
+  },
+  {
+    "title": "BSc. Food Process Engineering",
+    "faculty": "College of Basic & Applied Sciences",
+    "first_choice": "14",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "BSc. Materials Science & Engineering",
+    "faculty": "College of Basic & Applied Sciences",
+    "first_choice": "14",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "BSc. Biological Sciences",
+    "faculty": "College of Basic & Applied Sciences",
+    "first_choice": "13",
+    "fee_paying": "14",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "BSc. Psychology",
+    "faculty": "College of Basic & Applied Sciences",
+    "first_choice": "16",
+    "fee_paying": "18",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "Doctor of Veterinary Medicine",
+    "faculty": "College of Basic & Applied Sciences",
+    "first_choice": "15 (16)",
+    "fee_paying": "20",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "BSc. Actuarial Science",
+    "faculty": "College of Basic & Applied Sciences",
+    "first_choice": "9",
+    "fee_paying": "10",
+    "second_choice": "",
+    "subjects": "B3 in Elective Mathematics"
+  },
+  {
+    "title": "BSc. Computer Science",
+    "faculty": "College of Basic & Applied Sciences",
+    "first_choice": "7 (8)",
+    "fee_paying": "9",
+    "second_choice": "",
+    "subjects": "B3 in Elective Mathematics"
+  },
+  {
+    "title": "BSc. Information Technology",
+    "faculty": "College of Basic & Applied Sciences",
+    "first_choice": "8 (9)",
+    "fee_paying": "10",
+    "second_choice": "",
+    "subjects": "B3 in Core Mathematics / C6 in Elective Mathematics"
+  },
+  {
+    "title": "BSc. Earth Science",
+    "faculty": "College of Basic & Applied Sciences",
+    "first_choice": "14 (16)",
+    "fee_paying": "20",
+    "second_choice": "",
+    "subjects": "C6 in Chemistry"
+  },
+  {
+    "title": "BSc. Physical Sciences",
+    "faculty": "College of Basic & Applied Sciences",
+    "first_choice": "24",
+    "fee_paying": "24",
+    "second_choice": "",
+    "subjects": "C6 in Chemistry, Physics and Elective Mathematics"
+  },
+  {
+    "title": "BSc. Mathematical Sciences",
+    "faculty": "College of Basic & Applied Sciences",
+    "first_choice": "15 (16)",
+    "fee_paying": "20",
+    "second_choice": "",
+    "subjects": "B3 in Elective Maths"
+  },
+  {
+    "title": "BSc. Agriculture Science",
+    "faculty": "College of Basic & Applied Sciences",
+    "first_choice": "20",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "BSc. Family and Consumer Sciences (Family & Child Studies)",
+    "faculty": "College of Basic & Applied Sciences",
+    "first_choice": "16 (24)M",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": "C6 in Management in Living"
+  },
+  {
+    "title": "BSc. Family and Consumer Sciences (Food & Clothing)",
+    "faculty": "College of Basic & Applied Sciences",
+    "first_choice": "20 (24)",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": "C6 in Chemistry"
+  },
+  {
+    "title": "Bachelor of Medicine and Bachelor of Surgery",
+    "faculty": "College of Health Sciences",
+    "first_choice": "7",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "Bachelor of Dental Surgery",
+    "faculty": "College of Health Sciences",
+    "first_choice": "9",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "Doctor of Pharmacy",
+    "faculty": "College of Health Sciences",
+    "first_choice": "10",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "BSc. Nursing",
+    "faculty": "College of Health Sciences",
+    "first_choice": "15",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "BSc. Midwifery",
+    "faculty": "College of Health Sciences",
+    "first_choice": "18",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "BSc. Medical Laboratory Sciences",
+    "faculty": "College of Health Sciences",
+    "first_choice": "12",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "BSc. Physiotherapy",
+    "faculty": "College of Health Sciences",
+    "first_choice": "15",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "BSc. Nutrition and Dietetics",
+    "faculty": "College of Health Sciences",
+    "first_choice": "15",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "BSc. Diagnostic Radiography",
+    "faculty": "College of Health Sciences",
+    "first_choice": "13",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "BSc. Occupational Therapy",
+    "faculty": "College of Health Sciences",
+    "first_choice": "15",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "BSc. Respiratory Therapy",
+    "faculty": "College of Health Sciences",
+    "first_choice": "15",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "Bachelor of Public Health",
+    "faculty": "College of Health Sciences",
+    "first_choice": "9",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "Bachelor of Arts",
+    "faculty": "College of Education",
+    "first_choice": "24",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "Bachelor of Education in Social Studies",
+    "faculty": "College of Education",
+    "first_choice": "24",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "Bachelor of Education in English",
+    "faculty": "College of Education",
+    "first_choice": "24",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": "C6 in Literature in English"
+  },
+  {
+    "title": "Bachelor of Education in Mathematics",
+    "faculty": "College of Education",
+    "first_choice": "24",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": "C6 in Elective Mathematics"
+  },
+  {
+    "title": "Bachelor of Education in Science (Physics)",
+    "faculty": "College of Education",
+    "first_choice": "24",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": "C6 in Physics"
+  },
+  {
+    "title": "Bachelor of Education in Science (Chemistry)",
+    "faculty": "College of Education",
+    "first_choice": "24",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": "C6 in Chemistry"
+  },
+  {
+    "title": "Bachelor of Education in Science (Biology)",
+    "faculty": "College of Education",
+    "first_choice": "24",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": "C6 in Biology"
+  },
+  {
+    "title": "Bachelor of Education (Early Grade Specialism)",
+    "faculty": "College of Education",
+    "first_choice": "24",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "Bachelor of Education (JHS Specialism)",
+    "faculty": "College of Education",
+    "first_choice": "24",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "Bachelor of Education (Upper Grade Specialism)",
+    "faculty": "College of Education",
+    "first_choice": "24",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "Bachelor of Education in Physical Education and Health",
+    "faculty": "College of Education",
+    "first_choice": "24",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "BSc. Administration (Kumasi and Takoradi City Campuses)",
+    "faculty": "College of Education",
+    "first_choice": "24",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "Bachelor of Education in French",
+    "faculty": "College of Education",
+    "first_choice": "24",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": "C6 in French"
+  },
+  {
+    "title": "Bachelor of Education in Spanish",
+    "faculty": "College of Education",
+    "first_choice": "24",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "Bachelor of Education in Performing Arts (Music, Dance, Theatre Arts)",
+    "faculty": "College of Education",
+    "first_choice": "24",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "Bachelor of Education in Information and Communication Technology",
+    "faculty": "College of Education",
+    "first_choice": "11",
+    "fee_paying": "14",
+    "second_choice": "",
+    "subjects": "C4 or better in Core Mathematics"
+  },
+  {
+    "title": "Bachelor of Education in Consumer Sciences",
+    "faculty": "College of Education",
+    "first_choice": "24",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": "C6 in Biology, Chemistry and Management in Living"
+  },
+  {
+    "title": "Bachelor of Education in Arabic",
+    "faculty": "College of Education",
+    "first_choice": "24",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "Bachelor of Education in Computer Science",
+    "faculty": "College of Education",
+    "first_choice": "9",
+    "fee_paying": "12",
+    "second_choice": "",
+    "subjects": "C4 or better in Elective Mathematics and Core Mathematics"
+  },
+  {
+    "title": "Bachelor of Arts",
+    "faculty": "Distance Education",
+    "first_choice": "30",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "BSc. Administration",
+    "faculty": "Distance Education",
+    "first_choice": "30",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "BSc. Information Technology",
+    "faculty": "Distance Education",
+    "first_choice": "30",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "Bachelor of Laws",
+    "faculty": "College of Humanities",
+    "first_choice": "6",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "BSc. Administration",
+    "faculty": "College of Humanities",
+    "first_choice": "9",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "BSc. Administration (Fee Paying)",
+    "faculty": "College of Humanities",
+    "first_choice": "11",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "Bachelor of Arts (General Arts Background)",
+    "faculty": "College of Humanities",
+    "first_choice": "15",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "Bachelor of Arts (Fee Paying)",
+    "faculty": "College of Humanities",
+    "first_choice": "18",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "Bachelor of Arts (Bouquets with a Business Subject)",
+    "faculty": "College of Humanities",
+    "first_choice": "11",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "Bachelor of Arts (Bouquets with a Business Subject) (Full-Fee Paying)",
+    "faculty": "College of Humanities",
+    "first_choice": "14",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "Bachelor of Arts (Business/Science/Vocational Background)",
+    "faculty": "College of Humanities",
+    "first_choice": "15 (18)",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "Bachelor of Fine Arts",
+    "faculty": "College of Humanities",
+    "first_choice": "20",
+    "fee_paying": "22",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "Bachelor of Music",
+    "faculty": "College of Humanities",
+    "first_choice": "20",
+    "fee_paying": "22",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "Bachelor of Arts",
+    "faculty": "Accra City Campus",
+    "first_choice": "24",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": ""
+  },
+  {
+    "title": "BSc. Administration",
+    "faculty": "Accra City Campus",
+    "first_choice": "24",
+    "fee_paying": "",
+    "second_choice": "",
+    "subjects": ""
+  }
+]

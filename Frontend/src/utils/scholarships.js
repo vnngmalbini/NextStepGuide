@@ -156,8 +156,6 @@ const LEVELS_FOR_EDUCATION = {
   shs: ['shs', 'undergraduate', 'diploma', 'hnd', 'tvet'],
   shs_graduate: ['undergraduate', 'diploma', 'hnd', 'tvet'],
   tertiary: ['undergraduate', 'diploma', 'hnd', 'masters', 'phd'],
-  dropout_re_entry: ['shs', 'tvet'],
-  teen_mother_program: ['shs', 'tvet'],
 }
 
 /** Scholarship fields linked to each Career Discovery quiz area. */

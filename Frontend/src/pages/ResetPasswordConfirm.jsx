@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import { ApiError } from '../services/apiClient'
 import { confirmPasswordReset } from '../services/authService'
+import BackButton from '../components/ui/BackButton'
 
 export default function ResetPasswordConfirm() {
   const { uid, token } = useParams()
@@ -107,12 +108,12 @@ export default function ResetPasswordConfirm() {
                 </div>
 
                 <div className="text-center">
-                  <Link
+                  <BackButton
                     to="/login"
                     className="font-label-lg text-label-lg text-secondary font-semibold hover:underline decoration-2 underline-offset-4"
                   >
                     Back to Login
-                  </Link>
+                  </BackButton>
                 </div>
               </form>
             </div>

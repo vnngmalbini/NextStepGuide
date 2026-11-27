@@ -230,8 +230,7 @@ export default function ContactUs() {
               </div>
               <h2 className="font-headline-sm text-headline-sm mb-base">Anonymous Support</h2>
               <p className="font-body-md text-body-md mb-lg">
-                Need immediate help? Our Live Chat is available 24/7 in the Help Centre. Your identity remains
-                private.
+                Chat with the Help Centre AI without an account. Replies may be inaccurate; avoid sharing identifying or sensitive details. This service is not emergency support.
               </p>
               <Button to="/help" icon="forum" className="w-full !rounded-lg bg-primary text-on-primary hover:opacity-90">
                 Launch Live Chat

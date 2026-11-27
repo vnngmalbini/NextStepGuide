@@ -43,7 +43,7 @@ const FALLBACK_TOPICS = [
     links: [{ label: 'Forms Marketplace', to: '/forms' }],
   },
   {
-    keywords: ['how', 'nextstepguide', 'dera', 'work', 'about', 'use'],
+    keywords: ['how', 'nextstepguide', 'work', 'about', 'use'],
     links: [
       { label: 'How It Works', to: '/how-it-works' },
       { label: 'About NextStepGuide', to: '/about' },

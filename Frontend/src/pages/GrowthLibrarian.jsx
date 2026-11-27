@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import Icon from '../components/ui/Icon'
 import DashboardPageHeader from '../components/dashboard/DashboardPageHeader'
 import { useAuth } from '../context/AuthContext'
-import { fetchLibrarianHistory, sendLibrarianMessage } from '../services/librarianService'
+import { fetchLibrarianHistory, resetLibrarianConversation, sendLibrarianMessage } from '../services/librarianService'
 
 const SUGGESTIONS = [
   "I want to build better study habits",
@@ -24,8 +24,11 @@ export default function GrowthLibrarian() {
   const { user, isLoggedIn, loading: authLoading } = useAuth()
   const [messages, setMessages] = useState([])
   const [historyLoading, setHistoryLoading] = useState(true)
+  const [historyError, setHistoryError] = useState('')
+  const [historyReload, setHistoryReload] = useState(0)
   const [input, setInput] = useState('')
   const [isTyping, setIsTyping] = useState(false)
+  const [resetting, setResetting] = useState(false)
   const bottomRef = useRef(null)
 
   const authorized = isLoggedIn && user?.role === 'youth'
@@ -36,9 +39,12 @@ export default function GrowthLibrarian() {
       return
     }
     let cancelled = false
+    setHistoryLoading(true)
+    setHistoryError('')
     fetchLibrarianHistory()
       .then((history) => {
         if (cancelled) return
+        setHistoryError('')
         setMessages(
           history.map((m) => ({
             id: m.id,
@@ -48,13 +54,16 @@ export default function GrowthLibrarian() {
           })),
         )
       })
+      .catch((error) => {
+        if (!cancelled) setHistoryError(error.message || 'Could not load your conversation. Please try again.')
+      })
       .finally(() => {
         if (!cancelled) setHistoryLoading(false)
       })
     return () => {
       cancelled = true
     }
-  }, [authorized])
+  }, [authorized, historyReload])
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
@@ -62,7 +71,7 @@ export default function GrowthLibrarian() {
 
   async function sendMessage(text) {
     const trimmed = text.trim()
-    if (!trimmed || isTyping) return
+    if (!trimmed || isTyping || resetting) return
 
     setMessages((prev) => [
       ...prev,
@@ -102,6 +111,27 @@ export default function GrowthLibrarian() {
     }
   }
 
+  async function restartConversation() {
+    if (isTyping || resetting) return
+    if (!window.confirm('Start a new Growth Librarian session? Your current conversation will be cleared.')) return
+    setResetting(true)
+    setHistoryError('')
+    try {
+      const welcome = await resetLibrarianConversation()
+      setMessages([{
+        id: welcome.id,
+        role: welcome.role,
+        time: formatTime(welcome.created_at),
+        content: <p className="text-body-md whitespace-pre-wrap">{welcome.content}</p>,
+      }])
+      setInput('')
+    } catch (error) {
+      setHistoryError(error.message || 'Could not restart your conversation. Please try again.')
+    } finally {
+      setResetting(false)
+    }
+  }
+
   function handleSubmit(e) {
     e.preventDefault()
     sendMessage(input)
@@ -138,12 +168,39 @@ export default function GrowthLibrarian() {
     )
   }
 
+  if (historyError && messages.length === 0) {
+    return (
+      <div className="mx-auto max-w-xl rounded-2xl border border-red-200 bg-red-50 p-6 text-center">
+        <p role="alert" className="text-sm text-red-800">{historyError}</p>
+        <button
+          type="button"
+          onClick={() => setHistoryReload((value) => value + 1)}
+          className="mt-3 font-semibold text-red-900 underline"
+        >
+          Try again
+        </button>
+      </div>
+    )
+  }
+
   return (
     <>
       <DashboardPageHeader
         title="AI Growth Librarian"
         description="Tell me about your goals, career interests, or what you're working through, and I'll recommend books that actually fit where you are right now."
+        action={
+          <button
+            type="button"
+            onClick={restartConversation}
+            disabled={isTyping || resetting}
+            className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-outline-variant bg-white px-4 py-2 text-sm font-semibold text-on-surface hover:bg-surface-container-low disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <Icon name={resetting ? 'progress_activity' : 'refresh'} className={resetting ? 'animate-spin' : ''} />
+            Start afresh
+          </button>
+        }
       />
+      {historyError && <p role="alert" className="mb-4 text-sm text-error">{historyError}</p>}
       <div className="max-w-5xl w-full mx-auto flex flex-col gap-6 pb-24">
         {messages.map((message) => (
           <div
@@ -219,12 +276,12 @@ export default function GrowthLibrarian() {
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            disabled={isTyping}
+            disabled={isTyping || resetting}
           />
           <div className="flex items-center gap-2 pr-4">
             <button
               type="submit"
-              disabled={isTyping || !input.trim()}
+              disabled={isTyping || resetting || !input.trim()}
               className="bg-primary hover:bg-primary-container text-on-primary w-10 h-10 rounded-xl flex items-center justify-center transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed"
             >
               <Icon name="send" filled />

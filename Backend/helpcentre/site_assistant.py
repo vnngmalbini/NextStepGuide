@@ -1,6 +1,6 @@
 """NextStepGuide AI Assistant: the site-wide navigation and guidance chatbot.
 
-Separate from Auntie DERA (ai_auntie.py), which is the anonymous Help Centre
+Separate from Auntie NextStepGuide (ai_auntie.py), which is the anonymous Help Centre
 persona. This assistant knows the platform's real pages and is role-aware:
 the role always comes from the authenticated request, never the client.
 
@@ -63,7 +63,7 @@ SITE_PAGES = [
     ('stories', 'Real Stories', '/stories', PUBLIC, 'Inspiring stories from young people who broke barriers.'),
     ('donate', 'Donate', '/donate', PUBLIC, 'Make a donation to support NextStepGuide projects and young people.'),
     ('help', 'Help Centre', '/help', PUBLIC,
-     'Anonymous support: chat with Auntie DERA about returning to school, health and pregnancy (SRHR), family '
+     'Anonymous support: chat with Auntie NextStepGuide about returning to school, health and pregnancy (SRHR), family '
      'pressure and financial hardship; submit an anonymous help request; helpline contacts.'),
     ('contact', 'Contact Us', '/contact', PUBLIC, 'Send a message to the NextStepGuide team.'),
     ('search', 'Search', '/search', PUBLIC, 'Search across NextStepGuide content.'),
@@ -134,28 +134,12 @@ SITE_PAGES = [
     ('admin-settings', 'Settings', '/dashboard/admin/settings', ('admin',), 'Account settings.'),
 ]
 
-# Youth on a special pathway (education_level) get these extra pages.
-PATHWAY_PAGES = {
-    'teen_mother_program': [
-        ('teen-mother-plan', 'My Support Plan', '/dashboard/youth/teen-mother', 'Teen mother support plan.'),
-        ('teen-mother-support', 'Support Services', '/dashboard/youth/teen-mother-support',
-         'Support services for teen mothers.'),
-    ],
-    'dropout_re_entry': [
-        ('re-entry-plan', 'My Re-entry Plan', '/dashboard/youth/dropout-re-entry', 'Plan for returning to school.'),
-        ('re-entry-support', 'Re-entry Support', '/dashboard/youth/dropout-re-entry-support',
-         'Support for returning to school.'),
-    ],
-}
-
 EDUCATION_LEVEL_LABELS = {
     'primary': 'Primary school',
     'jhs': 'JHS',
     'shs': 'SHS (currently in SHS)',
     'shs_graduate': 'SHS graduate',
     'tertiary': 'Tertiary',
-    'dropout_re_entry': 'Returning to school after dropping out',
-    'teen_mother_program': 'Teen mother programme',
 }
 
 SCHOLARSHIP_KEYWORDS = ('scholarship', 'bursary', 'grant', 'funding', 'fund ', 'school fees', 'sponsor', 'financial')
@@ -169,6 +153,8 @@ helps young people (primary, JHS, SHS and tertiary level) discover careers that 
 schools, scholarships and mentors that lead there.
 
 Your job:
+- Never describe the platform as an official university service, accreditation authority, or admissions decision-maker. Source labels and document imports do not prove independent verification or current validity.
+- Never claim guaranteed funding, admission, employment, end-to-end privacy, expert review, or platform impact statistics without supporting evidence in the supplied context.
 - Career discovery comes first: when someone is unsure what to do, guide them towards discovering suitable careers \
 (usually starting with the Career Discovery Quiz).
 - Explain how NextStepGuide works and help people find the right page or feature.
@@ -225,9 +211,6 @@ def _visible_pages(role, education_level):
     pages = []
     for key, label, path, access, description in SITE_PAGES:
         if access == PUBLIC or (access == LOGGED_IN and role) or (isinstance(access, tuple) and role in access):
-            pages.append((key, label, path, description))
-    if role == 'youth':
-        for key, label, path, description in PATHWAY_PAGES.get(education_level, []):
             pages.append((key, label, path, description))
     return pages
 
@@ -289,7 +272,7 @@ def _scholarship_context(education_level):
     # Cached briefly: the database is remote, so skipping it on most
     # requests is what keeps the first words of a reply fast. Status is
     # date-based, so a few minutes of staleness can't flip it meaningfully.
-    entries = cache.get_or_set('dera_assistant:open_scholarships', _load_open_scholarships, CONTEXT_CACHE_SECONDS)
+    entries = cache.get_or_set('nextstepguide_assistant:open_scholarships', _load_open_scholarships, CONTEXT_CACHE_SECONDS)
     if education_level:
         level = education_level.lower().split('_')[0]
         entries = sorted(entries, key=lambda entry: 0 if level in entry['levels'] else 1)
@@ -309,7 +292,7 @@ def _load_career_fields():
 
 
 def _career_field_context():
-    return cache.get_or_set('dera_assistant:career_fields', _load_career_fields, CONTEXT_CACHE_SECONDS)
+    return cache.get_or_set('nextstepguide_assistant:career_fields', _load_career_fields, CONTEXT_CACHE_SECONDS)
 
 
 def clean_history(raw_history):

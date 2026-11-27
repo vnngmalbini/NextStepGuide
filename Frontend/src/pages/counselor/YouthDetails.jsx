@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom'
 import Modal from '../../components/ui/Modal'
 import Icon from '../../components/ui/Icon'
 import { apiGet, apiPost } from '../../services/apiClient'
+import { DetailSkeleton } from '../../components/ui/Skeleton'
 
 const EDUCATION_LEVEL_LABELS = {
   primary: 'Primary',
@@ -10,8 +11,6 @@ const EDUCATION_LEVEL_LABELS = {
   shs: 'SHS',
   shs_graduate: 'SHS Graduate',
   tertiary: 'Tertiary',
-  dropout_re_entry: 'Dropout Re-entry',
-  teen_mother_program: 'Teen Mother Program',
 }
 
 const RISK_INDICATOR_LABELS = {
@@ -200,7 +199,7 @@ export default function YouthDetails() {
   if (loading) {
     return (
       <>
-        <p className="text-on-surface-variant">Loading…</p>
+        <DetailSkeleton />
       </>
     )
   }

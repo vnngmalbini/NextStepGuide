@@ -17,6 +17,12 @@ eye: the crest names the college or matches its site header. Files were
 trimmed, sized to at most 256px and saved as PNG; the source URL is noted
 next to each entry. Colleges whose site was down or showed no logo are left
 out, and the marketplace shows an initials badge for them instead.
+
+The additional nursing and education logos supplied in Institution_Logos.pdf
+(November 2026) are extracted to Frontend/public/institution-logos/supplied-pdf/.
+Only entries marked with a confirmed logo are included; spelling variants
+point to the same image so the command updates existing rows without creating
+institutions.
 """
 from django.core.management.base import BaseCommand
 
@@ -74,6 +80,50 @@ INSTITUTION_LOGOS = {
     # Nursing / health training colleges
     'College of Health and Well-Being, Kintampo': '/institution-logos/college-of-health-and-well-being-kintampo.png',  # cohk.edu.gh
     'Ho Nursing and Midwifery Training College': '/institution-logos/ho-nursing-and-midwifery-training-college.png',  # ntcho.edu.gh
+    # Confirmed logos from the supplied Institution_Logos.pdf
+    'Jirapa Nurses Training College': '/institution-logos/supplied-pdf/jirapa-nurses-training-college.png',
+    'Komfo Anokye Nursing and Midwifery Training College': '/institution-logos/supplied-pdf/komfo-anokye-nmtc-kumasi.png',
+    "Community Health Nurses' Training College, Navrongo": '/institution-logos/supplied-pdf/community-health-nursing-college-navrongo.png',
+    'Bolgatanga Midwifery Training College': '/institution-logos/supplied-pdf/bolgatanga-midwifery-training-college.png',
+    'Berekum Nursing and Midwifery Training College': '/institution-logos/supplied-pdf/holy-family-nmtc-berekum.png',
+    'Holy Family Nursing and Midwifery Training College, Techiman': '/institution-logos/supplied-pdf/holy-family-nmtc-techiman.png',
+    'Holy Family Nursing and Midwifery Training College, Nkawkaw': '/institution-logos/supplied-pdf/holy-family-catholic-nmtc-nkawkaw.png',
+    'Agogo Presbyterian College of Education': '/institution-logos/supplied-pdf/agogo-presbyterian-womens-college-of-education.png',
+    'Agona SDA College of Education': '/institution-logos/supplied-pdf/agona-sda-college-of-education.png',
+    'Akrokerri College of Education': '/institution-logos/supplied-pdf/akrokerri-college-of-education.png',
+    'Christ the Teacher College of Education': '/institution-logos/supplied-pdf/christ-the-teacher-college-of-education.png',
+    'Foso College of Education': '/institution-logos/supplied-pdf/foso-college-of-education.png',
+    'Ghana Muslim Mission College of Education': '/institution-logos/supplied-pdf/ghana-muslim-mission-college-of-education.png',
+    'Holy Child College of Education': '/institution-logos/supplied-pdf/holy-child-college-of-education.png',
+    'Jasikan College of Education': '/institution-logos/supplied-pdf/jasikan-college-of-education.png',
+}
+
+INSTITUTION_LOGO_ALIASES = {
+    'Jirapa Nurses Training College': ['Community Health Nursing Training College, Jirapa'],
+    'Komfo Anokye Nursing and Midwifery Training College': [
+        'Kumasi Nursing and Midwifery Training College',
+        "Kumasi Nurses' Training College",
+        'Nursing and Midwifery Training College, Kumasi',
+        'KATH Nursing & Midwifery Training College',
+    ],
+    "Community Health Nurses' Training College, Navrongo": [
+        'Community Health Nursing Training College, Navrongo',
+        'Navorongo community Heath Nurses Training College',
+    ],
+    'Berekum Nursing and Midwifery Training College': [
+        'Holy Family Nursing and Midwifery Training College, Berekum',
+    ],
+    'Holy Family Nursing and Midwifery Training College, Nkawkaw': [
+        'Nkawkaw Nurses Training College',
+        'Holy Family Nursing Midwifery Training School',
+    ],
+    'Agogo Presbyterian College of Education': [
+        'Agogo Presbyterian Women’s College of Education',
+    ],
+    'Agona SDA College of Education': [
+        'Seventh Day Adventist (SDA) College of Education',
+        'Seventh-day Adventist College of Education, Agona-Ashanti',
+    ],
 }
 
 
@@ -85,7 +135,16 @@ class Command(BaseCommand):
         missing = []
         for name, logo_url in INSTITUTION_LOGOS.items():
             # Accept either apostrophe style, since seed data mixes ' and ’.
-            spellings = {name, name.replace('’', "'"), name.replace("'", '’')}
+            names = {name, *INSTITUTION_LOGO_ALIASES.get(name, [])}
+            spellings = {
+                spelling
+                for institution_name in names
+                for spelling in (
+                    institution_name,
+                    institution_name.replace('’', "'"),
+                    institution_name.replace("'", '’'),
+                )
+            }
             count = Institution.objects.filter(name__in=spellings).update(logo_url=logo_url)
             if count:
                 updated += count

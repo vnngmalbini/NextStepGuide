@@ -3,6 +3,8 @@ import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import Icon from '../components/ui/Icon'
 import { useAuth } from '../context/AuthContext'
 import { apiGet, apiPost, ApiError } from '../services/apiClient'
+import { DetailSkeleton } from '../components/ui/Skeleton'
+import BackButton from '../components/ui/BackButton'
 
 function formatMomoNumber(raw) {
   const digits = raw.replace(/\D/g, '').substring(0, 10)
@@ -55,12 +57,13 @@ export default function PurchaseForm() {
       <>
         <div className="min-h-[60vh] flex items-center justify-center px-margin-mobile text-center">
           <p className="font-body-lg text-body-lg text-on-surface-variant max-w-md">
-            This form doesn&apos;t have a listed price yet. Please apply directly on{' '}
-            {applicationForm.institution?.name ?? 'the institution'}&apos;s official site from the{' '}
-            <Link to="/forms" className="text-secondary font-bold hover:underline">
-              Forms Marketplace
-            </Link>
-            .
+            {applicationForm.institution?.application_url ? (
+              <a href={applicationForm.institution.application_url} className="text-secondary font-bold underline">
+                Check the official admissions page for the current application fee.
+              </a>
+            ) : (
+              <Link to="/forms" className="text-secondary font-bold underline">Return to the Forms Marketplace</Link>
+            )}
           </p>
         </div>
       </>
@@ -111,7 +114,7 @@ export default function PurchaseForm() {
               {loadError ? (
                 <p className="text-error font-label-md text-label-md py-4">{loadError}</p>
               ) : !applicationForm ? (
-                <p className="text-on-surface-variant font-label-md text-label-md py-4">Loading…</p>
+                <DetailSkeleton className="py-4" />
               ) : (
                 <>
                   <div className="space-y-sm">
@@ -222,15 +225,13 @@ export default function PurchaseForm() {
                       </>
                     )}
                   </button>
-                  <button
+                  <BackButton
+                    to="/forms"
                     className="w-full text-on-surface-variant font-label-lg text-label-lg py-sm hover:text-error transition-colors flex items-center justify-center gap-xs"
-                    type="button"
-                    onClick={() => navigate(-1)}
                     disabled={status === 'processing'}
                   >
-                    <Icon name="cancel" className="text-sm" />
                     Cancel Transaction
-                  </button>
+                  </BackButton>
                 </div>
               </form>
 

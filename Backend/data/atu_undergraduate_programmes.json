@@ -1,0 +1,418 @@
+[
+  {
+    "title": "BTech Electrical and Electronic Engineering",
+    "level": "bachelors",
+    "duration": "4 Years",
+    "faculty": "Faculty of Engineering",
+    "pathway": "btech",
+    "pdf_title": "BTech Electrical & Electronic Engineering (Power/Automation & Telecom)"
+  },
+  {
+    "title": "BTech Civil Engineering",
+    "level": "bachelors",
+    "duration": "4 Years",
+    "faculty": "Faculty of Engineering",
+    "pathway": "btech",
+    "pdf_title": "BTech Civil Engineering"
+  },
+  {
+    "title": "BTech Mechanical Engineering",
+    "level": "bachelors",
+    "duration": "4 Years",
+    "faculty": "Faculty of Engineering",
+    "pathway": "btech",
+    "pdf_title": "BTech Mechanical Engineering"
+  },
+  {
+    "title": "BTech Automotive Engineering",
+    "level": "bachelors",
+    "duration": "4 Years",
+    "faculty": "Faculty of Engineering",
+    "pathway": "btech",
+    "pdf_title": "BTech Automotive Engineering"
+  },
+  {
+    "title": "BTech Water and Sanitation Engineering",
+    "level": "bachelors",
+    "duration": "4 Years",
+    "faculty": "Faculty of Engineering",
+    "pathway": "btech",
+    "pdf_title": "BTech Water & Sanitation Engineering"
+  },
+  {
+    "title": "BTech Construction Engineering Management",
+    "level": "bachelors",
+    "duration": "4 Years",
+    "faculty": "Faculty of Engineering",
+    "pathway": "btech",
+    "pdf_title": "BTech Construction Engineering Management"
+  },
+  {
+    "title": "BTech Renewable Energy Technology",
+    "level": "bachelors",
+    "duration": "4 Years",
+    "faculty": "Faculty of Engineering",
+    "pathway": "btech",
+    "pdf_title": "BTech Renewable Energy Technology"
+  },
+  {
+    "title": "BTech Medical Laboratory Science",
+    "level": "bachelors",
+    "duration": "4 Years",
+    "faculty": "Faculty of Applied Sciences",
+    "pathway": "btech",
+    "pdf_title": "BTech Medical Laboratory Science"
+  },
+  {
+    "title": "BTech Medical Imaging Technology",
+    "level": "bachelors",
+    "duration": "4 Years",
+    "faculty": "Faculty of Applied Sciences",
+    "pathway": "btech",
+    "pdf_title": "BTech Medical Imaging Technology"
+  },
+  {
+    "title": "BTech Biomedical Equipment Technology",
+    "level": "bachelors",
+    "duration": "4 Years",
+    "faculty": "Faculty of Applied Sciences",
+    "pathway": "btech",
+    "pdf_title": "BTech Biomedical Equipment Technology"
+  },
+  {
+    "title": "BTech Science Laboratory Technology",
+    "level": "bachelors",
+    "duration": "4 Years",
+    "faculty": "Faculty of Applied Sciences",
+    "pathway": "btech",
+    "pdf_title": "BTech Science Laboratory Technology (Analytical Chem, Env. Tech, Biochem, Food)"
+  },
+  {
+    "title": "BTech Computer Science",
+    "level": "bachelors",
+    "duration": "4 Years",
+    "faculty": "Faculty of Applied Sciences",
+    "pathway": "btech",
+    "pdf_title": "BTech Computer Science & Applied Informatics"
+  },
+  {
+    "title": "BTech Informatics",
+    "level": "bachelors",
+    "duration": "4 Years",
+    "faculty": "Faculty of Applied Sciences",
+    "pathway": "btech",
+    "pdf_title": "BTech Computer Science & Applied Informatics"
+  },
+  {
+    "title": "BTech Cyber Security",
+    "level": "bachelors",
+    "duration": "4 Years",
+    "faculty": "Faculty of Applied Sciences",
+    "pathway": "btech",
+    "pdf_title": "BTech Cyber Security"
+  },
+  {
+    "title": "BTech Data Science and Analytics",
+    "level": "bachelors",
+    "duration": "4 Years",
+    "faculty": "Faculty of Applied Sciences",
+    "pathway": "btech",
+    "pdf_title": "BTech Data Science & Analytics"
+  },
+  {
+    "title": "BTech Applied Statistics",
+    "level": "bachelors",
+    "duration": "4 Years",
+    "faculty": "Faculty of Applied Sciences",
+    "pathway": "btech",
+    "pdf_title": "BTech Applied Statistics"
+  },
+  {
+    "title": "BTech Food Manufacturing Technology",
+    "level": "bachelors",
+    "duration": "4 Years",
+    "faculty": "Faculty of Applied Sciences",
+    "pathway": "btech",
+    "pdf_title": "BTech Food Manufacturing Technology"
+  },
+  {
+    "title": "BTech Accounting and Finance Analytics",
+    "level": "bachelors",
+    "duration": "4 Years",
+    "faculty": "Faculty of Business",
+    "pathway": "btech",
+    "pdf_title": "BTech Accounting & Finance Analytics"
+  },
+  {
+    "title": "BTech Banking and Finance (Top-up)",
+    "level": "bachelors",
+    "duration": "2 Years",
+    "faculty": "Faculty of Business",
+    "pathway": "topup",
+    "pdf_title": "BTech Banking & Finance"
+  },
+  {
+    "title": "BTech Marketing",
+    "level": "bachelors",
+    "duration": "4 Years",
+    "faculty": "Faculty of Business",
+    "pathway": "btech",
+    "pdf_title": "BTech Marketing"
+  },
+  {
+    "title": "BTech Procurement and Supply Chain Management",
+    "level": "bachelors",
+    "duration": "4 Years",
+    "faculty": "Faculty of Business",
+    "pathway": "btech",
+    "pdf_title": "BTech Procurement & Supply Chain Management"
+  },
+  {
+    "title": "BTech Logistics and Transport Management",
+    "level": "bachelors",
+    "duration": "4 Years",
+    "faculty": "Faculty of Business",
+    "pathway": "btech",
+    "pdf_title": "BTech Logistics & Transport Management"
+  },
+  {
+    "title": "BTech Secretaryship and Administrative Practice",
+    "level": "bachelors",
+    "duration": "4 Years",
+    "faculty": "Faculty of Business",
+    "pathway": "btech",
+    "pdf_title": "BTech Secretaryship & Administrative Practice"
+  },
+  {
+    "title": "BTech Building Technology (Top-up)",
+    "level": "bachelors",
+    "duration": "2 Years",
+    "faculty": "Faculty of Built Environment",
+    "pathway": "topup",
+    "pdf_title": "BTech Building Technology"
+  },
+  {
+    "title": "BTech Interior Design and Technology",
+    "level": "bachelors",
+    "duration": "4 Years",
+    "faculty": "Faculty of Built Environment",
+    "pathway": "btech",
+    "pdf_title": "BTech Interior Design & Technology"
+  },
+  {
+    "title": "BTech Facilities Management",
+    "level": "bachelors",
+    "duration": "4 Years",
+    "faculty": "Faculty of Built Environment",
+    "pathway": "btech",
+    "pdf_title": "BTech Facilities Management"
+  },
+  {
+    "title": "BTech Fashion Design and Textiles",
+    "level": "bachelors",
+    "duration": "4 Years",
+    "faculty": "Faculty of Applied Arts",
+    "pathway": "btech",
+    "pdf_title": "BTech Fashion Design & Textiles Technology"
+  },
+  {
+    "title": "BTech Hospitality Management",
+    "level": "bachelors",
+    "duration": "4 Years",
+    "faculty": "Faculty of Applied Arts",
+    "pathway": "btech",
+    "pdf_title": "BTech Hospitality Management"
+  },
+  {
+    "title": "BTech Public Relations with Digital Communication",
+    "level": "bachelors",
+    "duration": "4 Years",
+    "faculty": "Faculty of Applied Arts",
+    "pathway": "btech",
+    "pdf_title": "BTech Public Relations with Digital Communication"
+  },
+  {
+    "title": "HND Accountancy",
+    "level": "hnd",
+    "duration": "3 Years",
+    "faculty": "Faculty of Business",
+    "pathway": "hnd",
+    "pdf_title": "Accountancy"
+  },
+  {
+    "title": "HND Marketing",
+    "level": "hnd",
+    "duration": "3 Years",
+    "faculty": "Faculty of Business",
+    "pathway": "hnd",
+    "pdf_title": "Marketing"
+  },
+  {
+    "title": "HND Purchasing and Supply",
+    "level": "hnd",
+    "duration": "3 Years",
+    "faculty": "Faculty of Business",
+    "pathway": "hnd",
+    "pdf_title": "Purchasing and Supply"
+  },
+  {
+    "title": "HND Secretaryship and Management Studies",
+    "level": "hnd",
+    "duration": "3 Years",
+    "faculty": "Faculty of Business",
+    "pathway": "hnd",
+    "pdf_title": "Secretaryship and Management Studies"
+  },
+  {
+    "title": "HND Bilingual Secretaryship and Management Studies",
+    "level": "hnd",
+    "duration": "3 Years",
+    "faculty": "Faculty of Business",
+    "pathway": "hnd",
+    "pdf_title": "Bilingual Secretaryship and Management Studies"
+  },
+  {
+    "title": "HND Hotel, Catering and Institutional Management (HCIM)",
+    "level": "hnd",
+    "duration": "3 Years",
+    "faculty": "Faculty of Applied Arts",
+    "pathway": "hnd",
+    "pdf_title": "Hotel, Catering and Institutional Management (HCIM)"
+  },
+  {
+    "title": "HND Fashion Design and Textiles",
+    "level": "hnd",
+    "duration": "3 Years",
+    "faculty": "Faculty of Applied Arts",
+    "pathway": "hnd",
+    "pdf_title": "Fashion Design and Textiles"
+  },
+  {
+    "title": "HND Civil Engineering",
+    "level": "hnd",
+    "duration": "3 Years",
+    "faculty": "Faculty of Engineering",
+    "pathway": "hnd",
+    "pdf_title": "Civil Engineering"
+  },
+  {
+    "title": "HND Mechanical Engineering",
+    "level": "hnd",
+    "duration": "3 Years",
+    "faculty": "Faculty of Engineering",
+    "pathway": "hnd",
+    "pdf_title": "Mechanical Engineering"
+  },
+  {
+    "title": "HND Electrical and Electronic Engineering",
+    "level": "hnd",
+    "duration": "3 Years",
+    "faculty": "Faculty of Engineering",
+    "pathway": "hnd",
+    "pdf_title": "Electrical and Electronic Engineering"
+  },
+  {
+    "title": "HND Building Technology",
+    "level": "hnd",
+    "duration": "3 Years",
+    "faculty": "Faculty of Built Environment",
+    "pathway": "hnd",
+    "pdf_title": "Building Technology"
+  },
+  {
+    "title": "HND Interior Design and Technology",
+    "level": "hnd",
+    "duration": "3 Years",
+    "faculty": "Faculty of Built Environment",
+    "pathway": "hnd",
+    "pdf_title": "Interior Design and Technology"
+  },
+  {
+    "title": "HND Science Laboratory Technology",
+    "level": "hnd",
+    "duration": "3 Years",
+    "faculty": "Faculty of Applied Sciences",
+    "pathway": "hnd",
+    "pdf_title": "Science Laboratory Technology"
+  },
+  {
+    "title": "HND Statistics",
+    "level": "hnd",
+    "duration": "3 Years",
+    "faculty": "Faculty of Applied Sciences",
+    "pathway": "hnd",
+    "pdf_title": "Statistics"
+  },
+  {
+    "title": "HND Computer Science",
+    "level": "hnd",
+    "duration": "3 Years",
+    "faculty": "Faculty of Applied Sciences",
+    "pathway": "hnd",
+    "pdf_title": "Computer Science"
+  },
+  {
+    "title": "Diploma in Business Administration (DBA)",
+    "level": "diploma",
+    "duration": "2 Years",
+    "faculty": "Faculty of Business",
+    "pathway": "diploma",
+    "pdf_title": "Business Administration (DBA)"
+  },
+  {
+    "title": "Diploma in Banking Technology and Accounting",
+    "level": "diploma",
+    "duration": "2 Years",
+    "faculty": "Faculty of Business",
+    "pathway": "diploma",
+    "pdf_title": "Banking Technology and Accounting"
+  },
+  {
+    "title": "Diploma in Computerized Accounting",
+    "level": "diploma",
+    "duration": "2 Years",
+    "faculty": "Faculty of Business",
+    "pathway": "diploma",
+    "pdf_title": "Computerized Accounting"
+  },
+  {
+    "title": "Diploma in Marketing",
+    "level": "diploma",
+    "duration": "2 Years",
+    "faculty": "Faculty of Business",
+    "pathway": "diploma",
+    "pdf_title": "Marketing"
+  },
+  {
+    "title": "Diploma in Public Relations",
+    "level": "diploma",
+    "duration": "2 Years",
+    "faculty": "Faculty of Business",
+    "pathway": "diploma",
+    "pdf_title": "Public Relations"
+  },
+  {
+    "title": "Diploma in Logistics and Transport (DILT)",
+    "level": "diploma",
+    "duration": "2 semesters",
+    "faculty": "Faculty of Business",
+    "pathway": "professional_diploma",
+    "pdf_title": "Logistics and Transport (DILT)"
+  },
+  {
+    "title": "BTech Electrical and Electronic Engineering (ATU–NUIST Dual Degree)",
+    "level": "bachelors",
+    "duration": "4 Years",
+    "faculty": "Faculty of Engineering",
+    "pathway": "dual",
+    "pdf_title": "International collaboration: Electrical and Electronic Engineering"
+  },
+  {
+    "title": "BTech Computer Science (ATU–NUIST Dual Degree)",
+    "level": "bachelors",
+    "duration": "4 Years",
+    "faculty": "Faculty of Applied Sciences",
+    "pathway": "dual",
+    "pdf_title": "International collaboration: Computer Science"
+  }
+]

@@ -57,7 +57,7 @@ class Command(BaseCommand):
                 region = match_region
 
             name = e['school'].strip()
-            _, was_created = Institution.objects.get_or_create(
+            _, was_created = Institution.objects.get_or_create_by_name(
                 name=name, defaults={'type': 'school', 'region': region}
             )
             if was_created:

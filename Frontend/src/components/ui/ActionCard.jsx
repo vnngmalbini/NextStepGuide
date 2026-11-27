@@ -6,7 +6,7 @@ export default function ActionCard({ icon, title, description, to }) {
   return (
     <Wrapper
       to={to}
-      className="group bg-surface-container-highest p-6 rounded-2xl cursor-pointer hover:bg-primary-container transition-all duration-300 transform hover:-translate-y-1 block"
+      className="group bg-surface-container-highest p-6 rounded-2xl cursor-pointer hover:bg-primary-container transition-all duration-300 transform hover:-translate-y-1 flex h-full min-w-0 flex-col"
     >
       <div className="w-12 h-12 bg-primary-fixed rounded-xl flex items-center justify-center text-primary mb-4 group-hover:bg-on-primary-container transition-colors">
         <Icon name={icon} className="text-3xl" />

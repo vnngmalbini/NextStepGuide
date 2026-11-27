@@ -16,6 +16,7 @@ export const PUBLIC_NAV = [
       { label: 'Career Discovery', to: '/career-quiz', icon: 'psychology' },
       { label: 'Explore Careers', to: '/career-fields', icon: 'work' },
       { label: 'Educational Institutions', to: '/institutions', icon: 'school' },
+      { label: 'Programme Directory', to: '/programmes', icon: 'menu_book' },
       { label: 'Scholarships', to: '/scholarships', icon: 'emoji_events' },
       { label: 'Admission Portals & Forms', to: '/forms', icon: 'assignment' },
     ],

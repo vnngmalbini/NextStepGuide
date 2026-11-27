@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from '../components/ui/Icon'
 import { submitPartnershipApplication } from '../services/partnerService'
+import BackButton from '../components/ui/BackButton'
 
 // `website` is a honeypot: hidden from people, so only spam bots fill it in.
 const INITIAL_FORM = {
@@ -116,13 +117,12 @@ export default function BecomePartner() {
   return (
     <div className="mx-auto max-w-[880px] px-margin-mobile md:px-margin-desktop">
       <section className="py-lg">
-        <Link
+        <BackButton
           to="/partners"
           className="mb-sm inline-flex items-center gap-1 font-label-md text-label-md text-on-surface-variant hover:text-primary"
         >
-          <Icon name="arrow_back" className="text-[16px]" />
           Our partners
-        </Link>
+        </BackButton>
         <h1 className="mb-sm font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg">
           Become a partner
         </h1>

@@ -31,7 +31,7 @@ export function StoryDetailModal({ story, onClose }) {
               alt={story.title}
               loading="lazy"
               decoding="async"
-              className="w-full h-full object-cover"
+              className="w-full h-full max-h-[420px] object-contain p-2"
               fallback={<Icon name="auto_stories" className="text-primary text-[96px] opacity-40" />}
             />
           </div>
@@ -72,7 +72,7 @@ export default function StoryCard({ story, featured = false }) {
   const readMoreButton = (
     <button
       onClick={() => setShowDetail(true)}
-      className="read-more-link"
+      className="read-more-link mt-auto self-start"
     >
       Read more <Icon name="arrow_forward" className="text-base" />
     </button>
@@ -82,13 +82,13 @@ export default function StoryCard({ story, featured = false }) {
     return (
       <>
         <article className="md:col-span-8 bg-white rounded-3xl overflow-hidden border border-outline-variant/10 flex flex-col md:flex-row shadow-sm hover:shadow-xl transition-shadow duration-300 ease-emphasized">
-          <div className="md:w-1/2 min-h-64 bg-primary-container flex items-center justify-center relative overflow-hidden">
+          <div className="md:w-1/2 aspect-[4/3] md:aspect-auto md:min-h-64 bg-primary-container flex items-center justify-center relative overflow-hidden">
             <SafeImage
               src={story.photo}
               alt={story.title}
               loading="lazy"
               decoding="async"
-              className="w-full h-full object-cover"
+              className="w-full h-full max-h-[420px] object-contain p-2"
               fallback={<Icon name="auto_stories" className="text-primary text-[96px] opacity-40" />}
             />
             <div className="absolute top-4 left-4">
@@ -110,7 +110,7 @@ export default function StoryCard({ story, featured = false }) {
               )}
               <h3 className="font-headline-md text-headline-md text-on-surface">{story.title}</h3>
             </div>
-            <p className="text-body-md text-on-surface-variant italic line-clamp-4">{story.narrative}</p>
+            <p className="text-body-md text-on-surface-variant italic">{story.narrative}</p>
             {isLong && readMoreButton}
             {story.career_path?.title && (
               <p className="text-label-md text-primary font-bold">Career path: {story.career_path.title}</p>
@@ -124,15 +124,15 @@ export default function StoryCard({ story, featured = false }) {
 
   return (
     <>
-      <article className="md:col-span-4 bg-white p-6 rounded-2xl border border-outline-variant/10 space-y-4 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 ease-emphasized">
+      <article className="md:col-span-4 h-full min-w-0 flex flex-col bg-white p-6 rounded-2xl border border-outline-variant/10 space-y-4 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 ease-emphasized">
         <div className="flex items-center justify-between">
-          <div className="w-16 h-16 rounded-full bg-primary-container flex items-center justify-center border-2 border-primary-fixed overflow-hidden">
+          <div className="w-24 h-20 rounded-xl bg-primary-container flex items-center justify-center border-2 border-primary-fixed overflow-hidden">
             <SafeImage
               src={story.photo}
               alt={story.title}
               loading="lazy"
               decoding="async"
-              className="w-full h-full object-cover"
+              className="w-full h-full max-h-[420px] object-contain p-2"
               fallback={<Icon name="person" className="text-primary text-[28px]" />}
             />
           </div>
@@ -151,7 +151,7 @@ export default function StoryCard({ story, featured = false }) {
           </div>
           {story.career_path?.title && <p className="text-label-md text-on-surface-variant mt-1">{story.career_path.title}</p>}
         </div>
-        <p className="text-body-md text-on-surface-variant line-clamp-3">{story.narrative}</p>
+        <p className="text-body-md text-on-surface-variant">{story.narrative}</p>
         {isLong && readMoreButton}
       </article>
       {showDetail && <StoryDetailModal story={story} onClose={() => setShowDetail(false)} />}

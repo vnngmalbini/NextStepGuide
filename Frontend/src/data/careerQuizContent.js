@@ -472,7 +472,7 @@ export function computeTopTrait(answers, questions) {
 
 /** Maps a YouthProfile.EducationLevel value to which quiz to show. Anything
  * not explicitly Primary or JHS (shs, shs_graduate, tertiary,
- * dropout_re_entry, teen_mother_program, unset, or a non-youth visitor)
+ * unset, or a non-youth visitor)
  * keeps today's original SHS/Tertiary quiz unchanged. */
 export function getQuizTrack(educationLevel) {
   if (educationLevel === 'primary') return 'PRIMARY'

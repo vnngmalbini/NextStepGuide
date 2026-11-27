@@ -1,0 +1,2248 @@
+{
+  "checked_at": "2026-11-23T00:00:00Z",
+  "institutions": [
+    {
+      "id": "13091e6a-a8b7-43fa-92e0-d7ba68b800b6",
+      "name": "University of Environment and Sustainable Development",
+      "type": "university",
+      "region": "Eastern",
+      "programmes": [
+        {
+          "title": "BSc Chemistry and Biological Science",
+          "level": "bachelors",
+          "qualification": "BSc",
+          "faculty": "School of Natural and Environmental Sciences",
+          "source_url": "https://www.uesd.edu.gh/academic-programmessnes/"
+        },
+        {
+          "title": "BSc Environment and Public Health",
+          "level": "bachelors",
+          "qualification": "BSc",
+          "faculty": "School of Natural and Environmental Sciences",
+          "source_url": "https://www.uesd.edu.gh/academic-programmessnes/"
+        },
+        {
+          "title": "BSc Nature Conservation and Management",
+          "level": "bachelors",
+          "qualification": "BSc",
+          "faculty": "School of Natural and Environmental Sciences",
+          "source_url": "https://www.uesd.edu.gh/academic-programmessnes/"
+        },
+        {
+          "title": "BSc Gender and Development",
+          "level": "bachelors",
+          "qualification": "BSc",
+          "faculty": "School of Natural and Environmental Sciences",
+          "source_url": "https://www.uesd.edu.gh/academic-programmessnes/"
+        },
+        {
+          "title": "BSc Chemistry and Mathematical Sciences",
+          "level": "bachelors",
+          "qualification": "BSc",
+          "faculty": "School of Natural and Environmental Sciences",
+          "source_url": "https://www.uesd.edu.gh/academic-programmessnes/"
+        },
+        {
+          "title": "BSc Physics and Mathematical Sciences",
+          "level": "bachelors",
+          "qualification": "BSc",
+          "faculty": "School of Natural and Environmental Sciences",
+          "source_url": "https://www.uesd.edu.gh/academic-programmessnes/"
+        },
+        {
+          "title": "BSc Mathematics",
+          "level": "bachelors",
+          "qualification": "BSc",
+          "faculty": "School of Natural and Environmental Sciences",
+          "source_url": "https://www.uesd.edu.gh/academic-programmessnes/"
+        },
+        {
+          "title": "BSc Chemistry and Physics",
+          "level": "bachelors",
+          "qualification": "BSc",
+          "faculty": "School of Natural and Environmental Sciences",
+          "source_url": "https://www.uesd.edu.gh/academic-programmessnes/"
+        },
+        {
+          "title": "BSc Environmental Monitoring and Management",
+          "level": "bachelors",
+          "qualification": "BSc",
+          "faculty": "School of Natural and Environmental Sciences",
+          "source_url": "https://www.uesd.edu.gh/academic-programmessnes/"
+        }
+      ]
+    },
+    {
+      "id": "d09cc0b7-fcd1-419d-b495-37d226f4d310",
+      "name": "Accra College of Education",
+      "type": "college_of_education",
+      "region": "Greater Accra",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "eb7e4d2b-d154-434f-a3c5-8ecd06bf7d25",
+      "name": "Peki College of Education",
+      "type": "college_of_education",
+      "region": "Volta",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "ae1890d8-df72-4f37-a95a-6661c1feb185",
+      "name": "Enchi College of Education",
+      "type": "college_of_education",
+      "region": "Western North",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "121842ec-babb-4298-b9ea-ca8359bf6120",
+      "name": "Evangelical Presbyterian College of Education",
+      "type": "college_of_education",
+      "region": "Volta",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "f50b7966-36c8-4fa9-a0a8-d8e6b7dd000c",
+      "name": "Gbewaa College of Education",
+      "type": "college_of_education",
+      "region": "Upper East",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "5509128f-b505-4291-9c74-02ee0beeb920",
+      "name": "Gbewaa College of Education, Pusiga constituency",
+      "type": "college_of_education",
+      "region": "Upper East",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "65da68c1-1b24-464e-8454-e637af26e6f0",
+      "name": "St. Vincent College of Education",
+      "type": "college_of_education",
+      "region": "Northern",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "1d3c411e-42d9-455f-ae91-134f4df4b13a",
+      "name": "OLA College of Education",
+      "type": "college_of_education",
+      "region": "Central",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "75ccbaba-6dba-4034-8195-2ab35b41f5f1",
+      "name": "Our Lady of Apostles (OLA) College of Education",
+      "type": "college_of_education",
+      "region": "Central",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ],
+      "logo": {
+        "path": "/institution-logos/ola-college-of-education.png",
+        "source_url": "https://olacoe.edu.gh/",
+        "reuse_basis": "Existing project asset for the same college",
+        "identity_source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf"
+      }
+    },
+    {
+      "id": "b018903e-6b7f-472d-a04e-e9f1b5fa5fce",
+      "name": "Kibi Presbyterian College of Education",
+      "type": "college_of_education",
+      "region": "Eastern",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "09a93efb-291a-4e72-bdf1-f5ea2a6b242b",
+      "name": "Holy Child College of Education",
+      "type": "college_of_education",
+      "region": "Western",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "77f38843-f62c-4f88-9202-17f0ac7a16c1",
+      "name": "St. Teresa's College of Education",
+      "type": "college_of_education",
+      "region": "Volta",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "244724a0-ef72-4789-8cca-bba38e44c0da",
+      "name": "Jasikan College of Education",
+      "type": "college_of_education",
+      "region": "Oti",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "0fbf736c-d326-442a-be84-94a6431684b6",
+      "name": "Berekum College of Education",
+      "type": "college_of_education",
+      "region": "Bono",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "d9969743-04a0-44fc-bf63-825963b5f480",
+      "name": "St. Monica's College of Education",
+      "type": "college_of_education",
+      "region": "Ashanti",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "92f0ded3-5b1d-48b0-a7a8-01d2f5b89350",
+      "name": "Atebubu College of Education",
+      "type": "college_of_education",
+      "region": "Bono East",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "94f71ad9-fb4d-4295-84a7-d2deaa774608",
+      "name": "Agona SDA College of Education",
+      "type": "college_of_education",
+      "region": "Ashanti",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "ab4d9964-6097-4f20-95d5-59d4f25bebbf",
+      "name": "Abetifi Presbyterian College of Education",
+      "type": "college_of_education",
+      "region": "Eastern",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "41f43085-7d12-4713-a445-bcd4ce469bec",
+      "name": "St. Ambrose College of Education",
+      "type": "college_of_education",
+      "region": "Bono",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "9bcea34e-be87-4fe1-8a98-28fd35c9059e",
+      "name": "Christ the Teacher College of Education",
+      "type": "college_of_education",
+      "region": "Ashanti",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "c7c40fb5-6b31-4859-9d1c-c16fbb303aab",
+      "name": "St. Louis College of Education",
+      "type": "college_of_education",
+      "region": "Ashanti",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "33dc7c25-995b-4d3d-a28a-089f8c05f08b",
+      "name": "Presbyterian Women's College of Education",
+      "type": "college_of_education",
+      "region": "Eastern",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "5228c567-9f4e-4196-b43d-2c7546be2a5a",
+      "name": "Presbyterian Women's College of Education, Aburi",
+      "type": "college_of_education",
+      "region": "Eastern",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ],
+      "logo": {
+        "path": "/institution-logos/presbyterian-womens-college-of-education.png",
+        "source_url": "https://pwce.edu.gh/",
+        "reuse_basis": "Existing project asset for the same college",
+        "identity_source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf"
+      }
+    },
+    {
+      "id": "bb4e29da-dc33-4c8c-9f56-eae86e90280c",
+      "name": "SDA College of Education, Asokore",
+      "type": "college_of_education",
+      "region": "Eastern",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "6645a578-1512-4952-8c03-d33c79f55e2b",
+      "name": "Agogo Presbyterian College of Education",
+      "type": "college_of_education",
+      "region": "Ashanti",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "35f77439-1aa6-431f-914a-78037c922e9f",
+      "name": "Methodist College of Education",
+      "type": "college_of_education",
+      "region": "Eastern",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "faaed94f-28fe-4575-9fcf-4610d8867f9f",
+      "name": "Bia Lamplighter College of Education",
+      "type": "college_of_education",
+      "region": "Western North",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "edddb5e1-a1d9-456b-8490-6c1129e62d36",
+      "name": "Savannah College of Education",
+      "type": "college_of_education",
+      "region": "Savannah",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "8d0db633-8cab-4826-890c-63e91574aa4d",
+      "name": "Akrokerri College of Education",
+      "type": "college_of_education",
+      "region": "Ashanti",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "120643cc-f0a6-4e1a-a0ca-361579729d72",
+      "name": "St. Joseph’s College of Education",
+      "type": "college_of_education",
+      "region": "Ahafo",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "50b9ce28-ee22-419a-b217-65f09abf2f75",
+      "name": "Tamale College of Education",
+      "type": "college_of_education",
+      "region": "Northern",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "c575b761-cabc-46b5-bffa-2d344dc3030d",
+      "name": "Evangelical Presbyterian College of Education, Bimbilla",
+      "type": "college_of_education",
+      "region": "Northern",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "91bcf751-21e1-4c90-b632-fb8d33b6ef32",
+      "name": "St. John Bosco's College of Education",
+      "type": "college_of_education",
+      "region": "Upper East",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "e23b6b83-973d-418e-8e72-f54bcd878b1d",
+      "name": "St. John Bosco’s College of Education",
+      "type": "college_of_education",
+      "region": "Upper East",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "11fb8eb7-083d-42ab-b8f1-892dcc578387",
+      "name": "Wiawso College of Education",
+      "type": "college_of_education",
+      "region": "Western North",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "8f8c57f7-bd7c-4c7f-a47f-04bc9c8269fc",
+      "name": "Bagabaga College of Education",
+      "type": "college_of_education",
+      "region": "Northern",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "79e374e2-ada9-40a7-b6f3-b826e44b4566",
+      "name": "Komenda College of Education",
+      "type": "college_of_education",
+      "region": "Central",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "e322127f-684d-4da1-b9f1-49759275cc54",
+      "name": "Komenda College of Education, Kommenda",
+      "type": "college_of_education",
+      "region": "Central",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ],
+      "logo": {
+        "path": "/institution-logos/komenda-college-of-education.png",
+        "source_url": "https://komendacollege.edu.gh/",
+        "reuse_basis": "Existing project asset for the same college",
+        "identity_source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf"
+      }
+    },
+    {
+      "id": "30620387-5ab8-49b5-a75b-d37ffef69826",
+      "name": "Akatsi College of Education",
+      "type": "college_of_education",
+      "region": "Volta",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "5baa4ca6-2a72-4c09-a7bc-b35eae3b1afa",
+      "name": "Mount Mary College of Education",
+      "type": "college_of_education",
+      "region": "Eastern",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "81bd3818-8fe8-4dc4-99e4-1ff8f3c17b2f",
+      "name": "McCoy College of Education",
+      "type": "college_of_education",
+      "region": "Upper West",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "2eea2257-b2c7-4143-981b-0ac4c77d1445",
+      "name": "Al-Faruq College of Education",
+      "type": "college_of_education",
+      "region": "Bono",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "e3ebb1a5-ae2a-4b4c-a1b5-c0156e04300c",
+      "name": "Al-Faruq College of Education, Wenchi/Droboso (newly absorbed college",
+      "type": "college_of_education",
+      "region": "Bono",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ],
+      "logo": {
+        "path": "/institution-logos/al-faruq-college-of-education.png",
+        "source_url": "https://afcoe.edu.gh/",
+        "reuse_basis": "Existing project asset for the same college",
+        "identity_source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf"
+      }
+    },
+    {
+      "id": "cd17e222-ca4f-4eb5-b10e-ed805edaf7ae",
+      "name": "Foso College of Education",
+      "type": "college_of_education",
+      "region": "Central",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "79a8dab9-e526-43bd-85f4-765eb33cef04",
+      "name": "St. Francis College of Education",
+      "type": "college_of_education",
+      "region": "Volta",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "c282e199-7a05-4079-b86a-a53f9c4ae4c3",
+      "name": "Offinso College of Education",
+      "type": "college_of_education",
+      "region": "Ashanti",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "43014369-1010-4573-8a21-24c8eabc1910",
+      "name": "Presbyterian College of Education",
+      "type": "college_of_education",
+      "region": "Eastern",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ],
+      "logo": {
+        "path": "/institution-logos/akropong-presbyterian-college-of-education.png",
+        "source_url": "https://pce.edu.gh/",
+        "reuse_basis": "Existing project asset for the same college",
+        "identity_source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf"
+      }
+    },
+    {
+      "id": "efa32e8b-0f0c-4a56-90e8-a330ca56ac1c",
+      "name": "Akropong Presbyterian College of Education",
+      "type": "college_of_education",
+      "region": "Eastern",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "49a91df8-564b-4561-8fe6-9454f490959b",
+      "name": "Wesley College of Education",
+      "type": "college_of_education",
+      "region": "Ashanti",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "b7dd6a82-7d54-4f15-9e66-7d06b1ce5e13",
+      "name": "Ada College of Education",
+      "type": "college_of_education",
+      "region": "Greater Accra",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "4f83fdaa-b05a-4240-b5eb-cbf2eb9e00a6",
+      "name": "Tumu College of Education",
+      "type": "college_of_education",
+      "region": "Upper West",
+      "programmes": [
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "fd492998-7577-42b2-add2-c0d6759bbaf9",
+      "name": "Dambai College of Education",
+      "type": "college_of_education",
+      "region": "Oti",
+      "programmes": [
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "cf1768b8-8253-4932-9413-12ebdcad350f",
+      "name": "Gambaga College of Education",
+      "type": "college_of_education",
+      "region": "North East",
+      "programmes": [
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "cd36434e-e3b8-4585-8aca-5bb4cb12b79c",
+      "name": "Nusrat Jahan Ahmadiyya College of Education",
+      "type": "college_of_education",
+      "region": "Upper West",
+      "programmes": [
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "93e19659-99a6-490f-94c4-fbcfcd78343a",
+      "name": "Ghana Muslim Mission College of Education",
+      "type": "college_of_education",
+      "region": "Ashanti",
+      "programmes": [
+        {
+          "title": "BEd Early Grade Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BEd Primary Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "c8fbbde9-554f-4f65-926e-5ba7fed142b3",
+      "name": "Mampong Technical College of Education",
+      "type": "college_of_education",
+      "region": "Ashanti",
+      "programmes": [
+        {
+          "title": "BEd JHS Education",
+          "qualification": "BEd",
+          "level": "bachelors",
+          "duration": "4 years",
+          "source_url": "https://admission.coeportal.edu.gh/ADMISSION_REQUIREMENTS_2026.pdf",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "527074db-cfa7-409b-912f-d330de1ec9e0",
+      "name": "College of Health and Well-Being, Kintampo",
+      "type": "nursing_training_college",
+      "region": "Bono East",
+      "programmes": [
+        {
+          "title": "BPH Disease Control and Epidemiology",
+          "level": "bachelors",
+          "qualification": "BPH",
+          "source_url": "https://cohk.edu.gh/wordpress/index.php/sandwich-2/",
+          "admission_year": "2026/2027",
+          "study_mode": "Sandwich / modular"
+        },
+        {
+          "title": "BPH Health Information Management",
+          "level": "bachelors",
+          "qualification": "BPH",
+          "source_url": "https://cohk.edu.gh/wordpress/index.php/sandwich-2/",
+          "admission_year": "2026/2027",
+          "study_mode": "Sandwich / modular"
+        },
+        {
+          "title": "BPH Nutrition",
+          "level": "bachelors",
+          "qualification": "BPH",
+          "source_url": "https://cohk.edu.gh/wordpress/index.php/sandwich-2/",
+          "admission_year": "2026/2027",
+          "study_mode": "Sandwich / modular"
+        },
+        {
+          "title": "BPH Health Promotion",
+          "level": "bachelors",
+          "qualification": "BPH",
+          "source_url": "https://cohk.edu.gh/wordpress/index.php/sandwich-2/",
+          "admission_year": "2026/2027",
+          "study_mode": "Sandwich / modular"
+        },
+        {
+          "title": "BSc Medical Laboratory Technology",
+          "level": "bachelors",
+          "qualification": "BSc",
+          "source_url": "https://cohk.edu.gh/wordpress/index.php/sandwich-2/",
+          "admission_year": "2026/2027",
+          "study_mode": "Sandwich / modular"
+        },
+        {
+          "title": "BSc Registered Dental Surgery Assistantship",
+          "level": "bachelors",
+          "qualification": "BSc",
+          "source_url": "https://cohk.edu.gh/wordpress/index.php/sandwich-2/",
+          "admission_year": "2026/2027",
+          "study_mode": "Sandwich / modular"
+        },
+        {
+          "title": "Diploma in Applied Epidemiology and Disease Control",
+          "level": "diploma",
+          "qualification": "Diploma",
+          "source_url": "https://cohk.edu.gh/wordpress/index.php/sandwich-2/",
+          "admission_year": "2026/2027",
+          "study_mode": "Sandwich / modular",
+          "entry_route": "Mature"
+        },
+        {
+          "title": "Diploma in Health Information Management",
+          "level": "diploma",
+          "qualification": "Diploma",
+          "source_url": "https://cohk.edu.gh/wordpress/index.php/sandwich-2/",
+          "admission_year": "2026/2027",
+          "study_mode": "Sandwich / modular",
+          "entry_route": "Mature"
+        },
+        {
+          "title": "Diploma in Nutrition",
+          "level": "diploma",
+          "qualification": "Diploma",
+          "source_url": "https://cohk.edu.gh/wordpress/index.php/sandwich-2/",
+          "admission_year": "2026/2027",
+          "study_mode": "Sandwich / modular",
+          "entry_route": "Mature"
+        },
+        {
+          "title": "Diploma in Health Promotion",
+          "level": "diploma",
+          "qualification": "Diploma",
+          "source_url": "https://cohk.edu.gh/wordpress/index.php/sandwich-2/",
+          "admission_year": "2026/2027",
+          "study_mode": "Sandwich / modular",
+          "entry_route": "Mature"
+        },
+        {
+          "title": "Diploma in Medical Laboratory Technology",
+          "level": "diploma",
+          "qualification": "Diploma",
+          "source_url": "https://cohk.edu.gh/wordpress/index.php/sandwich-2/",
+          "admission_year": "2026/2027",
+          "study_mode": "Sandwich / modular",
+          "entry_route": "Mature"
+        },
+        {
+          "title": "Diploma in Registered Dental Surgery Assistantship",
+          "level": "diploma",
+          "qualification": "Diploma",
+          "source_url": "https://cohk.edu.gh/wordpress/index.php/sandwich-2/",
+          "admission_year": "2026/2027",
+          "study_mode": "Sandwich / modular",
+          "entry_route": "Mature"
+        },
+        {
+          "title": "BSc Physician Assistantship – Medical",
+          "level": "bachelors",
+          "qualification": "BSc",
+          "source_url": "https://cohk.edu.gh/index.php/programmes-offered/"
+        },
+        {
+          "title": "BSc Physician Assistantship – Dental",
+          "level": "bachelors",
+          "qualification": "BSc",
+          "source_url": "https://cohk.edu.gh/index.php/programmes-offered/",
+          "entry_route": "Post-basic"
+        },
+        {
+          "title": "BSc Community Mental Health",
+          "level": "bachelors",
+          "qualification": "BSc",
+          "source_url": "https://cohk.edu.gh/index.php/programmes-offered/"
+        },
+        {
+          "title": "Diploma in Diagnostic Radiological Technology",
+          "level": "diploma",
+          "qualification": "Diploma",
+          "source_url": "https://cohk.edu.gh/index.php/programmes-offered/"
+        },
+        {
+          "title": "Certificate in Disease Control (Field Technician)",
+          "level": "certificate",
+          "qualification": "Certificate",
+          "source_url": "https://cohk.edu.gh/index.php/programmes-offered/"
+        },
+        {
+          "title": "Certificate in Health Records Management",
+          "level": "certificate",
+          "qualification": "Certificate",
+          "source_url": "https://cohk.edu.gh/index.php/programmes-offered/"
+        }
+      ]
+    },
+    {
+      "id": "749c6949-cab1-4741-93e8-e284ff0e44ac",
+      "name": "Ho Nursing and Midwifery Training College",
+      "type": "nursing_training_college",
+      "region": "Volta",
+      "programmes": [
+        {
+          "title": "BSc Public Health Nursing",
+          "level": "bachelors",
+          "qualification": "BSc",
+          "source_url": "https://www.ntcho.edu.gh/",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "Diploma in Nursing",
+          "level": "diploma",
+          "qualification": "Diploma",
+          "source_url": "https://ntcho.edu.gh/aboutus.php",
+          "duration": "3 years"
+        }
+      ]
+    },
+    {
+      "id": "5c9de569-b7a1-4cea-8850-fbdc9e59cc0b",
+      "name": "Ho Nurses' Training College",
+      "type": "college_of_education",
+      "region": "Volta",
+      "programmes": [
+        {
+          "title": "BSc Public Health Nursing",
+          "level": "bachelors",
+          "qualification": "BSc",
+          "source_url": "https://www.ntcho.edu.gh/",
+          "admission_year": "2026/2027"
+        }
+      ]
+    },
+    {
+      "id": "daaee8a0-3cf1-4780-951e-0110ead68839",
+      "name": "Accra Technical Training Center",
+      "type": "school",
+      "region": "Greater Accra",
+      "programmes": [
+        {
+          "title": "National Proficiency I in Welding and Fabrication",
+          "level": "certificate",
+          "qualification": "National Proficiency I",
+          "source_url": "https://ctvet.gov.gh/accredited-institutions/"
+        }
+      ]
+    },
+    {
+      "id": "23b1bb7a-3d6f-42a5-89c0-63cce6cb7d31",
+      "name": "Ghana Communication Technology University",
+      "type": "university",
+      "region": "Greater Accra",
+      "programmes": [
+        {
+          "title": "BSc Information Technology",
+          "qualification": "BSc",
+          "level": "bachelors",
+          "faculty": "Faculty of Computing and Information Systems",
+          "duration": "4 years",
+          "source_url": "https://site.gctu.edu.gh/2026-2027-admissions",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BSc Mobile Computing",
+          "qualification": "BSc",
+          "level": "bachelors",
+          "faculty": "Faculty of Computing and Information Systems",
+          "duration": "4 years",
+          "source_url": "https://site.gctu.edu.gh/2026-2027-admissions",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BSc Information Systems",
+          "qualification": "BSc",
+          "level": "bachelors",
+          "faculty": "Faculty of Computing and Information Systems",
+          "duration": "4 years",
+          "source_url": "https://site.gctu.edu.gh/2026-2027-admissions",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BSc Computer Science",
+          "qualification": "BSc",
+          "level": "bachelors",
+          "faculty": "Faculty of Computing and Information Systems",
+          "duration": "4 years",
+          "source_url": "https://site.gctu.edu.gh/2026-2027-admissions",
+          "admission_year": "2026/2027",
+          "specialisations": [
+            "Cyber Security"
+          ]
+        },
+        {
+          "title": "BSc Data Science and Analytics",
+          "qualification": "BSc",
+          "level": "bachelors",
+          "faculty": "Faculty of Computing and Information Systems",
+          "duration": "4 years",
+          "source_url": "https://site.gctu.edu.gh/2026-2027-admissions",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BSc Networking and Systems Administration",
+          "qualification": "BSc",
+          "level": "bachelors",
+          "faculty": "Faculty of Computing and Information Systems",
+          "duration": "4 years",
+          "source_url": "https://site.gctu.edu.gh/2026-2027-admissions",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BSc Software Engineering",
+          "qualification": "BSc",
+          "level": "bachelors",
+          "faculty": "Faculty of Computing and Information Systems",
+          "duration": "4 years",
+          "source_url": "https://site.gctu.edu.gh/2026-2027-admissions",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BSc Internet of Things and Big Data",
+          "qualification": "BSc",
+          "level": "bachelors",
+          "faculty": "Faculty of Computing and Information Systems",
+          "duration": "4 years",
+          "source_url": "https://site.gctu.edu.gh/2026-2027-admissions",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BSc Web Application Development",
+          "qualification": "BSc",
+          "level": "bachelors",
+          "faculty": "Faculty of Computing and Information Systems",
+          "duration": "4 years",
+          "source_url": "https://site.gctu.edu.gh/2026-2027-admissions",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "Diploma in Information Technology",
+          "qualification": "Diploma",
+          "level": "diploma",
+          "faculty": "Faculty of Computing and Information Systems",
+          "duration": "2 years",
+          "source_url": "https://site.gctu.edu.gh/2026-2027-admissions",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "Diploma in Cyber Security",
+          "qualification": "Diploma",
+          "level": "diploma",
+          "faculty": "Faculty of Computing and Information Systems",
+          "duration": "2 years",
+          "source_url": "https://site.gctu.edu.gh/2026-2027-admissions",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "Diploma in Computer Science",
+          "qualification": "Diploma",
+          "level": "diploma",
+          "faculty": "Faculty of Computing and Information Systems",
+          "duration": "2 years",
+          "source_url": "https://site.gctu.edu.gh/2026-2027-admissions",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "Diploma in Web Application Development",
+          "qualification": "Diploma",
+          "level": "diploma",
+          "faculty": "Faculty of Computing and Information Systems",
+          "duration": "2 years",
+          "source_url": "https://site.gctu.edu.gh/2026-2027-admissions",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "Diploma in Multimedia Technology",
+          "qualification": "Diploma",
+          "level": "diploma",
+          "faculty": "Faculty of Computing and Information Systems",
+          "duration": "2 years",
+          "source_url": "https://site.gctu.edu.gh/2026-2027-admissions",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "Diploma in Data Science and Analytics",
+          "qualification": "Diploma",
+          "level": "diploma",
+          "faculty": "Faculty of Computing and Information Systems",
+          "duration": "2 years",
+          "source_url": "https://site.gctu.edu.gh/2026-2027-admissions",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BSc Telecommunications Engineering",
+          "qualification": "BSc",
+          "level": "bachelors",
+          "faculty": "Faculty of Engineering",
+          "duration": "4 years",
+          "source_url": "https://site.gctu.edu.gh/2026-2027-admissions",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BSc Computer Engineering",
+          "qualification": "BSc",
+          "level": "bachelors",
+          "faculty": "Faculty of Engineering",
+          "duration": "4 years",
+          "source_url": "https://site.gctu.edu.gh/2026-2027-admissions",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BSc Electrical and Electronics Engineering",
+          "qualification": "BSc",
+          "level": "bachelors",
+          "faculty": "Faculty of Engineering",
+          "duration": "4 years",
+          "source_url": "https://site.gctu.edu.gh/2026-2027-admissions",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BSc Mathematics",
+          "qualification": "BSc",
+          "level": "bachelors",
+          "faculty": "Faculty of Engineering",
+          "duration": "4 years",
+          "source_url": "https://site.gctu.edu.gh/2026-2027-admissions",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BSc Actuarial Science with Data Analytics",
+          "qualification": "BSc",
+          "level": "bachelors",
+          "faculty": "Faculty of Engineering",
+          "duration": "4 years",
+          "source_url": "https://site.gctu.edu.gh/2026-2027-admissions",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BSc Computational Statistics",
+          "qualification": "BSc",
+          "level": "bachelors",
+          "faculty": "Faculty of Engineering",
+          "duration": "4 years",
+          "source_url": "https://site.gctu.edu.gh/2026-2027-admissions",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "Diploma in Telecommunications Engineering",
+          "qualification": "Diploma",
+          "level": "diploma",
+          "faculty": "Faculty of Engineering",
+          "duration": "2 years",
+          "source_url": "https://site.gctu.edu.gh/2026-2027-admissions",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "Diploma in Computational Statistics",
+          "qualification": "Diploma",
+          "level": "diploma",
+          "faculty": "Faculty of Engineering",
+          "duration": "2 years",
+          "source_url": "https://site.gctu.edu.gh/2026-2027-admissions",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BSc Accounting with Computing",
+          "qualification": "BSc",
+          "level": "bachelors",
+          "faculty": "GCTU Business School",
+          "duration": "4 years",
+          "source_url": "https://site.gctu.edu.gh/2026-2027-admissions",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BSc Economics",
+          "qualification": "BSc",
+          "level": "bachelors",
+          "faculty": "GCTU Business School",
+          "duration": "4 years",
+          "source_url": "https://site.gctu.edu.gh/2026-2027-admissions",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BSc Procurement and Logistics",
+          "qualification": "BSc",
+          "level": "bachelors",
+          "faculty": "GCTU Business School",
+          "duration": "4 years",
+          "source_url": "https://site.gctu.edu.gh/2026-2027-admissions",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BSc E-Commerce and Marketing Management",
+          "qualification": "BSc",
+          "level": "bachelors",
+          "faculty": "GCTU Business School",
+          "duration": "4 years",
+          "source_url": "https://site.gctu.edu.gh/2026-2027-admissions",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BSc Financial Technology",
+          "qualification": "BSc",
+          "level": "bachelors",
+          "faculty": "GCTU Business School",
+          "duration": "4 years",
+          "source_url": "https://site.gctu.edu.gh/2026-2027-admissions",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "BSc Business Administration",
+          "qualification": "BSc",
+          "level": "bachelors",
+          "faculty": "GCTU Business School",
+          "duration": "4 years",
+          "source_url": "https://site.gctu.edu.gh/2026-2027-admissions",
+          "admission_year": "2026/2027",
+          "specialisations": [
+            "Banking and Finance",
+            "Human Resource Management",
+            "Marketing",
+            "Accounting",
+            "Management"
+          ]
+        },
+        {
+          "title": "Diploma in Public Relations",
+          "qualification": "Diploma",
+          "level": "diploma",
+          "faculty": "GCTU Business School",
+          "duration": "2 years",
+          "source_url": "https://site.gctu.edu.gh/2026-2027-admissions",
+          "admission_year": "2026/2027"
+        },
+        {
+          "title": "Diploma in Administration",
+          "qualification": "Diploma",
+          "level": "diploma",
+          "faculty": "GCTU Business School",
+          "duration": "2 years",
+          "source_url": "https://site.gctu.edu.gh/2026-2027-admissions",
+          "admission_year": "2026/2027",
+          "specialisations": [
+            "Management",
+            "Accounting",
+            "Marketing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "098960a1-b270-47bf-9999-dd864ea9b18c",
+      "name": "Achimota School",
+      "type": "school",
+      "region": "Greater Accra",
+      "logo_pending": {
+        "source_url": "https://commons.wikimedia.org/wiki/File:ACHIMOTA_CREST.jpg",
+        "reason": "The crest and its reuse notice were found. The source host returned HTTP 429 on the verified file download."
+      }
+    }
+  ]
+}

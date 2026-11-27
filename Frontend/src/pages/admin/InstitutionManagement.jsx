@@ -3,6 +3,7 @@ import DashboardPageHeader from '../../components/dashboard/DashboardPageHeader'
 import Icon from '../../components/ui/Icon'
 import Modal from '../../components/ui/Modal'
 import { apiGet, apiPost, apiDelete, ApiError } from '../../services/apiClient'
+import { TableSkeleton } from '../../components/ui/Skeleton'
 
 const GHANA_REGIONS = [
   'Ashanti', 'Bono', 'Bono East', 'Ahafo', 'Central', 'Eastern', 'Greater Accra', 'Northern',
@@ -211,7 +212,7 @@ export default function InstitutionManagement() {
               {loading ? (
                 <tr>
                   <td colSpan={4} className="px-6 py-10 text-center text-on-surface-variant">
-                    Loading…
+                    <TableSkeleton />
                   </td>
                 </tr>
               ) : loadError ? (

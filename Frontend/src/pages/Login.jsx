@@ -15,7 +15,7 @@ import {
 } from '../components/auth/AuthUi'
 
 const HIGHLIGHTS = [
-  { icon: 'school', title: 'Verified scholarships', text: 'Checked against official websites, sorted by deadline' },
+  { icon: 'school', title: 'Scholarship listings', text: 'Explore funding options and check provider requirements' },
   { icon: 'explore', title: 'Career discovery', text: 'Take the quiz and chat with the AI Career Counsellor' },
   { icon: 'group', title: 'Mentorship & growth', text: 'Mentors, a reading tracker and a self-development library' },
 ]

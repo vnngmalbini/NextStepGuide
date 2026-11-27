@@ -57,11 +57,37 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,woff,woff2}'],
+        globPatterns: [
+          'index.html', 'manifest.webmanifest', 'favicon.*', 'pwa-*.png', 'maskable-icon-*.png',
+          'assets/{index,react,jsx-runtime,preload-helper,apiClient}-*.js',
+          'assets/index-*.css',
+        ],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/api/, /^\/admin/],
         cleanupOutdatedCaches: true,
         runtimeCaching: [
+          {
+            // Browsed routes stay available offline without downloading every
+            // dashboard, quiz and library module during first installation.
+            urlPattern: ({ url }) => url.origin === self.location.origin &&
+              /^\/assets\/[^/]+-[\w-]+\.(js|css)$/.test(url.pathname),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'app-route-assets-v1',
+              expiration: { maxEntries: 100, maxAgeSeconds: 60 * 60 * 24 * 14 },
+              cacheableResponse: { statuses: [200] },
+            },
+          },
+          {
+            urlPattern: ({ url }) => url.origin === self.location.origin &&
+              (url.pathname.startsWith('/images/careers/') || /\/assets\/pdf\.worker.*\.mjs$/.test(url.pathname)),
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'catalogue-media-v1',
+              expiration: { maxEntries: 180, maxAgeSeconds: 60 * 60 * 24 * 30 },
+              cacheableResponse: { statuses: [200] },
+            },
+          },
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
             handler: 'CacheFirst',
@@ -89,6 +115,12 @@ export default defineConfig({
             },
           },
           {
+            // Admissions prices can be withdrawn between requests. Avoid offline replays of older prices.
+            urlPattern: ({ url }) => /\/api\/(institutions|application-forms)(\/|$)/.test(url.pathname),
+            method: 'GET',
+            handler: 'NetworkOnly',
+          },
+          {
             // Same-origin or cross-origin PUBLIC API GET requests only: try
             // the network first (so data is always fresh when online) but
             // fall back to the last successful response on a flaky/offline
@@ -111,7 +143,7 @@ export default defineConfig({
             method: 'GET',
             handler: 'NetworkFirst',
             options: {
-              cacheName: 'api-get-responses',
+              cacheName: 'api-get-responses-v2',
               networkTimeoutSeconds: 5,
               expiration: { maxEntries: 100, maxAgeSeconds: 60 * 60 * 24 },
               cacheableResponse: { statuses: [0, 200] },

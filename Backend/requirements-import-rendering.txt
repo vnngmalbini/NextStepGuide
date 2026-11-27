@@ -1,0 +1,2 @@
+# Optional, server-only; browser requests remain subject to the same source/robots/SSRF rules.
+playwright>=1.48,<2.0

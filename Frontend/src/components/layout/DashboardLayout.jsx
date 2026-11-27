@@ -78,11 +78,7 @@ export default function DashboardLayout({ role, children }) {
       )
     })
 
-  const isSpecialYouthPathway =
-    role === 'youth' && ['teen_mother_program', 'dropout_re_entry'].includes(user?.educationLevel)
-  const visibleGeneralLinks = isSpecialYouthPathway
-    ? []
-    : GENERAL_LINKS.filter(
+  const visibleGeneralLinks = GENERAL_LINKS.filter(
         (item) =>
           (!item.roles || item.roles.includes(role)) &&
           !navItems.some((navItem) => navItem.to === item.to),

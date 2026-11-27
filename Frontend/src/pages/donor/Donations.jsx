@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import DashboardPageHeader from '../../components/dashboard/DashboardPageHeader'
 import Icon from '../../components/ui/Icon'
 import { apiGet } from '../../services/apiClient'
+import { TableSkeleton } from '../../components/ui/Skeleton'
 
 const STATUS_STYLES = {
   success: 'bg-secondary-container text-on-secondary-container',
@@ -39,7 +40,7 @@ export default function Donations() {
       />
 
       {loading ? (
-        <p className="text-on-surface-variant">Loading…</p>
+        <TableSkeleton />
       ) : loadError ? (
         <p className="text-error">{loadError}</p>
       ) : donations.length === 0 ? (

@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import {
   DetailBanner,
@@ -14,33 +13,24 @@ import {
 import Icon from '../components/ui/Icon'
 import NextStep from '../components/ui/NextStep'
 import { careerPhoto } from '../data/careerImages'
-import { apiGet } from '../services/apiClient'
+import { useApiResource } from '../hooks/useApiResource'
+import { DetailSkeleton } from '../components/ui/Skeleton'
 
 export default function CareerDetail() {
   const { careerId } = useParams()
-  const [career, setCareer] = useState(null)
-  const [loading, setLoading] = useState(true)
-  const [loadError, setLoadError] = useState('')
-
-  useEffect(() => {
-    setLoading(true)
-    setLoadError('')
-    apiGet(`/careers/${careerId}/`)
-      .then(setCareer)
-      .catch(() => setLoadError("We couldn't load this career. It may have been removed."))
-      .finally(() => setLoading(false))
-  }, [careerId])
+  const { data: career, loading, error: loadError, reload } = useApiResource(`/careers/${careerId}/`)
 
   const fieldLink = career ? `/career-fields/${career.career_path.id}` : '/career-quiz'
 
   return (
     <DetailContainer backTo={fieldLink} backLabel={career ? career.career_path.title : 'careers'}>
-      {loading ? (
-        <DetailStatus>Loading career…</DetailStatus>
-      ) : loadError || !career ? (
-        <DetailStatus>{loadError || 'Career not found.'}</DetailStatus>
+      {loading && !career ? (
+        <DetailSkeleton photo />
+      ) : !career ? (
+        <DetailStatus>{loadError || 'Career not found.'}<button onClick={reload} className="ml-3 underline">Retry</button></DetailStatus>
       ) : (
         <>
+          {loadError && <p role="alert">{loadError} <button onClick={reload} className="underline">Retry</button></p>}
           <DetailBanner eyebrow={career.career_path.title} title={career.title} icon="work" photo={careerPhoto(career.title)}>
             {career.summary && <p>{career.summary}</p>}
           </DetailBanner>
@@ -49,11 +39,12 @@ export default function CareerDetail() {
             aside={
               <>
                 {career.typical_earnings && (
-                  <SideCard title="Typical earnings">
+                  <SideCard title="Reported earnings estimate">
                     <p className="flex items-start gap-2 font-label-lg text-base text-on-surface">
                       <Icon name="payments" className="mt-0.5 text-xl text-primary" aria-hidden="true" />
                       {career.typical_earnings}
                     </p>
+                    <p className="mt-2 text-xs text-on-surface-variant">A dated earnings source is not recorded. Treat this as an unverified estimate; pay varies by employer, experience, and location.</p>
                   </SideCard>
                 )}
                 <SideCard title="Career field">
@@ -74,7 +65,7 @@ export default function CareerDetail() {
               </DetailSection>
             )}
 
-            <DetailSection icon="menu_book" title="Courses that lead here">
+            <DetailSection icon="menu_book" title="Verified programme pathways">
               {career.courses.length === 0 ? (
                 <p className="text-body-md text-on-surface-variant">
                   We&apos;re still linking courses to this career. Check back soon, or explore the{' '}

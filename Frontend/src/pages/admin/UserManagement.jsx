@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import DashboardPageHeader from '../../components/dashboard/DashboardPageHeader'
 import Icon from '../../components/ui/Icon'
 import { apiGet, apiPatch } from '../../services/apiClient'
+import { TableSkeleton } from '../../components/ui/Skeleton'
 
 function displayName(user) {
   const profile = user.youth_profile || user.counselor_profile || user.donor_profile
@@ -86,7 +87,7 @@ export default function UserManagement() {
               {loading ? (
                 <tr>
                   <td colSpan={5} className="px-6 py-10 text-center text-on-surface-variant">
-                    Loading…
+                    <TableSkeleton />
                   </td>
                 </tr>
               ) : loadError ? (

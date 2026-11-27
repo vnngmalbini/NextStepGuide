@@ -9,7 +9,7 @@ from django.db import migrations, models
 LEGACY_VERSION = 'synthetic-demo-v1'
 LEGACY_RELABEL = 'legacy-heuristic-rules-v1'
 LEGACY_LIMITATION = (
-    'Recorded before DERA distinguished model predictions from heuristic checks. This result came from '
+    'Recorded before NextStepGuide distinguished model predictions from heuristic checks. This result came from '
     'hand-set scoring rules, not a trained model; its former score and risk band are kept for audit only '
     'and are not a probability of dropout.'
 )

@@ -12,8 +12,8 @@ PARTNERS_URL = '/api/partners/'
 
 @override_settings(
     EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend',
-    CONTACT_NOTIFICATION_EMAIL='team@dera.example',
-    DEFAULT_FROM_EMAIL='NextStepGuide <dera-mailer@dera.example>',
+    CONTACT_NOTIFICATION_EMAIL='team@nextstepguide.example',
+    DEFAULT_FROM_EMAIL='NextStepGuide <nextstepguide-mailer@nextstepguide.example>',
 )
 class PartnershipApplicationTests(TestCase):
     def setUp(self):
@@ -36,7 +36,7 @@ class PartnershipApplicationTests(TestCase):
         self.assertEqual(saved.status, 'new')
         self.assertEqual(len(mail.outbox), 1)
         email = mail.outbox[0]
-        self.assertEqual(email.to, ['team@dera.example'])
+        self.assertEqual(email.to, ['team@nextstepguide.example'])
         self.assertEqual(email.reply_to, ['kofi@example.com'])
         for detail in ('Kofi Boateng', 'Family', '+233 24 123 4567', 'sponsor two students'):
             self.assertIn(detail, email.body)

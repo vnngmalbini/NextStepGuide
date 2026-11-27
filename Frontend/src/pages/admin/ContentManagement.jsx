@@ -1,7 +1,9 @@
+import SafeImage from '../../components/ui/SafeImage'
 import { useEffect, useState } from 'react'
 import DashboardPageHeader from '../../components/dashboard/DashboardPageHeader'
 import Icon from '../../components/ui/Icon'
-import { apiGet, apiPostForm, apiDelete, ApiError } from '../../services/apiClient'
+import { apiGet, apiPostForm, apiPatchForm, apiDelete, ApiError } from '../../services/apiClient'
+import { TableSkeleton } from '../../components/ui/Skeleton'
 
 const GHANA_REGIONS = [
   'Ashanti', 'Bono', 'Bono East', 'Ahafo', 'Central', 'Eastern', 'Greater Accra', 'Northern',
@@ -14,8 +16,8 @@ const CONSENT_STYLES = {
   revoked: 'bg-error-container text-on-error-container',
 }
 
-function AddStoryModal({ careerPaths, onClose, onCreated }) {
-  const [form, setForm] = useState({ title: '', speaker_name: '', narrative: '', region: '', career_path_id: '' })
+function AddStoryModal({ careerPaths, onClose, onCreated, story }) {
+  const [form, setForm] = useState({ title: story?.title || '', speaker_name: story?.speaker_name || '', narrative: story?.narrative || '', region: story?.region || '', career_path_id: story?.career_path?.id || '', youtube_url: story?.youtube_url || '', invitation: story?.invitation || '' })
   const [photo, setPhoto] = useState(null)
   const [photoPreview, setPhotoPreview] = useState('')
   const [submitting, setSubmitting] = useState(false)
@@ -31,6 +33,7 @@ function AddStoryModal({ careerPaths, onClose, onCreated }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+    if (submitting) return
     setSubmitting(true)
     setError('')
     try {
@@ -38,12 +41,14 @@ function AddStoryModal({ careerPaths, onClose, onCreated }) {
       data.append('title', form.title)
       if (form.speaker_name) data.append('speaker_name', form.speaker_name)
       data.append('narrative', form.narrative)
+      data.append('youtube_url', form.youtube_url)
+      data.append('invitation', form.invitation)
       if (form.region) data.append('region', form.region)
       if (form.career_path_id) data.append('career_path_id', form.career_path_id)
       if (photo) data.append('photo', photo)
-      data.append('consent_status', 'granted')
+      data.append('consent_status', story?.consent_status || 'granted')
 
-      const created = await apiPostForm('/stories/', data)
+      const created = story ? await apiPatchForm(`/stories/${story.id}/`, data) : await apiPostForm('/stories/', data)
       onCreated(created)
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Could not save this story. Please try again.')
@@ -54,9 +59,9 @@ function AddStoryModal({ careerPaths, onClose, onCreated }) {
 
   return (
     <div className="fixed inset-0 z-[100] bg-white/80 backdrop-blur-md flex items-center justify-center px-margin-mobile">
-      <div className="bg-surface-container-lowest rounded-xl shadow-2xl max-w-lg w-full p-md md:p-lg border border-outline-variant/30">
+      <div className="bg-surface-container-lowest rounded-xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-md md:p-lg border border-outline-variant/30">
         <div className="flex items-center justify-between mb-md">
-          <h3 className="font-headline-sm text-headline-sm text-on-surface">Add a Story</h3>
+          <h3 className="font-headline-sm text-headline-sm text-on-surface">{story ? 'Edit Story' : 'Add a Story'}</h3>
           <button onClick={onClose} className="text-on-surface-variant hover:text-error transition-colors">
             <Icon name="close" />
           </button>
@@ -69,6 +74,8 @@ function AddStoryModal({ careerPaths, onClose, onCreated }) {
         )}
 
         <form className="space-y-md" onSubmit={handleSubmit}>
+          <label className="block">YouTube video link<input type="url" name="youtube_url" value={form.youtube_url} onChange={handleChange} className="w-full border rounded-xl p-3" placeholder="https://www.youtube.com/watch?v=?"/></label>
+          <label className="block">Short invitation (describe this person's actual story)<textarea name="invitation" maxLength={500} value={form.invitation} onChange={handleChange} className="w-full border rounded-xl p-3"/></label>
           <div className="space-y-xs">
             <label className="font-label-lg text-label-lg text-on-surface-variant block" htmlFor="title">
               Title
@@ -110,7 +117,7 @@ function AddStoryModal({ careerPaths, onClose, onCreated }) {
               value={form.narrative}
               onChange={handleChange}
               className="w-full bg-surface-container border border-outline-variant rounded-lg px-md py-sm font-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 outline-none transition-all resize-none"
-              placeholder="Tell the story..."
+              placeholder="Tell the story?"
             />
           </div>
 
@@ -120,12 +127,12 @@ function AddStoryModal({ careerPaths, onClose, onCreated }) {
             </label>
             <div className="flex items-center gap-sm">
               {photoPreview && (
-                <img
+                <SafeImage
                   src={photoPreview}
                   alt="Preview"
                   loading="lazy"
                   decoding="async"
-                  className="h-16 w-16 rounded-full object-cover border border-outline-variant/40"
+                  className="h-16 w-16 rounded-lg bg-surface-container-low object-contain border border-outline-variant/40"
                 />
               )}
               <input
@@ -184,7 +191,7 @@ function AddStoryModal({ careerPaths, onClose, onCreated }) {
               className="flex-1 bg-primary text-on-primary font-semibold py-sm rounded-lg flex items-center justify-center gap-xs active:scale-95 transition-transform disabled:opacity-70"
             >
               {submitting ? <Icon name="progress_activity" className="animate-spin" /> : <Icon name="check" />}
-              Publish Story
+              {story ? 'Save Story' : 'Publish Story'}
             </button>
             <button
               type="button"
@@ -207,6 +214,7 @@ export default function ContentManagement() {
   const [loadError, setLoadError] = useState('')
   const [careerPaths, setCareerPaths] = useState([])
   const [showAddModal, setShowAddModal] = useState(false)
+  const [editingStory, setEditingStory] = useState(null)
   const [search, setSearch] = useState('')
   const [deletingId, setDeletingId] = useState(null)
 
@@ -221,8 +229,9 @@ export default function ContentManagement() {
   }, [])
 
   const handleStoryCreated = (created) => {
-    setStories((prev) => [created, ...prev])
+    setStories((prev) => [created, ...prev.filter(s=>s.id!==created.id)])
     setShowAddModal(false)
+    setEditingStory(null)
   }
 
   const handleDelete = async (id) => {
@@ -231,7 +240,7 @@ export default function ContentManagement() {
       await apiDelete(`/stories/${id}/`)
       setStories((prev) => prev.filter((s) => s.id !== id))
     } catch {
-      // leave the row in place if deletion fails
+      setLoadError('Could not delete this story. Please try again.')
     } finally {
       setDeletingId(null)
     }
@@ -270,7 +279,7 @@ export default function ContentManagement() {
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search stories by title, speaker, or region..."
+              placeholder="Search stories by title, speaker, or region?"
               className="w-full pl-10 pr-4 py-2 bg-surface border border-outline-variant rounded-full text-sm focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
             />
           </div>
@@ -293,7 +302,7 @@ export default function ContentManagement() {
               {loading ? (
                 <tr>
                   <td colSpan={7} className="px-6 py-10 text-center text-on-surface-variant">
-                    Loading…
+                    <TableSkeleton />
                   </td>
                 </tr>
               ) : loadError ? (
@@ -313,7 +322,7 @@ export default function ContentManagement() {
                   <tr key={story.id} className="hover:bg-surface-container transition-colors">
                     <td className="px-6 py-4">
                       {story.photo ? (
-                        <img src={story.photo} alt="" loading="lazy" decoding="async" className="h-10 w-10 rounded-full object-cover" />
+                        <SafeImage src={story.photo} alt="" loading="lazy" decoding="async" className="h-10 w-10 rounded-lg bg-surface-container-low object-contain" />
                       ) : (
                         <div className="h-10 w-10 rounded-full bg-surface-container-highest flex items-center justify-center">
                           <Icon name="person" className="text-on-surface-variant text-[18px]" />
@@ -333,7 +342,7 @@ export default function ContentManagement() {
                         {story.consent_status}
                       </span>
                     </td>
-                    <td className="px-6 py-4 text-right">
+                    <td className="px-6 py-4 text-right"><button className="underline mr-3" onClick={()=>{setEditingStory(story);setShowAddModal(true)}}>Edit</button>
                       <button
                         onClick={() => handleDelete(story.id)}
                         disabled={deletingId === story.id}
@@ -352,9 +361,9 @@ export default function ContentManagement() {
       </div>
 
       {showAddModal && (
-        <AddStoryModal
+        <AddStoryModal story={editingStory}
           careerPaths={careerPaths}
-          onClose={() => setShowAddModal(false)}
+          onClose={() => {setShowAddModal(false);setEditingStory(null)}}
           onCreated={handleStoryCreated}
         />
       )}

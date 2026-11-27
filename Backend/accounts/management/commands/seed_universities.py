@@ -76,7 +76,7 @@ class Command(BaseCommand):
                 skipped += 1
                 continue
 
-            _, was_created = Institution.objects.get_or_create(
+            _, was_created = Institution.objects.get_or_create_by_name(
                 name=name, defaults={'type': e['type'], 'region': region}
             )
             if was_created:

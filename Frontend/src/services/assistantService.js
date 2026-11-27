@@ -13,7 +13,7 @@ export class AssistantTimeoutError extends Error {
 
 /**
  * Sends a message to the site-wide NextStepGuide AI Assistant and streams the reply.
- * Uses the normal authenticated client (unlike Auntie DERA's anonymous one)
+ * Uses the normal authenticated client (unlike Auntie NextStepGuide's anonymous one)
  * so the backend can tailor answers to the signed-in user's role; visitors
  * work too.
  *

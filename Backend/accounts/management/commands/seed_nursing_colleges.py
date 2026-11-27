@@ -5,10 +5,8 @@ Wikipedia's "List of Nursing Training Colleges in Ghana" article (fetched
 
 Run with: python manage.py seed_nursing_colleges
 
-Modeled as type='college_of_education', the closest fit in this project's
-Institution.Type enum, since there is no dedicated nursing-college type in
-the schema (matches the earlier seed of Tamale Nursing and Midwifery
-Training College).
+Modeled as type='nursing_training_college' so these schools appear in the
+nursing-college category instead of being mixed in with Colleges of Education.
 """
 import json
 from pathlib import Path
@@ -48,8 +46,8 @@ class Command(BaseCommand):
                 skipped += 1
                 continue
 
-            _, was_created = Institution.objects.get_or_create(
-                name=name, defaults={'type': 'college_of_education', 'region': region}
+            _, was_created = Institution.objects.get_or_create_by_name(
+                name=name, defaults={'type': 'nursing_training_college', 'region': region}
             )
             if was_created:
                 created += 1

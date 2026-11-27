@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from '../../components/ui/Icon'
 import FreeBookReaderModal from '../../components/library/FreeBookReaderModal'
@@ -6,6 +6,7 @@ import ReflectionModal from '../../components/library/ReflectionModal'
 import UnifiedBookCard from '../../components/library/UnifiedBookCard'
 import useMyBooks from '../../hooks/useMyBooks'
 import { fetchReadingChallenges, fetchReadingStats } from '../../services/libraryService'
+import { DetailSkeleton } from '../../components/ui/Skeleton'
 
 const STATUS_FILTERS = [
   ['all', 'All'],
@@ -100,22 +101,39 @@ function ChallengeRow({ challenge }) {
 }
 
 export default function ReadingTracker() {
-  const { myBooks, loading, loadError, handleUpdate, handleRemove } = useMyBooks()
+  const { myBooks, loading, loadError, reload, handleUpdate, handleRemove } = useMyBooks()
 
   const [stats, setStats] = useState(null)
   const [challenges, setChallenges] = useState([])
+  const [statsError, setStatsError] = useState('')
+  const [challengesError, setChallengesError] = useState('')
   const [statusFilter, setStatusFilter] = useState('all')
   const [reflectionTarget, setReflectionTarget] = useState(null)
   const [readerTarget, setReaderTarget] = useState(null)
 
-  const refreshStats = () => {
-    fetchReadingStats().then(setStats)
-    fetchReadingChallenges().then((r) => setChallenges(r.results ?? r))
-  }
+  const refreshStats = useCallback(async () => {
+    const [statsResult, challengesResult] = await Promise.allSettled([
+      fetchReadingStats(),
+      fetchReadingChallenges(),
+    ])
+    if (statsResult.status === 'fulfilled') {
+      setStats(statsResult.value)
+      setStatsError('')
+    } else {
+      setStatsError(statsResult.reason?.message || 'Could not load your reading stats. Please try again.')
+    }
+    if (challengesResult.status === 'fulfilled') {
+      const result = challengesResult.value
+      setChallenges(result.results ?? result)
+      setChallengesError('')
+    } else {
+      setChallengesError(challengesResult.reason?.message || 'Could not load reading challenges. Please try again.')
+    }
+  }, [])
 
   useEffect(() => {
     refreshStats()
-  }, [])
+  }, [refreshStats])
 
   const libraryBooks = useMemo(() => {
     if (statusFilter === 'all') return myBooks
@@ -134,24 +152,13 @@ export default function ReadingTracker() {
   if (loading) {
     return (
       <>
-        <div className="flex items-center gap-2 text-on-surface-variant py-xl justify-center">
-          <Icon name="progress_activity" className="animate-spin" />
-          Loading your reading tracker…
-        </div>
+        <DetailSkeleton className="py-xl" />
       </>
     )
   }
 
-  if (loadError) {
-    return (
-      <>
-        <p className="text-error">{loadError}</p>
-      </>
-    )
-  }
-
-  const earnedBadges = stats?.badges.filter((b) => b.earned) ?? []
-  const lockedBadges = stats?.badges.filter((b) => !b.earned) ?? []
+  const earnedBadges = stats?.badges?.filter((b) => b.earned) ?? []
+  const lockedBadges = stats?.badges?.filter((b) => !b.earned) ?? []
 
   return (
     <>
@@ -189,6 +196,12 @@ export default function ReadingTracker() {
           />
         </div>
       )}
+      {statsError && (
+        <p role="alert" className="mb-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+          {statsError}{' '}
+          <button type="button" onClick={refreshStats} className="font-semibold underline">Retry</button>
+        </p>
+      )}
 
       <div className="mb-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
         {stats && (
@@ -214,7 +227,20 @@ export default function ReadingTracker() {
             ))}
           </Panel>
         )}
+        {challengesError && (
+          <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+            {challengesError}{' '}
+            <button type="button" onClick={refreshStats} className="font-semibold underline">Retry</button>
+          </p>
+        )}
       </div>
+
+      {loadError && (
+        <p role="alert" className="mb-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+          {loadError}{' '}
+          <button type="button" onClick={reload} className="font-semibold underline">Retry</button>
+        </p>
+      )}
 
       <Panel
         title="My library"

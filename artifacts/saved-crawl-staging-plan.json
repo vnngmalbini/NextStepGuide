@@ -1,0 +1,215 @@
+{
+  "run_id": "0f993000-a899-5741-9df7-f4e4b526c621",
+  "batch_hash": "203a57cfb98b6f1de43f0127a5fd1b700a808c61f06d5282049512d9becd92fd",
+  "applied": false,
+  "candidate_count": 5699,
+  "new_programmes": 2555,
+  "new_offerings": 2941,
+  "existing_candidate_offerings": 508,
+  "withheld_candidate_offerings": 2233,
+  "reasons": {
+    "historical_sources_only": 427,
+    "conflicting_extracted_fields": 524,
+    "explicit_award_and_title_not_confirmed_in_page_node": 646,
+    "institution_domain_alias_requires_resolution": 900,
+    "title_needs_cleanup": 120,
+    "possible_module_instead_of_programme": 25,
+    "qualification_requires_review": 25,
+    "calendar_text_in_title": 27,
+    "normalized_offering_conflict": 7,
+    "institution_identity_requires_review": 425
+  },
+  "per_institution": {
+    "2b0f5718-417f-492d-bf08-5c9652e8d0c7": {
+      "new_awaiting_review": 30,
+      "withheld": 36,
+      "programmes_created": 30
+    },
+    "13091e6a-a8b7-43fa-92e0-d7ba68b800b6": {
+      "new_awaiting_review": 17,
+      "withheld": 19,
+      "programmes_created": 17
+    },
+    "5009b647-a128-4b14-8211-bd3aedeafbdd": {
+      "withheld": 10
+    },
+    "4e2c60e9-b732-47d1-b282-7fb715f1fe0c": {
+      "new_awaiting_review": 39,
+      "withheld": 1,
+      "programmes_created": 39
+    },
+    "d98e854f-1e76-4dd1-8071-2eafba1f0a46": {
+      "withheld": 97
+    },
+    "33591379-8b74-4e03-a4da-8b9492ddaa7b": {
+      "new_awaiting_review": 20,
+      "withheld": 5,
+      "programmes_created": 20
+    },
+    "3cd68f0e-9dd9-48c3-a408-64ccebf5b7bc": {
+      "new_awaiting_review": 113,
+      "programmes_created": 111
+    },
+    "9bcdda98-975f-4120-85d5-2874a57b2885": {
+      "withheld": 1,
+      "new_awaiting_review": 35,
+      "programmes_created": 35
+    },
+    "a00d9c19-a430-47e2-8f57-0c2fe25f4de4": {
+      "new_awaiting_review": 74,
+      "programmes_created": 73
+    },
+    "e5d77579-1a41-4783-a90e-76acaf5c7aa7": {
+      "new_awaiting_review": 9,
+      "withheld": 1,
+      "programmes_created": 9
+    },
+    "aa376388-eead-4679-b608-06ca6f1e4dd4": {
+      "new_awaiting_review": 32,
+      "withheld": 128,
+      "programmes_created": 32
+    },
+    "5a9c2fb5-03c7-43cb-bf8b-182947c7f39c": {
+      "new_awaiting_review": 141,
+      "withheld": 2,
+      "programmes_created": 94
+    },
+    "c29d0bfd-8f6f-4980-881e-ab5b353f68df": {
+      "existing_programme_proposal": 11,
+      "new_awaiting_review": 14,
+      "programmes_created": 13
+    },
+    "2defbbde-a1dc-4504-9e23-ea7ab914c1f9": {
+      "existing_programme_proposal": 26,
+      "new_awaiting_review": 16,
+      "programmes_created": 12
+    },
+    "9cc1896e-dc5d-49f7-841a-9c7ca0287b37": {
+      "new_awaiting_review": 372,
+      "withheld": 441,
+      "existing_programme_proposal": 108,
+      "programmes_created": 363
+    },
+    "23b1bb7a-3d6f-42a5-89c0-63cce6cb7d31": {
+      "new_awaiting_review": 129,
+      "withheld": 49,
+      "existing_programme_proposal": 2,
+      "programmes_created": 128
+    },
+    "836fed2b-91c9-4e06-a1ed-7db69b0f8427": {
+      "new_awaiting_review": 13,
+      "programmes_created": 13
+    },
+    "1aee6c15-621e-4fc0-abbf-22ed1a1dba89": {
+      "existing_programme_proposal": 34,
+      "withheld": 32
+    },
+    "75406882-edbd-4f99-80a5-7f053370e06c": {
+      "new_awaiting_review": 66,
+      "withheld": 14,
+      "programmes_created": 66
+    },
+    "ef47d688-5733-45c5-b39e-268fd02541fc": {
+      "new_awaiting_review": 84,
+      "withheld": 1,
+      "programmes_created": 80
+    },
+    "2b4569d4-dc78-4282-9cf9-bedf14707938": {
+      "new_awaiting_review": 49,
+      "withheld": 5,
+      "programmes_created": 26
+    },
+    "4449e8e3-f9a7-4c3e-ae28-2472702fc067": {
+      "new_awaiting_review": 37,
+      "withheld": 1,
+      "programmes_created": 37
+    },
+    "902d94c1-1e72-4e82-9902-a613fe9fa2e8": {
+      "withheld": 97
+    },
+    "2c81a19a-4cc1-497b-8f57-c468b93918cf": {
+      "new_awaiting_review": 33,
+      "withheld": 2,
+      "programmes_created": 33
+    },
+    "a9d6950d-7a07-425a-8215-ebf48bb1f16e": {
+      "new_awaiting_review": 10,
+      "programmes_created": 8
+    },
+    "4cdda9a9-cf1a-42e5-98ea-73a92cf1fb2d": {
+      "withheld": 66
+    },
+    "ab384db1-7cbf-46e5-9832-73c9007af41b": {
+      "existing_programme_proposal": 40,
+      "new_awaiting_review": 177,
+      "withheld": 247,
+      "programmes_created": 137
+    },
+    "0760cea8-97fb-4a42-b062-f91cdfa58858": {
+      "new_awaiting_review": 411,
+      "existing_programme_proposal": 48,
+      "withheld": 41,
+      "programmes_created": 374
+    },
+    "b11f1b29-ff93-4216-8ff4-eea595a1a75b": {
+      "new_awaiting_review": 490,
+      "existing_programme_proposal": 12,
+      "withheld": 12,
+      "programmes_created": 340
+    },
+    "f74f6f3f-fb8a-484f-9efa-504efb71a8af": {
+      "withheld": 76,
+      "existing_programme_proposal": 1
+    },
+    "6ca9e52f-f628-4e14-802a-b5e2980df18e": {
+      "new_awaiting_review": 28,
+      "programmes_created": 27
+    },
+    "4aa527dc-601f-44d4-bf16-de196141db09": {
+      "new_awaiting_review": 3,
+      "withheld": 5,
+      "programmes_created": 3
+    },
+    "dce74fb6-e123-4347-9692-3ea264b86d9f": {
+      "withheld": 152,
+      "new_awaiting_review": 276,
+      "existing_programme_proposal": 107,
+      "programmes_created": 216
+    },
+    "e6d59390-3a1e-4dfb-94de-2924314845ef": {
+      "withheld": 52,
+      "new_awaiting_review": 83,
+      "existing_programme_proposal": 4,
+      "programmes_created": 83
+    },
+    "4adbb391-c731-4847-bb69-76cad836536f": {
+      "existing_programme_proposal": 51,
+      "withheld": 202,
+      "new_awaiting_review": 137,
+      "programmes_created": 116
+    },
+    "a44de4a4-445f-4acf-bcf1-80125d74989e": {
+      "new_awaiting_review": 20,
+      "programmes_created": 20
+    },
+    "e472256b-10d4-4b32-836b-d794afce9c52": {
+      "existing_programme_proposal": 64,
+      "withheld": 13
+    },
+    "aa164128-3a1c-4ddb-af11-ee546d2e9887": {
+      "withheld": 15
+    },
+    "6d2f5b35-76b9-46e8-95b0-aad844ecc603": {
+      "withheld": 200
+    },
+    "14f723f2-2ce1-49f6-af96-6974efde1404": {
+      "withheld": 200
+    },
+    "7cc4f5ec-04c8-4ba7-b326-54ee7bbeebec": {
+      "withheld": 10
+    }
+  },
+  "publication_status": "awaiting_review",
+  "existing_programmes_before": 616,
+  "note": "Read-only preflight; no database records changed."
+}

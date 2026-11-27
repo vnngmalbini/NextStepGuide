@@ -1,0 +1,517 @@
+[
+  {
+    "number": 1,
+    "title": "B.Ed. Accounting",
+    "cutoff_point": "15"
+  },
+  {
+    "number": 2,
+    "title": "B.Ed. Accounting with Management",
+    "cutoff_point": "15"
+  },
+  {
+    "number": 3,
+    "title": "B.Ed. Agriculture",
+    "cutoff_point": "19"
+  },
+  {
+    "number": 4,
+    "title": "B.Ed. Clothing and Textiles with Management in Living",
+    "cutoff_point": "18"
+  },
+  {
+    "number": 5,
+    "title": "B.Ed. Communication Design",
+    "cutoff_point": "15"
+  },
+  {
+    "number": 6,
+    "title": "B.Ed. Construction and Woodwork Technology",
+    "cutoff_point": "18"
+  },
+  {
+    "number": 7,
+    "title": "B.Ed. Early Childhood Education",
+    "cutoff_point": "18"
+  },
+  {
+    "number": 8,
+    "title": "B.Ed. Economics",
+    "cutoff_point": "17"
+  },
+  {
+    "number": 9,
+    "title": "B.Ed. Electrical and Electronic Engineering",
+    "cutoff_point": "18"
+  },
+  {
+    "number": 10,
+    "title": "B.Ed. English",
+    "cutoff_point": "16"
+  },
+  {
+    "number": 11,
+    "title": "B.Ed. Food and Nutrition with Management in Living",
+    "cutoff_point": "18"
+  },
+  {
+    "number": 12,
+    "title": "B.Ed. French",
+    "cutoff_point": "15"
+  },
+  {
+    "number": 13,
+    "title": "B.Ed. Geography",
+    "cutoff_point": "17"
+  },
+  {
+    "number": 14,
+    "title": "B.Ed. Ghanaian Language and Culture",
+    "cutoff_point": "17"
+  },
+  {
+    "number": 15,
+    "title": "B.Ed. Government",
+    "cutoff_point": "16"
+  },
+  {
+    "number": 16,
+    "title": "B.Ed. Health, Physical Education and Recreation",
+    "cutoff_point": "18"
+  },
+  {
+    "number": 17,
+    "title": "B.Ed. History",
+    "cutoff_point": "17"
+  },
+  {
+    "number": 18,
+    "title": "B.Ed. Inclusive Education",
+    "cutoff_point": "20"
+  },
+  {
+    "number": 19,
+    "title": "B.Ed. Information and Communication Technology",
+    "cutoff_point": "16"
+  },
+  {
+    "number": 20,
+    "title": "B.Ed. Integrated Arts",
+    "cutoff_point": "19"
+  },
+  {
+    "number": 21,
+    "title": "B.Ed. Junior High School Education",
+    "cutoff_point": "19"
+  },
+  {
+    "number": 22,
+    "title": "B.Ed. Management",
+    "cutoff_point": "18"
+  },
+  {
+    "number": 23,
+    "title": "B.Ed. Management with Accounting",
+    "cutoff_point": "18"
+  },
+  {
+    "number": 24,
+    "title": "B.Ed. Mathematics",
+    "cutoff_point": "15"
+  },
+  {
+    "number": 25,
+    "title": "B.Ed. Painting and Sculpture",
+    "cutoff_point": "16"
+  },
+  {
+    "number": 26,
+    "title": "B.Ed. Primary Education",
+    "cutoff_point": "18"
+  },
+  {
+    "number": 27,
+    "title": "B.Ed. Religious and Moral Studies",
+    "cutoff_point": "16"
+  },
+  {
+    "number": 28,
+    "title": "B.Ed. Robotics and Intelligent Systems",
+    "cutoff_point": "19"
+  },
+  {
+    "number": 29,
+    "title": "B.Ed. Science",
+    "cutoff_point": "20"
+  },
+  {
+    "number": 30,
+    "title": "B.Ed. Social Studies",
+    "cutoff_point": "16"
+  },
+  {
+    "number": 31,
+    "title": "BA African Studies",
+    "cutoff_point": "19"
+  },
+  {
+    "number": 32,
+    "title": "BA Anthropology",
+    "cutoff_point": "17"
+  },
+  {
+    "number": 33,
+    "title": "BA Arts",
+    "cutoff_point": "18"
+  },
+  {
+    "number": 34,
+    "title": "BA Chinese",
+    "cutoff_point": "20"
+  },
+  {
+    "number": 35,
+    "title": "BA Communication Studies",
+    "cutoff_point": "15"
+  },
+  {
+    "number": 36,
+    "title": "BA Film Studies",
+    "cutoff_point": "20"
+  },
+  {
+    "number": 37,
+    "title": "BA Information Science",
+    "cutoff_point": "18"
+  },
+  {
+    "number": 38,
+    "title": "BA Linguistics",
+    "cutoff_point": "16"
+  },
+  {
+    "number": 39,
+    "title": "BA Population and Health",
+    "cutoff_point": "16"
+  },
+  {
+    "number": 40,
+    "title": "BA Social Sciences",
+    "cutoff_point": "18"
+  },
+  {
+    "number": 41,
+    "title": "BA Theatre Studies",
+    "cutoff_point": "19"
+  },
+  {
+    "number": 42,
+    "title": "BCom Accounting",
+    "cutoff_point": "10"
+  },
+  {
+    "number": 43,
+    "title": "BCom Entrepreneurship and Graphic Design",
+    "cutoff_point": "18"
+  },
+  {
+    "number": 44,
+    "title": "BCom Entrepreneurship with International Business",
+    "cutoff_point": "20"
+  },
+  {
+    "number": 45,
+    "title": "BCom Finance",
+    "cutoff_point": "13"
+  },
+  {
+    "number": 46,
+    "title": "BCom Human Resource Management",
+    "cutoff_point": "14"
+  },
+  {
+    "number": 47,
+    "title": "BCom Management",
+    "cutoff_point": "16"
+  },
+  {
+    "number": 48,
+    "title": "BCom Marketing",
+    "cutoff_point": "18"
+  },
+  {
+    "number": 49,
+    "title": "BCom Procurement and Supply Chain Management",
+    "cutoff_point": "15"
+  },
+  {
+    "number": 50,
+    "title": "BSc Actuarial Science",
+    "cutoff_point": "15"
+  },
+  {
+    "number": 51,
+    "title": "BSc Agribusiness",
+    "cutoff_point": "16"
+  },
+  {
+    "number": 52,
+    "title": "BSc Agricultural Engineering",
+    "cutoff_point": "18"
+  },
+  {
+    "number": 53,
+    "title": "BSc Agriculture",
+    "cutoff_point": "20"
+  },
+  {
+    "number": 54,
+    "title": "BSc Agriculture Extension",
+    "cutoff_point": "20"
+  },
+  {
+    "number": 55,
+    "title": "BSc Agriculture Extension and Community Development",
+    "cutoff_point": "20"
+  },
+  {
+    "number": 56,
+    "title": "BSc Agro Processing",
+    "cutoff_point": "20"
+  },
+  {
+    "number": 57,
+    "title": "BSc Applied Economics",
+    "cutoff_point": "16"
+  },
+  {
+    "number": 58,
+    "title": "BSc Biochemistry",
+    "cutoff_point": "10"
+  },
+  {
+    "number": 59,
+    "title": "BSc Biomedical Sciences",
+    "cutoff_point": "12"
+  },
+  {
+    "number": 60,
+    "title": "BSc Chemical Engineering",
+    "cutoff_point": "13"
+  },
+  {
+    "number": 61,
+    "title": "BSc Chemistry",
+    "cutoff_point": "20"
+  },
+  {
+    "number": 62,
+    "title": "BSc Computer Science",
+    "cutoff_point": "13"
+  },
+  {
+    "number": 63,
+    "title": "BSc Conservation Biology and Entomology",
+    "cutoff_point": "18"
+  },
+  {
+    "number": 64,
+    "title": "BSc Diagnostic Imaging Technology",
+    "cutoff_point": "13"
+  },
+  {
+    "number": 65,
+    "title": "BSc Diagnostic Medical Sonography",
+    "cutoff_point": "13"
+  },
+  {
+    "number": 66,
+    "title": "BSc Dietetics",
+    "cutoff_point": "12"
+  },
+  {
+    "number": 67,
+    "title": "BSc Dispensing Opticianry",
+    "cutoff_point": "16"
+  },
+  {
+    "number": 68,
+    "title": "BSc Economics",
+    "cutoff_point": "15"
+  },
+  {
+    "number": 69,
+    "title": "BSc Economics With Finance",
+    "cutoff_point": "17"
+  },
+  {
+    "number": 70,
+    "title": "BSc Engineering Physics",
+    "cutoff_point": "13"
+  },
+  {
+    "number": 71,
+    "title": "BSc Environmental Science",
+    "cutoff_point": "16"
+  },
+  {
+    "number": 72,
+    "title": "BSc Fisheries and Aquatic Science",
+    "cutoff_point": "16"
+  },
+  {
+    "number": 73,
+    "title": "BSc Food Chemistry",
+    "cutoff_point": "16"
+  },
+  {
+    "number": 74,
+    "title": "BSc Forensic Science",
+    "cutoff_point": "16"
+  },
+  {
+    "number": 75,
+    "title": "BSc Geography and Regional Planning",
+    "cutoff_point": "15"
+  },
+  {
+    "number": 76,
+    "title": "BSc Health Information Management",
+    "cutoff_point": "16"
+  },
+  {
+    "number": 77,
+    "title": "BSc Horticulture",
+    "cutoff_point": "20"
+  },
+  {
+    "number": 78,
+    "title": "BSc Hospitality Management",
+    "cutoff_point": "15"
+  },
+  {
+    "number": 79,
+    "title": "BSc Industrial Chemistry",
+    "cutoff_point": "14"
+  },
+  {
+    "number": 80,
+    "title": "BSc Information Technology",
+    "cutoff_point": "15"
+  },
+  {
+    "number": 81,
+    "title": "BSc Laboratory Technology",
+    "cutoff_point": "16"
+  },
+  {
+    "number": 82,
+    "title": "BSc Livestock Science and Meat Technology",
+    "cutoff_point": "20"
+  },
+  {
+    "number": 83,
+    "title": "BSc Mathematics",
+    "cutoff_point": "18"
+  },
+  {
+    "number": 84,
+    "title": "BSc Mathematics and Statistics",
+    "cutoff_point": "17"
+  },
+  {
+    "number": 85,
+    "title": "BSc Mathematics with Business",
+    "cutoff_point": "18"
+  },
+  {
+    "number": 86,
+    "title": "BSc Mathematics with Economics",
+    "cutoff_point": "16"
+  },
+  {
+    "number": 87,
+    "title": "BSc Medical Laboratory Technology",
+    "cutoff_point": "12"
+  },
+  {
+    "number": 88,
+    "title": "BSc Mental Health Nursing",
+    "cutoff_point": "13"
+  },
+  {
+    "number": 89,
+    "title": "BSc Meteorology and Atmospheric Physics",
+    "cutoff_point": "19"
+  },
+  {
+    "number": 90,
+    "title": "BSc Midwifery",
+    "cutoff_point": "12"
+  },
+  {
+    "number": 91,
+    "title": "BSc Molecular Biology and Biotechnology",
+    "cutoff_point": "13"
+  },
+  {
+    "number": 92,
+    "title": "BSc Nursing",
+    "cutoff_point": "12"
+  },
+  {
+    "number": 93,
+    "title": "BSc Nutrition",
+    "cutoff_point": "13"
+  },
+  {
+    "number": 94,
+    "title": "BSc Physics",
+    "cutoff_point": "18"
+  },
+  {
+    "number": 95,
+    "title": "BSc Psychology",
+    "cutoff_point": "18"
+  },
+  {
+    "number": 96,
+    "title": "BSc Sport and Exercise Science",
+    "cutoff_point": "20"
+  },
+  {
+    "number": 97,
+    "title": "BSc Statistics",
+    "cutoff_point": "14"
+  },
+  {
+    "number": 98,
+    "title": "BSc Tourism Management",
+    "cutoff_point": "15"
+  },
+  {
+    "number": 99,
+    "title": "BSc Water and Public Health Engineering",
+    "cutoff_point": "18"
+  },
+  {
+    "number": 100,
+    "title": "LL.B. Law",
+    "cutoff_point": "10"
+  },
+  {
+    "number": 101,
+    "title": "MB ChB Medicine and Surgery (MB ChB)",
+    "cutoff_point": "8"
+  },
+  {
+    "number": 102,
+    "title": "OD Optometry",
+    "cutoff_point": "10"
+  },
+  {
+    "number": 103,
+    "title": "PharmD Pharmacy",
+    "cutoff_point": "10"
+  }
+]

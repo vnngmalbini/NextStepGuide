@@ -17,6 +17,12 @@ class ApplicationForm(models.Model):
     class Meta:
         db_table = 'application_forms'
 
+    @property
+    def public_price_ghs(self):
+        # Legacy tertiary voucher rows carry no intake, applicant category, or evidence.
+        # The published, scoped prices live on the institution admissions register.
+        return self.price_ghs if self.institution.type == 'school' else None
+
     def __str__(self):
         return self.title
 

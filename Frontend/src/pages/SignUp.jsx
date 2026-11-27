@@ -1,3 +1,4 @@
+import SafeImage from '../components/ui/SafeImage'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import Icon from '../components/ui/Icon'
@@ -95,8 +96,8 @@ export default function SignUp() {
           <p className="mt-5 text-[16px] leading-relaxed text-white/75">
             Create your account to get started and unlock a world of professional growth and organic connections.
           </p>
-          <img
-            className="mt-8 aspect-[4/3] w-full rounded-2xl object-cover shadow-[0_24px_48px_rgba(0,0,0,0.35)]"
+          <SafeImage
+            className="mt-8 aspect-[4/3] w-full rounded-2xl object-contain shadow-[0_24px_48px_rgba(0,0,0,0.35)]"
             alt="A group of smiling young people sitting together outdoors."
             loading="lazy"
             decoding="async"

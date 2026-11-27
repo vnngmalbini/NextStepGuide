@@ -335,6 +335,13 @@
     "license_url": "",
     "source": ""
   },
+  "biomedical-engineer": {
+    "title": "User-provided image",
+    "creator": "Provided by the user",
+    "license": "Used with permission",
+    "license_url": "",
+    "source": ""
+  },
   "risk-analyst-dashboard": {
     "title": "User-provided image",
     "creator": "Provided by the user",
@@ -971,5 +978,29 @@
     "license": "Provided for use in this website",
     "license_url": "",
     "source": ""
+  },
+  "economist-susan-athey": {
+    "title": "Economist Susan Athey 2020 01.jpg",
+    "creator": "Cmichel67",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Economist_Susan_Athey_2020_01.jpg",
+    "changes": "Resized to WebP without cropping."
+  },
+  "dentist-navy": {
+    "title": "A Navy dentist exames a patient at sea.jpg",
+    "creator": "MC3 Leonard Adams Jr. / U.S. Navy",
+    "license": "Public domain (U.S. government work)",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:A_Navy_dentist_exames_a_patient_at_sea.jpg",
+    "changes": "Resized to WebP without cropping."
+  },
+  "lawyer-jackson": {
+    "title": "Ketanji Brown Jackson (robe photo).jpg",
+    "creator": "H2rty",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Ketanji_Brown_Jackson_(robe_photo).jpg",
+    "changes": "Resized to WebP without cropping."
   }
 }

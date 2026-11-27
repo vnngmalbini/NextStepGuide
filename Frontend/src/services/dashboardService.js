@@ -244,9 +244,5 @@ const FETCHERS = {
 export async function fetchDashboardSummary(role) {
   const fetcher = FETCHERS[role]
   if (!fetcher) return { stats: [], quickActions: [], activity: [] }
-  try {
-    return await fetcher()
-  } catch {
-    return { stats: [], quickActions: [], activity: [] }
-  }
+  return fetcher()
 }

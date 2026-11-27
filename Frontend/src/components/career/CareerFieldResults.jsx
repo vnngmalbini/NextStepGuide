@@ -1,7 +1,9 @@
+import SafeImage from '../ui/SafeImage'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from '../ui/Icon'
 import CareerPhoto from './CareerPhoto'
+import CareerRoleLinks from './CareerRoleLinks'
 import { careerPhoto } from '../../data/careerImages'
 
 /**
@@ -18,7 +20,7 @@ import { careerPhoto } from '../../data/careerImages'
  * linking away (the list response already carries every career).
  * Only fields the API actually returned are shown - nothing is filled in.
  */
-const CARD_GRID = 'grid gap-3 sm:grid-cols-2'
+const CARD_GRID = 'card-grid sm:grid-cols-2'
 
 const COURSE_LEVELS = {
   certificate: 'Certificate',
@@ -70,24 +72,24 @@ const INSTITUTION_TYPE_LABELS = {
 }
 
 function CareerCard({ career, matchContext }) {
-  const reason = matchContext
-    ? `Suggested because your answers leaned toward ${matchContext.interestDescription}. ${career.title} is part of ${matchContext.fieldTitle}, which is worth exploring with that interest profile.`
-    : null
-
   return (
     <li className="min-w-0">
-      <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#e3e5dc] bg-white shadow-sm transition-all hover:border-primary/40 hover:shadow-md">
-        <CareerPhoto photo={careerPhoto(career.title)} sizes="(min-width: 640px) 360px, 100vw" className="aspect-[4/3]" />
-        <div className="flex flex-1 flex-col p-5">
-          <h5 className="min-w-0 break-words font-headline-sm text-[17px] font-bold text-[#14231a]">{career.title}</h5>
+      <article className="flex h-full flex-col overflow-hidden rounded-xl border border-[#e3e5dc] bg-white transition-colors hover:border-primary/40">
+        <CareerPhoto
+          photo={careerPhoto(career.title)}
+          sizes="(min-width: 640px) 360px, 100vw"
+          className="bg-[#eef2e9]"
+        />
+        <div className="flex flex-1 flex-col p-4">
+          <h5 className="min-h-[3rem] min-w-0 break-words font-headline-sm text-[17px] font-bold text-[#14231a]">{career.title}</h5>
           {career.summary && (
-            <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-on-surface-variant">{career.summary}</p>
+            <p className="mt-2 text-sm leading-relaxed text-on-surface-variant">{career.summary}</p>
           )}
 
           {career.typical_earnings && (
             <div className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-emerald-200/60 bg-emerald-50/80 px-2.5 py-1 text-xs font-semibold text-emerald-900">
               <Icon name="payments" className="text-[16px] text-primary" aria-hidden="true" />
-              <span>Typical Earnings: {career.typical_earnings}</span>
+              <span>Unverified earnings estimate: {career.typical_earnings}</span>
             </div>
           )}
 
@@ -98,12 +100,6 @@ function CareerCard({ career, matchContext }) {
                 Aligned with {matchContext.interestTitle}
               </span>
             </div>
-          )}
-
-          {reason && (
-            <p className="mt-2 rounded-xl border border-[#e8ecdf] bg-[#f7f9f4] p-3 text-xs leading-relaxed text-[#2b3a2f]">
-              {reason}
-            </p>
           )}
 
           <div className="mt-auto pt-4">
@@ -121,15 +117,15 @@ function CareerCard({ career, matchContext }) {
   )
 }
 
-function CourseCard({ course, fieldTitle }) {
+function CourseCard({ course }) {
   const level = COURSE_LEVELS[course.level]
   const schoolPath = course.institution?.id ? `/institutions/${course.institution.id}` : `/courses/${course.id}`
 
   return (
     <li className="min-w-0">
       <article className="flex h-full flex-col rounded-2xl border border-[#e3e5dc] bg-white p-5 shadow-sm transition-all hover:border-primary/40 hover:shadow-md">
-        <div className="flex items-start justify-between gap-2">
-          <h5 className="font-headline-sm text-[16px] font-bold text-[#14231a]">{course.title}</h5>
+        <div className="flex items-start justify-between gap-3">
+          <h5 className="min-w-0 break-words font-headline-sm text-[16px] font-bold leading-snug text-[#14231a]">{course.title}</h5>
           {level && (
             <span className="shrink-0 rounded-md bg-stone-100 px-2 py-0.5 text-[11px] font-semibold text-stone-700">
               {level}
@@ -150,7 +146,7 @@ function CourseCard({ course, fieldTitle }) {
           </p>
         )}
 
-        <div className="mt-2 flex flex-wrap items-center gap-2">
+        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5">
           {course.duration && (
             <span className="inline-flex items-center gap-1 text-xs text-on-surface-variant">
               <Icon name="schedule" className="text-[14px]" aria-hidden="true" />
@@ -166,44 +162,36 @@ function CourseCard({ course, fieldTitle }) {
         </div>
 
         {course.cutoff_point ? (
-          <div className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-amber-200/80 bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-900">
-            <Icon name="verified" className="text-[15px] text-amber-700" aria-hidden="true" />
-            <span>Cut-off: Aggregate {course.cutoff_point}</span>
+          <div className="mt-3 flex items-center gap-1.5 rounded-lg border border-amber-200/80 bg-amber-50 px-2.5 py-2 text-xs font-bold text-amber-900">
+            <Icon name="info" className="text-[15px] text-amber-700" aria-hidden="true" />
+            <span>Reported cut-off: Aggregate {course.cutoff_point}</span>
             {course.cutoff_point_year && (
               <span className="font-normal text-amber-800/80">({course.cutoff_point_year})</span>
             )}
           </div>
         ) : (
-          <div className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-stone-50 px-2.5 py-1 text-xs font-medium text-stone-600">
+          <div className="mt-3 flex items-center gap-1.5 rounded-lg border border-stone-200 bg-stone-50 px-2.5 py-2 text-xs font-medium text-stone-600">
             <Icon name="info" className="text-[15px] text-stone-400" aria-hidden="true" />
             <span>Cut-off: Check admissions office</span>
           </div>
         )}
 
-        {course.description && (
-          <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-on-surface-variant">
-            {course.description}
-          </p>
-        )}
+        <CareerRoleLinks
+          careers={course.careers ?? []}
+        />
 
-        {fieldTitle && !course.description && (
-          <p className="mt-2 text-xs leading-relaxed text-[#2b3a2f]">
-            This programme is linked to {fieldTitle}. Other routes may also lead to related careers.
-          </p>
-        )}
-
-        <div className="mt-auto flex flex-wrap gap-2 pt-4">
+        <div className="mt-auto flex flex-wrap gap-2 pt-3">
           <Link
             to={schoolPath}
-            className={`inline-flex min-h-10 items-center rounded-xl bg-primary px-3.5 py-2 text-xs font-semibold text-on-primary shadow-sm hover:shadow-md transition-all ${FOCUS_RING}`}
+            className={`inline-flex min-h-9 items-center rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-on-primary transition-colors hover:bg-primary-container ${FOCUS_RING}`}
           >
-            Find Schools & Requirements
+            Find schools
           </Link>
           <Link
             to={`/courses/${course.id}`}
-            className={`inline-flex min-h-10 items-center rounded-xl border border-outline-variant bg-white px-3.5 py-2 text-xs font-semibold text-[#14231a] hover:bg-[#f1f4ee] transition-colors ${FOCUS_RING}`}
+            className={`inline-flex min-h-9 items-center rounded-lg border border-outline-variant bg-white px-3 py-1.5 text-xs font-semibold text-[#14231a] hover:bg-[#f1f4ee] transition-colors ${FOCUS_RING}`}
           >
-            View Programme
+            View programme
           </Link>
         </div>
       </article>
@@ -216,10 +204,10 @@ function InstitutionCard({ inst, relatedCourse }) {
 
   return (
     <li className="min-w-0">
-      <article className="flex h-full flex-col rounded-2xl border border-[#e3e5dc] bg-white p-5 shadow-sm transition-all hover:border-primary/40 hover:shadow-md">
+      <article className="flex h-full flex-col rounded-xl border border-[#e3e5dc] bg-white p-4 transition-colors hover:border-primary/40">
         <div className="flex items-start gap-3">
           {inst.logo_url ? (
-            <img
+            <SafeImage
               src={inst.logo_url}
               alt=""
               className="h-11 w-11 shrink-0 rounded-xl border border-stone-200 bg-white object-contain p-1 shadow-xs"
@@ -230,7 +218,7 @@ function InstitutionCard({ inst, relatedCourse }) {
             </div>
           )}
           <div className="min-w-0 flex-1">
-            <h5 className="font-headline-sm text-[16px] font-bold text-[#14231a] leading-snug">{inst.name}</h5>
+            <h5 className="break-words font-headline-sm text-[16px] font-bold text-[#14231a] leading-snug">{inst.name}</h5>
             <div className="mt-1 flex flex-wrap items-center gap-1.5">
               <span className="rounded-md bg-stone-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-stone-600">
                 {typeLabel}
@@ -246,12 +234,6 @@ function InstitutionCard({ inst, relatedCourse }) {
           <div className="mt-3 rounded-xl border border-[#e8ecdf] bg-[#f9faf7] p-3">
             <p className="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Offered Programme</p>
             <p className="mt-0.5 text-xs font-semibold text-[#1a2614]">{relatedCourse.title}</p>
-            {relatedCourse.cutoff_point && (
-              <p className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-amber-800">
-                <Icon name="verified" className="text-[13px] text-amber-700" aria-hidden="true" />
-                Cut-off: Aggregate {relatedCourse.cutoff_point}
-              </p>
-            )}
           </div>
         )}
 
@@ -308,7 +290,7 @@ export default function CareerFieldResults({
     allCourses.find((course) => course.institution?.id === inst.id) || allCourses[0] || null
 
   return (
-    <div className="space-y-8 text-left">
+    <div className="space-y-6 text-left">
       {careerPath.qualification_required && (
         <div className="flex items-center gap-3.5 rounded-xl bg-[#f4f5f0] px-4 py-3.5">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#e3f0d6]">
@@ -359,15 +341,12 @@ export default function CareerFieldResults({
       {sections.includes('courses') && (
         <section aria-labelledby="field-courses">
           <SectionHeader id="field-courses" title="Courses you should consider" count={courseTotal} noun="programme" />
-          <p className="mb-3 text-sm text-on-surface-variant">
-            More than one programme can prepare you for the same career. Compare a few before you decide.
-          </p>
           {courses.length === 0 ? (
             <EmptyNote>We&apos;re still curating courses for this field. Check back soon.</EmptyNote>
           ) : (
             <ul className={CARD_GRID}>
               {courses.map((course) => (
-                <CourseCard key={course.id} course={course} fieldTitle={careerPath.title} />
+                <CourseCard key={course.id} course={course} />
               ))}
             </ul>
           )}
@@ -410,7 +389,7 @@ export default function CareerFieldResults({
         <p className="border-t border-outline-variant/40 pt-6 text-body-md text-on-surface-variant">
           Questions about a career or course?{' '}
           <Link to="/help" className="font-label-md text-primary hover:underline">
-            Ask Auntie DERA at the Help Centre
+            Ask Auntie NextStepGuide at the Help Centre
           </Link>
         </p>
       )}

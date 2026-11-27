@@ -16,6 +16,12 @@ class ApplicationFormSerializer(serializers.ModelSerializer):
         model = ApplicationForm
         fields = ['id', 'institution', 'institution_id', 'title', 'price_ghs']
 
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        if instance.public_price_ghs is None:
+            data['price_ghs'] = None
+        return data
+
 
 class PaymentSerializer(serializers.ModelSerializer):
     class Meta:

@@ -70,6 +70,10 @@ class Course(models.Model):
         HND = 'hnd', 'HND'
         BACHELORS = 'bachelors', "Bachelor's Degree"
         MASTERS = 'masters', "Master's Degree"
+        DOCTORATE = 'doctorate', 'Doctoral Degree'
+        FOUNDATION = 'foundation', 'Foundation / Access'
+        SECONDARY = 'secondary', 'Secondary Programme'
+        OTHER = 'other', 'Other Qualification'
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     title = models.CharField(max_length=255)
@@ -88,6 +92,12 @@ class Course(models.Model):
     cutoff_point = models.CharField(max_length=100, blank=True, default='')
     cutoff_point_year = models.CharField(max_length=50, blank=True, default='')
     cutoff_point_system = models.CharField(max_length=255, blank=True, default='')
+    cutoff_source_name = models.CharField(max_length=255, blank=True, default='')
+    cutoff_source_url = models.URLField(max_length=500, blank=True, default='')
+    cutoff_source_kind = models.CharField(
+        max_length=20, default='unrecorded',
+        choices=[('unrecorded', 'Source not recorded'), ('document', 'Supplied document'), ('publisher', 'Publisher website')],
+    )
     career_opportunities = models.JSONField(blank=True, default=list)
 
     class Meta:
@@ -96,6 +106,39 @@ class Course(models.Model):
 
     def __str__(self):
         return f'{self.title}, {self.institution}'
+
+
+class ProgrammeCareerPathway(models.Model):
+    course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name='career_pathways')
+    career = models.ForeignKey(Career, on_delete=models.CASCADE, related_name='programme_pathways')
+    source_url = models.URLField(max_length=500)
+    evidence = models.TextField()
+    checked_on = models.DateField()
+    requirement = models.TextField(blank=True)
+    requirement_url = models.URLField(max_length=500, blank=True)
+
+    def clean(self):
+        from django.core.exceptions import ValidationError
+        from programme_imports.fetch import FetchError, validated_url
+
+        if not self.evidence.strip():
+            raise ValidationError({'evidence': 'Record the evidence for this pathway.'})
+        for field in ['source_url', 'requirement_url']:
+            value = getattr(self, field)
+            if field == 'requirement_url' and not (self.requirement or value):
+                continue
+            try:
+                setattr(self, field, validated_url(value))
+            except FetchError:
+                raise ValidationError({field: 'Enter a public source URL.'}) from None
+
+    class Meta:
+        ordering = ['career__title', 'career_id']
+        constraints = [
+            models.UniqueConstraint(fields=['course', 'career'], name='unique_programme_career_pathway'),
+            models.CheckConstraint(condition=~models.Q(source_url='') & ~models.Q(evidence=''), name='pathway_has_evidence'),
+            models.CheckConstraint(condition=models.Q(requirement='') | ~models.Q(requirement_url=''), name='pathway_has_requirement_source'),
+        ]
 
 
 class QuizResponse(models.Model):
@@ -109,6 +152,10 @@ class QuizResponse(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     youth = models.ForeignKey('accounts.YouthProfile', on_delete=models.CASCADE, related_name='quiz_responses')
     submitted_at = models.DateTimeField(auto_now_add=True)
+    track = models.CharField(max_length=20, blank=True)
+    answers = models.JSONField(default=dict, blank=True)
+    profile = models.JSONField(default=dict, blank=True)
+    submission_key = models.UUIDField(null=True, blank=True, unique=True)
 
     class Meta:
         db_table = 'quiz_responses'

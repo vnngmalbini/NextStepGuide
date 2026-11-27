@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import DashboardPageHeader from '../../components/dashboard/DashboardPageHeader'
 import Icon from '../../components/ui/Icon'
 import { apiGet, apiPatch, apiPost, ApiError } from '../../services/apiClient'
+import { TableSkeleton } from '../../components/ui/Skeleton'
 
 const SESSION_TYPES = [
   { value: 'academic_checkin', label: 'Academic Check-in' },
@@ -113,7 +114,7 @@ export default function CounselingSessions() {
       />
 
       {loading ? (
-        <p className="text-on-surface-variant">Loading…</p>
+        <TableSkeleton />
       ) : loadError ? (
         <p className="text-error">{loadError}</p>
       ) : sessions.length === 0 ? (

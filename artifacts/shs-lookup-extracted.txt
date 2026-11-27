@@ -1,0 +1,423 @@
+Ghana SHS programme lookup
+1
+Ghana SHS programme lookup
+137 directory records checked | 46 matched on SHS Select | 11 supported by other sources | 80 unresolved
+Programme lists are grouped under the school names you supplied. The original record numbers are included for
+matching against NextStepGuide. Some records point to the same school.
+Primary source: SHS Select programme directory. I used its 20 November 2026 programme listings and checked
+school identities against the live directory on 23 November 2026.
+Some SHS Select programme labels have a numbered suffix to preserve separate source entries with the same title. Cambridge and
+IB entries are listed as qualifications or pathways. A record marked for review needs a confirmed school identity or programme list
+before import.
+Programmes from SHS Select
+2. Abutia Senior High School
+Directory region: Volta | Abutia Senior High/Tchnical | Abutia, Ho West, Volta
+10 listed: Agric • Applied Electricity • Building Construction Technology (1) • Business • General Arts • General
+Science • Home Economics • Technical • Visual Arts • Woodwork
+5. Adaklu Comm. Senior High School
+Directory region: Volta | Adaklu Senior High | Adaklu, Adaklu, Volta
+6 listed: Agric • Business • General Arts • General Science • Home Economics • Visual Arts
+7. Adeiso Senior High School
+Directory region: Eastern | Adeiso Presby Senior High | Adeiso, Upper West Akim Municipal, Eastern
+6 listed: Agric • Business • General Arts • General Science • Home Economics • Visual Arts
+8. Agogo Collins Senior High School
+Directory region: Ashanti | Collins Senior High/Commercial, Agogo | Agogo, Asante Akim North, Ashanti
+6 listed: Agric • Business • General Arts • General Science • Home Economics • Visual Arts
+9. Ahmadiyya Senior High School
+Directory region: Upper West | T. I. Ahmadiyya Senior High, Wa | Wa, Wa Municipal, Upper West
+5 listed: Agric • Business • General Arts • General Science • Home Economics
+12. Akpafu Senior High School
+Directory region: Volta | Akpafu Senior High/Tech. | Akpafu, Guan, Oti
+12 listed: Agric • Applied Electricity • Building Construction Technology (1) • Business • General Arts • General
+Science • Home Economics • Metal Work • Technical • Technical Drawing • Visual Arts • Woodwork
+13. Akuse Senior High School
+Directory region: Eastern | Akuse Methodist Senior High/Tech | Akuse, Lower Manya Krobo, Eastern
+9 listed: Agric • Applied Electricity • Building Construction Technology (1) • Business • General Arts • General Science
+• Home Economics • Technical • Visual Arts
+20. Anyako Senior High School
+Directory region: Volta | Anlo Awomefia Senior High | Anyako, Anlo Keta, Volta
+9 listed: Applied Electricity • Building Construction Technology (1) • Business • General Arts • General Science •
+Home Economics • Technical • Visual Arts • Woodwork
+Ghana SHS programme lookup
+2
+22. Asafo Akyem Senior High School
+Directory region: Eastern | Akim Asafo Senior High | Akim Asafo, Abuakwa South Municipal, Eastern
+6 listed: Agric • Business • General Arts • General Science • Home Economics • Visual Arts
+23. Asesewa Agriculture Senior High School
+Directory region: Eastern | Asesewa Senior High/Tech | Asesewa, Upper Manya Krobo, Eastern
+10 listed: Agric • Building Construction Technology (1) • Business • General Arts • General Science • Home
+Economics • Technical • Technical Drawing • Visual Arts • Woodwork
+Same SHS Select school as records 24 and 25. Review these directory records for duplication before bulk import.
+24. Asesewa Day Senior High School
+Directory region: Eastern | Asesewa Senior High/Tech | Asesewa, Upper Manya Krobo, Eastern
+10 listed: Agric • Building Construction Technology (1) • Business • General Arts • General Science • Home
+Economics • Technical • Technical Drawing • Visual Arts • Woodwork
+Same SHS Select school as records 23 and 25. Review these directory records for duplication before bulk import.
+25. Asesewa Senior High School
+Directory region: Eastern | Asesewa Senior High/Tech | Asesewa, Upper Manya Krobo, Eastern
+10 listed: Agric • Building Construction Technology (1) • Business • General Arts • General Science • Home
+Economics • Technical • Technical Drawing • Visual Arts • Woodwork
+Same SHS Select school as records 23 and 24. Review these directory records for duplication before bulk import.
+27. Ayirebi Senior High School- Akyem Ayirebi
+Directory region: Eastern | Ayirebi Senior High | Ayirebi, Akyemansa, Eastern
+5 listed: Agric • Business • General Arts • Home Economics • Visual Arts
+28. Begoro Presbyterian Senior High School
+Directory region: Eastern | Presby Senior High, Begoro | Begoro, Fanteakwa North, Eastern
+6 listed: Agric • Business • General Arts • General Science • Home Economics • Visual Arts
+30. Bolgatanga Technical Institute
+Directory region: Upper East | Bolga Tech. Inst. | Bolgatanga, Bolgatanga Municipal, Upper East
+16 listed: Architectural Draughtsmanship • Automotive Engineering Technology • Building Construction Technology
+(2) • Business Accounting • Business Secretarial • Catering & Hospitality Management • Computer Hardware &
+Software • Creative Art Technology • Electrical Engineering Technology (2) • Electronics Engineering Technology •
+Garment/Fashion Technology • Mechanical Engineering Technology • Plumbing & Gas Technology • Technical •
+Welding & Fabrication Technology (1) • Wood Technology
+31. Bompata Presby Senior High School
+Directory region: Ashanti | Presby Senior High, Bompata | Bompata, Asante Akim South, Ashanti
+6 listed: Agric • Business • General Arts • General Science • Home Economics • Visual Arts
+41. Danyaseman Catholic Senior High School
+Directory region: Ashanti | Denyaseman Cath.Senior High | Poano, Bekwai, Ashanti
+5 listed: Agric • Business • General Arts • Home Economics • Visual Arts
+43. Dofor Comm. Agricultural Senior High School
+Directory region: Volta | Dofor Senior High | Juapong, North Tongu, Volta
+6 listed: Agric • Business • General Arts • General Science • Home Economics • Visual Arts
+Ghana SHS programme lookup
+3
+54. Ghana Senior High School, Koforidua
+Directory region: Eastern | Ghana Senior High, Koforidua | Koforidua, New Juaben North Municipal, Eastern
+6 listed: Agric • Business • General Arts • General Science • Home Economics • Visual Arts
+61. Holy Child High School
+Directory region: Central | Holy Child School, Cape Coast | Cape Coast, Cape Coast, Central
+5 listed: Business • General Arts • General Science • Home Economics • Visual Arts
+65. Kinbu Senior High and Technical School
+Directory region: Greater Accra | Kinbu Senior High/Tech | Tudu - Accra, Korle Klottey, Greater Accra
+10 listed: Applied Electricity • Building Construction Technology (1) • Business • General Arts • General Science •
+Home Economics • Metal Work • Technical • Visual Arts • Woodwork
+67. Konadu Yiadom Senior High School
+Directory region: Ashanti | Konadu Yiadom Catholic Senior High | Asamang, Sekyere South, Ashanti
+6 listed: Agric • Business • General Arts • General Science • Home Economics • Visual Arts
+72. Mafi Kumase Senior High Technical School
+Directory region: Volta | Mafi-Kumasi Senior High/Tech | Mafi-Kumasi, Central Tongu, Volta
+11 listed: Agric • Applied Electricity • Auto Mechanics • Building Construction Technology (1) • Business • General Arts
+• General Science • Home Economics • Technical • Visual Arts • Woodwork
+Same likely institution as records 73 and 74. Confirm directory IDs before merging records.
+73. Mafi-Kumase Senior High School
+Directory region: Volta | Mafi-Kumasi Senior High/Tech | Mafi-Kumasi, Central Tongu, Volta
+11 listed: Agric • Applied Electricity • Auto Mechanics • Building Construction Technology (1) • Business • General Arts
+• General Science • Home Economics • Technical • Visual Arts • Woodwork
+Same SHS Select school as record 72. Confirm directory IDs before merging records.
+79. Mozano Experimental Senior High School
+Directory region: Central | Mozano Senior High | Mozano, Gomoa West, Central
+6 listed: Agric • Business • General Arts • General Science • Home Economics • Visual Arts
+81. Nalerigu Secondary School
+Directory region: Northern | Nalerigu Senior High | Nalerigu, East Mamprusi, North East
+5 listed: Agric • Business • General Arts • General Science • Home Economics
+85. Nkwanta Senior High School
+Directory region: Oti | Nkwanta Senior High | Nkwanta, Nkwanta South, Oti
+6 listed: Agric • Business • General Arts • General Science • Home Economics • Visual Arts
+89. Nsein Senior High School
+Directory region: Western | Kwame Nkrumah Senior High | Nsein Axim, Nzema East, Western
+6 listed: Agric • Business • General Arts • General Science • Home Economics • Visual Arts
+90. Osu Presbyterian Senior High School
+Directory region: Greater Accra | Presby Senior High, Osu | Osu, Korle Klottey, Greater Accra
+5 listed: Business • General Arts • General Science • Home Economics • Visual Arts
+Ghana SHS programme lookup
+4
+91. Oti Senior High School
+Directory region: Oti | Oti Senior High/Tech Sch | Dambai, Krachi East, Oti
+9 listed: Agric • Applied Electricity • Building Construction Technology (1) • Business • General Arts • General Science
+• Home Economics • Technical • Woodwork
+95. Pinna Senior High School
+Directory region: Upper West | Piina Senior High | Piina, Lambussie-Karni, Upper West
+5 listed: Agric • Business • General Arts • General Science • Home Economics
+97. Presbyterian Boys' Secondary School (PRESEC-Legon)
+Directory region: Greater Accra | Presby Boys' Senior High, Legon | Legon, La Nkwantanang Madina, Greater Accra
+5 listed: Agric • Business • General Arts • General Science • Visual Arts
+99. Presbyterian Senior High Technical School, Adukrom
+Directory region: Eastern | Presby Senior High/Tech, Adukrom | Adukrom, Okere, Eastern
+12 listed: Agric • Applied Electricity • Auto Mechanics • Building Construction Technology (1) • Business • General Arts
+• General Science • Home Economics • Metal Work • Technical • Visual Arts • Woodwork
+105. Salaga T.I Amadiyya Senior High School
+Directory region: Northern | Salaga T.I. Ahmad Senior High | Salaga, East Gonja, Savannah
+6 listed: Agric • Business • General Arts • General Science • Home Economics • Visual Arts
+106. Sandema Senior High Technical School
+Directory region: Upper East | Naab Azantilow Senior High/Tech. | Bilinsa/Sandema, Builsa North, Upper East
+9 listed: Agric • Building Construction Technology (1) • Business • General Arts • General Science • Home Economics
+• Metal Work • Technical • Woodwork
+109. Sefwi Wiawso Senior High School (SEWASS)
+Directory region: Western North | Sefwi-Wiawso Senior High | Sefwi-Wiawso, Sefwi Wiawso, Western North
+6 listed: Agric • Business • General Arts • General Science • Home Economics • Visual Arts
+110. Serwaa Nyarko Senior High School
+Directory region: Ashanti | Serwaah Nyarko Girls' Snr. High | Dichemso, Kumasi Metro, Ashanti
+5 listed: Business • General Arts • General Science • Home Economics • Visual Arts
+111. Simms Senior High School
+Directory region: Ashanti | Simms Senior High/Com. | Fawoade, Kwabre East, Ashanti
+6 listed: Agric • Business • General Arts • General Science • Home Economics • Visual Arts
+116. St. Augustine's College
+Directory region: Central | St. Augustine's College, Cape Coast | Cape Coast, Cape Coast, Central
+4 listed: Agric • Business • General Arts • General Science
+121. St. Mary's Seminary Senior High School
+Directory region: Volta | St. Mary's Sem.& Senior High School | Lolobi, Guan, Oti
+5 listed: Agric • Business • General Arts • General Science • Visual Arts
+125. Tatale EP Senior High Technical School
+Directory region: Northern | Tatale Technical Institute | Tatale, Tatale Sanguli, Northern
+4 listed: Electrical Engineering Technology (2) • Garment/Fashion Technology • Information Technology • Technical
+Ghana SHS programme lookup
+5
+126. Techimantia Presbyterian Senior High School
+Directory region: Ahafo | Samuel Otu Presby Senior High. | Techimantia, Tano South, Ahafo
+6 listed: Agric • Business • General Arts • General Science • Home Economics • Visual Arts
+128. Teshie Presby Senior High School
+Directory region: Greater Accra | Presby Senior High, Teshie | Teshie, Ledzokuku, Greater Accra
+5 listed: Business • General Arts • General Science • Home Economics • Visual Arts
+131. Wa Islamic Senior High School
+Directory region: Upper West | Islamic Senior High, Wa | Wa, Wa Municipal, Upper West
+4 listed: Business • General Arts • General Science • Home Economics
+133. Walewale Senior High Technical School
+Directory region: Northern | Walewale Senior High | Walewele, West Mamprusi, North East
+10 listed: Applied Electricity • Auto Mechanics • Building Construction Technology (1) • Business • General Arts •
+General Science • Home Economics • Technical • Visual Arts • Woodwork
+134. Walewale Vocational/Technical Institute
+Directory region: Northern | Walewale Technical Institute | Walawale, West Mampusi, North East
+14 listed: Agricultural Mechanization Technology • Building Construction Technology (2) • Business Accounting •
+Business Secretarial • Catering & Hospitality Management • Computer Hardware & Software • Electrical Engineering
+Technology (2) • Garment/Fashion Technology • Plumbing & Gas Technology • Software Development (CBT Option,
+For Girls Only) • Technical • Textile Technology • Welding & Fabrication Technology (1) • Wood Technology
+Ghana SHS programme lookup
+6
+Programmes from supplementary sources
+4. Action Senior High Technical School
+Greater Accra | Action SHTS
+7 listed: General Science • General Arts • Business • Agriculture • Visual Arts • Home Economics • Applied Technical
+11. Akosombo International School
+Eastern | Akosombo International School admissions form
+5 listed: General Science • General Arts • Visual Arts • Home Economics • Business
+14. Al-Rayan International School (ARIS)
+Greater Accra | Al-Rayan International School
+3 listed: IB Middle Years Programme • IB Diploma Programme • IB Career-related Programme
+15. Alpha Beta Christian College
+Greater Accra | Alpha Beta Christian College
+2 listed: Cambridge IGCSE • Cambridge A Level
+47. Faith Montessori School and International College
+Greater Accra | Faith Montessori School
+2 listed: Cambridge IGCSE • Cambridge A Level
+51. Galaxy International School
+Greater Accra | Galaxy International School
+4 listed: WASSCE General Arts • WASSCE General Science • WASSCE Business • Cambridge IGCSE
+53. Ghana International School
+Greater Accra | Ghana International School
+3 listed: Cambridge IGCSE • Cambridge AS Level • Cambridge A Level
+55. Ghana-Lebanon Islamic School (GLIS)
+Greater Accra | Ghana-Lebanon Islamic School
+5 listed: Science • Business • General Arts • Visual Arts • Home Economics
+69. Lincoln Community School
+Greater Accra | Lincoln Community School
+2 listed: IB Middle Years Programme • IB Diploma Programme
+113. SOS Hermann Gmeiner International College
+Greater Accra | SOS-Hermann Gmeiner International College
+2 listed: IB Middle Years Programme • IB Diploma Programme
+114. St Francis Xavier Senior High School
+Upper West | Upper West Media
+2 listed: General Arts • Science
+This supplementary listing refers to St. Francis Xavier Minor Seminary in Wa, Upper West. The source is from 2023. Confirm current
+offerings before import.
+Ghana SHS programme lookup
+7
+Records needing follow-up
+1. Abetifi Senior High Technical School
+Eastern | Programmes unverified
+SHS Select lists Abetifi Tech. Inst. and Abetifi Kyemase Technical Institute as separate schools. Confirm the school code.
+3. Accra Grammar School
+Greater Accra | Programmes unverified
+6. Adansi Technical Institute
+Ashanti | Programmes unverified
+10. Akim State College
+Eastern | Programmes unverified
+A similarly named tertiary institution is listed in Akim Oda. Confirm the directory record’s level and school code.
+16. American Curriculum International School
+Greater Accra | Programmes unverified
+American International School publishes a US high school diploma pathway. Confirm that it is the school meant by this directory
+record.
+17. Andam Senior High & Technical School
+Central | Programmes unverified
+18. Angel Educational Complex - Kronom
+Ashanti | Programmes unverified
+19. Annor Agyei Senior High School
+Western | Programmes unverified
+Possible match: Annor Adjaye Senior High in Ezilibo, Jomoro. Confirm the spelling or school code before import.
+21. Apostle Safo School of Arts and Sciences
+Greater Accra | Programmes unverified
+26. Ashanti Kingdom Senior High School
+Ashanti | Programmes unverified
+29. Bolgatanga Technical College
+Upper East | Programmes unverified
+Confirm whether this is Bolga Tech. Inst. (record 30), Bolgatanga Central Technical Institute, or a different institution.
+32. Brifor Senior High School
+Upper West | Programmes unverified
+33. Business College International
+Northern | Programmes unverified
+34. Christ International Senior High Secondary School
+Greater Accra | Programmes unverified
+35. Christian Heritage Senior High Technical School
+Eastern | Programmes unverified
+36. Commercial Service Institute
+Central | Programmes unverified
+Ghana SHS programme lookup
+8
+37. Corpus Christi Senior High School
+Greater Accra | Programmes unverified
+38. Crystal Heights International School
+Greater Accra | Programmes unverified
+39. Danquah International School
+Greater Accra | Programmes unverified
+40. Dansoman Senior High School
+Greater Accra | Programmes unverified
+42. Dei Technical Institute
+Eastern | Programmes unverified
+44. Duayaw Nkwanta Senior High School
+Ahafo | Programmes unverified
+Duayaw Nkwanta has several schools, including Boakye Tromo Senior High/Tech and Serwaa Kesse Girls Senior High. Confirm the
+official name or school code.
+45. Edge Hill Senior High School
+Greater Accra | Programmes unverified
+46. Excellence Senior High
+Northern | Programmes unverified
+48. Father Augustine Murphy Commercial School
+Ashanti | Programmes unverified
+49. Forever Young Senior High School
+Central | Programmes unverified
+50. Gafad Afonope Senior High School
+Eastern | Programmes unverified
+52. Genesis Senior High School
+Western | Programmes unverified
+56. GIU International Christian Academy
+Greater Accra | Programmes unverified
+57. Glorious Step Senior High
+Northern | Programmes unverified
+58. Haavad's Senior High School
+Greater Accra | Programmes unverified
+59. Have Senior High School
+Volta | Programmes unverified
+Possible match: Have Technical Institute. The supplied name says Senior High School. Confirm the school type or code.
+60. Ho School of Business
+Upper East | Programmes unverified
+Confirm the town and region. The name refers to Ho, but this directory record is labelled Upper East.
+62. Ideal College
+Ashanti | Programmes unverified
+Ghana SHS programme lookup
+9
+63. Just Love Senior High School
+Ashanti | Programmes unverified
+64. Kete-Krachi Senior High School
+Oti | Programmes unverified
+SHS Select lists both Krachi Senior High and Kete Krachi Senior High/Tech in Kete-Krachi. Confirm the school code.
+66. Koforidua Senior High School
+Eastern | Programmes unverified
+Possible match: Koforidua Senior High/Tech. Confirm the school code to distinguish it from other schools in Koforidua.
+68. Liberty American School(LAS)
+Greater Accra | Programmes unverified
+70. Lydia Memorial School
+Eastern | Programmes unverified
+71. Madina Senior High School
+Greater Accra | Programmes unverified
+SHS Select lists Madina Technical Institute. Confirm the school’s official name and type.
+74. Mafi-Kumasi Comm. Senior High School
+Volta | Programmes unverified
+Possible duplicate of records 72 and 73. Confirm the community-school name or school code before importing.
+75. Manchester Senior High School
+Eastern | Programmes unverified
+76. Marakaz Islamic Senior High
+Northern | Programmes unverified
+77. Ming Daw Senior High School
+Western | Programmes unverified
+78. Mmofraturo Girls Secondary School
+Ashanti | Programmes unverified
+80. Naana Khadijah Islamic Girls School
+Central | Programmes unverified
+82. Nalerigu Youth Leadership Vocational Training Centre
+Northern | Programmes unverified
+Possible match: Nalerigu Technical Institute. Confirm whether this is the Youth Leadership and Skills Training Institute.
+83. Nattan Senior High School
+Oti | Programmes unverified
+84. Nero Senior High School
+Eastern | Programmes unverified
+86. Nkwatia Senior High School
+Eastern | Programmes unverified
+SHS Select lists Nkwatia Presby Senior High/Com and St. Peter’s Senior High in Nkwatia. Confirm which school this row refers to.
+87. North Legon Little Campus
+Greater Accra | Programmes unverified
+Ghana SHS programme lookup
+10
+88. Nsawam Business College
+Eastern | Programmes unverified
+92. Oxford Senior High School
+Central | Programmes unverified
+93. Pank Senior High School
+Central | Programmes unverified
+94. Peace Hill Senior High School
+Eastern | Programmes unverified
+96. Presby Senior High Technical School
+Eastern | Programmes unverified
+Several Presbyterian senior high technical schools are listed in Eastern Region. Confirm the town or school code.
+98. Presbyterian Senior High School
+Eastern | Programmes unverified
+Several Presbyterian senior high schools are listed in Eastern Region. Confirm the town or school code.
+100. Reverend John Teye Memorial Institute
+Greater Accra | Programmes unverified
+101. Roman Girls Nursing Training School
+Ashanti | Programmes unverified
+The name describes a nursing training school. Confirm its education level and whether it belongs in the SHS directory.
+102. S.D.A. Senior High School
+Ashanti | Programmes unverified
+SHS Select lists S.D.A. senior high schools at Agona and Bekwai in Ashanti. Confirm the town or school code.
+103. Saint Prosper's College
+Volta | Programmes unverified
+104. Saint Stephen's International school
+Greater Accra | Programmes unverified
+107. SDA Senior High School
+Ashanti | Programmes unverified
+SHS Select lists S.D.A. senior high schools at Agona and Bekwai in Ashanti. Confirm the town or school code.
+108. Sedzordzi Shaker Anthony's School Complex
+Volta | Programmes unverified
+112. Somanya Senior High Technical School
+Eastern | Programmes unverified
+Somanya Senior High/Tech is separately listed as a private school in another directory. Avoid assigning programmes from Somanya
+Technical Institute.
+115. St. Andrew's College
+Central | Programmes unverified
+St. Andrew’s group publishes programmes by campus. Confirm the specific campus before importing its list.
+117. St. Francis Xavier Senior High School
+Greater Accra | Programmes unverified
+The supplementary listing for record 114 refers to the Wa school in Upper West. Confirm the Greater Accra institution separately.
+Ghana SHS programme lookup
+11
+118. St. Joseph's Senior High Technical School
+Northern | Programmes unverified
+Possible match: St. Joseph’s Technical Institute in Saboba. Confirm the town and institution type.
+119. St. Margaret High School
+Ashanti | Programmes unverified
+Possible duplicate of record 120. SHS Select’s St. Margaret Mary Senior High/Tech is in Greater Accra.
+120. St. Margaret Senior High School
+Ashanti | Programmes unverified
+Possible duplicate of record 119. SHS Select’s St. Margaret Mary Senior High/Tech is in Greater Accra.
+122. St. Peter's Mission Schools (Day & Boarding)
+Greater Accra | Programmes unverified
+123. Star Senior High School
+Volta | Programmes unverified
+124. Suhum Senior High School
+Eastern | Programmes unverified
+SHS Select has Suhum Senior High/Tech and Presby Senior High, Suhum. Confirm the school code.
+127. Tema International College
+Greater Accra | Programmes unverified
+Possible match: Tema International School. Confirm the institution name before assigning its IB programmes.
+129. Torkuase Senior High School
+Greater Accra | Programmes unverified
+130. Universal Girls Senior High School
+Eastern | Programmes unverified
+132. Wadud Senior High School
+Greater Accra | Programmes unverified
+135. Wallahs Academy Senior High School
+Volta | Programmes unverified
+136. Witsands International Senior High School
+Greater Accra | Programmes unverified
+137. Zion Methodist Secondary Technical School
+Greater Accra | Programmes unverified

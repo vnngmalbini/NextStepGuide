@@ -39,6 +39,7 @@ export default function Footer() {
       <div className="mx-auto flex max-w-7xl flex-col gap-4 border-t border-outline-variant/40 py-6 font-label-sm text-[14px] text-on-surface-variant sm:flex-row sm:items-center sm:justify-between">
         <p>© 2026 NextStepGuide. All rights reserved.</p>
         <div className="flex flex-wrap gap-6">
+          <Link className="transition-colors hover:text-primary" to="/information-standards">Sources & information standards</Link>
           {CONTACT.map((item) =>
             item.href ? (
               <a key={item.label} className="transition-colors hover:text-primary" href={item.href}>

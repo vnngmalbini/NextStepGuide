@@ -1,0 +1,313 @@
+{
+  "created_at_utc": "20261117T155958Z",
+  "status": "verified",
+  "scope": "Institutions, programmes, career references and links, and programme import metadata. Excludes unrelated account/application data and the server HTML crawl.",
+  "format": "PostgreSQL COPY CSV with UTF-8, header, comma delimiter, double-quote escaping and LF record terminators.",
+  "null_marker": "\\N",
+  "snapshot": "REPEATABLE READ, READ ONLY",
+  "tables": [
+    {
+      "table": "institutions",
+      "file": "institutions.csv",
+      "rows": 792,
+      "columns": [
+        "id",
+        "name",
+        "type",
+        "region",
+        "created_at",
+        "application_url",
+        "logo_url",
+        "admissions_email",
+        "admissions_phone",
+        "description",
+        "location",
+        "verification_source",
+        "verified_at",
+        "website_url"
+      ],
+      "primary_key": "id",
+      "sha256": "8a379dd5af47e5475dc725c0fe11371284e87b24d9eb75dc3953cc1ce060e406",
+      "bytes": 118499
+    },
+    {
+      "table": "career_paths",
+      "file": "career_paths.csv",
+      "rows": 15,
+      "columns": [
+        "id",
+        "title",
+        "description",
+        "earnings_range",
+        "qualification_required",
+        "trait"
+      ],
+      "primary_key": "id",
+      "sha256": "d099c3b75f48bdbf33abda682fba5eaa29db7d5c4e094b8f43fa5490ac571ed4",
+      "bytes": 4524
+    },
+    {
+      "table": "career_roles",
+      "file": "career_roles.csv",
+      "rows": 86,
+      "columns": [
+        "id",
+        "title",
+        "summary",
+        "day_to_day",
+        "typical_earnings",
+        "career_path_id"
+      ],
+      "primary_key": "id",
+      "sha256": "a4b960724e0090dee192079a2169bd7c9a438277f53772dc9e9e0e2dc3f09355",
+      "bytes": 25321
+    },
+    {
+      "table": "courses",
+      "file": "courses.csv",
+      "rows": 616,
+      "columns": [
+        "id",
+        "title",
+        "level",
+        "duration",
+        "description",
+        "entry_requirements",
+        "career_path_id",
+        "institution_id",
+        "additional_requirements",
+        "career_opportunities",
+        "core_requirements",
+        "cutoff_point",
+        "cutoff_point_system",
+        "cutoff_point_year",
+        "department",
+        "elective_requirements",
+        "faculty",
+        "cutoff_source_name",
+        "cutoff_source_url",
+        "cutoff_source_kind"
+      ],
+      "primary_key": "id",
+      "sha256": "52965e3edd59bea6ba2777c0afe3314dc7e3e7109395d75b7523274d4b0dcd26",
+      "bytes": 421058
+    },
+    {
+      "table": "career_paths_institutions",
+      "file": "career_paths_institutions.csv",
+      "rows": 72,
+      "columns": [
+        "id",
+        "careerpath_id",
+        "institution_id"
+      ],
+      "primary_key": "id",
+      "sha256": "52bc86b03dbf29a2f7d8e81657fbdfd5d3e197337ef824621ef4ca6466e4184b",
+      "bytes": 5595
+    },
+    {
+      "table": "courses_careers",
+      "file": "courses_careers.csv",
+      "rows": 121,
+      "columns": [
+        "id",
+        "course_id",
+        "career_id"
+      ],
+      "primary_key": "id",
+      "sha256": "589eca72e53b5e688c1a690ef0c1fe7a84768f5369248b80991ec3f6300a0522",
+      "bytes": 9353
+    },
+    {
+      "table": "programme_imports_institutionsource",
+      "file": "programme_imports_institutionsource.csv",
+      "rows": 792,
+      "columns": [
+        "id",
+        "official_url",
+        "approval",
+        "seed_urls",
+        "allowed_hosts",
+        "candidate_urls",
+        "note",
+        "updated_at",
+        "approved_by_id",
+        "institution_id"
+      ],
+      "primary_key": "id",
+      "sha256": "0b9fc706cd2ddc001fb1f1d8f496b031b658e48f07607de9497f499688ed6bc1",
+      "bytes": 131539
+    },
+    {
+      "table": "programme_imports_importrun",
+      "file": "programme_imports_importrun.csv",
+      "rows": 1,
+      "columns": [
+        "id",
+        "status",
+        "created_at",
+        "finished_at",
+        "total",
+        "max_pages",
+        "refresh",
+        "created_by_id"
+      ],
+      "primary_key": "id",
+      "sha256": "d23683301536cc66a3deffdbd1b0412ef60792ebd848f992d7d2725481a26d1e",
+      "bytes": 200
+    },
+    {
+      "table": "programme_imports_importjob",
+      "file": "programme_imports_importjob.csv",
+      "rows": 792,
+      "columns": [
+        "id",
+        "status",
+        "attempts",
+        "lease_token",
+        "lease_until",
+        "state",
+        "counts",
+        "reason",
+        "started_at",
+        "finished_at",
+        "updated_at",
+        "institution_id",
+        "run_id"
+      ],
+      "primary_key": "id",
+      "sha256": "baee5f41994de47da83cd3ff939aca95bfdbb6791c01571b34c6ae68ef0c2079",
+      "bytes": 416409
+    },
+    {
+      "table": "programme_imports_importpage",
+      "file": "programme_imports_importpage.csv",
+      "rows": 121,
+      "columns": [
+        "id",
+        "url",
+        "status",
+        "reason",
+        "content_hash",
+        "programmes_found",
+        "checked_at",
+        "job_id"
+      ],
+      "primary_key": "id",
+      "sha256": "2baf9433a88679f21ab4cbae5c815f08d4fd1144497d1c0adaaf54cdc625ffca",
+      "bytes": 19893
+    },
+    {
+      "table": "programme_imports_programmerecord",
+      "file": "programme_imports_programmerecord.csv",
+      "rows": 275,
+      "columns": [
+        "id",
+        "identity",
+        "qualification",
+        "managed_snapshot",
+        "last_checked_at",
+        "course_id",
+        "institution_id",
+        "publication_status",
+        "created_by_import"
+      ],
+      "primary_key": "id",
+      "sha256": "61acf33a39e2feb746b763e7a81842b968288d1f5b2e094e14b1de8493beabad",
+      "bytes": 56282
+    },
+    {
+      "table": "programme_imports_programmeoffering",
+      "file": "programme_imports_programmeoffering.csv",
+      "rows": 281,
+      "columns": [
+        "id",
+        "identity",
+        "campus",
+        "study_mode",
+        "entry_route",
+        "duration",
+        "specialisations",
+        "entry_requirements",
+        "required_subjects",
+        "minimum_aggregate",
+        "competitive_cutoff",
+        "admission_year",
+        "source_urls",
+        "last_checked_at",
+        "managed_snapshot",
+        "course_id"
+      ],
+      "primary_key": "id",
+      "sha256": "0ad402ec6080319f219a8d6730bb3afeeff0d08c3222eaee19f31c8e754a3a3d",
+      "bytes": 174111
+    },
+    {
+      "table": "programme_imports_importissue",
+      "file": "programme_imports_importissue.csv",
+      "rows": 996,
+      "columns": [
+        "id",
+        "kind",
+        "message",
+        "source_url",
+        "proposed",
+        "resolved",
+        "resolution",
+        "created_at",
+        "course_id",
+        "institution_id",
+        "job_id"
+      ],
+      "primary_key": "id",
+      "sha256": "766f30bf98019e2a76d2c5bda57d0b6265fe509cdf16996a5c16d98c129f8447",
+      "bytes": 291182
+    },
+    {
+      "table": "programme_imports_importschedule",
+      "file": "programme_imports_importschedule.csv",
+      "rows": 0,
+      "columns": [
+        "id",
+        "enabled",
+        "interval_days",
+        "next_run_at",
+        "institution_id",
+        "last_run_id"
+      ],
+      "primary_key": "id",
+      "sha256": "0115553e400b0f86f3b50dbee711fc2589606debc0a2692a38d2eaec4e06447a",
+      "bytes": 64
+    },
+    {
+      "table": "programme_imports_importattempt",
+      "file": "programme_imports_importattempt.csv",
+      "rows": 877,
+      "columns": [
+        "id",
+        "number",
+        "status",
+        "started_at",
+        "finished_at",
+        "reason",
+        "counts",
+        "job_id"
+      ],
+      "primary_key": "id",
+      "sha256": "dee4d6d43be348881412c96893d125fc5db787d3971d50e5821937a196420203",
+      "bytes": 190831
+    },
+    {
+      "table": "programme_imports_workerheartbeat",
+      "file": "programme_imports_workerheartbeat.csv",
+      "rows": 1,
+      "columns": [
+        "name",
+        "last_seen_at"
+      ],
+      "primary_key": "name",
+      "sha256": "87dca07b18e5df8aa01be6fdcc42d11f7e86c85341838b5ae280bdf719a241b7",
+      "bytes": 65
+    }
+  ]
+}

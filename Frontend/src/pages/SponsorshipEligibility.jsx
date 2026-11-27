@@ -215,8 +215,7 @@ export default function SponsorshipEligibility() {
             ))}
           </ol>
           <p className="mt-5 text-label-md text-on-surface-variant">
-            Every application is reviewed by the NextStepGuide team. Your details are kept confidential and shared only with
-            the sponsor who covers your fee.
+            Applications are submitted for team review. Avoid including sensitive personal details. Submitting a request does not guarantee sponsorship.
           </p>
         </div>
 

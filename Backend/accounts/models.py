@@ -1,3 +1,5 @@
+import re
+import unicodedata
 import uuid
 
 from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, PermissionsMixin
@@ -67,6 +69,40 @@ class User(AbstractBaseUser, PermissionsMixin):
         return self.email
 
 
+SHS_ELECTIVE_TITLES = ('Elective ICT', 'Elective Mathematics', 'Elective Physics')
+
+
+def normalize_institution_name(name):
+    normalized = unicodedata.normalize('NFKD', name).casefold()
+    normalized = ''.join(character for character in normalized if not unicodedata.combining(character))
+    return ''.join(re.findall(r'[a-z0-9]+', normalized))
+
+
+class InstitutionManager(models.Manager):
+    def get_or_create_by_name(self, name, defaults=None):
+        return self.get_or_create(
+            normalized_name=normalize_institution_name(name),
+            defaults={'name': name, **(defaults or {})},
+        )
+
+    def bulk_create(self, objs, *args, **kwargs):
+        objs = list(objs)
+        for institution in objs:
+            institution.normalized_name = normalize_institution_name(institution.name)
+        return super().bulk_create(objs, *args, **kwargs)
+
+
+class SHSProgramme(models.Model):
+    title = models.CharField(max_length=255)
+    source_key = models.CharField(max_length=255, unique=True)
+
+    class Meta:
+        ordering = ['title']
+
+    def __str__(self):
+        return self.title
+
+
 class Institution(models.Model):
     class Type(models.TextChoices):
         SCHOOL = 'school', 'School'
@@ -78,6 +114,7 @@ class Institution(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     name = models.CharField(max_length=255)
+    normalized_name = models.CharField(max_length=255, unique=True, editable=False)
     type = models.CharField(max_length=30, choices=Type.choices)
     region = models.CharField(max_length=100, blank=True, null=True)
     # Link to the institution's own official admissions/application page.
@@ -91,17 +128,52 @@ class Institution(models.Model):
     description = models.TextField(blank=True, default='')
     website_url = models.URLField(max_length=500, blank=True, null=True)
     location = models.CharField(max_length=255, blank=True, default='')
+    shs_category = models.CharField(max_length=20, blank=True, default='')
+    shs_source_key = models.CharField(max_length=500, unique=True, null=True, blank=True)
+    shs_programmes = models.ManyToManyField(SHSProgramme, related_name='schools', blank=True)
     admissions_phone = models.CharField(max_length=100, blank=True, default='')
     admissions_email = models.EmailField(blank=True, null=True)
     verified_at = models.DateField(blank=True, null=True)
     verification_source = models.CharField(max_length=255, blank=True, default='')
     created_at = models.DateTimeField(auto_now_add=True)
 
+    objects = InstitutionManager()
+
     class Meta:
         db_table = 'institutions'
 
+    def save(self, *args, **kwargs):
+        self.normalized_name = normalize_institution_name(self.name)
+        if kwargs.get('update_fields'):
+            kwargs['update_fields'] = {*kwargs['update_fields'], 'normalized_name'}
+        super().save(*args, **kwargs)
+
     def __str__(self):
         return self.name
+
+
+class AdmissionApplicationFee(models.Model):
+    class Status(models.TextChoices):
+        CURRENT = 'current', 'Current'
+        HISTORICAL = 'historical', 'Historical'
+        CONFLICT = 'conflict', 'Needs review'
+
+    institution = models.ForeignKey(Institution, on_delete=models.CASCADE, related_name='application_fees')
+    intake = models.CharField(max_length=100)
+    applicant_category = models.CharField(max_length=200)
+    status = models.CharField(max_length=15, choices=Status.choices)
+    amount = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True)
+    currency = models.CharField(max_length=3, blank=True)
+    application_url = models.URLField(max_length=500, blank=True)
+    source_url = models.URLField(max_length=500)
+    checked_on = models.DateField()
+    notes = models.TextField(blank=True)
+
+    class Meta:
+        ordering = ['-intake', 'applicant_category']
+        constraints = [
+            models.UniqueConstraint(fields=['institution', 'intake', 'applicant_category'], name='unique_institution_application_fee'),
+        ]
 
 
 class District(models.Model):
@@ -134,8 +206,6 @@ class YouthProfile(models.Model):
         SHS = 'shs', 'SHS'
         SHS_GRADUATE = 'shs_graduate', 'SHS Graduate'
         TERTIARY = 'tertiary', 'Tertiary'
-        DROPOUT_RE_ENTRY = 'dropout_re_entry', 'Dropout Re-entry'
-        TEEN_MOTHER_PROGRAM = 'teen_mother_program', 'Teen Mother Program'
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='youth_profile')
@@ -188,6 +258,7 @@ class Notification(models.Model):
     """
 
     class Category(models.TextChoices):
+        WORKFLOW = 'workflow', 'Platform activity'
         SCHOLARSHIP_DEADLINE = 'scholarship_deadline', 'Scholarship deadline'
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)

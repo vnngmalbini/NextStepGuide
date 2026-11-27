@@ -109,7 +109,7 @@ class ScholarshipApiTests(TestCase):
         self.assertEqual(unverified.status_code, 400)
         ok = self.client.patch(
             url,
-            {'verification_status': 'verified', 'last_verified_at': date.today().isoformat(), 'is_featured': True},
+            {'verification_status': 'verified', 'last_verified_at': date.today().isoformat(), 'is_featured': True, 'source_name': 'Test publisher', 'source_url': 'https://example.com/scholarship'},
             format='json',
         )
         self.assertEqual(ok.status_code, 200)
@@ -165,6 +165,13 @@ class CheckScholarshipSourcesTests(TestCase):
 
 
 class CourseAPITests(TestCase):
+    def test_public_does_not_publish_unsourced_cutoff(self):
+        self.course.cutoff_source_kind = 'unrecorded'
+        self.course.save(update_fields=['cutoff_source_kind'])
+        res = self.client.get(f'/api/courses/{self.course.id}/')
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(res.json()['cutoff_point'], '')
+
     def setUp(self):
         from django.contrib.auth import get_user_model
         from accounts.models import Institution
@@ -184,6 +191,8 @@ class CourseAPITests(TestCase):
             department='Civil Engineering',
             cutoff_point='13',
             cutoff_point_year='2024/2025',
+            cutoff_source_kind='document',
+            cutoff_source_name='Test admissions document',
             core_requirements='Maths, English, Science',
             elective_requirements='Elective Maths, Physics, Chemistry',
             career_opportunities=[
@@ -204,6 +213,89 @@ class CourseAPITests(TestCase):
         self.assertEqual(len(data), 1)
         self.assertEqual(data[0]['cutoff_point'], '13')
         self.assertEqual(data[0]['faculty'], 'College of Engineering')
-        self.assertEqual(len(data[0]['career_opportunities']), 1)
-        self.assertEqual(data[0]['career_opportunities'][0]['job_title'], 'Structural Engineer')
+        self.assertEqual(data[0]['career_opportunities'], [])
+
+
+class CourseCareerSerializationTests(TestCase):
+    def test_public_career_and_programme_links_use_the_same_catalogue(self):
+        from accounts.models import Institution
+        from careers.models import Career, CareerPath, Course, ProgrammeCareerPathway
+        from django.utils import timezone
+        from programme_imports.models import ProgrammeRecord
+
+        institution = Institution.objects.create(name='Pathways University', type='university')
+        field = CareerPath.objects.create(title='Technology & Computing')
+        engineer = Career.objects.create(career_path=field, title='Software Engineer')
+        analyst = Career.objects.create(career_path=field, title='Data Analyst')
+        mapped = Course.objects.create(
+            title='Bachelor of Science in Computer Science', level=Course.Level.BACHELORS,
+            institution=institution, career_path=field,
+        )
+        aliased = Course.objects.create(
+            title='Diploma in Web Development', level=Course.Level.DIPLOMA,
+            institution=institution, career_path=field,
+            career_opportunities=[{'job_title': 'Full-Stack Web Developer'}, {'job_title': 'Web Editor'}],
+        )
+        aliased.careers.add(engineer)
+        unmatched = Course.objects.create(
+            title='MSc Computer Science', level=Course.Level.MASTERS,
+            institution=institution, career_path=field,
+        )
+        pending = Course.objects.create(
+            title='BSc Computer Science', level=Course.Level.BACHELORS,
+            institution=institution, career_path=field,
+        )
+        ProgrammeRecord.objects.create(
+            course=pending, institution=institution, identity='pending-cs',
+            qualification='BSc', last_checked_at=timezone.now(),
+        )
+        evidence = {
+            'source_url': 'https://example.edu.gh/programme',
+            'checked_on': timezone.localdate(),
+            'evidence': 'The programme lists this career pathway.',
+            'requirement': 'Complete professional registration before practice.',
+            'requirement_url': 'https://example.gov.gh/registration',
+        }
+        for course, role in [(mapped, engineer), (mapped, analyst), (pending, engineer)]:
+            ProgrammeCareerPathway.objects.create(course=course, career=role, **evidence)
+
+        response = self.client.get(f'/api/courses/?institution={institution.id}')
+        self.assertEqual(response.status_code, 200)
+        courses = {course['id']: course for course in response.json()}
+        self.assertEqual({role['id'] for role in courses[str(mapped.id)]['careers']}, {str(engineer.id), str(analyst.id)})
+        self.assertEqual(courses[str(unmatched.id)]['careers'], [])
+        self.assertEqual(courses[str(aliased.id)]['careers'], [])
+        self.assertEqual(courses[str(aliased.id)]['career_opportunities'], [])
+        self.assertEqual(courses[str(mapped.id)]['careers'][0]['requirement_url'], evidence['requirement_url'])
+
+        response = self.client.get(f'/api/courses/?view=directory&summary=1&institution={institution.id}')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual({course['id'] for course in response.json()['results']}, set(courses))
+        summary = next(course for course in response.json()['results'] if course['id'] == str(mapped.id))
+        self.assertEqual(summary['careers'], courses[str(mapped.id)]['careers'])
+
+        response = self.client.get(f'/api/careers/{engineer.id}/')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual({course['id'] for course in response.json()['courses']}, {str(mapped.id)})
+
+    def test_directory_programme_includes_linked_career_paths(self):
+        from accounts.models import Institution
+        from careers.models import Career, CareerPath, Course, ProgrammeCareerPathway
+        from careers.serializers import CourseDirectorySerializer, CourseMiniSerializer, QuizCourseSerializer
+        from django.utils import timezone
+
+        institution = Institution.objects.create(name='Career Link University', type='university')
+        field = CareerPath.objects.create(title='Technology & Computing')
+        career = Career.objects.create(career_path=field, title='Software Engineer')
+        course = Course.objects.create(title='BSc Computer Science', institution=institution, career_path=field)
+        ProgrammeCareerPathway.objects.create(
+            course=course, career=career, checked_on=timezone.localdate(),
+            source_url='https://example.edu.gh/computing', evidence='Software engineering is listed as a career.',
+        )
+
+        for serializer_class in (CourseDirectorySerializer, CourseMiniSerializer, QuizCourseSerializer):
+            with self.subTest(serializer=serializer_class.__name__):
+                result = serializer_class(course).data
+                self.assertEqual(result['careers'][0]['id'], str(career.id))
+                self.assertEqual(result['careers'][0]['title'], career.title)
 

@@ -1,57 +1,58 @@
+import InstitutionLogo from '../components/institution/InstitutionLogo'
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import { getInstitution, getInstitutionCourses } from '../services/institutionService'
+import { Link, useLocation, useParams } from 'react-router-dom'
+import { useApiResource } from '../hooks/useApiResource'
 import ProgramCard from '../components/institution/ProgramCard'
 import NextStep from '../components/ui/NextStep'
+import { DetailSkeleton, CardGridSkeleton } from '../components/ui/Skeleton'
+import BackButton from '../components/ui/BackButton'
+
+const PROGRAMME_LEVELS = {
+  secondary: 'Secondary programmes', certificate: 'Certificates', diploma: 'Diplomas', hnd: 'Higher National Diplomas',
+  bachelors: 'Bachelor’s degrees', masters: 'Master’s degrees', doctorate: 'Doctoral degrees',
+  foundation: 'Foundation and access programmes', other: 'Other programmes',
+}
 
 export default function InstitutionDetail() {
   const { institutionId } = useParams()
-  const [institution, setInstitution] = useState(null)
-  const [courses, setCourses] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
-
-  // Filters
+  const { state, hash } = useLocation()
+  const directoryUrl = { pathname: '/institutions', search: state?.directorySearch ?? '' }
+  const { data: institution, loading, error, reload } = useApiResource(`/institutions/${institutionId}/`)
+  const isSchool = institution?.type === 'school'
+  useEffect(() => {
+    if (institution && hash === '#institution-programmes') {
+      const frame = requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView())
+      return () => cancelAnimationFrame(frame)
+    }
+  }, [institution, hash])
+  const loadCourses = institution
+    ? !isSchool || institution.courses_count > 0
+    : state?.school === false || state?.hasCourses
+  const { data: courseData, loading: coursesLoading, error: coursesError, reload: reloadCourses } = useApiResource(
+    loadCourses ? `/courses/?institution=${institutionId}` : null,
+  )
+  const electives = institution?.shs_electives ?? []
+  const schoolProgrammes = (institution?.shs_programmes ?? []).filter(title => !electives.includes(title))
+  const courses = useMemo(() => courseData?.results ?? courseData ?? [], [courseData])
   const [searchTerm, setSearchTerm] = useState('')
   const [selectedLevel, setSelectedLevel] = useState('all')
   const [selectedFaculty, setSelectedFaculty] = useState('all')
-
-  useEffect(() => {
-    let isMounted = true
-
-    async function loadData() {
-      try {
-        setLoading(true)
-        setError(null)
-        const [instData, coursesData] = await Promise.all([
-          getInstitution(institutionId),
-          getInstitutionCourses(institutionId),
-        ])
-
-        if (isMounted) {
-          setInstitution(instData)
-          setCourses(Array.isArray(coursesData) ? coursesData : (coursesData.results || []))
-        }
-      } catch (err) {
-        if (isMounted) {
-          console.error('Failed to load institution details:', err)
-          setError(err.message || 'Could not load institution details.')
-        }
-      } finally {
-        if (isMounted) {
-          setLoading(false)
-        }
-      }
-    }
-
-    if (institutionId) {
-      loadData()
-    }
-
-    return () => {
-      isMounted = false
-    }
-  }, [institutionId])
+  const isKnust = /\bknust\b|kwame nkrumah university of science and technology/i.test(institution?.name || '')
+  const isUniversityOfGhana = /^university of ghana(?:\s*\(.*\))?$/i.test((institution?.name || '').trim())
+  const admissionGuide = isKnust ? {
+    institution: 'KNUST',
+    file: 'knust-admission-requirements.pdf',
+    description: 'Read the entry requirements, subject combinations, application guidelines, and published cut-off aggregates in KNUST’s undergraduate admissions guide.',
+    details: 'PDF · 56 pages · 6.7 MB · Cut-offs: 2024/2025 academic year',
+    notice: 'The 2024/2025 cut-offs are historical guidance and may change for each admission cycle. Meeting a cut-off does not guarantee admission. Confirm current requirements with KNUST admissions before applying.',
+  } : isUniversityOfGhana ? {
+    institution: 'University of Ghana',
+    file: 'university-of-ghana-undergraduate-cut-off-points.pdf',
+    description: 'Explore undergraduate programs, first-choice and fee-paying cut-off aggregates, and subject requirements, organised by college and study location.',
+    details: 'PDF · 4 pages · 35 KB · Academic year not specified in the document',
+    notice: 'This document was compiled from the University of Ghana admissions webpage. Cut-offs may change for each admission cycle, and meeting a cut-off does not guarantee admission. Confirm the applicable academic year, table notation, and current requirements with University of Ghana admissions before applying.',
+  } : null
+  const admissionGuideUrl = admissionGuide ? `${import.meta.env.BASE_URL}documents/${admissionGuide.file}` : null
 
   // Extract unique faculties from courses for filter dropdown
   const faculties = useMemo(() => {
@@ -77,6 +78,12 @@ export default function InstitutionDetail() {
       return matchesSearch && matchesLevel && matchesFaculty
     })
   }, [courses, searchTerm, selectedLevel, selectedFaculty])
+  const levels = [...new Set(courses.map(course => course.level))]
+  const groupedCourses = new Map()
+  for (const course of filteredCourses) {
+    if (!groupedCourses.has(course.level)) groupedCourses.set(course.level, [])
+    groupedCourses.get(course.level).push(course)
+  }
 
   const formatType = (type) => {
     switch (type) {
@@ -95,23 +102,17 @@ export default function InstitutionDetail() {
     }
   }
 
-  if (loading) {
+  if (loading && !institution) {
     return (
       <div className="min-h-screen bg-stone-50/50 py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto space-y-6 animate-pulse">
-          <div className="h-6 w-36 bg-stone-200 rounded"></div>
-          <div className="h-64 bg-stone-200 rounded-3xl"></div>
-          <div className="h-12 bg-stone-200 rounded-2xl"></div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="h-48 bg-stone-200 rounded-2xl"></div>
-            <div className="h-48 bg-stone-200 rounded-2xl"></div>
-          </div>
+        <div className="max-w-6xl mx-auto">
+          <DetailSkeleton />
         </div>
       </div>
     )
   }
 
-  if (error || !institution) {
+  if (!institution) {
     return (
       <div className="min-h-screen bg-stone-50/50 py-16 px-4 sm:px-6 lg:px-8 text-center">
         <div className="max-w-md mx-auto bg-white p-8 rounded-3xl border border-stone-200/80 shadow-sm">
@@ -124,13 +125,13 @@ export default function InstitutionDetail() {
           <p className="text-sm text-stone-600 mb-6">
             {error || "We couldn't find the institution you are looking for."}
           </p>
-          <Link
-            to="/institutions"
+          <button onClick={reload} className="mb-4 block w-full text-sm font-semibold text-primary underline">Try again</button>
+          <BackButton
+            to={directoryUrl}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1a2614] text-white text-sm font-semibold hover:bg-stone-800 transition-colors"
           >
-            <span className="material-symbols-outlined text-sm">arrow_back</span>
             Back to Institutions
-          </Link>
+          </BackButton>
         </div>
       </div>
     )
@@ -141,17 +142,16 @@ export default function InstitutionDetail() {
       {/* Breadcrumb Header */}
       <div className="border-b border-stone-200/70 bg-white/80 backdrop-blur-sm sticky top-0 z-10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
-          <Link
-            to="/institutions"
+          <BackButton
+            to={directoryUrl}
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-600 hover:text-stone-900 transition-colors"
           >
-            <span className="material-symbols-outlined text-base">arrow_back</span>
             <span>All Institutions</span>
-          </Link>
+          </BackButton>
 
           <span className="inline-flex items-center gap-1 text-xs font-medium text-stone-500">
             <span className="material-symbols-outlined text-sm text-emerald-700">verified</span>
-            <span>DERA Education Directory</span>
+            <span>NextStepGuide Education Directory</span>
           </span>
         </div>
       </div>
@@ -161,24 +161,7 @@ export default function InstitutionDetail() {
         <div className="bg-white rounded-3xl border border-stone-200/80 shadow-sm overflow-hidden p-6 sm:p-8">
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
             {/* Logo */}
-            <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl border border-stone-200 bg-stone-50 flex items-center justify-center p-2.5 shrink-0 overflow-hidden shadow-inner">
-              {institution.logo_url ? (
-                <img
-                  src={institution.logo_url}
-                  alt={institution.name}
-                  className="max-h-full max-w-full object-contain"
-                  onError={(e) => {
-                    e.currentTarget.onerror = null
-                    e.currentTarget.src = ''
-                    e.currentTarget.style.display = 'none'
-                  }}
-                />
-              ) : (
-                <span className="material-symbols-outlined text-4xl text-stone-400">
-                  school
-                </span>
-              )}
-            </div>
+            <InstitutionLogo src={institution.logo_url} large />
 
             {/* School Info */}
             <div className="flex-1 min-w-0">
@@ -195,7 +178,7 @@ export default function InstitutionDetail() {
                 {institution.verification_source && (
                   <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200/60">
                     <span className="material-symbols-outlined text-[14px]">verified</span>
-                    Verified
+                    Source listed
                   </span>
                 )}
               </div>
@@ -247,7 +230,7 @@ export default function InstitutionDetail() {
               </h2>
               <p className="text-sm text-stone-700 leading-relaxed">
                 {institution.description ||
-                  `${institution.name} is a leading ${formatType(institution.type).toLowerCase()} located in ${institution.location || institution.region || 'Ghana'}, committed to academic excellence, skills development, and research.`}
+                  `Institution profile details have not yet been published. Consult the institution for current information.`}
               </p>
             </div>
 
@@ -275,14 +258,40 @@ export default function InstitutionDetail() {
               ) : null}
               <div className="pt-2 border-t border-stone-200/60 flex items-center justify-between text-stone-500">
                 <span>Available Programs:</span>
-                <span className="font-bold text-stone-900">{courses.length}</span>
+                <span className="font-bold text-stone-900">{(institution.shs_programme_count ?? 0) + (institution.courses_count ?? 0)}</span>
               </div>
             </div>
           </div>
         </div>
 
+        {isSchool && (
+          <section id="institution-programmes" aria-labelledby="shs-programmes-heading" className="scroll-mt-24 rounded-2xl border border-stone-200 bg-white p-5 sm:p-7">
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <h2 id="shs-programmes-heading" className="text-2xl font-extrabold text-stone-900">Programmes Offered</h2>
+              <span className="text-sm text-stone-600">{schoolProgrammes.length} {schoolProgrammes.length === 1 ? 'programme' : 'programmes'}</span>
+            </div>
+            {institution.shs_category && <p className="mt-2 text-sm text-stone-600">Category {institution.shs_category}</p>}
+            {schoolProgrammes.length > 0 ? (
+              <ul className="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2">
+                {schoolProgrammes.map((programme) => (
+                  <li key={programme} className="min-w-0 break-words rounded-lg bg-stone-50 px-3 py-2 text-sm text-stone-800">{programme}</li>
+                ))}
+              </ul>
+            ) : !loadCourses && <p className="mt-4 text-sm text-stone-600">Programme information unavailable.</p>}
+            {electives.length > 0 && (
+              <div className="mt-4 border-t border-stone-200 pt-4">
+                <h3 className="text-sm font-bold text-stone-900">Elective subjects</h3>
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-stone-700">
+                  {electives.map(title => <li key={title}>{title}</li>)}
+                </ul>
+              </div>
+            )}
+          </section>
+        )}
+
+        {(!isSchool || loadCourses) && <>
         {/* Programs Offered Section Header & Controls */}
-        <div className="space-y-4">
+        <div id={isSchool ? undefined : 'institution-programmes'} className="scroll-mt-24 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <div className="flex items-center gap-2">
@@ -290,11 +299,11 @@ export default function InstitutionDetail() {
                   menu_book
                 </span>
                 <h2 className="text-2xl font-extrabold text-stone-900 tracking-tight">
-                  Academic Programs & Courses
+                  Programmes offered
                 </h2>
               </div>
               <p className="text-sm text-stone-600 mt-1">
-                Explore programs offered at {institution.name}, cut-off aggregate scores, entry requirements, and career options.
+                Browse listed programs and admission guidance. Confirm current requirements with the institution.
               </p>
             </div>
 
@@ -303,6 +312,40 @@ export default function InstitutionDetail() {
             </span>
           </div>
 
+          <p className="text-xs leading-relaxed text-stone-500">Independent admission guidance; confirm current requirements with the institution. <Link to="/information-standards" className="underline">Sources & information standards</Link></p>
+          {admissionGuide && (
+            <section aria-labelledby="institution-admission-guide" className="overflow-hidden rounded-2xl border border-emerald-200 bg-white shadow-sm">
+              <div className="flex flex-col gap-5 p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between">
+                <div className="flex items-start gap-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-800">
+                    <span aria-hidden="true" className="material-symbols-outlined text-2xl">picture_as_pdf</span>
+                  </div>
+                  <div>
+                    {!isUniversityOfGhana && <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">{admissionGuide.institution} admissions resource</p>}
+                    <h3 id="institution-admission-guide" className="mt-1 text-lg font-bold text-stone-900">{isUniversityOfGhana ? 'Undergraduate Cut-off Points' : 'Undergraduate Programs & Cut-off Points'}</h3>
+                    {!isUniversityOfGhana && <p className="mt-1 max-w-2xl text-sm leading-relaxed text-stone-600">
+                      {admissionGuide.description}
+                    </p>}
+                    {!isUniversityOfGhana && <p className="mt-2 text-xs font-medium text-stone-500">{admissionGuide.details}</p>}
+                  </div>
+                </div>
+                {!isUniversityOfGhana && <div className="flex flex-wrap gap-2 lg:shrink-0">
+                  <a href={admissionGuideUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">
+                    View guide
+                    <span aria-hidden="true" className="material-symbols-outlined text-base">open_in_new</span>
+                    <span className="sr-only"> (PDF, opens in a new tab)</span>
+                  </a>
+                </div>}
+              </div>
+              <p className="border-t border-emerald-100 bg-emerald-50/60 px-5 py-3 text-xs leading-relaxed text-emerald-900 sm:px-6">
+                {isUniversityOfGhana ? 'Confirm current cut-off points and entry requirements with UG admissions before applying.' : <><strong>Planning your application:</strong> {admissionGuide.notice}</>}
+              </p>
+            </section>
+          )}
+
+          {coursesLoading && !courseData && <CardGridSkeleton count={3} />}
+          {coursesError && <div role="alert" className="rounded-xl bg-error-container p-4">{coursesError} <button onClick={reloadCourses} className="underline">Retry programs</button></div>}
+          {error && <p role="alert">{error} <button onClick={reload}>Retry institution</button></p>}
           {/* Search and Filters Bar */}
           <div className="bg-white p-4 rounded-2xl border border-stone-200/80 shadow-sm flex flex-col md:flex-row gap-3">
             {/* Search Input */}
@@ -335,12 +378,8 @@ export default function InstitutionDetail() {
                 onChange={(e) => setSelectedLevel(e.target.value)}
                 className="w-full px-3 py-2 text-sm bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-700/20 focus:border-emerald-700 font-medium text-stone-700"
               >
-                <option value="all">All Degree Levels</option>
-                <option value="bachelors">Bachelor's Degree</option>
-                <option value="diploma">Diploma</option>
-                <option value="hnd">HND</option>
-                <option value="certificate">Certificate</option>
-                <option value="masters">Master's Degree</option>
+                <option value="all">All qualification levels</option>
+                {levels.map(level => <option key={level} value={level}>{PROGRAMME_LEVELS[level] || 'Other programmes'}</option>)}
               </select>
             </div>
 
@@ -365,10 +404,15 @@ export default function InstitutionDetail() {
         </div>
 
         {/* Program Cards Grid / List */}
-        {filteredCourses.length > 0 ? (
-          <div className="space-y-4">
-            {filteredCourses.map((course) => (
-              <ProgramCard key={course.id} course={course} />
+        {coursesLoading && !courseData || coursesError && !courseData ? null : !courses.length ? (
+          <p className="rounded-2xl border border-stone-200 bg-white p-5 text-stone-700">Programme information unavailable.</p>
+        ) : filteredCourses.length > 0 ? (
+          <div className="space-y-8">
+            {Array.from(groupedCourses, ([level, programmes]) => (
+              <section key={level} className="space-y-4">
+                <h3 className="text-lg font-bold text-stone-900">{PROGRAMME_LEVELS[level] || 'Other programmes'}</h3>
+                {programmes.map(course => <ProgramCard key={course.id} course={course} />)}
+              </section>
             ))}
           </div>
         ) : (
@@ -396,6 +440,8 @@ export default function InstitutionDetail() {
             </button>
           </div>
         )}
+
+        </>}
 
         <div className="mt-12">
           <NextStep

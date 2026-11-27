@@ -1,7 +1,26 @@
 const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api'
 
-const ACCESS_KEY = 'dera_access_token'
-const REFRESH_KEY = 'dera_refresh_token'
+const ACCESS_KEY = 'nextstepguide_access_token'
+const REFRESH_KEY = 'nextstepguide_refresh_token'
+const inFlightGets = new Map()
+let refreshPromise = null
+const responseCache = new Map()
+let cacheGeneration = 0
+const CATALOGUE_PATH = /^\/(careers|career-paths|courses|institutions|scholarships|learning-resources|opportunities|partners|books|free-books)(\/|\?)/
+const CACHE_TTL = 60_000
+export function invalidateApiCache() { cacheGeneration += 1; responseCache.clear(); inFlightGets.clear() }
+function cacheKey(path) { return `${getAccessToken() || 'anonymous'}:${path}` }
+export function getCachedApiData(path) {
+  const entry = responseCache.get(cacheKey(path))
+  return entry && Date.now() - entry.at < CACHE_TTL ? entry.data : undefined
+}
+async function timedFetch(url, options) {
+  try { return await fetch(url, { ...options, signal: AbortSignal.timeout(20000) }) }
+  catch (error) {
+    if (error.name === 'TimeoutError' || error.name === 'AbortError') throw new ApiError('The request timed out. Please try again.', 408, null)
+    throw error
+  }
+}
 
 export function getAccessToken() {
   return localStorage.getItem(ACCESS_KEY)
@@ -17,6 +36,7 @@ export function setTokens({ access, refresh }) {
 }
 
 export function clearTokens() {
+  invalidateApiCache()
   localStorage.removeItem(ACCESS_KEY)
   localStorage.removeItem(REFRESH_KEY)
   // The service worker's runtime cache no longer stores authenticated
@@ -41,7 +61,9 @@ export class ApiError extends Error {
 
 async function parseResponse(res) {
   const text = await res.text()
-  const data = text ? JSON.parse(text) : null
+  let data = null
+  try { data = text ? JSON.parse(text) : null }
+  catch { throw new ApiError('The server returned an unreadable response. Please try again.', res.status, null) }
   if (!res.ok) {
     const message =
       data?.detail ||
@@ -53,21 +75,30 @@ async function parseResponse(res) {
 }
 
 async function refreshAccessToken() {
+  if (refreshPromise) return refreshPromise
+
   const refresh = getRefreshToken()
   if (!refresh) return false
-  try {
-    const res = await fetch(`${BASE_URL}/auth/token/refresh/`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ refresh }),
-    })
-    if (!res.ok) return false
-    const data = await res.json()
-    setTokens({ access: data.access })
-    return true
-  } catch {
-    return false
-  }
+
+  refreshPromise = (async () => {
+    try {
+      const res = await timedFetch(`${BASE_URL}/auth/token/refresh/`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ refresh }),
+      })
+      if (!res.ok) return false
+      const data = await res.json()
+      setTokens({ access: data.access })
+      return true
+    } catch {
+      return false
+    } finally {
+      refreshPromise = null
+    }
+  })()
+
+  return refreshPromise
 }
 
 /**
@@ -75,11 +106,11 @@ async function refreshAccessToken() {
  * 401, attempts exactly one silent refresh + retry before giving up.
  */
 async function request(method, path, body, { retry = true } = {}) {
-  const headers = { 'Content-Type': 'application/json' }
+  const headers = body !== undefined ? { 'Content-Type': 'application/json' } : {}
   const access = getAccessToken()
   if (access) headers.Authorization = `Bearer ${access}`
 
-  const res = await fetch(`${BASE_URL}${path}`, {
+  const res = await timedFetch(`${BASE_URL}${path}`, {
     method,
     headers,
     body: body !== undefined ? JSON.stringify(body) : undefined,
@@ -91,10 +122,28 @@ async function request(method, path, body, { retry = true } = {}) {
     clearTokens()
   }
 
-  return parseResponse(res)
+  const data = await parseResponse(res)
+  if (method !== 'GET') invalidateApiCache()
+  return data
 }
 
-export const apiGet = (path) => request('GET', path)
+export function apiGet(path, { force = false } = {}) {
+  const cached = force ? undefined : getCachedApiData(path)
+  if (cached !== undefined) return Promise.resolve(cached)
+  const key = cacheKey(path)
+  const existing = inFlightGets.get(key)
+  if (existing) return existing
+  const generation = cacheGeneration
+  const promise = request('GET', path).then((data) => {
+    if (generation === cacheGeneration && CATALOGUE_PATH.test(path)) {
+      if (responseCache.size >= 100) responseCache.delete(responseCache.keys().next().value)
+      responseCache.set(key, { data, at: Date.now() })
+    }
+    return data
+  }).finally(() => { if (inFlightGets.get(key) === promise) inFlightGets.delete(key) })
+  inFlightGets.set(key, promise)
+  return promise
+}
 export const apiPost = (path, body) => request('POST', path, body)
 export const apiPatch = (path, body) => request('PATCH', path, body)
 export const apiDelete = (path) => request('DELETE', path)
@@ -148,7 +197,9 @@ export async function apiPostForm(path, formData, { retry = true } = {}) {
     clearTokens()
   }
 
-  return parseResponse(res)
+  const data = await parseResponse(res)
+  invalidateApiCache()
+  return data
 }
 
 /**
@@ -173,7 +224,9 @@ export async function apiPatchForm(path, formData, { retry = true } = {}) {
     clearTokens()
   }
 
-  return parseResponse(res)
+  const data = await parseResponse(res)
+  invalidateApiCache()
+  return data
 }
 
 /**

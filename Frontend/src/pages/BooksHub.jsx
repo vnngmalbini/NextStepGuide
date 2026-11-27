@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from '../components/ui/Icon'
 import NextStep from '../components/ui/NextStep'
 import DownloadPdfButton from '../components/library/DownloadPdfButton'
 import FreeBookReaderModal from '../components/library/FreeBookReaderModal'
-import { fetchBooks, fetchFreeBooks } from '../services/libraryService'
+import { useApiResource } from '../hooks/useApiResource'
+import { CardGridSkeleton } from '../components/ui/Skeleton'
 
 // Dynamic cover colours based on title hash
 const COVER_COLORS = ['#8a4a1f', '#2f4a6b', '#2d5a0e', '#5a3a68', '#6b5414', '#1f5a52', '#7a2e2e', '#3f4f2a']
@@ -162,40 +163,16 @@ function CuratedBookCard({ book }) {
 
 export default function BooksHub() {
   const [activeTab, setActiveTab] = useState('free') // 'free' | 'curated'
-  const [freeBooks, setFreeBooks] = useState([])
-  const [curatedBooks, setCuratedBooks] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [loadError, setLoadError] = useState('')
+  const free = useApiResource('/free-books/')
+  const curated = useApiResource('/books/')
+  const freeBooks = useMemo(() => (free.data?.results ?? free.data ?? []).map(b => ({ ...b, kind: 'free_book' })), [free.data])
+  const curatedBooks = useMemo(() => (curated.data?.results ?? curated.data ?? []).map(b => ({ ...b, kind: 'book' })), [curated.data])
+  const active = activeTab === 'free' ? free : curated
+  const loading = active.loading
+  const loadError = active.error
   const [search, setSearch] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('all')
   const [readerTarget, setReaderTarget] = useState(null)
-
-  useEffect(() => {
-    setLoading(true)
-    setLoadError('')
-
-    Promise.all([
-      fetchFreeBooks().catch(() => []),
-      fetchBooks().catch(() => []),
-    ])
-      .then(([freeRes, curatedRes]) => {
-        const freeList = (Array.isArray(freeRes) ? freeRes : (freeRes.results || [])).map((b) => ({
-          ...b,
-          kind: 'free_book',
-        }))
-        const curatedList = (Array.isArray(curatedRes) ? curatedRes : (curatedRes.results || [])).map((b) => ({
-          ...b,
-          kind: 'book',
-        }))
-        setFreeBooks(freeList)
-        setCuratedBooks(curatedList)
-      })
-      .catch((err) => {
-        console.error('Error loading library:', err)
-        setLoadError('Could not load books right now. Please refresh and try again.')
-      })
-      .finally(() => setLoading(false))
-  }, [])
 
   const currentList = activeTab === 'free' ? freeBooks : curatedBooks
 
@@ -364,15 +341,16 @@ export default function BooksHub() {
       )}
 
       {/* Content Area */}
-      {loading ? (
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {[0, 1, 2, 3, 4, 5].map((i) => (
-            <div key={i} className="h-64 animate-pulse rounded-2xl bg-[#eeefe8]" />
-          ))}
-        </div>
-      ) : loadError ? (
-        <div className="mt-12 rounded-2xl border border-dashed border-red-200 bg-red-50/50 p-8 text-center text-red-700">
+      {loading && currentList.length > 0 && <p role="status" className="mt-4 text-sm text-on-surface-variant">Updating books...</p>}
+      {loadError && currentList.length > 0 && <p role="alert" className="mt-4 text-error">{loadError} <button onClick={active.reload} className="underline">Retry</button></p>}
+      {loading && currentList.length === 0 ? (
+        <CardGridSkeleton count={6} variant="book" className="mt-12 gap-6" />
+      ) : loadError && currentList.length === 0 ? (
+        <div className="mt-12 rounded-2xl border border-dashed border-red-200 bg-red-50/50 p-8 text-center text-red-700" role="alert">
           <p>{loadError}</p>
+          <button type="button" onClick={active.reload} className="mt-3 rounded-xl bg-red-700 px-4 py-2 text-xs font-semibold text-white">
+            Try again
+          </button>
         </div>
       ) : filteredBooks.length === 0 ? (
         <div className="mt-12 rounded-3xl border border-stone-200 bg-white p-12 text-center">

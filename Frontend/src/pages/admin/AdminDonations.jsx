@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import DashboardPageHeader from '../../components/dashboard/DashboardPageHeader'
 import DashboardStatCard from '../../components/dashboard/DashboardStatCard'
 import { apiGet } from '../../services/apiClient'
+import { TableSkeleton } from '../../components/ui/Skeleton'
 
 const STATUS_LABELS = {
   success: 'Success',
@@ -90,7 +91,7 @@ export default function AdminDonations() {
               {loading ? (
                 <tr>
                   <td colSpan={6} className="px-6 py-10 text-center text-on-surface-variant">
-                    Loading…
+                    <TableSkeleton />
                   </td>
                 </tr>
               ) : loadError ? (

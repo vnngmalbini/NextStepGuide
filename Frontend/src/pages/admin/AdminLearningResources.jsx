@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import DashboardPageHeader from '../../components/dashboard/DashboardPageHeader'
 import Icon from '../../components/ui/Icon'
 import { apiGet, apiPost, apiDelete, ApiError } from '../../services/apiClient'
+import { TableSkeleton } from '../../components/ui/Skeleton'
 
 function AddLearningResourceModal({ onClose, onCreated }) {
   const [form, setForm] = useState({ icon: '', title: '', subtitle: '', description: '', tag: '', url: '' })
@@ -247,7 +248,7 @@ export default function AdminLearningResources() {
               {loading ? (
                 <tr>
                   <td colSpan={5} className="px-6 py-10 text-center text-on-surface-variant">
-                    Loading…
+                    <TableSkeleton />
                   </td>
                 </tr>
               ) : loadError ? (

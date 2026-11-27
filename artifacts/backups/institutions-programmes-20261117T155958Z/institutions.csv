@@ -1,0 +1,793 @@
+id,name,type,region,created_at,application_url,logo_url,admissions_email,admissions_phone,description,location,verification_source,verified_at,website_url
+00fd105b-a44e-4aed-bbd9-d57ea3958d6f,Kibi Senior High Technical School,school,Eastern,2026-08-01 00:40:16.893535+00,\N,,\N,,,,,\N,\N
+01a26b4c-d0c0-4660-b91a-61306bf8a3f4,Seventh Day Adventist Nursing Training College,college_of_education,Ashanti,2026-08-01 00:47:58.588442+00,\N,,\N,,,,,\N,\N
+0266bf99-b7b3-4133-92e3-dbf452e83df4,Nattan Senior High School,school,Oti,2026-08-01 00:42:30.688779+00,\N,,\N,,,,,\N,\N
+03a7982a-2ad4-489d-8615-59bf9f5fc6ff,Half Assini Senior High School,school,Western,2026-08-01 00:44:22.221782+00,\N,,\N,,,,,\N,\N
+042da83b-2ee6-49b7-86c1-33bf26a4e86e,"Community Health Nurses' Training College, Fomena",nursing_training_college,Ashanti,2026-10-11 21:58:15.004292+00,\N,,\N,,,,,\N,\N
+0456420a-d630-4a64-ad09-f990a4cdb587,Siddiq Senior High School,school,Central,2026-08-01 00:39:06.147702+00,\N,,\N,,,,,\N,\N
+0594ac00-3afa-4a13-bec0-91c452cdb32b,Tongo Senior High School,school,Upper East,2026-08-01 00:42:58.471177+00,\N,,\N,,,,,\N,\N
+05f8dff4-f94d-4bd0-bf89-02069500e8e8,Berekum Nursing and Midwifery Training College,nursing_training_college,Bono,2026-10-11 21:58:06.722528+00,\N,,\N,,,,,\N,\N
+05fdbfed-848b-458e-b753-a6bb1cb13cda,Fumbisi Senior High School,school,Upper East,2026-08-01 00:42:53.991344+00,\N,,\N,,,,,\N,\N
+06099324-c214-4dc6-a772-7a79db05e226,St. Peters Seminary,university,Greater Accra,2026-08-01 00:45:51.744163+00,\N,,\N,,,,,\N,\N
+0643132e-ddca-4f01-a988-340773f4871e,Nsutaman Catholic Senior High School,school,Ashanti,2026-08-01 00:38:32.46482+00,\N,,\N,,,,,\N,\N
+0660adce-dfda-473c-a58c-2bd2d15fb193,Shama Senior High School,school,Western,2026-08-01 00:44:20.933371+00,\N,,\N,,,,,\N,\N
+07290b83-1256-45f2-b14a-156d68d2e75c,Osei Tutu II College,school,Ashanti,2026-08-01 00:37:31.853472+00,\N,,\N,,,,,\N,\N
+0760cea8-97fb-4a42-b062-f91cdfa58858,Kwame Nkrumah University of Science and Technology,university,Ashanti,2026-08-01 00:35:04.432244+00,https://apps.knust.edu.gh/admissions/apply,/institution-logos/knust.jpg,admissions@knust.edu.gh,+233 3220 60331,"Established in 1951 in Kumasi, KNUST is Ghana's premier science, engineering, and technology university. Renowned across the African continent for innovative research, cutting-edge engineering laboratories, and entrepreneurial incubation, KNUST provides an exceptional academic environment spanning over 7 square kilometers.","Kumasi, Ashanti Region",KNUST Admissions Brochure & Official Cut-off Points 2024/2025,2024-09-01,https://www.knust.edu.gh
+088e1328-8165-4b54-8e51-d622cd1b1c8a,Ideal College,school,Ashanti,2026-08-01 00:38:13.834869+00,\N,,\N,,,,,\N,\N
+08bd8aa9-0088-4cd2-977f-db7bbacdcf37,Ekumfi T. I. Ahmadiiyya Senior High School,school,Central,2026-08-01 00:39:39.020507+00,\N,,\N,,,,,\N,\N
+08bea9f6-f0c1-4f75-b9b4-cee46831e7dc,Wa Technical University,technical_university,Upper West,2026-08-01 00:35:20.143601+00,\N,,\N,,,,,\N,\N
+095a7983-7bb7-4bbb-9c22-f9236069fd6d,Esase Bontefufuo Senior High School,school,Ashanti,2026-08-01 00:37:40.318411+00,\N,,\N,,,,,\N,\N
+096f76c9-f680-44c5-bd70-e35a650175cd,St. Thomas AquinasSenior High School,school,Greater Accra,2026-08-01 00:41:04.524649+00,\N,,\N,,,,,\N,\N
+098960a1-b270-47bf-9999-dd864ea9b18c,Achimota School,school,Greater Accra,2026-08-01 00:35:27.529961+00,\N,,\N,,,,,\N,\N
+09a93efb-291a-4e72-bdf1-f5ea2a6b242b,Holy Child College of Education,college_of_education,Western,2026-08-01 00:46:28.307781+00,https://admission.coeportal.edu.gh,,\N,,,,,\N,\N
+09c85521-8256-4b6f-90a8-6f4de2b608ee,Adidome Senior High School,school,Volta,2026-08-01 00:43:18.883194+00,\N,,\N,,,,,\N,\N
+09db37db-67f1-4c47-b967-648a187ff8f4,St. Joseph's Senior High Technical School,school,Northern,2026-08-01 00:42:04.446715+00,\N,,\N,,,,,\N,\N
+0a0cea19-4004-46aa-9018-0727177923f9,Ada Senior High School,school,Greater Accra,2026-08-01 00:41:33.094518+00,\N,,\N,,,,,\N,\N
+0a1f2951-9c1d-4ba9-aaea-0267277f8c31,Archbishop Porter Girls Senior High School,school,Western,2026-08-01 00:44:36.594624+00,\N,,\N,,,,,\N,\N
+0b41acc2-f996-4370-948a-70baed5aa4eb,Wesley Girls' High School,school,Central,2026-08-01 00:35:29.375464+00,\N,,\N,,,,,\N,\N
+0b8330ef-403a-4200-a3de-10553f771721,Manchester Senior High School,school,Eastern,2026-08-01 00:40:23.348676+00,\N,,\N,,,,,\N,\N
+0d1d16a8-98fc-460f-830a-e042fd12fc95,Nkoranman Senior High School,school,Bono,2026-08-01 00:38:56.816013+00,\N,,\N,,,,,\N,\N
+0dc9e578-1ab9-4dd9-8d25-51527140bcc4,St. Augustine's College,school,Central,2026-08-01 00:35:31.061558+00,\N,,\N,,,,,\N,\N
+0e99e667-5f71-485b-81ec-a27ae9901ae9,Ahmadiyya Senior High School,school,Upper West,2026-08-01 00:43:04.026424+00,\N,,\N,,,,,\N,\N
+0ea69774-8d03-457a-98ca-9ebd71b287bd,Bawku Senior High School,school,Upper East,2026-08-01 00:42:42.485545+00,\N,,\N,,,,,\N,\N
+0eaa26f6-a642-4b0e-9252-b3ba54cb7e39,Saint Mary's Senior High School,school,Greater Accra,2026-08-01 00:41:30.415182+00,\N,,\N,,,,,\N,\N
+0eeab7f9-5c11-4084-91e7-97add99a82b3,Abor Senior High School,school,Volta,2026-08-01 00:43:44.791549+00,\N,,\N,,,,,\N,\N
+0fa39429-f7dc-4f7f-ad8a-6371527c8bc7,Awutu-Winton Senior High School,school,Central,2026-08-01 00:39:19.562935+00,\N,,\N,,,,,\N,\N
+0fa42ad8-94b8-45e1-ab8c-64c567aba69b,Sedzordzi Shaker Anthony's School Complex,school,Volta,2026-08-01 00:43:31.468945+00,\N,,\N,,,,,\N,\N
+0fbf736c-d326-442a-be84-94a6431684b6,Berekum College of Education,college_of_education,Bono,2026-08-01 00:46:22.202563+00,https://admission.coeportal.edu.gh,/institution-logos/berekum-college-of-education.png,\N,,,,,\N,\N
+0ffe101a-3c62-44da-93ab-22de4b1ca3db,Nalerigu Secondary School,school,Northern,2026-08-01 00:41:57.035926+00,\N,,\N,,,,,\N,\N
+10d2d0b1-a3d7-4400-a4d9-4ec0c5ba48fd,Ngleshie Amanfro Senior High School,school,Greater Accra,2026-08-01 00:41:22.958447+00,\N,,\N,,,,,\N,\N
+10d875e6-9d5a-43f8-add3-ece297620d3a,Webster University Ghana Campus,university,Greater Accra,2026-08-01 00:46:10.888344+00,\N,,\N,,,,,\N,\N
+10f1816a-c801-4c74-a891-b8118fe666fc,Sekondi College,school,Western,2026-08-01 00:44:40.280576+00,\N,,\N,,,,,\N,\N
+112979ab-2539-471a-8efd-8503078ec117,Nsawam Business College,school,Eastern,2026-08-01 00:39:57.24521+00,\N,,\N,,,,,\N,\N
+112d1ded-0086-40d6-ae84-a9bcc8d232f5,Korle-Bu Nurses Training College,college_of_education,Greater Accra,2026-08-01 00:47:43.013454+00,\N,,\N,,,,,\N,\N
+11a10849-67d1-44dc-bcfb-b7dc7b1b17d7,American Curriculum International School,school,Greater Accra,2026-08-01 00:41:02.834028+00,\N,,\N,,,,,\N,\N
+11ad635a-3219-4678-ba9e-f14ac2180154,Jirapa Senior High School,school,Upper West,2026-08-01 00:43:06.274774+00,\N,,\N,,,,,\N,\N
+11cb0dc4-e115-4fc8-bbd6-6ea96700dda3,Bawku Nursing and Midwifery Training College,nursing_training_college,Upper East,2026-10-11 21:57:57.471509+00,\N,,\N,,,,,\N,\N
+11fb8eb7-083d-42ab-b8f1-892dcc578387,Wiawso College of Education,college_of_education,Western North,2026-08-01 00:46:42.131938+00,https://admission.coeportal.edu.gh,,\N,,,,,\N,\N
+120643cc-f0a6-4e1a-a0ca-361579729d72,St. Joseph’s College of Education,college_of_education,Ahafo,2026-08-01 00:46:39.019823+00,https://admission.coeportal.edu.gh,/institution-logos/st-josephs-college-of-education.png,\N,,,,,\N,\N
+121842ec-babb-4298-b9ea-ca8359bf6120,Evangelical Presbyterian College of Education,college_of_education,Volta,2026-08-01 00:46:24.84934+00,https://admission.coeportal.edu.gh,/institution-logos/evangelical-presbyterian-college-of-education-amedzofe.png,\N,,,,,\N,\N
+122c1642-6c1d-4292-aab2-476519a04117,College of Integrated Healthcare,college_of_education,Ashanti,2026-08-01 00:47:37.102524+00,\N,,\N,,,,,\N,\N
+13091e6a-a8b7-43fa-92e0-d7ba68b800b6,University of Environment and Sustainable Development,university,Eastern,2026-08-01 00:35:09.638617+00,\N,,\N,,,,,\N,\N
+1335f369-0db4-4051-a212-d6d4dc586d0f,Ghana Institute of Languages,university,Greater Accra,2026-08-01 00:45:24.675336+00,\N,,\N,,,,,\N,\N
+13dbacdf-3289-48bf-baa1-30fb1a072128,Holy Trinity Senior High School,school,Greater Accra,2026-08-01 00:41:15.72061+00,\N,,\N,,,,,\N,\N
+1406cd08-3401-4b4f-bc3b-f24e6471317c,Amenfiman Senior High School,school,Western,2026-08-01 00:44:19.013903+00,\N,,\N,,,,,\N,\N
+14a638aa-2ffe-4501-9e4b-a4374028f121,Owerriman Senior High School,school,Ashanti,2026-08-01 00:37:44.523654+00,\N,,\N,,,,,\N,\N
+14c5b629-2512-4c6c-aa87-8f1c2a183d59,Christian Methodist Senior High School,school,Greater Accra,2026-08-01 00:41:07.594484+00,\N,,\N,,,,,\N,\N
+14f723f2-2ce1-49f6-af96-6974efde1404,Simon Diedong Dombo University for Business and Integrated Development Studies,university,Upper West,2026-08-01 00:45:18.099545+00,\N,,\N,,,,,\N,\N
+154cd42f-dc49-4cdf-ae50-27bcc38f2af5,"Presbyterian Nursing and Midwifery Training College, Agogo",nursing_training_college,Ashanti,2026-10-11 21:58:19.092046+00,\N,,\N,,,,,\N,\N
+15c83436-9a38-46b0-b33a-85811c63f037,Jayee University College,university,Greater Accra,2026-08-01 00:46:09.623798+00,\N,,\N,,,,,\N,\N
+15cabd29-0157-46ad-a436-4f7a1268befc,Akatsi Senior High School,school,Volta,2026-08-01 00:43:17.396841+00,\N,,\N,,,,,\N,\N
+160bffc4-21c9-4e13-b7b8-f012e9135faf,Ada Senior High Technical School,school,Greater Accra,2026-08-01 00:41:33.866328+00,\N,,\N,,,,,\N,\N
+1616c485-579b-46ff-866e-51b7cb7572cc,North Legon Little Campus,school,Greater Accra,2026-08-01 00:41:53.672844+00,\N,,\N,,,,,\N,\N
+1621d8af-121d-4792-9787-c3bcaf49c022,Sekondi Nursing and Midwifery Training College,nursing_training_college,Western,2026-10-11 21:58:04.347797+00,\N,,\N,,,,,\N,\N
+1623b180-8b8d-4c46-ae69-25321b4254d4,My Play Room School,college_of_education,Greater Accra,2026-08-01 00:47:46.200889+00,\N,,\N,,,,,\N,\N
+1636ee97-d0e1-45b3-93b2-b211f6a94359,Serwaa Kesse Girls' Senior High School,school,Ahafo,2026-08-01 00:38:53.42227+00,\N,,\N,,,,,\N,\N
+16c39584-aa63-44d3-a251-2eb9c1affb3b,Holy Child High School,school,Central,2026-08-01 00:39:27.841886+00,\N,,\N,,,,,\N,\N
+180fc780-b189-4f01-b950-4a17a834d245,Andam Senior High & Technical School,school,Central,2026-08-01 00:39:01.465323+00,\N,,\N,,,,,\N,\N
+183e8c0c-98dc-47be-ad00-3b3540caea8d,Tatale EP Senior High Technical School,school,Northern,2026-08-01 00:42:26.448849+00,\N,,\N,,,,,\N,\N
+184b7a18-945d-41dd-bb5d-9abb66fec7ac,Adansi Technical Institute,school,Ashanti,2026-08-01 00:37:27.337746+00,\N,,\N,,,,,\N,\N
+18823fc3-8ba1-45cc-9858-88650a99e44d,Baidoo Bonsoe Senior High Technical School,school,Western,2026-08-01 00:44:31.576748+00,\N,,\N,,,,,\N,\N
+189c5c9b-2f31-4b10-85e8-e95d4d6eb837,Regent University College of Science and Technology,university,Greater Accra,2026-08-01 00:45:58.426049+00,\N,,\N,,,,,\N,\N
+194ad2f6-722a-4326-9570-e0a5346d97f8,GIU International Christian Academy,school,Greater Accra,2026-08-01 00:41:46.77462+00,\N,,\N,,,,,\N,\N
+1955e99e-7b09-40f9-88d1-a7d6b0e54401,Mafi-Kumase Senior High School,school,Volta,2026-08-01 00:43:19.637266+00,\N,,\N,,,,,\N,\N
+196e221b-af14-43af-be87-796db27599c4,CK Tedam University for Technology and Applied Sciences,university,Upper East,2026-08-01 00:45:17.298483+00,\N,,\N,,,,,\N,\N
+19a77109-f2d3-4d4a-9696-8437da6fc1f1,Walewale Vocational/Technical Institute,school,Northern,2026-08-01 00:42:00.3536+00,\N,,\N,,,,,\N,\N
+19d33bae-d2c1-4726-adb5-abeb337302fa,"Nurses and Midwifery Training College, Bolgatanga",nursing_training_college,Upper East,2026-08-18 07:44:39.157926+00,\N,,\N,,,,,\N,\N
+19d649db-dd05-4df0-9d9c-2f33b23e3402,Jim Bourton Memorial Agriculture Senior High School,school,Volta,2026-08-01 00:43:40.163751+00,\N,,\N,,,,,\N,\N
+1a09d602-01e4-4162-9abf-11797c5c052a,Lassia-Tuolu Senior High School,school,Upper West,2026-08-01 00:43:01.655164+00,\N,,\N,,,,,\N,\N
+1a525f8f-e56e-47d4-ab9e-63342c028ed1,Cape Coast Nursing and Midwifery Training College,college_of_education,Central,2026-08-01 00:47:35.832201+00,\N,,\N,,,,,\N,\N
+1a58d69c-f6e3-4875-9eda-cfb85504e7ce,Kalpohin Senior High School,school,Northern,2026-08-01 00:42:12.397763+00,\N,,\N,,,,,\N,\N
+1ac11268-3fe9-4825-a252-cdd9e9ba1d5d,North American Center for Professional Studies,university,Central,2026-08-01 00:46:15.036763+00,\N,,\N,,,,,\N,\N
+1aee6c15-621e-4fc0-abbf-22ed1a1dba89,Academic City University,university,Greater Accra,2026-08-01 00:45:30.08073+00,\N,,\N,,,,,\N,\N
+1b3a0bcf-fb96-4de2-8500-52a65306c32d,Bolgatanga Midwifery Training College,college_of_education,Upper East,2026-08-01 00:47:35.130422+00,\N,,\N,,,,,\N,\N
+1b7eab62-41af-4c81-bab3-0f9f3c5d9518,Bankoman Senior High School,school,Ashanti,2026-08-01 00:38:26.418821+00,\N,,\N,,,,,\N,\N
+1bcb4684-a05a-4d65-805e-f5d9feb52ac4,Entrepreneurship Training Institute,university,Greater Accra,2026-08-01 00:46:02.145652+00,\N,,\N,,,,,\N,\N
+1c30573d-2640-422c-846a-771dec590b8d,Catholic University College of Ghana,university,Bono,2026-08-01 00:45:40.716897+00,\N,,\N,,,,,\N,\N
+1c73e452-27a4-4a1f-8a0c-88be59d70f38,Asuom Senior High School,school,Eastern,2026-08-01 00:39:53.976842+00,\N,,\N,,,,,\N,\N
+1c9fc7d4-6630-49ed-90d9-18d115a0cdd0,Consular and Diplomatic Service University (CDSU),university,Greater Accra,2026-08-01 00:45:29.344058+00,\N,,\N,,,,,\N,\N
+1cd9c1f3-e116-48a1-b7a7-d4f018aa001c,Cape Coast Technical Institute,school,Central,2026-08-01 00:39:24.8962+00,\N,,\N,,,,,\N,\N
+1cde7d36-a464-43b0-9725-2ab3e7e7de18,Mozano Comm. Senior High School,school,Central,2026-08-01 00:39:33.864+00,\N,,\N,,,,,\N,\N
+1d3c411e-42d9-455f-ae91-134f4df4b13a,OLA College of Education,college_of_education,Central,2026-08-18 07:44:33.976435+00,https://admission.coeportal.edu.gh,/institution-logos/ola-college-of-education.png,\N,,,,,\N,\N
+1d8afa3e-e812-4b35-878a-763dd61cade1,Ahamansu Islamic Senior High School,school,Oti,2026-08-01 00:42:33.097891+00,\N,,\N,,,,,\N,\N
+1d8c8a24-dce4-4024-a24e-22a2db005d73,Holy Child School,school,Central,2026-08-01 00:35:30.50832+00,\N,,\N,,,,,\N,\N
+1e1871e6-6197-4c79-bd36-6ed1c577e876,Ghana Armed Forces Senior High School,school,Ashanti,2026-08-01 00:38:00.887548+00,\N,,\N,,,,,\N,\N
+1eb42d00-0654-4f08-8770-c895806982d8,Anyako Senior High School,school,Volta,2026-08-01 00:43:45.611409+00,\N,,\N,,,,,\N,\N
+1ecb568f-b7e2-4d12-8193-6774c91ad03d,Ankaful Nursing Training College,college_of_education,Central,2026-08-01 00:47:32.106815+00,\N,,\N,,,,,\N,\N
+1f278dda-60da-4f1f-83d6-d4cd8b26f5ac,Konongo Odumase Senior High School,school,Ashanti,2026-08-01 00:37:43.706358+00,\N,,\N,,,,,\N,\N
+1f513c38-af9d-454a-aa7a-70ad22169ce5,Royals School of Nursing,college_of_education,Ashanti,2026-08-01 00:47:55.719453+00,\N,,\N,,,,,\N,\N
+2013632c-4875-4d6b-9d50-cf1ef865dfa5,Haavad's Senior High School,school,Greater Accra,2026-08-01 00:41:52.755748+00,\N,,\N,,,,,\N,\N
+204b82dc-b019-46ce-b4c1-5d3b8fea661b,Kumasi Nurses' Training College,college_of_education,Ashanti,2026-08-01 00:47:43.609111+00,\N,,\N,,,,,\N,\N
+20cdd411-fd52-4b48-b4d4-129c6f5dc19f,Suhum Senior High Technical School,school,Eastern,2026-08-01 00:40:18.555924+00,\N,,\N,,,,,\N,\N
+20f9b993-d1bc-4b2f-ad63-ea152e900d04,Afadjato Senior High School,school,Volta,2026-08-01 00:43:36.218488+00,\N,,\N,,,,,\N,\N
+2152899e-be43-43fd-927b-80d4c6fd0bb7,Nursing and Midwifery Training College - Teshie,college_of_education,Greater Accra,2026-08-01 00:47:29.70014+00,\N,,\N,,,,,\N,\N
+2255b47e-392c-4f97-be98-35d72d975ba5,Mfantsiman Girls Senior High School,school,Central,2026-08-01 00:39:41.479146+00,\N,,\N,,,,,\N,\N
+233afe50-bedf-4755-af25-2d29b1377712,Swedru Senior High School,school,Central,2026-08-01 00:39:08.818263+00,\N,,\N,,,,,\N,\N
+23b1bb7a-3d6f-42a5-89c0-63cce6cb7d31,Ghana Communication Technology University,university,Greater Accra,2026-08-01 00:45:20.929488+00,\N,,\N,,,,,\N,\N
+23cf5129-a1e1-4a84-8fd7-9aee26378c81,Dagbon State Senior High Technical School,school,Northern,2026-08-01 00:42:24.725028+00,\N,,\N,,,,,\N,\N
+240dfc3b-5d91-4e4b-85ba-50c9d02f73bd,Osu Presbyterian Senior High School,school,Greater Accra,2026-08-01 00:41:27.151231+00,\N,,\N,,,,,\N,\N
+244724a0-ef72-4789-8cca-bba38e44c0da,Jasikan College of Education,college_of_education,Oti,2026-08-01 00:46:29.045844+00,\N,,\N,,,,,\N,\N
+24764af4-f5fa-4fb0-bf99-973874f380b5,Duayaw Nkwanta Senior High School,school,Ahafo,2026-08-01 00:38:50.893664+00,\N,,\N,,,,,\N,\N
+24af6b42-6d0c-4aef-b1a4-76bbf92c3861,Ensign Global University,university,Eastern,2026-08-01 00:45:37.021297+00,\N,,\N,,,,,\N,\N
+2508797b-c361-4770-b8cb-b9b70fc7b753,Kumbungu Senior High School,school,Northern,2026-08-01 00:42:18.637016+00,\N,,\N,,,,,\N,\N
+2516b5a8-0cf2-4c1f-a81d-d97061ae3080,Boa-Amponsem Senior High School,school,Central,2026-08-01 00:39:45.575407+00,\N,,\N,,,,,\N,\N
+25e49542-cef5-46ef-a2bf-28c88b6f55fc,Christian Service University College,university,Ashanti,2026-08-01 00:45:41.251999+00,\N,,\N,,,,,\N,\N
+25eab0a4-0cda-4de8-8a0c-73430f9c26e3,Achinakrom Senior High School,school,Ashanti,2026-08-01 00:38:37.77629+00,\N,,\N,,,,,\N,\N
+260141fb-d938-435c-b4fe-8d8cfaea1b7d,Tamale Girls Senior High School,school,Northern,2026-08-01 00:42:09.75491+00,\N,,\N,,,,,\N,\N
+26ad73b3-8460-4815-9831-44d6684fb7a4,Nero Senior High School,school,Eastern,2026-08-01 00:40:14.448348+00,\N,,\N,,,,,\N,\N
+27966eb2-6c46-4055-affe-77db27c6b138,Abutia Senior High School,school,Volta,2026-08-01 00:43:20.410107+00,\N,,\N,,,,,\N,\N
+27d51470-9e01-4ac1-a494-79979ba24372,Mfantsipim School,school,Central,2026-08-01 00:35:28.799503+00,\N,,\N,,,,,\N,\N
+27f1dcb8-f123-40e3-8d5f-ddbe10b6f3e3,Catholic Institute of Business and Technology,university,Greater Accra,2026-08-01 00:45:48.409835+00,\N,,\N,,,,,\N,\N
+284886b4-c79e-4e8c-ab81-bed6e2a11601,Koforidua Senior High Technical School,school,Eastern,2026-08-01 00:40:44.353421+00,\N,,\N,,,,,\N,\N
+2a1d722b-f759-457e-81e6-e7239be7914a,Ayirebi Senior High School- Akyem Ayirebi,school,Eastern,2026-08-01 00:40:01.613596+00,\N,,\N,,,,,\N,\N
+2a2d4b34-1749-41da-9fc0-9e55cab20418,University College of Design and Technology,university,Greater Accra,2026-08-01 00:45:40.040447+00,\N,,\N,,,,,\N,\N
+2b0020c9-b73b-4028-9a71-f164a5a3be26,The Bible University College of Ghana,university,Eastern,2026-08-01 00:46:14.233364+00,\N,,\N,,,,,\N,\N
+2b0f5718-417f-492d-bf08-5c9652e8d0c7,University of Energy and Natural Resources,university,Bono,2026-08-01 00:35:07.31996+00,\N,,\N,,,,,\N,\N
+2b4569d4-dc78-4282-9cf9-bedf14707938,All Nations University,university,Eastern,2026-08-01 00:45:36.201267+00,\N,,\N,,,,,\N,\N
+2b849783-8e23-404f-9792-e1dce07701c7,Kasuliyili Senior High School,school,Northern,2026-08-01 00:42:17.853895+00,\N,,\N,,,,,\N,\N
+2b8bc6a7-5702-469d-9a06-643dc1262f8d,Asukawkaw Senior High School,school,Oti,2026-08-01 00:42:35.661013+00,\N,,\N,,,,,\N,\N
+2c0b25fb-f431-4a73-a0e9-12396d03c151,Richben School of Nursing,college_of_education,Western,2026-08-01 00:47:54.426687+00,\N,,\N,,,,,\N,\N
+2c0e21e6-ba44-41b2-8491-dfb79a1ffe97,St. Patrick's Midwifery Training School,college_of_education,Ashanti,2026-08-01 00:47:59.958615+00,\N,,\N,,,,,\N,\N
+2c2c37a0-7222-48af-84fe-8c996a39c44b,St. Karol School of Nursing,college_of_education,Greater Accra,2026-08-01 00:47:59.249495+00,\N,,\N,,,,,\N,\N
+2c81a19a-4cc1-497b-8f57-c468b93918cf,Wisconsin International University College,university,Greater Accra,2026-08-01 00:45:47.060265+00,\N,,\N,,,,,\N,\N
+2c88e79a-85f6-43b8-85f1-24ca54e0211b,La Presbyterian Senior High School,school,Greater Accra,2026-08-01 00:41:18.449821+00,\N,,\N,,,,,\N,\N
+2cd6653f-9e42-4895-aa18-24433d6a1ed8,Kintampo Senior High School,school,Bono East,2026-08-01 00:38:47.311747+00,\N,,\N,,,,,\N,\N
+2cdc754b-acf9-4f16-b974-ac2704a5080a,Kaneshie Senior High School,school,Greater Accra,2026-08-01 00:41:16.709445+00,\N,,\N,,,,,\N,\N
+2d9c191f-4357-430a-b85b-b7be62cf95a0,Salaga Senior High School,school,Northern,2026-08-01 00:41:55.285696+00,\N,,\N,,,,,\N,\N
+2dc69618-da83-4e06-93cc-fedd5ad25610,Enyan Denkyira Senior High School,school,Central,2026-08-01 00:39:10.751254+00,\N,,\N,,,,,\N,\N
+2defbbde-a1dc-4504-9e23-ea7ab914c1f9,Accra Technical University,technical_university,Greater Accra,2026-08-01 00:35:14.582221+00,https://application.atu.edu.gh/,/institution-logos/atu.png,info@atu.edu.gh,+233 302 662 552,"Founded in 1949 as Accra Technical Institute, ATU is Ghana's oldest technical institution. Located in the central business district of Accra, ATU specializes in competency-based technical training, hands-on engineering, applied sciences, and industrial technologies.","Barnes Road, Accra, Greater Accra Region",ATU Admissions Criteria 2024/2025,2024-09-01,https://atu.edu.gh
+2e18ed9f-6f6a-4b68-8a52-a56bea0268f4,Nyankumase Ahenkro Senior High School,school,Central,2026-08-01 00:39:17.893754+00,\N,,\N,,,,,\N,\N
+2e6a6752-ba04-4cd0-aaf9-fce0f08c6bae,Have Senior High School,school,Volta,2026-08-01 00:44:01.150646+00,\N,,\N,,,,,\N,\N
+2eab1e36-c7e9-4d69-95f6-b869dedfd3ed,Business Senior High School,school,Northern,2026-08-01 00:42:07.093233+00,\N,,\N,,,,,\N,\N
+2eea2257-b2c7-4143-981b-0ac4c77d1445,Al-Faruq College of Education,college_of_education,Bono,2026-08-18 07:44:33.035714+00,https://admission.coeportal.edu.gh,/institution-logos/al-faruq-college-of-education.png,\N,,,,,\N,\N
+2fdcce77-52e6-481e-a22e-568d88fbf59e,Wa Islamic Senior High School,school,Upper West,2026-08-01 00:43:03.281986+00,\N,,\N,,,,,\N,\N
+2fec8d41-04ea-44fe-a400-9aff6d8619c3,Labone Senior High School,school,Greater Accra,2026-08-01 00:41:19.280073+00,\N,,\N,,,,,\N,\N
+305674c9-4144-4f58-98a5-43a4b8af2991,Accra Girls Senor High School,school,Greater Accra,2026-08-01 00:40:58.480856+00,\N,,\N,,,,,\N,\N
+30620387-5ab8-49b5-a75b-d37ffef69826,Akatsi College of Education,college_of_education,Volta,2026-08-01 00:46:19.19837+00,https://admission.coeportal.edu.gh,/institution-logos/akatsi-college-of-education.png,\N,,,,,\N,\N
+30841e2c-66ec-4160-a6d4-33ffbae46bec,Oti Senior High School,school,Oti,2026-08-01 00:42:39.133197+00,\N,,\N,,,,,\N,\N
+30b747b8-18f4-47f8-abb5-00c9fce900c7,Korle Bu Nursing and Midwifery Training College,nursing_training_college,Greater Accra,2026-08-18 07:44:36.441762+00,https://healthtraining.gov.gh,,info@nmrckorlebu.edu.gh,+233 302 665 401,"Located on the premises of Korle Bu Teaching Hospital, this is Ghana's premier nursing training college. It is celebrated for intensive clinical bed-side instruction and producing top-ranking registered general nurses and midwives.","Korle Bu, Accra, Greater Accra Region",Ministry of Health Health Training Institutions Portal 2024/2025,2024-09-01,https://nmrckorlebu.edu.gh
+30d27d5a-76c9-4caf-8e8a-c3e30c3accb3,Tamale Senior High School,school,Northern,2026-08-01 00:35:34.693381+00,\N,,\N,,,,,\N,\N
+317f9828-3c4a-410b-98e1-16a2059229ba,SOS Hermann Gmeiner International College,school,Greater Accra,2026-08-01 00:41:41.742378+00,\N,,\N,,,,,\N,\N
+31c6c55b-dbac-4048-a295-5a555fc8dbf5,Deltas University College,university,Greater Accra,2026-08-01 00:46:02.673157+00,\N,,\N,,,,,\N,\N
+32677aac-1c84-4c66-8387-f288cfe7aa60,Presbyterian Boys' Senior High School,school,Greater Accra,2026-08-01 00:41:27.974978+00,\N,,\N,,,,,\N,\N
+32e46891-32db-4ebc-a838-874a9ef05333,Saboba E. P Senior High School,school,Northern,2026-08-01 00:42:03.694205+00,\N,,\N,,,,,\N,\N
+330c5909-06d0-4dfd-8f76-4195644215c5,Wa Senior High Technical School,school,Upper West,2026-08-01 00:35:36.52547+00,\N,,\N,,,,,\N,\N
+33591379-8b74-4e03-a4da-8b9492ddaa7b,Methodist University Ghana,university,Greater Accra,2026-08-01 00:35:14.008177+00,\N,,\N,,,,,\N,\N
+3388907d-ea48-4609-88f6-5a9ac736d36d,Some Senior High School,school,Volta,2026-08-01 00:43:53.958263+00,\N,,\N,,,,,\N,\N
+33a61fd8-7245-4404-a61f-0a7e971bd534,Crystal Heights International School,school,Greater Accra,2026-08-01 00:41:54.500344+00,\N,,\N,,,,,\N,\N
+33dc7c25-995b-4d3d-a28a-089f8c05f08b,Presbyterian Women's College of Education,college_of_education,Eastern,2026-08-01 00:46:35.289973+00,https://admission.coeportal.edu.gh,/institution-logos/presbyterian-womens-college-of-education.png,\N,,,,,\N,\N
+340f8f3d-df5d-415e-9229-7c2a40a2f6c6,Anfoega Senior High School,school,Volta,2026-08-01 00:43:56.450752+00,\N,,\N,,,,,\N,\N
+3415ee2c-8989-4506-a593-5ee00e741317,Data Link University College,university,Greater Accra,2026-08-01 00:46:00.486668+00,\N,,\N,,,,,\N,\N
+3453eeb1-dbbd-4236-b034-b9f92cb9e360,Obrakyere Senior High School,school,Central,2026-08-01 00:39:20.396338+00,\N,,\N,,,,,\N,\N
+34bc9b3c-f4b8-4664-9517-c357013b6baf,Institute Of Accountancy Training,university,Greater Accra,2026-08-01 00:45:49.424819+00,\N,,\N,,,,,\N,\N
+34de0175-be50-43cc-8ed4-4e07018a2c67,Garden City University College,university,Ashanti,2026-08-01 00:45:57.035593+00,\N,,\N,,,,,\N,\N
+34ea9ee7-d2de-4f17-8426-7a845d8e4f5f,Just Love Senior High School,school,Ashanti,2026-08-01 00:37:26.589241+00,\N,,\N,,,,,\N,\N
+34f01743-3505-40fe-8af3-d853f4e5251c,Nafana Senior High School,school,Bono,2026-08-01 00:38:43.81869+00,\N,,\N,,,,,\N,\N
+354b8035-aad3-4c37-b007-f75947bcb4f4,Ofori Panin Senior High School,school,Eastern,2026-08-01 00:40:13.525405+00,\N,,\N,,,,,\N,\N
+356e8f89-3305-4381-9255-53e1e92355dc,St. Mary's Seminary Senior High School,school,Volta,2026-08-01 00:43:42.874226+00,\N,,\N,,,,,\N,\N
+35f77439-1aa6-431f-914a-78037c922e9f,Methodist College of Education,college_of_education,Eastern,2026-08-01 00:46:31.318262+00,https://admission.coeportal.edu.gh,,\N,,,,,\N,\N
+36f6d7b6-ece9-4986-aa8b-0ad60499fb1e,Komenda Senior High School,school,Central,2026-08-01 00:39:38.177593+00,\N,,\N,,,,,\N,\N
+3720f57f-1e97-4c40-9e83-0b21521bb228,Akuse Senior High School,school,Eastern,2026-08-01 00:40:41.056776+00,\N,,\N,,,,,\N,\N
+37c1d4e4-8e96-4371-a2a9-3dd33f417142,Pope John Senior High School and Minor Seminary,school,Eastern,2026-08-01 00:40:46.191967+00,\N,,\N,,,,,\N,\N
+37d44aed-9fd7-4f41-895b-30db810d3d1f,Reverend John Teye Memorial Institute,school,Greater Accra,2026-08-01 00:41:28.746138+00,\N,,\N,,,,,\N,\N
+38d18d82-eb37-40a0-9acb-ee126ae9987b,Webster University Ghana,university,Greater Accra,2026-08-18 07:44:28.452989+00,\N,,\N,,,,,\N,\N
+3990c522-17ce-4508-b04a-6fc91724e3bd,Fijai Senior High School,school,Western,2026-08-01 00:44:37.412037+00,\N,,\N,,,,,\N,\N
+3999a525-6ce9-409d-b419-b5708231498a,Aburi Girls' Senior High School,school,Eastern,2026-08-01 00:35:34.0587+00,\N,,\N,,,,,\N,\N
+39c590aa-d189-49bc-ae1a-1a2248103a27,Odorgonno Senior High School,school,Greater Accra,2026-08-01 00:41:25.732233+00,\N,,\N,,,,,\N,\N
+39e0ceaa-f19e-4577-905f-87bf86e83f8c,Sawla Senior High School,school,Savannah,2026-08-01 00:42:41.588665+00,\N,,\N,,,,,\N,\N
+3aae3472-c927-4091-b39f-7e52fcddbf3b,Hohoe Midwifery Training College,nursing_training_college,Volta,2026-10-11 21:58:01.78621+00,\N,,\N,,,,,\N,\N
+3b47acdd-546d-4f79-b83f-c0331d21aa48,Ghana International School,school,Greater Accra,2026-08-01 00:41:13.84277+00,\N,,\N,,,,,\N,\N
+3b538057-957f-45b9-bac6-62b8be559694,Jukwa Senior High School,school,Central,2026-08-01 00:39:43.934542+00,\N,,\N,,,,,\N,\N
+3bcd0e0a-1d73-4fa1-b189-117bea128e62,Sandema Senior High School,school,Upper East,2026-08-01 00:42:53.18583+00,\N,,\N,,,,,\N,\N
+3c745d5f-e713-4183-8f3e-91c123961c5a,Tepa Senior High School,school,Ashanti,2026-08-01 00:37:33.561672+00,\N,,\N,,,,,\N,\N
+3c7cb153-b7f6-42c9-bbd4-61662977d680,Asesewa Senior High School,school,Eastern,2026-08-01 00:40:54.898166+00,\N,,\N,,,,,\N,\N
+3c885b5c-e13e-4706-ae9a-e757e12512ce,Bonzo Kaku Senior High School,school,Western,2026-08-01 00:44:25.820489+00,\N,,\N,,,,,\N,\N
+3cd68f0e-9dd9-48c3-a408-64ccebf5b7bc,Takoradi Technical University,technical_university,Western,2026-08-01 00:35:15.957393+00,\N,,\N,,,,,\N,\N
+3cdd65d2-8b5b-4385-b646-afdf8e57bde0,Forever Young Senior High School,school,Central,2026-08-01 00:39:43.098165+00,\N,,\N,,,,,\N,\N
+3d18e1b5-9079-4fa5-8db0-50dc9993827c,Roman Girls Nursing and Midwifery Training College,college_of_education,Ashanti,2026-08-01 00:47:55.145185+00,\N,,\N,,,,,\N,\N
+3da14206-e9d3-4bd8-a244-6c4de8af95cb,Adaklu Senior High School,school,Volta,2026-08-01 00:43:14.88607+00,\N,,\N,,,,,\N,\N
+3f47a1a4-57b6-46ec-bbde-e816534a0a0d,"College of Science, Arts and Education",university,Bono,2026-08-01 00:45:54.871641+00,\N,,\N,,,,,\N,\N
+3f644bbe-a5b9-4a6b-9ebc-9ad2b094168b,Teshie Presby Senior High School,school,Greater Accra,2026-08-01 00:41:31.375622+00,\N,,\N,,,,,\N,\N
+405266b7-3aa7-4940-ba25-952648800303,Huni Valley Senior High School,school,Western,2026-08-01 00:44:15.523137+00,\N,,\N,,,,,\N,\N
+4124264b-3095-4835-a971-0f5abd8cd3bd,Pan African Christian University College,university,Greater Accra,2026-08-01 00:46:07.247542+00,\N,,\N,,,,,\N,\N
+41b5e4c7-d1ff-4f97-ad4b-24bc026611cb,Dompoase Senior High School,school,Ashanti,2026-08-01 00:37:20.987709+00,\N,,\N,,,,,\N,\N
+41bcdd7b-5c07-4d36-bc1e-12366f4dee69,Ghana National College,school,Central,2026-08-01 00:35:31.624413+00,\N,,\N,,,,,\N,\N
+41d07341-17bb-4a4e-8038-d5dc8127276b,St. Jerome Senior High School,school,Ashanti,2026-08-01 00:38:23.002659+00,\N,,\N,,,,,\N,\N
+41f43085-7d12-4713-a445-bcd4ce469bec,St. Ambrose College of Education,college_of_education,Bono,2026-08-01 00:46:37.236317+00,https://admission.coeportal.edu.gh,/institution-logos/st-ambrose-college-of-education.png,\N,,,,,\N,\N
+420d9cbb-1807-4015-80f2-8e9f8b7f6192,Axim Girls Senior High School,school,Western,2026-08-01 00:44:29.790687+00,\N,,\N,,,,,\N,\N
+4287d625-218f-45c3-b98b-743b0292d413,Adonten Senior High School,school,Eastern,2026-08-01 00:39:59.266883+00,\N,,\N,,,,,\N,\N
+43014369-1010-4573-8a21-24c8eabc1910,Presbyterian College of Education,college_of_education,Eastern,2026-08-01 00:46:35.886833+00,\N,,\N,,,,,\N,\N
+4390b466-2eb8-494c-81b1-6f0cea6a5fa0,Saltpond Methodist High School,school,Central,2026-08-01 00:39:42.301503+00,\N,,\N,,,,,\N,\N
+43b984ca-26a0-4d6d-a0ba-df7a1e968710,Aggrey Memorial A.M.E Zion Senior High School,school,Central,2026-08-01 00:39:22.946057+00,\N,,\N,,,,,\N,\N
+43fde733-0b8d-48f7-b0f9-f59b9faadd7f,Akrofuom Senior High School,school,Ashanti,2026-08-01 00:37:18.529406+00,\N,,\N,,,,,\N,\N
+4400b629-1cad-4332-aa9d-8b93c8a4ffc7,Dei Technical Institute,school,Eastern,2026-08-01 00:40:22.512157+00,\N,,\N,,,,,\N,\N
+44149681-d854-4910-ac61-a10d7b1ba4fd,Nungua Senior High School,school,Greater Accra,2026-08-01 00:41:23.775626+00,\N,,\N,,,,,\N,\N
+44288414-56e0-41c0-8a87-ce3b4e77156f,Bawku Senior High/Technical School,school,Upper East,2026-08-01 00:42:43.29294+00,\N,,\N,,,,,\N,\N
+4449e8e3-f9a7-4c3e-ae28-2472702fc067,Accra Institute of Technology,university,Greater Accra,2026-08-01 00:45:37.831077+00,\N,,\N,,,,,\N,\N
+44d3611d-6b91-4b32-9864-7a65aa3a5284,Family Health Medical School,university,Greater Accra,2026-08-01 00:45:41.760249+00,\N,,\N,,,,,\N,\N
+45504653-fe45-446e-b998-330acebe703c,Krachi Senior High School,school,Oti,2026-08-01 00:42:38.321453+00,\N,,\N,,,,,\N,\N
+455c2c44-88af-407c-8022-530bcfaef990,Accra Grammar School,school,Greater Accra,2026-08-01 00:40:59.405708+00,\N,,\N,,,,,\N,\N
+457e13f4-7bfd-458c-8efa-76ed62bfaaaa,Genesis Senior High School,school,Western,2026-08-01 00:44:19.994902+00,\N,,\N,,,,,\N,\N
+4597e4e3-55e2-441e-8ca8-af11e15af212,Adu Gyamfi Senior High School,school,Ashanti,2026-08-01 00:37:28.081679+00,\N,,\N,,,,,\N,\N
+45f1f9fd-5d04-4723-a3bc-46511a6c4fd9,Osudoku Secondary,school,Greater Accra,2026-08-01 00:41:36.27168+00,\N,,\N,,,,,\N,\N
+4605b9c2-a95c-4215-9c08-89e4ed66d2ab,Nkwatia Senior High School,school,Eastern,2026-08-01 00:40:32.517327+00,\N,,\N,,,,,\N,\N
+468c339d-533f-4d2a-a0cb-05d7cd057172,Goka Senior High School,school,Bono,2026-08-01 00:38:42.783364+00,\N,,\N,,,,,\N,\N
+46972888-f345-40d2-9516-9c0eed1b087d,Okadjakrom Senior High School,school,Oti,2026-08-01 00:42:31.564892+00,\N,,\N,,,,,\N,\N
+470d2358-753a-423a-ad31-dc4550209d79,Bompeh Senior High Technical School,school,Western,2026-08-01 00:44:42.683423+00,\N,,\N,,,,,\N,\N
+47208b3b-94e2-4a09-845c-e278818f5f6c,Saint Joseph Senior High School,school,Ashanti,2026-08-01 00:37:37.062082+00,\N,,\N,,,,,\N,\N
+4752bb0a-8110-486f-9bba-807b739d5c7d,Anum Presbyterian Senior High School,school,Eastern,2026-08-01 00:40:06.652935+00,\N,,\N,,,,,\N,\N
+47571e12-890e-4ab8-aa37-fcfbae1e28c7,Nalerigu Senior High School,school,North East,2026-08-01 00:35:37.766867+00,\N,,\N,,,,,\N,\N
+479dab36-ff60-40a7-b02e-ea18892677d4,Vakpo Senior High Technical School,school,Volta,2026-08-01 00:44:00.105545+00,\N,,\N,,,,,\N,\N
+47db8b42-6d8a-436f-9218-cb2ff2bb12dc,Zuarungu Senior High School,school,Upper East,2026-08-01 00:42:48.319341+00,\N,,\N,,,,,\N,\N
+482122cd-bd57-4e7f-8fbb-8a4ba3e62a9f,Anlo Technical Institute (ANTECH),school,Volta,2026-08-01 00:43:46.480446+00,\N,,\N,,,,,\N,\N
+48289d37-9473-4729-b027-5b3b479a931d,Effutu Senior High School,school,Central,2026-08-01 00:39:25.913401+00,\N,,\N,,,,,\N,\N
+484b7a3d-12d2-4bf4-bc1a-f9390e02a7f1,"Sikkim Manipal University, Kumasi",university,Ashanti,2026-08-01 00:46:11.516302+00,\N,,\N,,,,,\N,\N
+484ee084-753c-4075-be8b-5af518c57f00,Tepa Health Assistant Training,college_of_education,Ashanti,2026-08-01 00:48:02.686096+00,\N,,\N,,,,,\N,\N
+48867c4e-2074-4959-b1e8-4c8c8b32e329,Open University of West Africa,university,Greater Accra,2026-08-01 00:45:32.821986+00,\N,,\N,,,,,\N,\N
+48cd8203-b325-42c4-84bf-12b1d0223228,Adanwomase Senior High School,school,Ashanti,2026-08-01 00:38:17.083294+00,\N,,\N,,,,,\N,\N
+48dced9d-31b1-45c2-a51a-24cae5263952,Koase Senior High School,school,Bono,2026-08-01 00:38:55.983585+00,\N,,\N,,,,,\N,\N
+49a91df8-564b-4561-8fe6-9454f490959b,Wesley College of Education,college_of_education,Ashanti,2026-08-01 00:35:22.646461+00,https://admission.coeportal.edu.gh,/institution-logos/wesley-college-of-education.png,info@wesco.edu.gh,+233 3220 23412,"Founded in 1922 in Kumasi, Wesley College of Education has a century-old tradition of preparing disciplined, ethical, and inspiring teachers for Ghana's basic education system, affiliated with KNUST.","Tafo, Kumasi, Ashanti Region",Colleges of Education Secretariat Guidelines 2024/2025,2024-09-01,https://wesco.edu.gh
+49d17c62-dbcf-4cdb-bda6-33ec52ed0aaa,St. Louis Senior High School,school,Ashanti,2026-08-01 00:38:10.032389+00,\N,,\N,,,,,\N,\N
+4a384311-ad9a-4131-b051-e3ee62d72c15,African University College of Communications,university,Greater Accra,2026-08-01 00:45:38.67286+00,\N,,\N,,,,,\N,\N
+4a590034-b951-4bfa-9a51-4c2e58f7b56b,Dofor Comm. Agricultural Senior High School,school,Volta,2026-08-01 00:44:06.27077+00,\N,,\N,,,,,\N,\N
+4a686733-3dba-4f3c-9ffd-abbddc562be0,Akpafu Senior High School,school,Volta,2026-08-01 00:43:37.829881+00,\N,,\N,,,,,\N,\N
+4aa23857-fb20-43ee-9c24-96a436e619dc,"Presbyterian Nursing and Midwifery Training College, Dormaa Ahenkro",nursing_training_college,Bono,2026-10-11 21:58:20.542481+00,\N,,\N,,,,,\N,\N
+4aa527dc-601f-44d4-bf16-de196141db09,Ashesi University,university,Eastern,2026-08-01 00:35:11.447994+00,https://admissions.ashesi.edu.gh/,/institution-logos/ashesi.png,admissions@ashesi.edu.gh,+233 302 610 330,"Founded in 2002 by Patrick Awuah, Ashesi University is a pioneering private, non-profit liberal arts university situated on a hillside campus in Berekuso. Renowned for its strict student-run Honor Code, focus on ethics and leadership, and world-class engineering and computing education.","Berekuso, Eastern Region",Ashesi University Admissions Committee Criteria 2024/2025,2024-09-01,https://www.ashesi.edu.gh
+4adbb391-c731-4847-bb69-76cad836536f,University for Development Studies,university,Northern,2026-08-01 00:35:06.231081+00,https://admissions.uds.edu.gh/application/user/login,/institution-logos/uds.png,admissions@uds.edu.gh,+233 3720 93382,"Established in 1992 in Northern Ghana, UDS is pioneering practical, community-integrated education through its signature Third Trimester Field Practical Programme (TTFPP) addressing agriculture, medicine, and rural development.","Tamale, Northern Region",UDS Admissions Handbook 2024/2025,2024-09-01,https://uds.edu.gh
+4b298da6-f1b2-46aa-83a6-74ad56af25cc,Radford University College,university,Ashanti,2026-08-01 00:45:56.245578+00,\N,,\N,,,,,\N,\N
+4b4ba05a-748e-4e1b-afea-fcbdaabdd4e4,Bechem Presbyterian Senior High School,school,Ahafo,2026-08-01 00:38:48.126222+00,\N,,\N,,,,,\N,\N
+4b562062-10d2-4280-a782-1a4b70f5e379,Wallahs Academy Senior High School,school,Volta,2026-08-01 00:43:35.357029+00,\N,,\N,,,,,\N,\N
+4c227fda-432c-4f14-bd27-1872da39c49d,Nkawkaw Senior High School,school,Eastern,2026-08-01 00:40:34.524053+00,\N,,\N,,,,,\N,\N
+4c3fc73c-60d0-484c-b943-642ffa0574bf,Nuriya Islamic Senior High School,school,Northern,2026-08-01 00:42:14.059241+00,\N,,\N,,,,,\N,\N
+4c6801e2-12bc-46e4-ad76-5bf7467b580b,Abuakwa State College,school,Eastern,2026-08-01 00:40:17.702778+00,\N,,\N,,,,,\N,\N
+4cdda9a9-cf1a-42e5-98ea-73a92cf1fb2d,Academic City University College,university,Greater Accra,2026-08-18 07:44:25.133871+00,\N,,\N,,,,,\N,\N
+4d196576-79f7-4f2f-a7a8-13dbfc6811dd,"Islamic University College, Ghana",university,Greater Accra,2026-08-18 07:44:27.436154+00,\N,,\N,,,,,\N,\N
+4d56896b-6d9a-4321-81f8-2c847f0c9869,Maranatha University College,university,Greater Accra,2026-08-01 00:46:05.047645+00,\N,,\N,,,,,\N,\N
+4dd9c24c-a14d-4b36-a58d-aed88adb205c,St. Dominics Senior High School,school,Eastern,2026-08-01 00:40:31.641539+00,\N,,\N,,,,,\N,\N
+4df4a44a-249f-49dd-b2cf-d1e28360fac0,Oguaa Senior High School,school,Central,2026-08-01 00:39:28.85825+00,\N,,\N,,,,,\N,\N
+4e2c60e9-b732-47d1-b282-7fb715f1fe0c,Valley View University,university,Eastern,2026-08-01 00:35:12.677229+00,\N,,\N,,,,,\N,\N
+4e4a6fcd-6e5c-49bb-83fe-8253111b6d58,Oyoko Methodist Senior High School,school,Eastern,2026-08-01 00:40:48.0375+00,\N,,\N,,,,,\N,\N
+4e8d28e9-0276-4c29-99c5-9a24e4469bf4,Sekondi Nurses' Training College,college_of_education,Western,2026-08-01 00:47:57.835958+00,\N,,\N,,,,,\N,\N
+4e99c482-70a0-46ee-9d75-901ec93b887c,Nalerigu Youth Leadership Vocational Training Centre,school,Northern,2026-08-01 00:41:57.874073+00,\N,,\N,,,,,\N,\N
+4eb9ac5d-cb3c-4cdb-8fa0-19b213e3b901,Christian Heritage Senior High Technical School,school,Eastern,2026-08-01 00:40:15.27091+00,\N,,\N,,,,,\N,\N
+4ec63df2-e409-49a1-b12b-0e32e219a654,Anglican University College of Technology,university,Bono East,2026-08-01 00:45:39.458269+00,\N,,\N,,,,,\N,\N
+4eccbdf9-95b2-4088-94c8-62f291afdfd2,Saint Stephen's Senior High Technical School,school,Eastern,2026-08-01 00:40:20.153399+00,\N,,\N,,,,,\N,\N
+4efb1a9b-fa12-482c-88d6-81951fe8449b,Tumu Senior High Technical School,school,Upper West,2026-08-01 00:42:59.938212+00,\N,,\N,,,,,\N,\N
+4f29b3c9-5081-43f4-82a2-2f7dfca57f2b,KATH Nursing & Midwifery Training College,college_of_education,Ashanti,2026-08-01 00:47:44.222822+00,\N,,\N,,,,,\N,\N
+4f83fdaa-b05a-4240-b5eb-cbf2eb9e00a6,Tumu College of Education,college_of_education,Upper West,2026-08-01 00:35:26.16883+00,https://admission.coeportal.edu.gh,/institution-logos/tumu-college-of-education.png,\N,,,,,\N,\N
+5009b647-a128-4b14-8211-bd3aedeafbdd,Central University,university,Greater Accra,2026-08-01 00:35:12.038447+00,\N,,\N,,,,,\N,\N
+5068d98e-7b13-4c2e-8fbc-59ffa4d1a853,University College of Management Studies,university,Ashanti,2026-08-01 00:46:10.394012+00,\N,,\N,,,,,\N,\N
+50b9ce28-ee22-419a-b217-65f09abf2f75,Tamale College of Education,college_of_education,Northern,2026-08-01 00:35:23.798234+00,https://admission.coeportal.edu.gh,/institution-logos/tamale-college-of-education.png,\N,,,,,\N,\N
+510bf9b1-93bf-43df-9452-2337b9281bbe,Boakye Tromo Senior High School,school,Ahafo,2026-08-01 00:38:49.039898+00,\N,,\N,,,,,\N,\N
+516bbe8f-07f4-4737-b3d6-4fbeccbeb8d3,Church of Christ Senior High School,school,Ashanti,2026-08-01 00:38:38.605258+00,\N,,\N,,,,,\N,\N
+5228c567-9f4e-4196-b43d-2c7546be2a5a,"Presbyterian Women's College of Education, Aburi",college_of_education,Eastern,2026-08-18 07:44:35.6287+00,\N,,\N,,,,,\N,\N
+5240c0ab-ba44-4553-9009-f0c297bd5752,St. Margaret Senior High School,school,Ashanti,2026-08-01 00:37:25.776663+00,\N,,\N,,,,,\N,\N
+527074db-cfa7-409b-912f-d330de1ec9e0,"College of Health and Well-Being, Kintampo",nursing_training_college,Bono East,2026-10-11 21:58:09.397381+00,\N,/institution-logos/college-of-health-and-well-being-kintampo.png,\N,,,,,\N,\N
+528d0b06-29fe-44e9-b7c1-b9c5493f7595,Asafo Akyem Senior High School,school,Eastern,2026-08-01 00:40:19.321683+00,\N,,\N,,,,,\N,\N
+52d7282e-82d9-42cf-9324-9ef017fde6a1,Glorious Step Senior High,school,Northern,2026-08-01 00:42:02.880396+00,\N,,\N,,,,,\N,\N
+53cbced1-b232-447a-a3c5-0c212f5ca184,"Nursing and Midwifery Training College, Pantang",nursing_training_college,Greater Accra,2026-10-11 21:57:50.737355+00,\N,,\N,,,,,\N,\N
+540fca7d-112d-4226-aedb-a2f16c25a373,Serwaa Nyarko Senior High School,school,Ashanti,2026-08-01 00:38:14.651704+00,\N,,\N,,,,,\N,\N
+5489b83b-6486-4666-8f54-def5c2158a17,E. P. Senior High School,school,Volta,2026-08-01 00:43:39.354367+00,\N,,\N,,,,,\N,\N
+5509128f-b505-4291-9c74-02ee0beeb920,"Gbewaa College of Education, Pusiga constituency",college_of_education,Upper East,2026-08-01 00:46:27.692659+00,\N,,\N,,,,,\N,\N
+55126c95-34a1-4253-ab28-e9d6b1713a8b,Ashiaman Senior High School,school,Greater Accra,2026-08-01 00:41:38.005336+00,\N,,\N,,,,,\N,\N
+55c1f926-8bb5-49f2-8093-8d3a35e66e74,Pong-Tamale Senior High School,school,Northern,2026-08-01 00:42:06.169659+00,\N,,\N,,,,,\N,\N
+56ba7e90-398a-4ce4-91d0-64cb99dbddb1,Bosome Senior High Technical School,school,Ashanti,2026-08-01 00:37:17.511772+00,\N,,\N,,,,,\N,\N
+5702c9ec-caf5-44b6-9383-7f49f75c050e,Mim Senior High School,school,Ahafo,2026-08-01 00:38:41.150412+00,\N,,\N,,,,,\N,\N
+5853a8af-d7ed-48cf-93b7-7b8d4e1af666,Kpando Senior High School,school,Volta,2026-08-01 00:43:58.3097+00,\N,,\N,,,,,\N,\N
+58c8ec72-f2d9-41cc-9fdb-a79f809c48dd,Koforidua Nursing and Midwifery Training College,nursing_training_college,Eastern,2026-10-11 21:58:02.998621+00,\N,,\N,,,,,\N,\N
+597676c2-e434-46b1-a74e-4eb675da99e0,Namong Senior High School,school,Ashanti,2026-08-01 00:38:22.115284+00,\N,,\N,,,,,\N,\N
+5a3acf66-8f45-4456-8247-be32442a8aee,Bodomase Senior High School,school,Ashanti,2026-08-01 00:38:27.977955+00,\N,,\N,,,,,\N,\N
+5a5d6871-9507-4eca-9607-13212e255d45,Nkawkaw Nurses Training College,college_of_education,Eastern,2026-08-01 00:47:49.458969+00,\N,,\N,,,,,\N,\N
+5a9c2fb5-03c7-43cb-bf8b-182947c7f39c,Koforidua Technical University,technical_university,Eastern,2026-08-01 00:35:19.251302+00,\N,,\N,,,,,\N,\N
+5afc7a88-ed68-4adf-8b89-4823bf516a5c,Lawra Senior High School,school,Upper West,2026-08-01 00:43:07.870415+00,\N,,\N,,,,,\N,\N
+5b9bf4bb-0986-4979-aba3-8ed37282adf6,Our Lady of Providence Senior High School,school,Bono,2026-08-01 00:38:44.820574+00,\N,,\N,,,,,\N,\N
+5baa4ca6-2a72-4c09-a7bc-b35eae3b1afa,Mount Mary College of Education,college_of_education,Eastern,2026-08-01 00:46:32.190873+00,https://admission.coeportal.edu.gh,/institution-logos/mount-mary-college-of-education.png,\N,,,,,\N,\N
+5c6665d9-6dc8-4418-a79a-773abccce803,Chiana Senior High School,school,Upper East,2026-08-01 00:42:56.73814+00,\N,,\N,,,,,\N,\N
+5c89012b-1528-486f-b7f0-1015b76dbe4e,Adjena Senior High Technical School,school,Eastern,2026-08-01 00:40:03.294796+00,\N,,\N,,,,,\N,\N
+5c916903-1cc5-411f-b39c-c93c622670ec,Northern School of Business,school,Northern,2026-08-01 00:42:08.112632+00,\N,,\N,,,,,\N,\N
+5c9de569-b7a1-4cea-8850-fbdc9e59cc0b,Ho Nurses' Training College,college_of_education,Volta,2026-08-01 00:47:39.133369+00,https://healthtraining.gov.gh,,info@nmtcho.edu.gh,+233 3620 28145,"Located in the serene capital of the Volta Region, Ho Nurses' Training College is a leading health training institution affiliated with the Ministry of Health, offering comprehensive clinical nursing instruction.","Ho, Volta Region",Ministry of Health Health Training Institutions Portal 2024/2025,2024-09-01,https://nmtcho.edu.gh
+5ce20398-1125-4ced-81d0-7aaa32188208,Mampong Nursing and Midwifery Training College,college_of_education,Ashanti,2026-08-01 00:47:44.907301+00,\N,,\N,,,,,\N,\N
+5d358af4-bb4a-4951-a293-8307ff95193b,Asesewa Agriculture Senior High School,school,Eastern,2026-08-01 00:40:40.265091+00,\N,,\N,,,,,\N,\N
+5dd8ab8f-b05b-448b-9c6a-a6e3524c232e,Queen Of Peace Senior High School,school,Upper West,2026-08-01 00:43:13.127916+00,\N,,\N,,,,,\N,\N
+5e2089ce-162f-4ca8-a466-289e4d4142a6,SDA Senior High School,school,Ashanti,2026-08-01 00:37:38.700135+00,\N,,\N,,,,,\N,\N
+5e54f8d0-1d45-4004-a039-87fbd047b745,Wesley Grammar wes G,school,Greater Accra,2026-08-01 00:41:32.275932+00,\N,,\N,,,,,\N,\N
+5e5a9237-bca3-490a-8030-b9ba286d909f,Prestea Senior High Technical School (Prestech),school,Western,2026-08-01 00:44:16.525819+00,\N,,\N,,,,,\N,\N
+5e825945-059e-4955-8d09-857f284c9813,Brifor Senior High School,school,Upper West,2026-08-01 00:43:12.161567+00,\N,,\N,,,,,\N,\N
+5e8c6bd7-7011-41db-89a4-881770794f3d,Effiduase Senior High School,school,Ashanti,2026-08-01 00:38:29.653823+00,\N,,\N,,,,,\N,\N
+5f3f9447-ac39-4667-a252-392dc2f80752,Western Hills Nurses’ Training College,college_of_education,Greater Accra,2026-08-01 00:48:06.50251+00,\N,,\N,,,,,\N,\N
+5fb44af7-ef55-4e74-88c8-f5c80b822a5e,Anbariya Senior High School,school,Northern,2026-08-01 00:42:11.594886+00,\N,,\N,,,,,\N,\N
+600b61c5-8e8a-4c94-8f28-7223c74cfd9f,Ahantaman Senior High School,school,Western,2026-08-01 00:44:34.950994+00,\N,,\N,,,,,\N,\N
+6098bc8e-219c-40bf-8c4d-1d0bb2af25bf,Keta Senior High Tech.School,school,Volta,2026-08-01 00:43:50.515664+00,\N,,\N,,,,,\N,\N
+610cb21b-eff2-43b8-ba80-baf55e42929a,University Practice Senior High School,school,Central,2026-08-01 00:39:29.804666+00,\N,,\N,,,,,\N,\N
+611b028b-412f-4df1-a44c-8b1272efda79,Potsin T.I. Ahmadiya Senior High School,school,Central,2026-08-01 00:39:35.510821+00,\N,,\N,,,,,\N,\N
+61ed42b2-3a23-4883-a53f-c215c6a3747e,Senya Senior High School,school,Central,2026-08-01 00:39:21.203247+00,\N,,\N,,,,,\N,\N
+620b4825-ee6b-43b1-9895-9368f99305e3,Akosombo International School,school,Eastern,2026-08-01 00:40:02.483256+00,\N,,\N,,,,,\N,\N
+6217cf8b-f70a-402f-8d61-4f82eda2e64b,St. Paul Seminary,university,Greater Accra,2026-08-01 00:45:52.349286+00,\N,,\N,,,,,\N,\N
+624e769a-5a7c-4e2e-ba14-5cb5e5acc31b,Westernhill School of Nursing,college_of_education,Greater Accra,2026-08-01 00:48:03.297788+00,\N,,\N,,,,,\N,\N
+6269e9a5-cdb3-4cd2-a765-d54843d3384d,Ming Daw Senior High School,school,Western,2026-08-01 00:44:23.175986+00,\N,,\N,,,,,\N,\N
+627ef1ce-df04-4919-8d30-cc792ba72890,Anlo Awomefia Senior Senior High School,school,Volta,2026-08-01 00:43:48.118771+00,\N,,\N,,,,,\N,\N
+62dde071-bbb4-49d2-b7c9-f56a18c8cf1e,Amaniampong Senior High School,school,Ashanti,2026-08-01 00:38:31.548438+00,\N,,\N,,,,,\N,\N
+62ea5dc6-0693-4513-b806-d3213e75fcc2,Our Lady of Mercy Senior High School,school,Greater Accra,2026-08-01 00:41:40.618241+00,\N,,\N,,,,,\N,\N
+6355ce61-6b25-48d1-81b7-09f732e9af85,Drobo Senior High School,school,Bono,2026-08-01 00:38:41.9603+00,\N,,\N,,,,,\N,\N
+639bc5cf-5139-4913-9ccf-a1d03d4a1ec2,Lancaster University,university,Greater Accra,2026-08-01 00:45:45.376688+00,\N,,\N,,,,,\N,\N
+63c7c1a5-23ea-455b-8428-17edbd625fef,S.D.A.  Senior High School,school,Ashanti,2026-08-01 00:37:31.125182+00,\N,,\N,,,,,\N,\N
+6425ee36-b48f-4d04-a894-4c298dadc4f9,"Ghana Senior High School, Koforidua",school,Eastern,2026-08-01 00:40:43.51973+00,\N,,\N,,,,,\N,\N
+644bc1d7-4ac3-4a4f-b462-64a85e0da269,Kongo Senior High School,school,Upper East,2026-08-01 00:42:57.672557+00,\N,,\N,,,,,\N,\N
+64e0a9d7-b50e-4b1c-adb0-da4a312f43e6,Klikor Senior High School,school,Volta,2026-08-01 00:43:54.812239+00,\N,,\N,,,,,\N,\N
+6534f4e6-4d20-49bd-bea5-0a25a598891f,Saint Martin's Senior High School,school,Eastern,2026-08-01 00:40:00.856185+00,\N,,\N,,,,,\N,\N
+6569e646-f739-4808-aaee-90e263145c05,Mmofraturo Girls Secondary School,school,Ashanti,2026-08-01 00:38:09.014773+00,\N,,\N,,,,,\N,\N
+656ce9d9-0f18-4363-9ff8-5b999deb4773,Evangelical Presbyterian University College,university,Volta,2026-08-01 00:46:03.256413+00,\N,,\N,,,,,\N,\N
+65da68c1-1b24-464e-8454-e637af26e6f0,St. Vincent College of Education,college_of_education,Northern,2026-08-01 00:46:42.643533+00,https://admission.coeportal.edu.gh,,\N,,,,,\N,\N
+6645a578-1512-4952-8c03-d33c79f55e2b,Agogo Presbyterian College of Education,college_of_education,Ashanti,2026-08-01 00:46:18.678024+00,https://admission.coeportal.edu.gh,,\N,,,,,\N,\N
+666055a2-1077-4ad6-8375-33d09e7bb1d0,Ko Senior High School,school,Upper West,2026-08-01 00:43:10.373115+00,\N,,\N,,,,,\N,\N
+67d96fdb-9faf-4ac7-8da4-97783287c124,Kumasi Senior High Technical School,school,Ashanti,2026-08-01 00:38:08.194134+00,\N,,\N,,,,,\N,\N
+68fdd2dc-6047-444f-adc1-7936d69c1d2c,Avatime Senior High School,school,Volta,2026-08-01 00:43:22.905818+00,\N,,\N,,,,,\N,\N
+69b4299c-4293-47f7-a70d-2258e64fccea,Kpeve Senior High School,school,Volta,2026-08-01 00:44:02.85211+00,\N,,\N,,,,,\N,\N
+69c04af4-9b38-4dd6-b758-9092db3d7496,Surebaby Nursing Training College,college_of_education,Ahafo,2026-08-01 00:48:01.457787+00,\N,,\N,,,,,\N,\N
+6a487e00-e784-4b8e-ba38-c9769ad70b9f,Tolon Senior High School,school,Northern,2026-08-01 00:42:16.868246+00,\N,,\N,,,,,\N,\N
+6a8b2b4a-c8a3-4818-8a54-238c293fe5fe,Jacobu Senior High School,school,Ashanti,2026-08-01 00:37:35.191882+00,\N,,\N,,,,,\N,\N
+6b3e07c0-070c-46d3-aea0-08259331619a,Wenchi Methodist Senior High School,school,Bono,2026-08-01 00:38:54.264232+00,\N,,\N,,,,,\N,\N
+6b4ef8b3-51a8-4893-b5fa-728022100c7e,Mpasatia Senior High School,school,Ashanti,2026-08-01 00:37:50.325526+00,\N,,\N,,,,,\N,\N
+6b84429b-389a-4245-94bb-38416e9f2db8,Assin North Senior High School,school,Central,2026-08-01 00:39:16.291167+00,\N,,\N,,,,,\N,\N
+6bcc3e58-4496-4d67-a795-bb40ad1ca581,Techimantia Presbyterian Senior High School,school,Ahafo,2026-08-01 00:38:51.821012+00,\N,,\N,,,,,\N,\N
+6c4e7ed6-16bb-429d-8334-363c35a9ac7b,St. Mary's Boys' School,school,Western,2026-08-01 00:44:32.366776+00,\N,,\N,,,,,\N,\N
+6c66ada4-d566-485d-9db2-6b77fc52c2d5,"St. Patrick's Nursing and Midwifery Training College, Offinso",nursing_training_college,Ashanti,2026-10-11 21:58:23.04579+00,\N,,\N,,,,,\N,\N
+6ca9e52f-f628-4e14-802a-b5e2980df18e,Catholic University of Ghana,university,Bono,2026-08-18 07:44:26.066621+00,https://admissions.cug.edu.gh,,admissions@cug.edu.gh,+233 3520 94658,"Founded in 2003, Catholic University of Ghana (CUG) is a private university located at Fiapre, Sunyani in the Bono Region.","Fiapre, Sunyani, Bono Region",University of Ghana Undergraduate Admissions Guide 2024/2025,2024-09-01,https://cug.edu.gh
+6cb93a35-77e7-48f7-879f-fa209c0f3521,Lydia Memorial School,school,Eastern,2026-08-01 00:40:51.522584+00,\N,,\N,,,,,\N,\N
+6cc47c26-5575-4aed-8e98-90d0e968078a,Kadjebi-Asato Senior High School,school,Oti,2026-08-01 00:42:34.837063+00,\N,,\N,,,,,\N,\N
+6d2cd676-bf62-417e-bbea-046b5e407c94,"Trinity Theological Seminary, Legon",university,Greater Accra,2026-08-01 00:45:33.857857+00,\N,,\N,,,,,\N,\N
+6d2f5b35-76b9-46e8-95b0-aad844ecc603,Simon Diedong Dombo University of Business and Integrated Development Studies,university,Upper West,2026-08-01 00:35:10.888071+00,\N,,\N,,,,,\N,\N
+6dfb156d-e08e-4ea9-a26a-ab4009f30332,Krobea Asante Vocational/Technical Institute,school,Ashanti,2026-08-01 00:38:30.483113+00,\N,,\N,,,,,\N,\N
+6e163bef-5fd8-4d9b-a0f5-6a741799417e,Uthman Bin Affan Islamic Senior High School,school,Western,2026-08-01 00:44:28.710175+00,\N,,\N,,,,,\N,\N
+6e9103e0-5c51-4c38-b498-a4b71dd0cc47,Kikam Technical Institute,school,Western,2026-08-01 00:44:26.680781+00,\N,,\N,,,,,\N,\N
+6ee0b1fb-af5a-4554-bd43-cf296520a000,Gomoa Senior High School,school,Central,2026-08-01 00:39:33.036289+00,\N,,\N,,,,,\N,\N
+701c6f63-6aae-4ae8-a2e3-7000a1231ecf,Ghana Christian University College,university,Ashanti,2026-08-01 00:46:12.050063+00,\N,,\N,,,,,\N,\N
+7036bc89-e36d-4d88-8828-ff586f336752,Juaben Senior High School,school,Ashanti,2026-08-01 00:38:35.128871+00,\N,,\N,,,,,\N,\N
+7043bc57-798f-4596-8163-175621088513,Tweneboa Kodua Senior High School,school,Ashanti,2026-08-01 00:38:27.210776+00,\N,,\N,,,,,\N,\N
+7086e95e-0aeb-4010-87ea-a2260defe73d,St. Francis Girls' Senior High School,school,Upper West,2026-08-01 00:43:04.765129+00,\N,,\N,,,,,\N,\N
+70ef748b-f572-4149-bd08-1795329211e1,Kwahu Ridge Senior High Technical School,school,Eastern,2026-08-01 00:40:26.84784+00,\N,,\N,,,,,\N,\N
+72dd80bb-2dd8-40de-bf0a-cf7b2697602b,Begoro Presbyterian Senior High School,school,Eastern,2026-08-01 00:40:20.985698+00,\N,,\N,,,,,\N,\N
+73802ecd-d776-4082-a7e3-54c2649f3ef9,Winneba Senior High School,school,Central,2026-08-01 00:39:22.006622+00,\N,,\N,,,,,\N,\N
+738d1e1e-51fb-42f6-b740-05a9494b9c4d,Bawku Nurses' Training College,college_of_education,Upper East,2026-08-01 00:47:33.3042+00,\N,,\N,,,,,\N,\N
+73992c4a-f701-49c8-89f8-eecb7370ffb3,"Islamic University College<ref name=""UG"">{{cite web",university,Greater Accra,2026-08-01 00:45:43.121288+00,\N,,\N,,,,,\N,\N
+73d018e6-d282-456a-be55-65b5ba3c1f55,Ghana Institute of Journalism,university,Greater Accra,2026-08-01 00:45:23.829937+00,\N,,\N,,,,,\N,\N
+747dff60-1f03-48bc-9112-2a060d67c553,Dzolo Senior High School,school,Volta,2026-08-01 00:43:24.702066+00,\N,,\N,,,,,\N,\N
+749c6949-cab1-4741-93e8-e284ff0e44ac,Ho Nursing and Midwifery Training College,nursing_training_college,Volta,2026-10-11 21:58:00.412503+00,\N,/institution-logos/ho-nursing-and-midwifery-training-college.png,\N,,,,,\N,\N
+74e3f153-62a3-4bba-a40c-821b4ff02d7f,Bompata Presby Senior High School,school,Ashanti,2026-08-01 00:37:46.180673+00,\N,,\N,,,,,\N,\N
+74eeaf63-0799-4a5a-9df1-4202234bc705,Midwifery Training College,college_of_education,Volta,2026-08-01 00:47:45.62303+00,\N,,\N,,,,,\N,\N
+75406882-edbd-4f99-80a5-7f053370e06c,KAAF University,university,Central,2026-08-01 00:45:31.961834+00,\N,,\N,,,,,\N,\N
+7597bb98-ffeb-4cc5-a7ed-c7d1998079b9,Mankesim Senior High School,school,Central,2026-08-01 00:39:40.657924+00,\N,,\N,,,,,\N,\N
+75bcf098-5c8d-4323-9ae1-ac8b9e6f0b34,Agogo State College,school,Ashanti,2026-08-01 00:37:42.82507+00,\N,,\N,,,,,\N,\N
+75ccbaba-6dba-4034-8195-2ab35b41f5f1,Our Lady of Apostles (OLA) College of Education,college_of_education,Central,2026-08-01 00:46:33.439926+00,\N,,\N,,,,,\N,\N
+75dd67f7-7ce1-426d-b315-756eb3c2b6ea,Vakpo Senior High School,school,Volta,2026-08-01 00:43:59.215487+00,\N,,\N,,,,,\N,\N
+7656d53a-ee6d-40d4-b1f2-96b5436022fd,Ghana Armed Forces Command and Staff College,university,Greater Accra,2026-08-01 00:45:23.24281+00,\N,,\N,,,,,\N,\N
+765fb3aa-ae3f-4051-87e1-c63195977f2c,Islamic Senior High School,school,Ashanti,2026-08-01 00:38:15.56749+00,\N,,\N,,,,,\N,\N
+76d22a33-8413-4709-9e6b-f37f6d58f6fa,St. Thomas Senior High School,school,Eastern,2026-08-01 00:40:50.659032+00,\N,,\N,,,,,\N,\N
+76ebd24d-23f6-4b5a-94b3-4ec0ee30a0b6,Business College International,school,Northern,2026-08-01 00:42:27.365213+00,\N,,\N,,,,,\N,\N
+76ecd6f6-74c1-41bd-82a0-ba68dfd029a7,Action Senior High Technical School,school,Greater Accra,2026-08-01 00:41:47.638411+00,\N,,\N,,,,,\N,\N
+77c1a818-64e1-4434-b3b6-4d83bbc1a6b7,"BlueCrest College,",university,Greater Accra,2026-08-01 00:45:54.125821+00,\N,,\N,,,,,\N,\N
+77da42c2-044d-44d7-8942-6afcc4bab751,University of Jesus of Nazareth Nursing Training Centre,college_of_education,Central,2026-08-01 00:48:05.720881+00,\N,,\N,,,,,\N,\N
+77f38843-f62c-4f88-9202-17f0ac7a16c1,St. Teresa's College of Education,college_of_education,Volta,2026-08-01 00:46:41.082461+00,https://admission.coeportal.edu.gh,,\N,,,,,\N,\N
+780567ff-0165-4888-b1ce-8b1c52e92d50,"Akrofi-Christaller Institute of Theology, Mission and Culture",university,Eastern,2026-08-01 00:45:34.671569+00,\N,,\N,,,,,\N,\N
+78639f45-a415-45f4-98ff-f9a636bc119d,Okomfo Anokye Senior High School,school,Ashanti,2026-08-01 00:37:30.372467+00,\N,,\N,,,,,\N,\N
+787daf70-acc3-401e-87b0-1f1fa604083e,Walewale Senior High Technical School,school,Northern,2026-08-01 00:41:59.613417+00,\N,,\N,,,,,\N,\N
+78a4d8bc-8aa3-4d57-832e-c5069f0e01a3,St. Kizito Senior High School,school,Volta,2026-08-01 00:44:07.237472+00,\N,,\N,,,,,\N,\N
+78f0ca90-a9e2-489b-921d-c5f79c1b3175,Zenith University College,university,Ashanti,2026-08-01 00:46:12.653514+00,\N,,\N,,,,,\N,\N
+791a05b3-ed87-478a-a066-1f9cc86ee22f,Abakrampa Senior High School,school,Central,2026-08-01 00:38:58.673816+00,\N,,\N,,,,,\N,\N
+7922e6ca-ae01-419a-bf92-60574ce9f3bf,Father Augustine Murphy Commercial School,school,Ashanti,2026-08-01 00:37:24.243641+00,\N,,\N,,,,,\N,\N
+792a6460-03fb-48f9-a2c6-e7f232a776fa,Eremon Senior High School,school,Upper West,2026-08-01 00:43:08.690215+00,\N,,\N,,,,,\N,\N
+7966ebba-aa01-4adc-8c92-5463bcb5dcc9,Angel Educational Complex - Kronom,school,Ashanti,2026-08-01 00:38:11.881564+00,\N,,\N,,,,,\N,\N
+79a8dab9-e526-43bd-85f4-765eb33cef04,St. Francis College of Education,college_of_education,Volta,2026-08-01 00:46:37.851158+00,https://admission.coeportal.edu.gh,/institution-logos/st-francis-college-of-education.png,\N,,,,,\N,\N
+79d59456-9d5d-4a2f-ad8e-b59aba7c42c2,Nursing and Midwifery Training College Seikwa,college_of_education,Bono,2026-08-01 00:47:57.088264+00,\N,,\N,,,,,\N,\N
+79e374e2-ada9-40a7-b6f3-b826e44b4566,Komenda College of Education,college_of_education,Central,2026-08-18 07:44:34.626321+00,https://admission.coeportal.edu.gh,/institution-logos/komenda-college-of-education.png,\N,,,,,\N,\N
+7a1ffdc6-8790-40ad-af1b-6e64d4be1d62,Akroso Senior High School,school,Eastern,2026-08-01 00:40:09.022392+00,\N,,\N,,,,,\N,\N
+7a558893-10bb-4375-9ff4-944c013ac235,Universal Girls Senior High School,school,Eastern,2026-08-01 00:40:46.996603+00,\N,,\N,,,,,\N,\N
+7a79f3a3-22a0-4518-88e9-ac037ba5287d,Ghana Senior High Technical School,school,Western,2026-08-01 00:44:38.436257+00,\N,,\N,,,,,\N,\N
+7ae53217-6031-4263-a742-32c901373d92,Al-Rayan International School (ARIS),school,Greater Accra,2026-08-01 00:41:02.068927+00,\N,,\N,,,,,\N,\N
+7be57944-83e9-40de-b9ad-d4dd8e8d8491,Accra High School,school,Greater Accra,2026-08-01 00:41:00.169709+00,\N,,\N,,,,,\N,\N
+7bf84502-849e-4c66-b611-061fe6f05919,Heritage Christian University,university,Greater Accra,2026-08-01 00:45:30.990728+00,\N,,\N,,,,,\N,\N
+7cc4f5ec-04c8-4ba7-b326-54ee7bbeebec,Central University College,university,Greater Accra,2026-08-01 00:45:47.714424+00,\N,,\N,,,,,\N,\N
+7d6bbe4c-4cd8-4de6-8948-071229298314,Eguafo-Abrem Senior High School,school,Central,2026-08-01 00:39:37.383356+00,\N,,\N,,,,,\N,\N
+7d74b05f-1830-4e8c-ab15-daa1e73c705f,"University of Technology and Applied Sciences, Navrongo (UTAS)",university,Upper East,2026-08-01 00:35:10.219259+00,\N,,\N,,,,,\N,\N
+7e253369-4fe3-4d89-98c4-82963c71f879,Yendi Senior High School,school,Northern,2026-08-01 00:42:23.846608+00,\N,,\N,,,,,\N,\N
+7e808a8b-52e5-4067-ade1-04e145c2d903,St. Charles Senior High School,school,Northern,2026-08-01 00:42:08.935847+00,\N,,\N,,,,,\N,\N
+7eafe2c9-168c-40d3-9002-c1ec1708dcca,Narh-Bita School of Nursing,university,Greater Accra,2026-08-01 00:45:50.381071+00,\N,,\N,,,,,\N,\N
+809e87f4-8b56-4739-872f-31e6ec3fac37,Anlo Senior High School,school,Volta,2026-08-01 00:43:52.211335+00,\N,,\N,,,,,\N,\N
+8174c88a-804f-44c5-b8c7-90c854bb3c7d,Akumadan Senior High School,school,Ashanti,2026-08-01 00:38:24.872145+00,\N,,\N,,,,,\N,\N
+81bd3818-8fe8-4dc4-99e4-1ff8f3c17b2f,McCoy College of Education,college_of_education,Upper West,2026-10-09 16:57:06.241097+00,https://admission.coeportal.edu.gh,/institution-logos/mccoy-college-of-education.png,\N,,,,,\N,\N
+8212af8f-673c-420d-a125-05f7a4cf7d10,New Edubiase Senior High School,school,Ashanti,2026-08-01 00:37:21.795548+00,\N,,\N,,,,,\N,\N
+8300b05c-4ad6-458d-8f24-9f414d4100d3,Danyaseman Catholic Senior High School,school,Ashanti,2026-08-01 00:37:39.508895+00,\N,,\N,,,,,\N,\N
+836fed2b-91c9-4e06-a1ed-7db69b0f8427,Regional Maritime University,university,Greater Accra,2026-08-01 00:45:28.563318+00,\N,,\N,,,,,\N,\N
+83936c3a-3532-4f05-8cf6-7090ee7ebfaf,Star Senior High School,school,Volta,2026-08-01 00:43:32.675759+00,\N,,\N,,,,,\N,\N
+83cd7477-3e39-48d1-8a94-ab67d0d20488,Yamfo Anglican Senior High School,school,Ahafo,2026-08-01 00:38:52.655093+00,\N,,\N,,,,,\N,\N
+83f8ffcb-3282-4b70-8bbb-365222ca184a,Manya Krobo Senior High School,school,Eastern,2026-08-01 00:40:36.568972+00,\N,,\N,,,,,\N,\N
+85434235-3a4e-4b92-9694-376803575a98,China Europe International Business School,university,Greater Accra,2026-08-01 00:46:13.307031+00,\N,,\N,,,,,\N,\N
+866513a1-60ba-4076-9606-76ed30ad31e5,Ejisu Senior High Technical School,school,Ashanti,2026-08-01 00:38:36.004377+00,\N,,\N,,,,,\N,\N
+868db9f0-da17-4a3f-9fde-ced491ba4e7b,Liberty American School(LAS),school,Greater Accra,2026-08-01 00:41:20.092422+00,\N,,\N,,,,,\N,\N
+871358e3-26ef-4948-a670-24675b3d52b4,Bomaa Comm. Senior High School,school,Ahafo,2026-08-01 00:38:49.968082+00,\N,,\N,,,,,\N,\N
+87788062-6a96-433c-ae2f-3c58f446e3ef,Akwamuman Senior High School,school,Eastern,2026-08-01 00:40:04.927743+00,\N,,\N,,,,,\N,\N
+87914df1-f35e-4338-a4cb-723f42fecbc0,Manso-Adubia Senior High School,school,Ashanti,2026-08-01 00:37:41.123707+00,\N,,\N,,,,,\N,\N
+87e517e5-030d-4bbc-b14f-89cfec77dc0c,St. Augustine's Senior High (Bogoso),school,Western,2026-08-01 00:44:14.511424+00,\N,,\N,,,,,\N,\N
+88787bae-f43b-4b80-864d-4bf45f0c2a2d,Comboni Technical School (COMBOTECH),school,Volta,2026-08-01 00:44:12.016675+00,\N,,\N,,,,,\N,\N
+88a4dbf4-df98-4df1-9341-dd4ea74e205d,Bolgatanga Senior High School,school,Upper East,2026-08-01 00:35:35.923608+00,\N,,\N,,,,,\N,\N
+890f109b-b9dd-4655-877f-faa47c1bf798,Christian Healthcare Training School,college_of_education,Central,2026-08-01 00:47:36.498689+00,\N,,\N,,,,,\N,\N
+89c0a68a-8a2f-49e9-bb26-0dbdb2647696,Kumbungu Vocational Technical Institute,school,Northern,2026-08-01 00:42:19.49601+00,\N,,\N,,,,,\N,\N
+89ef1ea7-6460-4204-8540-a4fb43ecd589,Asuansi Technical Institute,school,Central,2026-08-01 00:38:59.611525+00,\N,,\N,,,,,\N,\N
+8a299da3-2d15-412a-8204-c3f706ab88fd,Kwabeng Anglican Senior High Technical,school,Eastern,2026-08-01 00:40:08.153023+00,\N,,\N,,,,,\N,\N
+8a4b9eab-ac36-4969-ad6f-fc92c489809b,Ndewura Jakpa Senior High Technical School,school,Northern,2026-08-01 00:42:22.880402+00,\N,,\N,,,,,\N,\N
+8a5e64a9-fb51-4735-93b9-b0bae46c9e4f,"Community Health Nurses' Training College, Esiama",nursing_training_college,Western,2026-10-11 21:58:12.242562+00,\N,,\N,,,,,\N,\N
+8a8daac4-a92d-4172-b72b-68ca7f9074b1,Community Health Training College Winneba,college_of_education,Central,2026-08-01 00:47:37.678073+00,\N,,\N,,,,,\N,\N
+8af9aca8-3ddc-49ab-9646-f8fb22b03c83,St. Peter's Boys Senior High School,school,Eastern,2026-08-01 00:40:33.60179+00,\N,,\N,,,,,\N,\N
+8b14fbf0-e03e-4562-a4f5-ffbe2e649e52,Meridian (Insaaniyya) University College,university,Greater Accra,2026-08-01 00:46:05.921199+00,\N,,\N,,,,,\N,\N
+8b369594-ee93-418c-a06f-613e23fb8c8c,O'Reilly Senior High School,school,Greater Accra,2026-08-01 00:41:24.797874+00,\N,,\N,,,,,\N,\N
+8ba0e8d1-36e3-4353-a15f-757dd043aa68,Leklebi Senior High School,school,Volta,2026-08-01 00:43:41.167529+00,\N,,\N,,,,,\N,\N
+8bc9d8a9-090a-47f9-967f-19c48d62d46f,Afia Kobi Ampem Girls Senior High School,school,Ashanti,2026-08-01 00:37:53.751871+00,\N,,\N,,,,,\N,\N
+8ccb23ed-3764-4295-a691-432778200b3a,Ebenezer Senior High School,school,Greater Accra,2026-08-01 00:41:10.750887+00,\N,,\N,,,,,\N,\N
+8d0db633-8cab-4826-890c-63e91574aa4d,Akrokerri College of Education,college_of_education,Ashanti,2026-08-01 00:46:19.807781+00,https://admission.coeportal.edu.gh,,\N,,,,,\N,\N
+8d374abb-6409-4a3f-a65c-42b7a4f903ce,Academy of Christ the King,school,Central,2026-08-01 00:39:23.76415+00,\N,,\N,,,,,\N,\N
+8d523e6d-fb12-4423-8a42-9022bf856f0e,Holy Family Nurses Training College,college_of_education,Volta,2026-08-01 00:47:39.818233+00,\N,,\N,,,,,\N,\N
+8d76c1c7-199e-490b-96e0-d0d04916995b,Sefwi Wiawso Senior High School (SEWASS),school,Western North,2026-08-01 00:44:48.030767+00,\N,,\N,,,,,\N,\N
+8dc8ec4a-a9b3-4904-99db-87287b6baee0,Peace Hill Senior High School,school,Eastern,2026-08-01 00:40:48.797253+00,\N,,\N,,,,,\N,\N
+8ed38281-c4c8-4e70-beee-ba06fa721cc9,Jema Senior High School,school,Bono East,2026-08-01 00:38:46.478264+00,\N,,\N,,,,,\N,\N
+8eeeba8b-dc28-4118-ae78-6c18c4348194,Ghana Armed Forces Command and Staff College - Master's degree,university,Greater Accra,2026-08-01 00:45:52.9455+00,\N,,\N,,,,,\N,\N
+8f8c57f7-bd7c-4c7f-a47f-04bc9c8269fc,Bagabaga College of Education,college_of_education,Northern,2026-08-01 00:35:24.421281+00,https://admission.coeportal.edu.gh,/institution-logos/bagabaga-college-of-education.png,\N,,,,,\N,\N
+902d94c1-1e72-4e82-9902-a613fe9fa2e8,Presbyterian University College,university,Greater Accra,2026-08-01 00:45:46.312019+00,\N,,\N,,,,,\N,\N
+906e6f7d-565c-4a8a-9d62-57674272328c,BlueCrest University College,university,Ashanti,2026-08-01 00:46:08.727104+00,\N,,\N,,,,,\N,\N
+90e910b4-935c-4507-9061-8472819ed6df,Kwanyako Senior High School,school,Central,2026-08-01 00:39:02.464828+00,\N,,\N,,,,,\N,\N
+91bcf751-21e1-4c90-b632-fb8d33b6ef32,St. John Bosco's College of Education,college_of_education,Upper East,2026-08-01 00:35:25.597839+00,https://admission.coeportal.edu.gh,/institution-logos/st-john-boscos-college-of-education.png,\N,,,,,\N,\N
+92e41601-e529-4a4a-b94d-c2463d85c928,Zion Methodist Secondary Technical School,school,Greater Accra,2026-08-01 00:41:37.074653+00,\N,,\N,,,,,\N,\N
+92f0ded3-5b1d-48b0-a7a8-01d2f5b89350,Atebubu College of Education,college_of_education,Bono East,2026-08-01 00:46:20.941552+00,https://admission.coeportal.edu.gh,/institution-logos/atebubu-college-of-education.png,\N,,,,,\N,\N
+935d8846-a775-4bee-8955-b5636a275191,Universal Development Learning College & affiliate,college_of_education,Greater Accra,2026-08-01 00:48:05.167093+00,\N,,\N,,,,,\N,\N
+939f9edd-8d6a-44c5-9ddb-4fc0f738192f,Christ the King Catholic Senior High School,school,Ashanti,2026-08-01 00:37:23.433442+00,\N,,\N,,,,,\N,\N
+93e19659-99a6-490f-94c4-fbcfcd78343a,Ghana Muslim Mission College of Education,college_of_education,Ashanti,2026-10-09 16:57:21.93186+00,https://admission.coeportal.edu.gh,,\N,,,,,\N,\N
+943a510f-c49e-4156-856b-cccc318645e3,Asankrangwa Senior High Technical School (ASECTECH),school,Western,2026-08-01 00:44:18.241177+00,\N,,\N,,,,,\N,\N
+94f71ad9-fb4d-4295-84a7-d2deaa774608,Agona SDA College of Education,college_of_education,Ashanti,2026-08-01 00:46:43.213806+00,https://admission.coeportal.edu.gh,,\N,,,,,\N,\N
+950d0543-4001-4cd1-b6fe-f96c4178a97b,Dadease Agriculture Senior High School,school,Ashanti,2026-08-01 00:38:25.649744+00,\N,,\N,,,,,\N,\N
+9598ec8d-b496-4cea-851a-f39e905b42dc,Tsito Senior High School,school,Volta,2026-08-01 00:43:34.504143+00,\N,,\N,,,,,\N,\N
+96803e11-6c41-4ac3-ae7c-0845c7c3b457,Konadu Yiadom Senior High School,school,Ashanti,2026-08-01 00:37:29.620504+00,\N,,\N,,,,,\N,\N
+96adac0b-16e5-418d-8171-8d478560ced2,Prempeh College,school,Ashanti,2026-08-01 00:35:32.167524+00,\N,,\N,,,,,\N,\N
+970956bd-fd17-4b70-804d-ac414e7c9a43,Tarkwa Senior High School,school,Western,2026-08-01 00:44:12.832999+00,\N,,\N,,,,,\N,\N
+977d53b1-d2a2-42d0-9ea6-62e9dda71ad7,Wovenu Senior Senior High School,school,Volta,2026-08-01 00:43:18.157979+00,\N,,\N,,,,,\N,\N
+98d5d944-70b9-44be-ad37-2218983bd424,Pantang Nurses Training College,college_of_education,Greater Accra,2026-08-01 00:47:51.661056+00,\N,,\N,,,,,\N,\N
+98f42bc6-aca5-4a5a-8372-c4975570916a,Wadud Senior High School,school,Greater Accra,2026-08-01 00:41:51.9034+00,\N,,\N,,,,,\N,\N
+993206a8-c868-4dfb-87cb-39dfdac67fd7,Holy Family Senior High School,school,Upper West,2026-08-01 00:43:11.366021+00,\N,,\N,,,,,\N,\N
+995a740d-4117-4c3a-b693-826ab85ab7a3,Manhean Senior High School,school,Greater Accra,2026-08-01 00:41:39.852811+00,\N,,\N,,,,,\N,\N
+999eca75-623f-4195-ade8-1450528a58dc,National Film and Television Institute,university,Greater Accra,2026-08-01 00:45:27.689952+00,\N,,\N,,,,,\N,\N
+99bb771f-4708-4c03-8f05-3ebcc4bd92b1,Simms Senior High School,school,Ashanti,2026-08-01 00:38:21.304021+00,\N,,\N,,,,,\N,\N
+99c3cbb0-80db-410e-9606-8df01ccae755,Nyaniba Health College,college_of_education,Central,2026-08-01 00:47:50.231814+00,\N,,\N,,,,,\N,\N
+9a881bca-c828-4014-b46c-84f43ba7382b,Aveyime Battor Senior High School,school,Volta,2026-08-01 00:44:05.342898+00,\N,,\N,,,,,\N,\N
+9abc7b5a-6c57-46f3-8dbe-1acba37a6b63,Torkuase Senior High School,school,Greater Accra,2026-08-01 00:41:51.120682+00,\N,,\N,,,,,\N,\N
+9ad29fe1-76cd-4ae0-882f-c5d79364389e,T.I. Ahmadiyya Senior High School,school,Ashanti,2026-08-01 00:37:22.626801+00,\N,,\N,,,,,\N,\N
+9bcdda98-975f-4120-85d5-2874a57b2885,Ho Technical University,technical_university,Volta,2026-08-01 00:35:16.573545+00,\N,,\N,,,,,\N,\N
+9bcea34e-be87-4fe1-8a98-28fd35c9059e,Christ the Teacher College of Education,college_of_education,Ashanti,2026-08-01 00:46:22.800939+00,https://admission.coeportal.edu.gh,,\N,,,,,\N,\N
+9c0389db-549c-4271-9011-39c22571db8e,Asare Bediako Senior High School,school,Ashanti,2026-08-01 00:37:19.277027+00,\N,,\N,,,,,\N,\N
+9c256dfc-8f7c-42b7-8ade-b4e825b989ed,Damongo Senior High School,school,Savannah,2026-08-01 00:35:37.103156+00,\N,,\N,,,,,\N,\N
+9c411443-d1b5-4edf-8932-4a03ef504491,Fiaseman Senior High School,school,Western,2026-08-01 00:44:13.606067+00,\N,,\N,,,,,\N,\N
+9c98139e-0630-4f46-ba12-4035b2a9f42f,"Nursing and Midwifery Training College, Seikwa",nursing_training_college,Bono,2026-10-11 21:58:08.247556+00,\N,,\N,,,,,\N,\N
+9cc1896e-dc5d-49f7-841a-9c7ca0287b37,University of Cape Coast,university,Central,2026-08-01 00:35:04.999181+00,https://application.ucc.edu.gh/,/institution-logos/ucc.webp,admissions@ucc.edu.gh,+233 3321 32440,"Established in 1962 overlooking the Atlantic Ocean in the historic city of Cape Coast, UCC is renowned as Ghana's foremost university for educational leadership, pedagogical research, and cutting-edge biomedical sciences.","Cape Coast, Central Region",University of Cape Coast Admissions Directory 2024/2025,2024-09-01,https://ucc.edu.gh
+9d168357-c07b-4c20-b3c2-93dce668824c,Ghana Institute of Surveying and Mapping,university,Greater Accra,2026-08-01 00:45:25.344966+00,\N,,\N,,,,,\N,\N
+9d19bad5-03e6-4797-a47b-01234c6a9133,Mpohor Senior High School,school,Western,2026-08-01 00:44:33.319854+00,\N,,\N,,,,,\N,\N
+9d6d4b9d-45ba-488f-83d0-71e2edc26652,Oppong Memorial Senior High School,school,Ashanti,2026-08-01 00:37:36.186049+00,\N,,\N,,,,,\N,\N
+9d7fb1cc-ed3d-4294-89a6-ba791d0461f3,Kumasi Academy,school,Ashanti,2026-08-01 00:38:05.823768+00,\N,,\N,,,,,\N,\N
+9da6db9e-d28b-4725-be42-d03ae73b027e,Seventh Day Adventist (SDA) College of Education,college_of_education,Ashanti,2026-08-01 00:46:36.696319+00,\N,,\N,,,,,\N,\N
+9db152c9-756d-40de-964e-68be7ecc34cc,St. Paul's Senior High School,school,Eastern,2026-08-01 00:40:28.990984+00,\N,,\N,,,,,\N,\N
+9db61417-b461-4931-838a-d48db93215de,Komfo Anokye Nursing and Midwifery Training College,nursing_training_college,Ashanti,2026-08-18 07:44:37.793113+00,\N,,\N,,,,,\N,\N
+9dbc088b-7d40-4ce5-8b7e-cd24394f5fc8,Bolgatanga Girls Senior High School,school,Upper East,2026-08-01 00:42:46.519085+00,\N,,\N,,,,,\N,\N
+9df7fb9d-6621-41f7-9efb-05ba1f29866b,Sefwi Bekwai Senior High School,school,Western North,2026-08-01 00:44:47.033956+00,\N,,\N,,,,,\N,\N
+9e1f6117-e9b2-4f9d-90ed-57e19a92a261,Akim State College,school,Eastern,2026-08-01 00:40:12.505761+00,\N,,\N,,,,,\N,\N
+9e57bfcc-7271-454e-bee6-e564ca35e403,Adankwaman Comm. Senior High School,school,Central,2026-08-01 00:39:14.613233+00,\N,,\N,,,,,\N,\N
+9e847ece-7ceb-4259-8dfc-f8d50088209c,Technical University College,technical_university,Northern,2026-08-01 00:45:59.181512+00,\N,,\N,,,,,\N,\N
+9edf07e6-c1f2-448e-bcfc-1554751d8926,Tongor Senior High Technical School,school,Volta,2026-08-01 00:44:01.972673+00,\N,,\N,,,,,\N,\N
+9f03104f-819c-4315-97d1-f948f7f4bd5b,Saint Prosper's College,school,Volta,2026-08-01 00:43:30.45825+00,\N,,\N,,,,,\N,\N
+a00d9c19-a430-47e2-8f57-0c2fe25f4de4,Sunyani Technical University,technical_university,Bono,2026-08-01 00:35:17.278209+00,\N,,\N,,,,,\N,\N
+a0d12352-9e1a-4d81-9915-1abb687e19c5,Navrongo Nurses Training College,college_of_education,Northern,2026-08-01 00:47:47.990144+00,\N,,\N,,,,,\N,\N
+a1181a66-cba5-4c8d-87b8-ab68b6dd4704,Zebilla Senior High School,school,Upper East,2026-08-01 00:42:45.499575+00,\N,,\N,,,,,\N,\N
+a1e795ba-76b6-4549-acaf-b1e7ecbab5d9,Gyeama Penson Senior High School,school,Ashanti,2026-08-01 00:38:19.664554+00,\N,,\N,,,,,\N,\N
+a23a9cae-d26f-4ef8-979b-5ea315cc7496,Danquah International School,school,Greater Accra,2026-08-01 00:41:09.168017+00,\N,,\N,,,,,\N,\N
+a282ae4c-78ac-440f-b07d-4ef74bd3daa6,Bawku Technical Institute,school,Upper East,2026-08-01 00:42:44.102493+00,\N,,\N,,,,,\N,\N
+a29af37a-2bc1-4406-821f-073ca9b08801,Adeiso Senior High School,school,Eastern,2026-08-01 00:39:58.06685+00,\N,,\N,,,,,\N,\N
+a3777b4c-ce40-4a3f-996a-a48270b1f639,Ullo Senior High School,school,Upper West,2026-08-01 00:43:05.501024+00,\N,,\N,,,,,\N,\N
+a395b5b0-2222-4ca5-a8ac-4a230c103e97,Juaso Senior High School,school,Ashanti,2026-08-01 00:37:46.983446+00,\N,,\N,,,,,\N,\N
+a3aaf2c1-1c41-40cf-a076-82e412ea2ff6,St. Francis Senior High Technical School,school,Eastern,2026-08-01 00:40:10.648194+00,\N,,\N,,,,,\N,\N
+a3f086bd-4f3b-4fae-9771-5c97b1800712,Bodwesango Senior High School,school,Ashanti,2026-08-01 00:37:20.149293+00,\N,,\N,,,,,\N,\N
+a3fe995b-405f-4fc4-8185-30c7e230c11e,Galaxy International School,school,Greater Accra,2026-08-01 00:41:14.866141+00,\N,,\N,,,,,\N,\N
+a44de4a4-445f-4acf-bcf1-80125d74989e,Ghana Institute of Management and Public Administration,university,Greater Accra,2026-08-01 00:35:08.576265+00,https://apply.gimpa.edu.gh/start,/institution-logos/gimpa.jpg,admissions@gimpa.edu.gh,+233 302 401 681,"Established in 1961, GIMPA is Ghana's foremost public administration and executive management institution. Located at Greenhill, Achimota, GIMPA trains leaders in corporate business, governance, public policy, and law.","Greenhill, Achimota, Accra, Greater Accra Region",GIMPA Academic Catalog 2024/2025,2024-09-01,https://www.gimpa.edu.gh
+a4a99180-b605-4226-8b14-ad0c30f85705,Mafi-Kumasi Comm. Senior High School,school,Volta,2026-08-01 00:44:09.342964+00,\N,,\N,,,,,\N,\N
+a5ce553d-82d5-4171-822d-3e11e0ee861f,St. Peter's Mission Schools (Day & Boarding),school,Greater Accra,2026-08-01 00:41:48.435091+00,\N,,\N,,,,,\N,\N
+a63fdd25-10b0-4c1e-b7e8-534c3899067e,Akro Senior High Technical School,school,Eastern,2026-08-01 00:40:38.517981+00,\N,,\N,,,,,\N,\N
+a670519d-327f-4c9b-bfab-04cafd1fff29,Saint Paul Technical School,school,Eastern,2026-08-01 00:40:16.08879+00,\N,,\N,,,,,\N,\N
+a6ebe2a9-9ae7-47f9-bb09-af8c77d10c91,Narhbita School of Nursing,college_of_education,Greater Accra,2026-08-01 00:47:46.779945+00,\N,,\N,,,,,\N,\N
+a7140b5a-4bb5-4230-881c-a39fc323bb3a,Knutsford University College,university,Greater Accra,2026-08-01 00:45:44.563673+00,\N,,\N,,,,,\N,\N
+a73f9e48-878b-4b46-941e-296a20bf18f5,Institution of Local Government Studies,university,Greater Accra,2026-08-01 00:45:26.040967+00,\N,,\N,,,,,\N,\N
+a74b60a4-df6b-4a25-ada1-9a408b66661e,Marakaz Islamic Senior High,school,Northern,2026-08-01 00:42:02.072508+00,\N,,\N,,,,,\N,\N
+a798d253-1994-4dbf-b169-322adc0fe748,Somanya Senior High Technical School,school,Eastern,2026-08-01 00:40:35.545057+00,\N,,\N,,,,,\N,\N
+a87117e9-7b0b-47af-86cc-ebac627cd9e7,Ofoase Senior High School,school,Ashanti,2026-08-01 00:37:47.81507+00,\N,,\N,,,,,\N,\N
+a94af531-8b19-4643-89f1-2dbd453a611c,Oxford Senior High School,school,Central,2026-08-01 00:39:48.111287+00,\N,,\N,,,,,\N,\N
+a9541560-1afe-4587-88d1-fb39bfd9b5b4,Abetifi Presbyterian Senior High School,school,Eastern,2026-08-01 00:40:29.812083+00,\N,,\N,,,,,\N,\N
+a9787564-639a-4e89-b300-a0ee11b0b477,Beposo Senior High School,school,Ashanti,2026-08-01 00:37:54.679383+00,\N,,\N,,,,,\N,\N
+a989b116-c751-4870-a733-566d424a8858,Adjoafua Community Senior High (ADSEC),school,Western North,2026-08-01 00:44:48.81063+00,\N,,\N,,,,,\N,\N
+a9baf31b-9229-41f3-bdc1-2decd96f0ac7,Yilo Krobo Senior High School,school,Eastern,2026-08-01 00:40:52.336046+00,\N,,\N,,,,,\N,\N
+a9d6950d-7a07-425a-8215-ebf48bb1f16e,Ghana Baptist University College,university,Ashanti,2026-08-01 00:46:03.78426+00,\N,,\N,,,,,\N,\N
+aa164128-3a1c-4ddb-af11-ee546d2e9887,University of Health and Allied Sciences,university,Volta,2026-08-01 00:35:07.84284+00,\N,,\N,,,,,\N,\N
+aa376388-eead-4679-b608-06ca6f1e4dd4,Tamale Technical University,technical_university,Northern,2026-08-01 00:35:18.70189+00,\N,,\N,,,,,\N,\N
+aa95b388-c0d3-4125-9fad-f6721e83fae3,Navrongo Nursing and Midwifery Training College,nursing_training_college,Upper East,2026-10-11 21:57:58.8847+00,\N,,\N,,,,,\N,\N
+ab384db1-7cbf-46e5-9832-73c9007af41b,University of Ghana,university,Greater Accra,2026-08-01 00:35:03.872987+00,https://apply.ug.edu.gh/admissions/undergrad/login,/institution-logos/ug.png,admissions@ug.edu.gh,+233 302 213 850,"Founded in 1948 as the University College of the Gold Coast, the University of Ghana is the premier and largest public university in Ghana. Situated on the picturesque Legon hills northeast of Accra, UG provides world-class education, cutting-edge research, and leadership development across basic sciences, humanities, health sciences, law, and business.","Legon, Accra, Greater Accra Region",University of Ghana Undergraduate Admissions Guide 2024/2025,2024-09-01,https://www.ug.edu.gh
+ab4d9964-6097-4f20-95d5-59d4f25bebbf,Abetifi Presbyterian College of Education,college_of_education,Eastern,2026-08-01 00:46:16.544882+00,https://admission.coeportal.edu.gh,/institution-logos/abetifi-presbyterian-college-of-education.png,\N,,,,,\N,\N
+ab763d91-5d3d-4caa-b120-f5b18ac80234,Oda Senior High School,school,Eastern,2026-08-01 00:40:09.841947+00,\N,,\N,,,,,\N,\N
+ab9c9af1-a50e-4ef4-b2af-2fdec0c7d810,Kofi Adjei Senior High School,school,Ashanti,2026-08-01 00:38:20.476993+00,\N,,\N,,,,,\N,\N
+abbdd8bd-9739-47b2-8399-f73ea7d46ca3,Takoradi Technical Institute,school,Western,2026-08-01 00:44:45.293508+00,\N,,\N,,,,,\N,\N
+abf90180-0d6c-486e-b259-344c5918894d,Obiri Yeboah Senior High School,school,Central,2026-08-01 00:39:18.745956+00,\N,,\N,,,,,\N,\N
+ac3e0972-a24e-4e11-b24a-08b72cc52397,Kumasi Girls Senior High School,school,Ashanti,2026-08-01 00:38:06.572147+00,\N,,\N,,,,,\N,\N
+acc9e2fa-7f29-4012-b5b0-cfac159f0622,Zabzugu Senior High School,school,Northern,2026-08-01 00:42:25.609642+00,\N,,\N,,,,,\N,\N
+adb98495-712c-44e5-92ab-eb46fdc04237,Amasaman Senior High School,school,Greater Accra,2026-08-01 00:41:50.296126+00,\N,,\N,,,,,\N,\N
+ae00262b-829e-43e4-ac5b-34f8e1630dcc,Akim Swedru Senior High School,school,Eastern,2026-08-01 00:40:11.674493+00,\N,,\N,,,,,\N,\N
+ae1890d8-df72-4f37-a95a-6661c1feb185,Enchi College of Education,college_of_education,Western North,2026-08-01 00:46:23.761948+00,https://admission.coeportal.edu.gh,/institution-logos/enchi-college-of-education.png,\N,,,,,\N,\N
+ae694b08-0784-465c-a21e-d614affd4615,Asesewa Day Senior High School,school,Eastern,2026-08-01 00:40:39.330773+00,\N,,\N,,,,,\N,\N
+ae8291cd-9daa-4394-a170-1c56045d6a1d,Kpedze Senior High School,school,Volta,2026-08-01 00:43:27.272294+00,\N,,\N,,,,,\N,\N
+ae9aee8d-4c04-457b-9c06-f427a621ec00,St. Margaret High School,school,Ashanti,2026-08-01 00:37:56.620576+00,\N,,\N,,,,,\N,\N
+afd0905f-44d3-408a-bad8-10b9b3b25315,Pank Senior High School,school,Central,2026-08-01 00:39:05.225929+00,\N,,\N,,,,,\N,\N
+afee51f7-b969-44f8-90b4-96dcbe0905fd,Jirapa Nursing and Midwifery Training College,nursing_training_college,Upper West,2026-10-11 21:58:16.40619+00,\N,,\N,,,,,\N,\N
+b018903e-6b7f-472d-a04e-e9f1b5fa5fce,Kibi Presbyterian College of Education,college_of_education,Eastern,2026-08-01 00:46:29.589232+00,https://admission.coeportal.edu.gh,/institution-logos/kibi-presbyterian-college-of-education.png,\N,,,,,\N,\N
+b0314db3-4f53-4743-b4bf-85fb92d5bbd1,Ve Comm. Senior High School,school,Volta,2026-08-01 00:43:43.815933+00,\N,,\N,,,,,\N,\N
+b0409384-1944-42ba-b6e2-246cfc90188d,St Roses Senior High School,school,Eastern,2026-08-01 00:40:25.978542+00,\N,,\N,,,,,\N,\N
+b090facc-c20c-4604-af37-7d0e1977059b,Asanteman Nursing and Midwifery Training College,college_of_education,Ashanti,2026-08-01 00:47:32.70988+00,\N,,\N,,,,,\N,\N
+b115e63c-7d32-444e-bc17-5f1636d0e7a2,Adaklu Comm. Senior High School,school,Volta,2026-08-01 00:43:13.970628+00,\N,,\N,,,,,\N,\N
+b11f1b29-ff93-4216-8ff4-eea595a1a75b,"University of Education, Winneba",university,Central,2026-08-01 00:35:05.51957+00,https://uew.edu.gh/admissions/apply-online,/institution-logos/uew.jpg,admissions@uew.edu.gh,+233 3323 22036,"Established in 1992, UEW is specifically charged with training professional educators, pedagogical researchers, and educational policy leaders for Ghana and West Africa. UEW has pioneered innovative adult and distance education.","Winneba, Central Region",UEW Admissions Guide 2024/2025,2024-09-01,https://www.uew.edu.gh
+b140f360-2d5f-4fae-ac26-cb5d3c9034af,Tamale Islamic Science Senior High School,school,Northern,2026-08-01 00:42:10.776752+00,\N,,\N,,,,,\N,\N
+b1a7b19b-ab4d-496e-8ef9-8eefcc77fb1e,OLA Girls Senior High School,school,Volta,2026-08-01 00:43:29.417756+00,\N,,\N,,,,,\N,\N
+b1c3d473-5d0a-4639-99d1-af97e61ac3d0,E.P.Church Mawuko Girls Senior High School,school,Volta,2026-08-01 00:43:26.223735+00,\N,,\N,,,,,\N,\N
+b1f8c911-c5de-4b18-885a-cb7cbb1aaf50,Opoku Ware School,school,Ashanti,2026-08-01 00:35:32.716964+00,\N,,\N,,,,,\N,\N
+b2b1bc31-91e0-465a-b6a0-d24d34d3fcc8,Dzodze Penyi Senior High School,school,Volta,2026-08-01 00:43:52.987502+00,\N,,\N,,,,,\N,\N
+b313c853-8ed1-4cfa-8efc-ea4bcff09862,Saint Hubert Minor Seminary Senior High School,school,Ashanti,2026-08-01 00:37:59.169058+00,\N,,\N,,,,,\N,\N
+b38f1df1-f899-4114-9a8f-1fa64e917a52,Adventist Senior High School,school,Ashanti,2026-08-01 00:38:00.000365+00,\N,,\N,,,,,\N,\N
+b4428ff0-c583-4267-b0e5-528277ca16f7,"Presbyterian Senior High Technical School, Adukrom",school,Eastern,2026-08-01 00:39:54.753182+00,\N,,\N,,,,,\N,\N
+b4b82a08-c24b-4283-81cb-d875e07afcec,Mansoman Senior High School,school,Ashanti,2026-08-01 00:37:41.957995+00,\N,,\N,,,,,\N,\N
+b4c97825-5e99-417d-aa94-9cff881c0f54,Boso Senior High Technical School,school,Eastern,2026-08-01 00:40:07.417618+00,\N,,\N,,,,,\N,\N
+b50d70b9-b896-4548-b599-fc494baa0406,St. Andrew's College,school,Central,2026-08-01 00:39:48.952683+00,\N,,\N,,,,,\N,\N
+b5bfc930-69e1-4063-933d-e4c9cb750da8,Kings University College,university,Greater Accra,2026-08-01 00:46:04.361152+00,\N,,\N,,,,,\N,\N
+b5f3cd9c-864e-4fe0-b068-153d9b48bbd3,"Nursing and Midwifery Training College, Teshie",nursing_training_college,Greater Accra,2026-10-11 21:57:49.479606+00,\N,,\N,,,,,\N,\N
+b6786d90-7c86-43f3-8763-b4127c9813cb,Ntruboman Senior High School,school,Oti,2026-08-01 00:42:39.951739+00,\N,,\N,,,,,\N,\N
+b777b173-e4a0-4015-b831-1bf2ee0ddb80,Ahafoman Senior High School,school,Ahafo,2026-08-01 00:38:39.495108+00,\N,,\N,,,,,\N,\N
+b7d8f3b2-c469-4884-bf1f-eaa68e781fa2,Mozano Experimental Senior High School,school,Central,2026-08-01 00:39:34.717406+00,\N,,\N,,,,,\N,\N
+b7dd6a82-7d54-4f15-9e66-7d06b1ce5e13,Ada College of Education,college_of_education,Greater Accra,2026-08-01 00:46:18.169415+00,https://admission.coeportal.edu.gh,/institution-logos/ada-college-of-education.png,\N,,,,,\N,\N
+b7ecc6c0-84eb-4a98-95ca-6b4c3770a8cf,Hark Mount Sinai Senior High School,school,Eastern,2026-08-01 00:39:50.594417+00,\N,,\N,,,,,\N,\N
+b8fbf4b9-2529-4c86-ad60-93c687a92d1a,Keta Business College,school,Volta,2026-08-01 00:43:49.755524+00,\N,,\N,,,,,\N,\N
+b904bd10-da4a-4cdf-a54b-8f9ddfb83cec,Antoa Senior High School,school,Ashanti,2026-08-01 00:38:18.803014+00,\N,,\N,,,,,\N,\N
+b916323e-1a91-493b-822b-3aeab5dfaa38,Kinbu Senior High and Technical School,school,Greater Accra,2026-08-01 00:41:17.532613+00,\N,,\N,,,,,\N,\N
+b91d2b27-a3b5-405a-ad94-f3e9c3832184,Bongo Senior High School,school,Upper East,2026-08-01 00:42:51.632136+00,\N,,\N,,,,,\N,\N
+b94f6e7b-d6ed-493a-a825-e823f8ad0d36,Roman Girls Nursing Training School,school,Ashanti,2026-08-01 00:38:03.515432+00,\N,,\N,,,,,\N,\N
+b9edc261-75ea-4ed5-b74e-5dbd1ccd27db,Mankranso Senior High School,school,Ashanti,2026-08-01 00:37:34.312877+00,\N,,\N,,,,,\N,\N
+ba1aa1a0-9947-4310-ba24-2b6ffd415432,Ankaful Nursing and Midwifery Training College,nursing_training_college,Central,2026-10-11 21:57:54.729601+00,\N,,\N,,,,,\N,\N
+ba76e4a4-8937-4d6a-be88-0434703a0a60,Agogo Collins Senior High School,school,Ashanti,2026-08-01 00:37:45.357753+00,\N,,\N,,,,,\N,\N
+bb4e29da-dc33-4c8c-9f56-eae86e90280c,"SDA College of Education, Asokore",college_of_education,Eastern,2026-10-09 16:57:44.945065+00,https://admission.coeportal.edu.gh,/institution-logos/sda-college-of-education-asokore.png,\N,,,,,\N,\N
+bb7969cb-5243-45a1-aa7f-f010d2375b46,Garu/Tempane Senior High School,school,Upper East,2026-08-01 00:42:54.807485+00,\N,,\N,,,,,\N,\N
+bb933dff-ea7a-4cbb-874c-227d727cee1a,Three Town Senior High School,school,Volta,2026-08-01 00:43:55.631908+00,\N,,\N,,,,,\N,\N
+bbacf662-ec53-44f8-8940-c6c5ba7f134e,"Seventh-day Adventist Nursing and Midwifery Training College, Kwadaso",nursing_training_college,Ashanti,2026-10-11 21:58:21.915168+00,\N,,\N,,,,,\N,\N
+bbcfb3f7-2d9c-4c88-a6d1-fbb2b1d62d86,Nkwanta Senior High School,school,Oti,2026-08-01 00:42:40.761555+00,\N,,\N,,,,,\N,\N
+bd357124-0bed-4dc3-8ad7-e92133fd2f0c,Bibiani Senior High Technical,school,Western North,2026-08-01 00:44:46.230992+00,\N,,\N,,,,,\N,\N
+bda95a30-7c21-4982-9c19-a2ffece18e0e,"Community Health Nurses' Training College, Navrongo",nursing_training_college,Upper East,2026-10-11 21:58:13.442237+00,\N,,\N,,,,,\N,\N
+bdf9e5ec-ebbf-41aa-9691-853d6714cc4f,Holy Family Nursing Midwifery Training School,college_of_education,Eastern,2026-08-01 00:47:40.428497+00,\N,,\N,,,,,\N,\N
+bdfb65eb-3588-48d9-af3f-15b634fae540,Asankrangwa Senior High School (ASANC0),school,Western,2026-08-01 00:44:17.443464+00,\N,,\N,,,,,\N,\N
+beaca51c-76c7-4027-b013-1318473fadb1,Ghana-Lebanon Islamic School (GLIS),school,Greater Accra,2026-08-01 00:40:56.744639+00,\N,,\N,,,,,\N,\N
+bebae870-6846-4da1-a1fa-68b7f2858cf2,Ziope Senior High School,school,Volta,2026-08-01 00:43:15.653982+00,\N,,\N,,,,,\N,\N
+bf549197-e23f-4a0f-86fc-cb96d33a4031,Witsands International Senior High School,school,Greater Accra,2026-08-01 00:41:45.906549+00,\N,,\N,,,,,\N,\N
+bf9ea97d-1aff-413e-b588-8052a9162be4,Bonwire Senior High Technical School,school,Ashanti,2026-08-01 00:38:36.966735+00,\N,,\N,,,,,\N,\N
+bfc3d61e-16fc-407e-9715-1209552933dc,Madina Senior High School,school,Greater Accra,2026-08-01 00:41:21.919727+00,\N,,\N,,,,,\N,\N
+bfcae3a6-c893-4a9d-a837-fb61ecf6592e,Wesley High School,school,Ashanti,2026-08-01 00:37:37.865573+00,\N,,\N,,,,,\N,\N
+c01dfbea-1f70-433b-a89c-896c33e307a8,Kofi Annan Technical Institute,school,Northern,2026-08-01 00:42:20.260914+00,\N,,\N,,,,,\N,\N
+c02de364-bc58-4500-8a9b-643718a7be19,Alpha Beta Christian College,school,Greater Accra,2026-08-01 00:41:01.200023+00,\N,,\N,,,,,\N,\N
+c0a2f362-b5fa-4116-b3d1-b19fccab792c,Tema Methodist Day Senior High School,school,Greater Accra,2026-08-01 00:41:43.436125+00,\N,,\N,,,,,\N,\N
+c0be26dc-cbf2-4a9c-89d7-3eefbbf3f2f7,Akome Senior High School,school,Volta,2026-08-01 00:43:22.117579+00,\N,,\N,,,,,\N,\N
+c191aee7-a9b6-49ea-a8d0-63df6bf5822d,Presbyterian Senior High School,school,Eastern,2026-08-01 00:39:51.408377+00,\N,,\N,,,,,\N,\N
+c1d57548-b4f3-4673-9cdb-c61995fa13c6,Bole Senior High School,school,Northern,2026-08-01 00:42:22.037208+00,\N,,\N,,,,,\N,\N
+c2198e9a-7a3e-4fb7-8af3-a44d754d25b0,Chemu Senior High School,school,Greater Accra,2026-08-01 00:41:38.825651+00,\N,,\N,,,,,\N,\N
+c235918d-15dc-4c6a-8beb-4ed131a3dbc4,Lamhegu technical institute,school,Northern,2026-08-01 00:42:15.997167+00,\N,,\N,,,,,\N,\N
+c23e20db-9c9b-46e5-b169-ce14bcbfdda3,Sumaman Senior High School,school,Bono,2026-08-01 00:38:45.671271+00,\N,,\N,,,,,\N,\N
+c2523e99-c47a-4c14-8559-bd2f9fbf89e4,Westhill Nursing School,college_of_education,Greater Accra,2026-08-01 00:48:04.062371+00,\N,,\N,,,,,\N,\N
+c282e199-7a05-4079-b86a-a53f9c4ae4c3,Offinso College of Education,college_of_education,Ashanti,2026-08-01 00:46:34.062684+00,https://admission.coeportal.edu.gh,/institution-logos/offinso-college-of-education.png,\N,,,,,\N,\N
+c29d0bfd-8f6f-4980-881e-ab5b353f68df,Bolgatanga Technical University,technical_university,Upper East,2026-08-01 00:35:21.491833+00,\N,,\N,,,,,\N,\N
+c31fba0f-ebd0-425a-a471-d0510cf65c6f,Jachie Pramso Senior High School,school,Ashanti,2026-08-01 00:37:55.497593+00,\N,,\N,,,,,\N,\N
+c3759795-c8ed-460f-939b-4a3d0db8344d,Awudome Senior High School (AWUSCO),school,Volta,2026-08-01 00:43:23.810871+00,\N,,\N,,,,,\N,\N
+c38f67b5-cd0d-47cb-a98b-d0dd83240462,Nsaba Presbyterian Senior High School,school,Central,2026-08-01 00:39:03.486416+00,\N,,\N,,,,,\N,\N
+c44a8248-0bfc-4570-ba8c-6c4f7c1a0325,Peki Senior High School,school,Volta,2026-08-01 00:44:03.679719+00,\N,,\N,,,,,\N,\N
+c4b1a2b9-8be7-4e23-8fbf-29a2f97de064,Faith Montessori School and International College,school,Greater Accra,2026-08-01 00:41:12.718693+00,\N,,\N,,,,,\N,\N
+c4dd27c0-9744-4135-8e70-e39d2b1f21af,Anglican Senior High School,school,Ashanti,2026-08-01 00:38:01.649879+00,\N,,\N,,,,,\N,\N
+c4e3cf30-8eb9-40c0-bec0-7fe50cf8c98f,Palm University College,university,Greater Accra,2026-08-01 00:46:06.49095+00,\N,,\N,,,,,\N,\N
+c530791c-4b9c-4831-a461-1acdd1fec0f1,Navrongo Senior High School,school,Upper East,2026-08-01 00:35:35.31138+00,\N,,\N,,,,,\N,\N
+c5309bc8-31c7-499e-9929-4cd61e668ee7,Agotime Senior High School,school,Volta,2026-08-01 00:43:21.329666+00,\N,,\N,,,,,\N,\N
+c575b761-cabc-46b5-bffa-2d344dc3030d,"Evangelical Presbyterian College of Education, Bimbilla",college_of_education,Northern,2026-10-09 16:57:35.67718+00,https://admission.coeportal.edu.gh,/institution-logos/evangelical-presbyterian-college-of-education-bimbilla.png,\N,,,,,\N,\N
+c5efab78-e614-4e5d-8b72-1cc680995408,Dodi-Papase Comm. Senior High School,school,Oti,2026-08-01 00:42:34.005562+00,\N,,\N,,,,,\N,\N
+c61b01e4-405f-4f46-86fb-79991ade75ea,"Community Health Nurses' Training College, Winneba",nursing_training_college,Central,2026-10-11 21:58:10.856375+00,\N,,\N,,,,,\N,\N
+c6a73024-a3c8-4c1d-9dac-54fafb357022,Nandom Senior High School,school,Upper West,2026-08-01 00:43:09.563227+00,\N,,\N,,,,,\N,\N
+c6e1ca6e-b720-4c68-9a36-960a6c411791,Corpus Christi Senior High School,school,Greater Accra,2026-08-01 00:41:08.400951+00,\N,,\N,,,,,\N,\N
+c6e41e55-5c6b-44e0-8ce2-f2a4a9285093,Mountcrest University College,university,Greater Accra,2026-08-01 00:46:01.123601+00,\N,,\N,,,,,\N,\N
+c709fba6-a24d-47be-9ad9-0da845914b5e,Jomkionr,college_of_education,Ashanti,2026-08-01 00:47:41.73683+00,\N,,\N,,,,,\N,\N
+c74ebeec-7fcb-46f2-99a2-81b039780eb5,Edinaman Day Senior High School,school,Central,2026-08-01 00:39:36.460093+00,\N,,\N,,,,,\N,\N
+c7c40fb5-6b31-4859-9d1c-c16fbb303aab,St. Louis College of Education,college_of_education,Ashanti,2026-08-01 00:46:39.575513+00,https://admission.coeportal.edu.gh,/institution-logos/st-louis-college-of-education.png,\N,,,,,\N,\N
+c826d581-c994-44a2-ab6d-8f261fb9e141,Bolgatanga Nursing Training College,college_of_education,Upper East,2026-08-01 00:47:34.508445+00,\N,,\N,,,,,\N,\N
+c84b09e7-b304-4f9c-91f8-54e6fff7dced,Presbyterian Senior High Technical School,school,Eastern,2026-08-01 00:39:49.722431+00,\N,,\N,,,,,\N,\N
+c856f4d1-5276-4c4a-8140-fd5a0d133e55,Kumasi High School,school,Ashanti,2026-08-01 00:38:07.384644+00,\N,,\N,,,,,\N,\N
+c86dc47d-df7e-4b05-b928-ae3804840c0d,Abetifi Senior High Technical School,school,Eastern,2026-08-01 00:40:30.730686+00,\N,,\N,,,,,\N,\N
+c871a36e-cbb8-4c68-9ab7-2a5b81ca969a,Aburaman Senior High School,school,Central,2026-08-01 00:39:00.518642+00,\N,,\N,,,,,\N,\N
+c8e3161c-ab67-4769-aab4-43770a0d36dd,Ghanata Senior High School,school,Greater Accra,2026-08-01 00:41:34.629517+00,\N,,\N,,,,,\N,\N
+c8fbbde9-554f-4f65-926e-5ba7fed142b3,Mampong Technical College of Education,college_of_education,Ashanti,2026-08-01 00:46:30.703373+00,https://admission.coeportal.edu.gh,/institution-logos/mampong-technical-college-of-education.png,\N,,,,,\N,\N
+c9165e94-20c5-4d4d-b81e-da31ff19765c,Suhum Senior High School,school,Eastern,2026-08-01 00:40:41.899308+00,\N,,\N,,,,,\N,\N
+c939daf3-129e-4c1c-9d7f-0a09526bc4ee,Mawuli School,school,Volta,2026-08-01 00:43:28.059672+00,\N,,\N,,,,,\N,\N
+c9aad4f5-91d6-42d6-8c6a-edc3fec3fab0,Sefwi Wiawso Health Assistant School,college_of_education,Western North,2026-08-01 00:47:56.418601+00,\N,,\N,,,,,\N,\N
+c9ba1561-33d1-4948-9f46-e9fe34f90cfa,37 Military Hospital Nurses Training College,college_of_education,Greater Accra,2026-08-01 00:47:30.249381+00,\N,,\N,,,,,\N,\N
+ca1bd97f-f6c2-4f45-b9cf-f3be279cb989,Wa Senior High School,school,Upper West,2026-08-01 00:42:59.210202+00,\N,,\N,,,,,\N,\N
+ca3d21ce-8489-4572-a48d-012d24641ef3,Nkroful Agricultural Senior High School,school,Western,2026-08-01 00:44:27.779758+00,\N,,\N,,,,,\N,\N
+ca85a069-d8ee-4ee4-bd61-2c5dbacec4cc,Saint Augustine's College,school,Central,2026-08-01 00:39:31.139176+00,\N,,\N,,,,,\N,\N
+cb14db55-2a5d-4ed9-b6c6-9968e1314a27,Presbyterian Nursing And Midwifery Training College,college_of_education,Bono,2026-08-01 00:47:52.304457+00,\N,,\N,,,,,\N,\N
+cb917eb2-9a65-4400-9856-edf950f672c3,"Akenten Appiah Menkah University of Skills Training and Entrepreneurial Development, Kumasi",university,Ashanti,2026-08-01 00:45:18.739396+00,\N,,\N,,,,,\N,\N
+cb9807e1-0775-49d5-89b3-898f50780355,Anlo Afiadenyigba Senior High School,school,Volta,2026-08-01 00:43:47.367782+00,\N,,\N,,,,,\N,\N
+cbf6d735-20af-4141-b155-0890be862ef1,Daboase Senior High Technical School,school,Western,2026-08-01 00:44:34.159327+00,\N,,\N,,,,,\N,\N
+cc22cfe3-08b1-4553-946e-47e32f37c9b0,Osino Presbyterian Senior High Technical School,school,Eastern,2026-08-01 00:40:21.751362+00,\N,,\N,,,,,\N,\N
+cc318b3d-bb33-4d61-869a-c06805435b02,Ningo Senior High School,school,Greater Accra,2026-08-01 00:41:35.448382+00,\N,,\N,,,,,\N,\N
+ccd71265-3ab1-48d4-9e38-dea48031db73,Offinso Midwifery Training School,college_of_education,Ashanti,2026-08-01 00:47:50.997535+00,\N,,\N,,,,,\N,\N
+cd17e222-ca4f-4eb5-b10e-ed805edaf7ae,Foso College of Education,college_of_education,Central,2026-08-01 00:46:26.371655+00,https://admission.coeportal.edu.gh,,\N,,,,,\N,\N
+cd36434e-e3b8-4585-8aca-5bb4cb12b79c,Nusrat Jahan Ahmadiyya College of Education,college_of_education,Upper West,2026-08-01 00:46:32.815403+00,https://admission.coeportal.edu.gh,,\N,,,,,\N,\N
+cd678ddb-b79d-4593-8c08-13f582549b25,Assin Nsuta Senior High School,school,Central,2026-08-01 00:39:17.123518+00,\N,,\N,,,,,\N,\N
+cdb38ca5-80b4-48f6-9504-92f8792a806f,Dabala Senior High School,school,Volta,2026-08-01 00:44:10.231859+00,\N,,\N,,,,,\N,\N
+cdd8c305-8922-4e21-8ce8-3face209a171,Osei Kyeretwie Senior High School,school,Ashanti,2026-08-01 00:38:10.851379+00,\N,,\N,,,,,\N,\N
+ce4a5e57-8de0-4f6a-b7b0-7af7fe80132c,Pneuma Exousia College,college_of_education,Greater Accra,2026-08-01 00:47:53.08797+00,\N,,\N,,,,,\N,\N
+cec95cbd-7a27-430c-b4d6-8aa37965f03e,Tamale Nurses' Training College,college_of_education,Northern,2026-08-01 00:48:02.094419+00,\N,,\N,,,,,\N,\N
+cf130693-6414-414f-8106-dd7a649c4b6a,Yaa Asantewaa Girls' Senior High School,school,Ashanti,2026-08-01 00:35:33.385528+00,\N,,\N,,,,,\N,\N
+cf1768b8-8253-4932-9413-12ebdcad350f,Gambaga College of Education,college_of_education,North East,2026-08-01 00:46:27.016742+00,https://admission.coeportal.edu.gh,/institution-logos/gambaga-college-of-education.png,\N,,,,,\N,\N
+cf2f616e-308a-42f3-a9d4-5cfc89b657c8,Presbyterian Boys' Secondary School (PRESEC-Legon),school,Greater Accra,2026-08-01 00:35:26.845379+00,\N,,\N,,,,,\N,\N
+cf515920-9f85-47a0-a8ec-e59d21defb19,Agogo Nursing Training College,college_of_education,Ashanti,2026-08-01 00:47:31.527585+00,\N,,\N,,,,,\N,\N
+cf6dd945-5566-4cbd-b2ee-142f48cef9d1,Nsein Senior High School,school,Western,2026-08-01 00:44:30.653203+00,\N,,\N,,,,,\N,\N
+d08edc96-5e41-47d0-af0f-4a69422c29b6,Gafad Afonope Senior High School,school,Eastern,2026-08-01 00:40:04.093739+00,\N,,\N,,,,,\N,\N
+d09cc0b7-fcd1-419d-b495-37d226f4d310,Accra College of Education,college_of_education,Greater Accra,2026-08-01 00:46:17.267171+00,https://admission.coeportal.edu.gh,/institution-logos/accra-college-of-education.png,info@acce.edu.gh,+233 302 500 120,"Established in 1909 as the Accra Teacher Training College, AcCE is the premier teacher training college in Greater Accra, affiliated with the University of Ghana, producing high-caliber basic school teachers.","East Legon, Accra, Greater Accra Region",Colleges of Education Secretariat Admission Guidelines 2024/2025,2024-09-01,https://acce.edu.gh
+d0c3fd43-d641-43bb-be4d-4f86628f384d,Koforidua Nurses and Midwives Training College,college_of_education,Eastern,2026-08-01 00:47:42.366384+00,\N,,\N,,,,,\N,\N
+d0de0176-a953-4bdd-b710-57b4f669a502,Aduman Senior High School,school,Ashanti,2026-08-01 00:38:17.919189+00,\N,,\N,,,,,\N,\N
+d140ee6b-be29-4e62-9d2b-c3afb794dab6,Ashanti Kingdom Senior High School,school,Ashanti,2026-08-01 00:38:05.036477+00,\N,,\N,,,,,\N,\N
+d1527241-2a92-4091-ac3d-c60329a3c7ee,Okuapeman Senior High School,school,Eastern,2026-08-01 00:39:52.232312+00,\N,,\N,,,,,\N,\N
+d16da9d6-4c01-4d98-8b28-bd93d99589ef,Ejisuman Senior High School,school,Ashanti,2026-08-01 00:38:34.353087+00,\N,,\N,,,,,\N,\N
+d17af3a3-961b-4e56-906a-d52daf6399c7,Bishop Herman College,school,Volta,2026-08-01 00:43:57.281324+00,\N,,\N,,,,,\N,\N
+d2152308-de25-4bcb-bdbc-01d41706f952,Agona Senior High School,school,Ashanti,2026-08-01 00:37:28.871715+00,\N,,\N,,,,,\N,\N
+d28d3678-df25-4bf4-a45c-fe68231dc34a,Ave Senior High School,school,Volta,2026-08-01 00:43:16.456796+00,\N,,\N,,,,,\N,\N
+d36cadf9-4e27-44d8-a3ba-c4bd31b8ad0f,Berekum Nursing and Midwifery Training College,college_of_education,Ahafo,2026-08-01 00:47:33.944603+00,\N,,\N,,,,,\N,\N
+d3c8b05c-5dbf-45bc-9b26-772491d15a52,Presby Senior High Technical School,school,Eastern,2026-08-01 00:40:00.114528+00,\N,,\N,,,,,\N,\N
+d54b411b-215a-43f7-9159-09ef14ccaf85,Methodist Senior High School,school,Western,2026-08-01 00:44:43.534076+00,\N,,\N,,,,,\N,\N
+d55ea793-21ce-45c8-823d-cd6a1f5f4946,Twifo Praso Senior High School,school,Central,2026-08-01 00:39:44.751445+00,\N,,\N,,,,,\N,\N
+d59e1a9a-aa78-4b1e-97c3-ef0d281072fc,St. Margaret Mary Senior High School,school,Greater Accra,2026-08-01 00:41:29.608601+00,\N,,\N,,,,,\N,\N
+d5a6d225-a11a-4934-a258-884cf9ce156a,St. Monica's Senior High School,school,Ashanti,2026-08-01 00:38:33.567994+00,\N,,\N,,,,,\N,\N
+d7121f15-c48c-4122-998e-4c95f0efb68a,Ejuraman Senior High School,school,Ashanti,2026-08-01 00:37:57.493429+00,\N,,\N,,,,,\N,\N
+d723d98c-f151-4ee2-970c-a75930d6d6ca,Mafi Kumase Senior High Technical School,school,Volta,2026-08-01 00:44:08.239492+00,\N,,\N,,,,,\N,\N
+d727c16a-6e02-4573-ae98-1d6913cba672,Gowrie Senior High Technical School,school,Upper East,2026-08-01 00:42:47.537568+00,\N,,\N,,,,,\N,\N
+d7459ff7-eead-4e76-b9b1-6eb4365ab5ab,Savelugu Senior High School,school,Northern,2026-08-01 00:42:05.245806+00,\N,,\N,,,,,\N,\N
+d77bfbe5-002b-4306-b40c-d87fe4aa5035,Premier Institute of Law Enforcement Management and Administration,university,Greater Accra,2026-08-01 00:46:15.798062+00,\N,,\N,,,,,\N,\N
+d84e8e61-bc7e-4b8e-b5f3-c5121addc116,Apam Senior High School,school,Central,2026-08-01 00:39:32.072067+00,\N,,\N,,,,,\N,\N
+d87cd34a-8527-4bf1-bad0-bb3a0546dfc4,"Nurses and Midwifery Training College, Tamale",nursing_training_college,Northern,2026-08-18 07:44:38.561617+00,\N,,\N,,,,,\N,\N
+d88e0653-aaaf-4ccf-9362-de61589787b0,Apostle Safo School of Arts and Sciences,school,Greater Accra,2026-08-01 00:41:06.107663+00,\N,,\N,,,,,\N,\N
+d98e854f-1e76-4dd1-8071-2eafba1f0a46,"Presbyterian University, Ghana",university,Eastern,2026-08-01 00:35:13.333396+00,\N,,\N,,,,,\N,\N
+d9969743-04a0-44fc-bf63-825963b5f480,St. Monica's College of Education,college_of_education,Ashanti,2026-08-01 00:46:40.296083+00,\N,,\N,,,,,\N,\N
+d9e7fe19-d4d0-4076-9e2d-f2630fe8b711,West Africa Senior High School,school,Greater Accra,2026-08-01 00:41:49.270812+00,\N,,\N,,,,,\N,\N
+da0ac15f-d8de-49b8-a0af-685e55c937ea,Oti Senior High/Technical School,school,Oti,2026-08-01 00:35:38.461064+00,\N,,\N,,,,,\N,\N
+da4e2ad7-222d-485b-abf8-5f775ff1f996,New-Juaben Senior High Commercial School,school,Eastern,2026-08-01 00:40:45.276318+00,\N,,\N,,,,,\N,\N
+daaee8a0-3cf1-4780-951e-0110ead68839,Accra Technical Training Center,school,Greater Accra,2026-08-01 00:40:57.621011+00,\N,,\N,,,,,\N,\N
+db38bdf3-7dd2-4634-9002-348b4c6c70d6,Krobo Girls' Senior High School,school,Eastern,2026-08-01 00:40:37.589286+00,\N,,\N,,,,,\N,\N
+db6244d7-24b5-414a-9192-0b4c2fc8ab38,Excellence Senior High,school,Northern,2026-08-01 00:42:01.263943+00,\N,,\N,,,,,\N,\N
+dbd722e3-5976-4de3-a44d-cb1e94958401,Diaso Senior High School,school,Central,2026-08-01 00:39:46.394658+00,\N,,\N,,,,,\N,\N
+dbe36805-62f3-4dcc-8210-437c74b74d13,Takoradi Senior High School,school,Western,2026-08-01 00:44:41.326844+00,\N,,\N,,,,,\N,\N
+dbfda40e-ea4f-41b1-8d25-2e8ee6147270,Accra Academy,school,Greater Accra,2026-08-01 00:35:28.077021+00,\N,,\N,,,,,\N,\N
+dc168db9-c129-4f1c-9d34-dca12b071e2f,Salaga T.I Amadiyya Senior High School,school,Northern,2026-08-01 00:41:56.239567+00,\N,,\N,,,,,\N,\N
+dc7d463e-647a-4872-8ebf-d17fe69fe48b,Nifa Senior High School,school,Eastern,2026-08-01 00:39:53.136024+00,\N,,\N,,,,,\N,\N
+dce74fb6-e123-4347-9692-3ea264b86d9f,Kumasi Technical University,technical_university,Ashanti,2026-08-01 00:35:15.329379+00,https://apply.kstu.edu.gh/,/institution-logos/kstu.png,admissions@kstu.edu.gh,+233 3220 22387,"Originally founded in 1954 as Kumasi Technical Institute, KsTU has evolved into an engineering powerhouse delivering competency-based technical degrees in electrical, civil, mechanical engineering, and applied sciences.","Kumasi, Ashanti Region",KsTU Academic Prospectus 2024/2025,2024-09-01,https://kstu.edu.gh
+dcece22b-183b-4953-997b-bab3c67f97d7,Saint Stephen's International school,school,Greater Accra,2026-08-01 00:41:45.071115+00,\N,,\N,,,,,\N,\N
+dd4e62c9-d409-435e-9ac4-ed5f4f2bbee5,Christ Apostolic University College,university,Ashanti,2026-08-01 00:45:57.645296+00,\N,,\N,,,,,\N,\N
+ddc9567c-7298-43ce-8f27-38e3b48dc503,University College of Agriculture and Environmental Studies,university,Eastern,2026-08-01 00:46:01.618709+00,\N,,\N,,,,,\N,\N
+ddca4cb2-5fef-4d16-bb05-2bba47579998,Dansoman Senior High School,school,Greater Accra,2026-08-01 00:41:09.953871+00,\N,,\N,,,,,\N,\N
+de052e7b-3ee2-46da-9cac-11e82abc9838,Odoben Senior High School,school,Central,2026-08-01 00:39:13.732808+00,\N,,\N,,,,,\N,\N
+de77083e-dff9-43cf-9526-cd948b85a6d0,Pentecost Senior High School,school,Ashanti,2026-08-01 00:38:02.647941+00,\N,,\N,,,,,\N,\N
+ded4b415-17b9-49a0-8ebc-83cda2892d16,Klo Agogo Senior High School,school,Eastern,2026-08-01 00:40:53.156714+00,\N,,\N,,,,,\N,\N
+df0ddd2a-fd11-43f1-ae4a-719918f223ac,Nsawam Senior High School,school,Eastern,2026-08-01 00:39:56.418236+00,\N,,\N,,,,,\N,\N
+e0422e8c-8c3e-41d8-ad5b-5b3a826d7286,Benkum Senior High School,school,Eastern,2026-08-01 00:39:55.584347+00,\N,,\N,,,,,\N,\N
+e17f9d84-bf32-4478-876b-4def277057c3,Zion College,school,Volta,2026-08-01 00:43:51.260383+00,\N,,\N,,,,,\N,\N
+e18f72f7-b2e8-41a1-af6d-98592c00df52,Methodist Girls' High School,school,Eastern,2026-08-01 00:40:55.703021+00,\N,,\N,,,,,\N,\N
+e23b6b83-973d-418e-8e72-f54bcd878b1d,St. John Bosco’s College of Education,college_of_education,Upper East,2026-08-01 00:46:38.366142+00,\N,/institution-logos/st-john-boscos-college-of-education.png,\N,,,,,\N,\N
+e26b6635-b61d-430c-b022-2d869468b6a8,37 Military Hospital School of Nursing,nursing_training_college,Greater Accra,2026-08-18 07:44:37.11449+00,\N,,\N,,,,,\N,\N
+e322127f-684d-4da1-b9f1-49759275cc54,"Komenda College of Education, Kommenda",college_of_education,Central,2026-08-01 00:46:30.201233+00,\N,,\N,,,,,\N,\N
+e358ba69-21a0-4df0-b70f-1926c3c13033,Mampong Nursing and Midwifery Training College,nursing_training_college,Ashanti,2026-10-11 21:57:53.421262+00,\N,,\N,,,,,\N,\N
+e3c6616c-33de-454d-a04e-541f2ef4acad,Zugu Dabogni Technical Institute,school,Northern,2026-08-01 00:42:21.041085+00,\N,,\N,,,,,\N,\N
+e3ebb1a5-ae2a-4b4c-a1b5-c0156e04300c,"Al-Faruq College of Education, Wenchi/Droboso (newly absorbed college",college_of_education,Bono,2026-08-01 00:46:20.326013+00,\N,,\N,,,,,\N,\N
+e472256b-10d4-4b32-836b-d794afce9c52,University of Professional Studies,university,Greater Accra,2026-08-01 00:45:19.47012+00,https://upsasip.com/adm-area,/institution-logos/upsa.png,admissions@upsa.edu.gh,+233 303 937 544,"Located in Madina, Accra, UPSA is the oldest public university in Ghana that combines academic degrees with internationally recognized professional business certifications (ICAG, ACCA, CIM, CIMA, ICSA).","Madina, Accra, Greater Accra Region",UPSA Admissions Prospectus 2024/2025,2024-09-01,https://upsa.edu.gh
+e4e85be1-ff3d-483a-b655-d7ef8ae02d5a,Nkawie Senior High Technical School,school,Ashanti,2026-08-01 00:37:49.489292+00,\N,,\N,,,,,\N,\N
+e4f74193-6068-4336-a507-818d7e966898,Asanteman Senior High School,school,Ashanti,2026-08-01 00:38:04.276962+00,\N,,\N,,,,,\N,\N
+e5416cee-69e6-4afb-924f-13878f3eec8a,Nyakrom Day Senior High School,school,Central,2026-08-01 00:39:04.351677+00,\N,,\N,,,,,\N,\N
+e55b03c5-389c-4902-82dc-760679f97ff9,Pinna Senior High School,school,Upper West,2026-08-01 00:43:02.440686+00,\N,,\N,,,,,\N,\N
+e5aa7b2e-67ee-4e93-91ac-19f018d02d3d,Good News Theological Seminary,university,Greater Accra,2026-08-01 00:45:42.432325+00,\N,,\N,,,,,\N,\N
+e5d77579-1a41-4783-a90e-76acaf5c7aa7,Cape Coast Technical University,technical_university,Central,2026-08-01 00:35:18.003892+00,\N,,\N,,,,,\N,\N
+e681d500-d44e-4674-93a6-e5ac30f86856,Annor Agyei Senior High School,school,Western,2026-08-01 00:44:23.997193+00,\N,,\N,,,,,\N,\N
+e6d59390-3a1e-4dfb-94de-2924314845ef,University of Mines and Technology,university,Western,2026-08-01 00:35:06.75963+00,https://apply.umat.edu.gh/,/institution-logos/umat.jpg,admissions@umat.edu.gh,+233 3123 20324,"Located in Tarkwa, Western Region, UMaT is Ghana's specialized engineering institution dedicated to mining, minerals processing, petroleum engineering, geomatics, and renewable energy technologies.","Tarkwa, Western Region",UMaT Admissions Guide 2024/2025,2024-09-01,https://umat.edu.gh
+e6e65611-4cc7-456a-a183-8ea5d0d8a029,Mando Senior High Tech School,school,Central,2026-08-01 00:39:11.783979+00,\N,,\N,,,,,\N,\N
+e7126f67-82b8-401c-82f6-ec55048d0824,St. Francis Xavier Senior High School,school,Greater Accra,2026-08-01 00:41:05.341695+00,\N,,\N,,,,,\N,\N
+e73aa6e1-ef3c-411a-b1eb-c98a783639f0,Toase Senior High School,school,Ashanti,2026-08-01 00:37:52.716996+00,\N,,\N,,,,,\N,\N
+e758093d-c201-40d7-ba8e-1b466574dc69,Armed Forces Senior High Technical School,school,Greater Accra,2026-08-01 00:41:03.709888+00,\N,,\N,,,,,\N,\N
+e761105c-4517-41a9-94b9-3c7ec577e190,Worawora Secondary,school,Oti,2026-08-01 00:42:32.338462+00,\N,,\N,,,,,\N,\N
+e762cbfd-1117-4eaa-84ac-83a6b8b81b31,Vitting Senior High School Technical,school,Northern,2026-08-01 00:42:13.321808+00,\N,,\N,,,,,\N,\N
+e79b5dd4-d8f0-49c9-a669-8031f0ee3b1c,Osei Tutu II Institute for Advanced ICT Studies,university,Ashanti,2026-08-01 00:45:55.622027+00,\N,,\N,,,,,\N,\N
+e7c0d3a8-39da-42a6-ae08-5ec3414320f4,Naana Khadijah Islamic Girls School,school,Central,2026-08-01 00:39:07.070341+00,\N,,\N,,,,,\N,\N
+e7d943e0-0e91-443d-8fb7-105ccf901a17,Maabang Senior High School,school,Ashanti,2026-08-01 00:37:32.623936+00,\N,,\N,,,,,\N,\N
+e83038db-8e78-4abe-8028-5251c87863c2,Sekyedumase Senior High School,school,Ashanti,2026-08-01 00:37:58.335602+00,\N,,\N,,,,,\N,\N
+e8495871-b12b-4353-bae0-79de1562957a,Kwegyir Aggrey Senior High School,school,Central,2026-08-01 00:39:39.841993+00,\N,,\N,,,,,\N,\N
+e855cbc3-81e3-4050-9a4b-fec064af2052,Esiama Senior High Technical School,school,Western,2026-08-01 00:44:24.924285+00,\N,,\N,,,,,\N,\N
+e859cb03-9fc9-4c26-854d-d7af94a594ed,Kofi Annan International Peacekeeping Training Centre,university,Greater Accra,2026-08-01 00:45:26.955613+00,\N,,\N,,,,,\N,\N
+e859fefd-2396-4394-9c10-c3e45742e217,Kumasi Nursing and Midwifery Training College,nursing_training_college,Ashanti,2026-10-11 21:57:52.118314+00,\N,,\N,,,,,\N,\N
+e869f88c-f533-48bc-bd1a-74eb6e7a1c8f,Adiembra Senior High School,school,Western,2026-08-01 00:44:35.749125+00,\N,,\N,,,,,\N,\N
+e8e88ed9-ca89-4f62-a726-17c2af6dc0f2,Dabokpa Technical Institute,school,Northern,2026-08-01 00:42:14.817157+00,\N,,\N,,,,,\N,\N
+e9156d7e-5021-459c-bd8a-b4c16ab8bb9a,Asamankese Senior High School,school,Eastern,2026-08-01 00:40:49.802829+00,\N,,\N,,,,,\N,\N
+e92dcd03-c288-4511-b6c6-424a99f5f8bb,Jubile senior High school,school,Ashanti,2026-08-01 00:37:48.712607+00,\N,,\N,,,,,\N,\N
+e9422822-747e-43f3-b1a9-3da8a2ffa046,Commercial Service Institute,school,Central,2026-08-01 00:39:26.940489+00,\N,,\N,,,,,\N,\N
+e97483b4-0bf1-42b6-813f-4ef9c22be568,Assin Manso Senior High School,school,Central,2026-08-01 00:39:15.478244+00,\N,,\N,,,,,\N,\N
+e97da2a0-c07d-44f7-bbfe-f0bea9a923b7,St. Victor's Seminary,university,Greater Accra,2026-08-01 00:45:51.118854+00,\N,,\N,,,,,\N,\N
+e9f2ce1c-dacd-4e12-8cad-f5f9522f60f7,Tema Senior High School,school,Greater Accra,2026-08-01 00:41:44.255992+00,\N,,\N,,,,,\N,\N
+ea2990f9-e986-4da8-abbb-d162abfe0456,Bolgatanga Technical Institute,school,Upper East,2026-08-01 00:42:49.133023+00,\N,,\N,,,,,\N,\N
+ea323b68-7050-4f1f-8e0a-a6aa98ff4414,Mpraeso Senior High School(Mpass),school,Eastern,2026-08-01 00:40:27.865674+00,\N,,\N,,,,,\N,\N
+ea5a88c6-5f81-42ae-9565-b45d96b569c2,Kukuom Agriculture Senior High School,school,Ahafo,2026-08-01 00:38:40.286851+00,\N,,\N,,,,,\N,\N
+eaad7731-bf0f-4535-83a0-d101f8e41ad1,Bueman Senior High School,school,Oti,2026-08-01 00:42:28.972177+00,\N,,\N,,,,,\N,\N
+eb7e4d2b-d154-434f-a3c5-8ecd06bf7d25,Peki College of Education,college_of_education,Volta,2026-08-01 00:46:34.581643+00,https://admission.coeportal.edu.gh,/institution-logos/peki-college-of-education.png,\N,,,,,\N,\N
+ec022049-d94e-4046-8dff-bcad148def6e,Alavanyo Senior High School,school,Volta,2026-08-01 00:43:38.588485+00,\N,,\N,,,,,\N,\N
+ec2d1e1f-527f-4909-ad57-a7c5e2396f2b,Sunyani Nursing and Midwifery Training College,nursing_training_college,Bono,2026-10-11 21:58:05.463585+00,\N,,\N,,,,,\N,\N
+ec3b81fa-a63f-49d6-9030-81bb7a67eb51,Besease Comm. Senior High School,school,Central,2026-08-01 00:39:09.743702+00,\N,,\N,,,,,\N,\N
+ec43f2b4-cb0f-49b7-9c10-350cba8e8215,T.I. Ahmadiyya Girls Senior High School,school,Ashanti,2026-08-01 00:38:28.867157+00,\N,,\N,,,,,\N,\N
+ed08f0b2-d78f-471b-a0e6-da6ee357a44a,Nursing and Midwifery Training College-Pantang,college_of_education,Greater Accra,2026-08-01 00:47:30.881364+00,\N,,\N,,,,,\N,\N
+ed3ce821-a60c-44c5-ad9f-51f6054d8ec4,Agate Comm. Senior High School,school,Volta,2026-08-01 00:43:36.996084+00,\N,,\N,,,,,\N,\N
+ed6571fb-4f74-448d-a058-8a7cbc4c1a21,Nightingale School Of Nursing,college_of_education,Greater Accra,2026-08-01 00:47:48.752224+00,\N,,\N,,,,,\N,\N
+ed715151-c541-49b1-913f-cfb36ae3fd4d,Baglo Senior High School,school,Oti,2026-08-01 00:42:28.187203+00,\N,,\N,,,,,\N,\N
+ed78547e-499f-460d-9147-1e1a7066a993,"Holy Family Nursing and Midwifery Training College, Nkawkaw",nursing_training_college,Eastern,2026-10-11 21:58:17.770433+00,\N,,\N,,,,,\N,\N
+ed7ecde5-1d6d-4f53-bc59-47ddcf59ac42,Menji Senior High School,school,Bono,2026-08-01 00:38:57.778834+00,\N,,\N,,,,,\N,\N
+edaf4bf1-6216-4ff0-8ca5-a7e4582cb9b7,Spiritan University College,university,Ashanti,2026-08-01 00:45:59.866724+00,\N,,\N,,,,,\N,\N
+edddb5e1-a1d9-456b-8490-6c1129e62d36,Savannah College of Education,college_of_education,Savannah,2026-10-09 16:57:36.957982+00,https://admission.coeportal.edu.gh,,\N,,,,,\N,\N
+ee1a21f3-0321-4938-9f1d-59441ec080a9,Advanced Business University College,university,Greater Accra,2026-08-01 00:46:08.098185+00,\N,,\N,,,,,\N,\N
+ee2a0893-0fb7-4920-aedf-655e15ee4b09,St John's Senior High School,school,Western,2026-08-01 00:44:39.263988+00,\N,,\N,,,,,\N,\N
+eec0a54d-585a-4aee-b41d-f11160c0da6b,Tema International College,school,Greater Accra,2026-08-01 00:41:42.616411+00,\N,,\N,,,,,\N,\N
+ef47d688-5733-45c5-b39e-268fd02541fc,Pentecost University,university,Greater Accra,2026-08-01 00:45:35.386133+00,\N,,\N,,,,,\N,\N
+ef61bee4-1849-4fdf-978c-4ed9e3050321,Sogakope Senior High School (SOGASCO),school,Volta,2026-08-01 00:44:11.078662+00,\N,,\N,,,,,\N,\N
+efa32e8b-0f0c-4a56-90e8-a330ca56ac1c,Akropong Presbyterian College of Education,college_of_education,Eastern,2026-08-01 00:35:22.054715+00,https://admission.coeportal.edu.gh,/institution-logos/akropong-presbyterian-college-of-education.png,\N,,,,,\N,\N
+efbd29c0-1b0b-4e7f-a0c7-767abafa18bb,Sakafia Islamic Senior High School,school,Ashanti,2026-08-01 00:38:16.330694+00,\N,,\N,,,,,\N,\N
+f031a0b5-8160-481d-9a9c-00de9371ff56,Navorongo community Heath Nurses Training College,college_of_education,Northern,2026-08-01 00:47:47.400242+00,\N,,\N,,,,,\N,\N
+f063eb5e-433d-4ba0-a4bd-5fc91d8eae7d,Breman Asikuma Senior High School,school,Central,2026-08-01 00:39:12.810168+00,\N,,\N,,,,,\N,\N
+f0d096b8-9fb7-47c6-ab4f-8eac37fe9b97,Winneba Community Nursing Training College,college_of_education,Central,2026-08-01 00:48:04.618117+00,\N,,\N,,,,,\N,\N
+f12f841d-9125-45ed-816f-bb503f7ec5d8,Kpassa Senior High School,school,Oti,2026-08-01 00:42:37.403928+00,\N,,\N,,,,,\N,\N
+f185290d-15e5-427d-9a31-10380e2a2a8a,Sunyani Nurses' Training College,college_of_education,Ahafo,2026-08-01 00:48:00.648868+00,\N,,\N,,,,,\N,\N
+f1c5c8eb-4ba6-4e62-8c2c-1adb37e93e31,Likpe Senior High School,school,Volta,2026-08-01 00:43:42.014428+00,\N,,\N,,,,,\N,\N
+f1fed808-a88b-47b8-bcd5-9a439c52e949,Cape Coast Nursing and Midwifery Training College,nursing_training_college,Central,2026-10-11 21:57:56.264848+00,\N,,\N,,,,,\N,\N
+f2017793-b119-4cae-8d2b-6eaed070ccbe,Koforidua Technical Institute,school,Eastern,2026-08-01 00:40:53.959276+00,\N,,\N,,,,,\N,\N
+f21f63c0-3aa9-4a59-9848-4cdc5bce3815,Dwamena Akenten Senior High School,school,Ashanti,2026-08-01 00:38:23.987256+00,\N,,\N,,,,,\N,\N
+f220796b-4c95-4bc2-b6df-9a18f226086c,Fomena Community Health Training College,college_of_education,Central,2026-08-01 00:47:38.454511+00,\N,,\N,,,,,\N,\N
+f286468d-0588-40e2-a47a-c50e88a91f1c,Nyinahin Catholic Senior High School,school,Ashanti,2026-08-01 00:37:51.074805+00,\N,,\N,,,,,\N,\N
+f3642cdd-53aa-4701-9a72-e69f5a4d536a,Premier Nurses Training College,college_of_education,Ashanti,2026-08-01 00:47:53.708407+00,\N,,\N,,,,,\N,\N
+f38eb6fc-39c6-4b36-919d-2b23062aa9c4,Peki Senior High Technical School,school,Volta,2026-08-01 00:44:04.485874+00,\N,,\N,,,,,\N,\N
+f3a9e8b5-60ad-4d5f-95bf-916246c8b05a,Osei Tutu Senior High School,school,Ashanti,2026-08-01 00:37:51.900463+00,\N,,\N,,,,,\N,\N
+f46ee537-7c0e-454f-903e-22dcafb75dd8,Swedru School of Business,school,Central,2026-08-01 00:39:07.883722+00,\N,,\N,,,,,\N,\N
+f50b7966-36c8-4fa9-a0a8-d8e6b7dd000c,Gbewaa College of Education,college_of_education,Upper East,2026-08-01 00:35:25.021238+00,https://admission.coeportal.edu.gh,,\N,,,,,\N,\N
+f54aa97a-2284-4ff2-b1f4-b42dc176ccae,Christ International Senior High Secondary School,school,Greater Accra,2026-08-01 00:41:06.84861+00,\N,,\N,,,,,\N,\N
+f567f159-f0e9-4097-b2e1-ebf5908ab428,Kanton Senior High School,school,Upper West,2026-08-01 00:43:07.094962+00,\N,,\N,,,,,\N,\N
+f58f2a2b-0453-419d-8961-78143badb6f1,Diabene Senior High Technical School,school,Western,2026-08-01 00:44:44.366574+00,\N,,\N,,,,,\N,\N
+f609c72c-8cf3-4e55-bc4b-52c76613a092,Nkonya Senior High School,school,Oti,2026-08-01 00:42:29.842624+00,\N,,\N,,,,,\N,\N
+f6573d2d-8b0c-4b11-9a91-10e628d85acc,Edge Hill Senior High School,school,Greater Accra,2026-08-01 00:41:11.587723+00,\N,,\N,,,,,\N,\N
+f74f6f3f-fb8a-484f-9efa-504efb71a8af,"University of Professional Studies, Accra",university,Greater Accra,2026-08-01 00:35:09.10376+00,https://upsasip.com/adm-area,/institution-logos/upsa.png,\N,,,,,\N,\N
+f7670a23-323d-4c05-a772-6b5766e21bba,Notre Dame Minor Seminary,school,Upper East,2026-08-01 00:42:55.936264+00,\N,,\N,,,,,\N,\N
+f7679e49-6c0f-4fca-b53e-ad06c09989ad,Obuasi Senior High Technical School,school,Ashanti,2026-08-01 00:37:24.99343+00,\N,,\N,,,,,\N,\N
+f77919ed-5fef-47a0-970e-8d07c45e5b2a,Kete-Krachi Senior High School,school,Oti,2026-08-01 00:42:36.58312+00,\N,,\N,,,,,\N,\N
+f846d041-3f0a-42be-bb42-391520b3f740,Ho School of Business,school,Upper East,2026-08-01 00:42:50.802008+00,\N,,\N,,,,,\N,\N
+f9704405-c4f7-4aa0-9bb1-1cd8bbd4c86d,Dunkwa Senior High School,school,Central,2026-08-01 00:39:47.192726+00,\N,,\N,,,,,\N,\N
+f98a5793-2da5-442e-b657-afd76820fe52,Badu Senior High School,school,Bono,2026-08-01 00:38:55.197787+00,\N,,\N,,,,,\N,\N
+f99cfc3c-34af-4cbf-8fdf-2cfbb28d2e7c,Adisadel College,school,Central,2026-08-01 00:35:29.942123+00,\N,,\N,,,,,\N,\N
+fa4cbcd1-e2ef-4778-9971-53021c7eb913,Gambaga Girls Senior High School,school,Northern,2026-08-01 00:41:58.767727+00,\N,,\N,,,,,\N,\N
+faa41686-a914-4805-bdb4-f10f40ccbb94,Atiavi Senior High School,school,Volta,2026-08-01 00:43:48.984175+00,\N,,\N,,,,,\N,\N
+faaed94f-28fe-4575-9fcf-4610d8867f9f,Bia Lamplighter College of Education,college_of_education,Western North,2026-08-01 00:46:21.652567+00,https://admission.coeportal.edu.gh,/institution-logos/bia-lamplighter-college-of-education.png,\N,,,,,\N,\N
+fba62674-cd27-462e-8a4a-7c612b93809f,St Francis Xavier Senior High School,school,Upper West,2026-08-01 00:43:00.903608+00,\N,,\N,,,,,\N,\N
+fc4392de-4086-4178-8259-aa5b666513a2,Jirapa Nurses Training College,college_of_education,Upper West,2026-08-01 00:47:41.07783+00,\N,,\N,,,,,\N,\N
+fd1b2338-6557-4f80-a069-0cc0ff327e89,Apegusu Senior High School,school,Eastern,2026-08-01 00:40:05.749468+00,\N,,\N,,,,,\N,\N
+fd1b3831-deee-4804-b550-2c68ca3cc305,Bolgatanga Technical College,school,Upper East,2026-08-01 00:42:50.036832+00,\N,,\N,,,,,\N,\N
+fd492998-7577-42b2-add2-c0d6759bbaf9,Dambai College of Education,college_of_education,Oti,2026-08-01 00:35:23.203761+00,https://admission.coeportal.edu.gh,/institution-logos/dambai-college-of-education.png,\N,,,,,\N,\N
+fe47e8a6-495a-46bb-8aba-87990f00506b,Taviefe Comm. Senior High School,school,Volta,2026-08-01 00:43:33.716451+00,\N,,\N,,,,,\N,\N
+fe72c626-0c83-4ad7-be41-235d84a84c88,KNUST Senior High School,school,Ashanti,2026-08-01 00:38:12.986743+00,\N,,\N,,,,,\N,\N
+ff47903f-6a13-4e08-8830-29f35e1dfc00,New Nsutam Senior High School,school,Eastern,2026-08-01 00:40:24.18235+00,\N,,\N,,,,,\N,\N
+ff5c1215-8809-4328-91b8-8e8ee2c693f9,Koforidua Senior High School,school,Eastern,2026-08-01 00:40:42.71015+00,\N,,\N,,,,,\N,\N
+ff8e0345-15a4-4d6d-96fd-5f7f16fe6d2c,Kade Senior High Technical School,school,Eastern,2026-08-01 00:40:24.983948+00,\N,,\N,,,,,\N,\N
+ff9856b4-b97c-435b-9b4d-cec687658b99,Lincoln Community School,school,Greater Accra,2026-08-01 00:41:20.908074+00,\N,,\N,,,,,\N,\N
+fff5153b-f3fa-46c0-8b4e-606950c443bd,Sandema Senior High Technical School,school,Upper East,2026-08-01 00:42:52.414335+00,\N,,\N,,,,,\N,\N

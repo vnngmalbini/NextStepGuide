@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.utils import timezone
 
-from .models import Career, CareerMatch, CareerPath, Course, Opportunity, QuizResponse, Scholarship
+from .models import Career, CareerMatch, CareerPath, Course, Opportunity, ProgrammeCareerPathway, QuizResponse, Scholarship
 from .scholarship_status import compute_status
 
 
@@ -29,11 +29,31 @@ class CareerAdmin(admin.ModelAdmin):
     search_fields = ('title',)
 
 
+class ProgrammeCareerPathwayInline(admin.TabularInline):
+    model = ProgrammeCareerPathway
+    autocomplete_fields = ('career',)
+    extra = 0
+
+
+class PathwayReviewFilter(admin.SimpleListFilter):
+    title = 'career pathway evidence'
+    parameter_name = 'pathway_review'
+
+    def lookups(self, request, model_admin):
+        return [('pending', 'Needs evidence'), ('verified', 'Has evidence')]
+
+    def queryset(self, request, queryset):
+        if self.value() in ('pending', 'verified'):
+            return queryset.filter(career_pathways__isnull=self.value() == 'pending').distinct()
+        return queryset
+
+
 @admin.register(Course)
 class CourseAdmin(admin.ModelAdmin):
-    list_display = ('title', 'institution', 'career_path', 'level')
-    list_filter = ('career_path', 'level', 'institution__type')
+    list_display = ('title', 'institution', 'career_path', 'level', 'cutoff_source_kind')
+    list_filter = (PathwayReviewFilter, 'cutoff_source_kind', 'career_path', 'level', 'institution__type')
     search_fields = ('title', 'institution__name')
+    inlines = [ProgrammeCareerPathwayInline]
 
 
 @admin.register(Opportunity)
@@ -77,11 +97,15 @@ class ScholarshipAdmin(admin.ModelAdmin):
 
     @admin.action(description='Mark verified today')
     def mark_verified_today(self, request, queryset):
-        queryset.update(
+        eligible = queryset.exclude(source_url='').exclude(source_name='')
+        skipped = queryset.count() - eligible.count()
+        eligible.update(
             verification_status=Scholarship.VerificationStatus.VERIFIED,
             last_verified_at=timezone.localdate(),
             needs_review=False,
         )
+        if skipped:
+            self.message_user(request, f'{skipped} listings were not marked verified because their named source or URL is missing.', level='warning')
 
     @admin.action(description='Close early (official notice)')
     def close_early(self, request, queryset):

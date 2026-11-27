@@ -4,6 +4,7 @@ import DashboardPageHeader from '../../components/dashboard/DashboardPageHeader'
 import ContentCard from '../../components/dashboard/ContentCard'
 import Modal from '../../components/ui/Modal'
 import { apiGet } from '../../services/apiClient'
+import { ResourceGridSkeleton } from '../../components/ui/Skeleton'
 
 export default function SponsoredProjects() {
   const [projects, setProjects] = useState([])
@@ -33,7 +34,7 @@ export default function SponsoredProjects() {
       />
 
       {loading ? (
-        <p className="text-on-surface-variant">Loading…</p>
+        <ResourceGridSkeleton />
       ) : loadError ? (
         <p className="text-error">{loadError}</p>
       ) : projects.length === 0 ? (

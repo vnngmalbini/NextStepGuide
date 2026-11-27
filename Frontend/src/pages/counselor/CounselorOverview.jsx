@@ -136,13 +136,14 @@ export default function CounselorOverview() {
 
   return (
     <>
-      <header className="mb-6 flex flex-col gap-4 border-b border-[#e3e5dc] pb-6 md:flex-row md:items-end md:justify-between">
+      <header className="overview-header mb-8">
         <div>
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-primary">Counselor overview</p>
           <p className="text-sm text-on-surface-variant">{todayLabel}</p>
           <h1 className="mt-1 font-headline-lg text-[32px] font-bold leading-tight tracking-[-0.02em] text-[#1a2614] md:text-[36px]">
             Akwaaba, {firstName}
           </h1>
-          <p className="mt-1 text-[15px] text-on-surface-variant">Here is a summary of student performance and alerts for today.</p>
+          <p className="mt-1 text-[15px] text-on-surface-variant">Prioritize follow-ups, understand your caseload, and connect students with the support they need.</p>
         </div>
         <div className="flex flex-wrap gap-2.5">
           <Link

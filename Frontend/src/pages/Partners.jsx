@@ -1,3 +1,4 @@
+import SafeImage from '../components/ui/SafeImage'
 import { useEffect, useState } from 'react'
 import Icon from '../components/ui/Icon'
 import Button from '../components/ui/Button'
@@ -25,7 +26,7 @@ function PartnerCard({ partner }) {
     <>
       <div className="flex h-20 items-center justify-center rounded-lg bg-white">
         {partner.logo ? (
-          <img src={partner.logo} alt={partner.name} loading="lazy" className="max-h-14 max-w-[80%] object-contain" />
+          <SafeImage src={partner.logo} alt={partner.name} loading="lazy" className="max-h-14 max-w-[80%] object-contain" />
         ) : (
           <span className="flex h-14 w-14 items-center justify-center rounded-full bg-secondary-container font-headline-sm text-headline-sm text-on-secondary-container">
             {initials(partner.name)}
@@ -44,7 +45,7 @@ function PartnerCard({ partner }) {
     </>
   )
   const className =
-    'flex flex-col gap-md rounded-xl border border-outline-variant/50 bg-surface-container-lowest p-md shadow-[0px_4px_20px_rgba(13,31,8,0.05)]'
+    'flex h-full min-w-0 flex-col gap-md rounded-xl border border-outline-variant/50 bg-surface-container-lowest p-md shadow-[0px_4px_20px_rgba(13,31,8,0.05)]'
   return partner.website ? (
     <a href={partner.website} target="_blank" rel="noopener noreferrer" className={`${className} transition-transform hover:-translate-y-1`}>
       {content}
@@ -100,7 +101,7 @@ export default function Partners() {
           </div>
         )}
         {status === 'ready' && partners.length > 0 && (
-          <div className="grid grid-cols-1 gap-gutter sm:grid-cols-2 lg:grid-cols-3">
+          <div className="card-grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
             {partners.map((partner) => (
               <PartnerCard key={partner.id} partner={partner} />
             ))}

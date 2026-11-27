@@ -1,0 +1,2877 @@
+{
+  "source": "NextStepGuide_School_Logo_Catalogue.pdf",
+  "source_entries_without_images": 393,
+  "institutions_without_assigned_logo": 411,
+  "linked": [
+    {
+      "number": 13,
+      "name": "St. Vincent College of Education",
+      "region": "Northern",
+      "institution_id": "65da68c1-1b24-464e-8454-e637af26e6f0",
+      "source_url": "https://www.modernghana.com/news/840388/teacher-trainees-demand-refund-of-fees-of-sacked-st-vincent.html",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-013-9ac069f9ff710615.png"
+    },
+    {
+      "number": 30,
+      "name": "Abakrampa Senior High School",
+      "region": "Central",
+      "institution_id": "791a05b3-ed87-478a-a066-1f9cc86ee22f",
+      "source_url": "https://www.zaatu.com/listing/abakrampa-senior-high-tech/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-030-e4bd7eb39fe0459a.png"
+    },
+    {
+      "number": 31,
+      "name": "Abeadze State College",
+      "region": "Central",
+      "institution_id": "b91cf938-9067-4fc1-afcf-08ed6073d9b7",
+      "source_url": "https://www.zaatu.com/listing/abeadze-state-college/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-031-0f9219cfdde9e3f2.png"
+    },
+    {
+      "number": 34,
+      "name": "Abetifi Presbyterian Senior High School",
+      "region": "Eastern",
+      "institution_id": "a9541560-1afe-4587-88d1-fb39bfd9b5b4",
+      "source_url": "https://www.zaatu.com/listing/abetifi-presby-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-034-49a2768eb78bc2d5.png"
+    },
+    {
+      "number": 37,
+      "name": "Abiriw Presby Technical Institute",
+      "region": "Eastern",
+      "institution_id": "02c31d1a-7f85-46dc-8900-004a56ef40a3",
+      "source_url": "https://www.highschoolgh.com/public%20schools/AbiriwTechInstitute.html",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-037-93c2e038f273923b.png"
+    },
+    {
+      "number": 38,
+      "name": "Abomosu STEM Senior High",
+      "region": "Eastern",
+      "institution_id": "3c3414ba-239a-47f1-84e1-d1c5d8446a57",
+      "source_url": "https://www.myshsgh.com/STEMABOMOSU/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-038-fdb5208d7d460082.png"
+    },
+    {
+      "number": 39,
+      "name": "Abor Senior High School",
+      "region": "Volta",
+      "institution_id": "0eeab7f9-5c11-4084-91e7-97add99a82b3",
+      "source_url": "https://www.zaatu.com/listing/abor-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-039-8e51827abe1b9196.png"
+    },
+    {
+      "number": 41,
+      "name": "Abrafi Senior High",
+      "region": "Bono East",
+      "institution_id": "c8071edd-949b-4554-b805-6813eba33ac3",
+      "source_url": "https://www.zaatu.com/listing/abrafi-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-041-5ca55e5fd9692550.png"
+    },
+    {
+      "number": 42,
+      "name": "Abura Technical Institute",
+      "region": "Western",
+      "institution_id": "793ef6be-b35c-470e-b9fe-1d7f3590c265",
+      "source_url": "https://aburatechnicalinstitute.edu.gh/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-042-2b0f7eeb9a9310a0.png"
+    },
+    {
+      "number": 44,
+      "name": "Accra Academy",
+      "region": "Greater Accra",
+      "institution_id": "dbfda40e-ea4f-41b1-8d25-2e8ee6147270",
+      "source_url": "https://www.zaatu.com/listing/accra-academy/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-044-0a97afcffb19862b.png"
+    },
+    {
+      "number": 45,
+      "name": "Accra Girls Senor High School",
+      "region": "Greater Accra",
+      "institution_id": "305674c9-4144-4f58-98a5-43a4b8af2991",
+      "source_url": "https://www.zaatu.com/listing/accra-girls-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-045-09896ae5f8abfa39.png"
+    },
+    {
+      "number": 47,
+      "name": "Accra Technical Training Center",
+      "region": "Greater Accra",
+      "institution_id": "daaee8a0-3cf1-4780-951e-0110ead68839",
+      "source_url": "https://attc.edu.gh/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-047-dae0048bb0c2b53b.png"
+    },
+    {
+      "number": 49,
+      "name": "Action Senior High Technical School",
+      "region": "Greater Accra",
+      "institution_id": "76ecd6f6-74c1-41bd-82a0-ba68dfd029a7",
+      "source_url": "https://www.zaatu.com/listing/action-sec-tech-school/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-049-522dd70e4e674fc2.png"
+    },
+    {
+      "number": 55,
+      "name": "Adeiso Senior High School",
+      "region": "Eastern",
+      "institution_id": "a29af37a-2bc1-4406-821f-073ca9b08801",
+      "source_url": "https://www.zaatu.com/listing/adeiso-presby-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-055-e7c25208fcdbe31d.png"
+    },
+    {
+      "number": 56,
+      "name": "Adidome Senior High School",
+      "region": "Volta",
+      "institution_id": "09c85521-8256-4b6f-90a8-6f4de2b608ee",
+      "source_url": "https://www.zaatu.com/listing/adidome-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-056-75c39a5eb49023c5.png"
+    },
+    {
+      "number": 58,
+      "name": "Afadjato Senior High School",
+      "region": "Volta",
+      "institution_id": "20f9b993-d1bc-4b2f-ad63-ea152e900d04",
+      "source_url": "https://www.zaatu.com/listing/afadjato-senior-high-tech/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-058-c5fd191e09239a66.png"
+    },
+    {
+      "number": 59,
+      "name": "Afienya Technical Institute",
+      "region": "Greater Accra",
+      "institution_id": "2c97bdf8-c999-48f5-9a11-34bd4fdaca4f",
+      "source_url": "https://afienyatechnicalinstitute.edu.gh/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-059-6a7011ecf587369e.png"
+    },
+    {
+      "number": 60,
+      "name": "Afife Senior High Tech.",
+      "region": "Volta",
+      "institution_id": "671b3113-ade0-4f68-89a1-218a2518c8de",
+      "source_url": "https://www.zaatu.com/listing/afife-senior-high-tech/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-060-f79ff06990bfa609.png"
+    },
+    {
+      "number": 66,
+      "name": "Agotime Senior High School",
+      "region": "Volta",
+      "institution_id": "c5309bc8-31c7-499e-9929-4cd61e668ee7",
+      "source_url": "https://www.zaatu.com/listing/agotime-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-066-23cf152f0441b695.png"
+    },
+    {
+      "number": 70,
+      "name": "Akontombra Senior High",
+      "region": "Western North",
+      "institution_id": "ac26d39d-5305-412a-b069-547675653e4a",
+      "source_url": "https://www.zaatu.com/listing/akontombra-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-070-7b514206c8a49427.png"
+    },
+    {
+      "number": 71,
+      "name": "Akpafu Senior High School",
+      "region": "Volta",
+      "institution_id": "4a686733-3dba-4f3c-9ffd-abbddc562be0",
+      "source_url": "https://www.zaatu.com/listing/akpafu-senior-high-tech/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-071-ff1e2cf3e9ef5666.png"
+    },
+    {
+      "number": 79,
+      "name": "Al-Rayan International School (ARIS)",
+      "region": "Greater Accra",
+      "institution_id": "7ae53217-6031-4263-a742-32c901373d92",
+      "source_url": "https://www.teacherhorizons.com/schools/africa-ghana-accra-al-rayan-international-school",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-079-3943e491c5bb0556.png"
+    },
+    {
+      "number": 81,
+      "name": "Alpha Beta Christian College",
+      "region": "Greater Accra",
+      "institution_id": "c02de364-bc58-4500-8a9b-643718a7be19",
+      "source_url": "https://www.ghanayello.com/company/11522/Alpha_Beta_Christian_College",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-081-078f12b66ae43fd0.png"
+    },
+    {
+      "number": 82,
+      "name": "Amankwakrom Fisheries Agric. Tech. Inst.",
+      "region": "Eastern",
+      "institution_id": "c2bd870f-5d2e-404c-a143-15c3c8f5384a",
+      "source_url": "https://www.zaatu.com/listing/amankwakrom-fisheries-agric-tech-inst/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-082-ad7067207192fbd1.png"
+    },
+    {
+      "number": 87,
+      "name": "Anbariya Senior High School",
+      "region": "Northern",
+      "institution_id": "5fb44af7-ef55-4e74-88c8-f5c80b822a5e",
+      "source_url": "https://ghanahighschools.com/ghs_schools/anbariya-senior-high-school/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-087-6115c774cfae3994.png"
+    },
+    {
+      "number": 90,
+      "name": "Angel Educational Complex - Kronom",
+      "region": "Ashanti",
+      "institution_id": "7966ebba-aa01-4adc-8c92-5463bcb5dcc9",
+      "source_url": "https://ghanahighschools.com/ghs_schools/angel-educ-complex-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-090-0cdb6f04c83b2f8a.png"
+    },
+    {
+      "number": 91,
+      "name": "Anlo Awomefia Senior Senior High School",
+      "region": "Volta",
+      "institution_id": "627ef1ce-df04-4919-8d30-cc792ba72890",
+      "source_url": "https://x.com/AnloAwomefiaSHS",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-091-9edec285d68cdbaa.png"
+    },
+    {
+      "number": 92,
+      "name": "Anlo Technical Institute (ANTECH)",
+      "region": "Volta",
+      "institution_id": "482122cd-bd57-4e7f-8fbb-8a4ba3e62a9f",
+      "source_url": "https://antech.edu.gh/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-092-a843abd58de71b51.png"
+    },
+    {
+      "number": 93,
+      "name": "Annor Agyei Senior High School",
+      "region": "Western",
+      "institution_id": "e681d500-d44e-4674-93a6-e5ac30f86856",
+      "source_url": "https://ghanahighschools.com/ghs_schools/annor-adjaye-senior-high-school/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-093-c453ea5717186df8.png"
+    },
+    {
+      "number": 96,
+      "name": "Anum Presbyterian Senior High School",
+      "region": "Eastern",
+      "institution_id": "4752bb0a-8110-486f-9bba-807b739d5c7d",
+      "source_url": "https://www.zaatu.com/listing/anum-presby-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-096-902fe158763b8547.png"
+    },
+    {
+      "number": 99,
+      "name": "Aperade Senior High/Tech.",
+      "region": "Eastern",
+      "institution_id": "97e34289-9584-4d89-8e14-06de906ea743",
+      "source_url": "https://ghanahighschools.com/ghs_schools/aperade-senior-high-tech/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-099-f9bb183aebb7f296.png"
+    },
+    {
+      "number": 101,
+      "name": "Apostle Safo School of Arts and Sciences",
+      "region": "Greater Accra",
+      "institution_id": "d88e0653-aaaf-4ccf-9362-de61589787b0",
+      "source_url": "https://www.zaatu.com/listing/apostle-safo-school-of-arts-and-sciences/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-101-dcfbfd1f3b7f3590.png"
+    },
+    {
+      "number": 106,
+      "name": "Asakraka Technical Institute",
+      "region": "Eastern",
+      "institution_id": "2205efa4-c06b-4271-b11f-ce3e114a245b",
+      "source_url": "https://www.myshsgh.com/ASAKRAKATI/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-106-98301fe4d00f2825.png"
+    },
+    {
+      "number": 108,
+      "name": "Asankrangwa Senior High Technical School (ASECTECH)",
+      "region": "Western",
+      "institution_id": "943a510f-c49e-4156-856b-cccc318645e3",
+      "source_url": "https://ghanahighschools.com/ghs_schools/asankrangwa-senior-high-tech/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-108-67cabfb6a32752ae.png"
+    },
+    {
+      "number": 111,
+      "name": "Asesewa Day Senior High School",
+      "region": "Eastern",
+      "institution_id": "ae694b08-0784-465c-a21e-d614affd4615",
+      "source_url": "https://www.zaatu.com/listing/asesewa-senior-high-school/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-111-a7c965540b94f4f5.png"
+    },
+    {
+      "number": 116,
+      "name": "Assin Manso Senior High School",
+      "region": "Central",
+      "institution_id": "e97483b4-0bf1-42b6-813f-4ef9c22be568",
+      "source_url": "https://www.zaatu.com/listing/assin-manso-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-116-374191bc6880ce74.png"
+    },
+    {
+      "number": 117,
+      "name": "Asuansi Technical Institute",
+      "region": "Central",
+      "institution_id": "89ef1ea7-6460-4204-8540-a4fb43ecd589",
+      "source_url": "https://www.zaatu.com/listing/asuansi-technical-institute/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-117-f955d447106567eb.png"
+    },
+    {
+      "number": 118,
+      "name": "Asukawkaw Senior High School",
+      "region": "Oti",
+      "institution_id": "2b8bc6a7-5702-469d-9a06-643dc1262f8d",
+      "source_url": "https://www.zaatu.com/listing/asukawkaw-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-118-9ee02cec50cca989.png"
+    },
+    {
+      "number": 121,
+      "name": "Atweaman Senior High",
+      "region": "Eastern",
+      "institution_id": "14fdac21-b82d-4ba9-b803-a74f2caf16bb",
+      "source_url": "https://www.zaatu.com/listing/atweaman-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-121-59e8ee7749c9f77a.png"
+    },
+    {
+      "number": 123,
+      "name": "Avenor Senior High",
+      "region": "Volta",
+      "institution_id": "ae2c009d-ce5d-40f5-8ee9-e274c8d9b806",
+      "source_url": "https://www.zaatu.com/listing/avenor-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-123-974f6262b1903d38.png"
+    },
+    {
+      "number": 126,
+      "name": "Awaso STEM Senior High",
+      "region": "Western North",
+      "institution_id": "ed13840e-f820-4d33-b0af-392196f82cf2",
+      "source_url": "https://astem.myonlineadmission.com/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-126-e544879b50f33e54.png"
+    },
+    {
+      "number": 128,
+      "name": "Awutu Bawjiase Comm. Senior High School",
+      "region": "Central",
+      "institution_id": "60d416ee-3880-446c-b89c-aa5b09dfb3d9",
+      "source_url": "https://www.zaatu.com/listing/awutu-bawjiase-comm-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-128-d4d93ca9fb868cf4.png"
+    },
+    {
+      "number": 129,
+      "name": "Axim Girls Senior High School",
+      "region": "Western",
+      "institution_id": "420d9cbb-1807-4015-80f2-8e9f8b7f6192",
+      "source_url": "https://www.zaatu.com/listing/axim-girls-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-129-4d8ab8ad0f4aec01.png"
+    },
+    {
+      "number": 133,
+      "name": "Bamboi Comm. Senior High",
+      "region": "Savannah",
+      "institution_id": "5b7d39ed-d73c-4b45-aeef-0b0aa9b90328",
+      "source_url": "https://www.zaatu.com/listing/bamboi-comm-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-133-0a667248b4df294f.png"
+    },
+    {
+      "number": 134,
+      "name": "Bandaman Senior High",
+      "region": "Bono",
+      "institution_id": "e3c622b2-705f-4a51-9dda-a9039412aae0",
+      "source_url": "https://ghanahighschools.com/ghs_schools/bandaman-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-134-822624b2b2be8d22.png"
+    },
+    {
+      "number": 135,
+      "name": "Bankoman Senior High School",
+      "region": "Ashanti",
+      "institution_id": "1b7eab62-41af-4c81-bab3-0f9f3c5d9518",
+      "source_url": "https://www.zaatu.com/listing/bankoman-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-135-c202d42f5ac68ff3.png?v=1795548780298006100"
+    },
+    {
+      "number": 136,
+      "name": "Bassa Community Senior High",
+      "region": "Bono East",
+      "institution_id": "cc8edb49-b18e-42f9-8e01-464223aafd7e",
+      "source_url": "https://ghanahighschools.com/ghs_schools/bassa-community-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-136-91f6170ad63a4c93.png?v=1795548780447724700"
+    },
+    {
+      "number": 151,
+      "name": "Bompata Presby Senior High School",
+      "region": "Ashanti",
+      "institution_id": "74e3f153-62a3-4bba-a40c-821b4ff02d7f",
+      "source_url": "https://www.zaatu.com/listing/bompata-presby-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-151-9fae74fda10999a1.png?v=1795548780340328100"
+    },
+    {
+      "number": 155,
+      "name": "Bosomtwe Girls STEM Senior High",
+      "region": "Ashanti",
+      "institution_id": "379cb431-ad15-47ee-9849-e5329fed5c46",
+      "source_url": "https://e4usa.org/about-us/team-members/bosomtwe-girls-stem",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-155-91f6ddc9f29fcda6.png?v=1795548781058654000"
+    },
+    {
+      "number": 156,
+      "name": "Bosomtwe STEM Academy",
+      "region": "Ashanti",
+      "institution_id": "8b846386-0ebd-43ce-852d-c4be1ec45010",
+      "source_url": "https://www.myshsgh.com/BSTEM/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-156-fc0bdba04c426225.png?v=1795548781130167200"
+    },
+    {
+      "number": 159,
+      "name": "Bueman Senior High School",
+      "region": "Oti",
+      "institution_id": "eaad7731-bf0f-4535-83a0-d101f8e41ad1",
+      "source_url": "https://x.com/insidebusec",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-159-6daae6896155ae98.png?v=1795548781174279800"
+    },
+    {
+      "number": 164,
+      "name": "Cape Coast Technical Institute",
+      "region": "Central",
+      "institution_id": "1cd9c1f3-e116-48a1-b7a7-d4f018aa001c",
+      "source_url": "https://www.zaatu.com/listing/cape-coast-tech-inst/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-164-1b9529e3ef59f3a7.png?v=1795548783041384900"
+    },
+    {
+      "number": 165,
+      "name": "Caring Sisters Technical Institute",
+      "region": "Volta",
+      "institution_id": "2c6cfe37-b1e7-412d-8803-5943368f7de6",
+      "source_url": "https://www.zaatu.com/listing/caring-sisters-vocational-training-institute/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-165-b20348a0831a6371.png?v=1795548783304833100"
+    },
+    {
+      "number": 167,
+      "name": "Charlotte Dolphyne Technical Institute",
+      "region": "Western",
+      "institution_id": "a6103666-ed8d-4661-91fe-7b6fd9c25060",
+      "source_url": "https://staging.charlottedolphynetechnicalinstitute.edu.gh/admissions",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-167-ae6d21263a0fdc86.png?v=1795548783501177500"
+    },
+    {
+      "number": 168,
+      "name": "Chemu Senior High School",
+      "region": "Greater Accra",
+      "institution_id": "c2198e9a-7a3e-4fb7-8af3-a44d754d25b0",
+      "source_url": "https://tma.gov.gh/index.php/chemu-shs-makes-tema-proud/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-168-03250aa5c29d70bd.png?v=1795548783181886700"
+    },
+    {
+      "number": 169,
+      "name": "Chiraa Senior High",
+      "region": "Bono",
+      "institution_id": "65ab39fa-321b-411b-b563-6ab951509fc4",
+      "source_url": "https://www.zaatu.com/listing/chiraa-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-169-5ec76b56a825c5e4.png?v=1795548783034337200"
+    },
+    {
+      "number": 171,
+      "name": "Christ the King Catholic Senior High School",
+      "region": "Ashanti",
+      "institution_id": "939f9edd-8d6a-44c5-9ddb-4fc0f738192f",
+      "source_url": "https://www.zaatu.com/listing/christ-the-king-cath/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-171-8ecb9427bebe0755.png?v=1795548782999675900"
+    },
+    {
+      "number": 173,
+      "name": "Christian Methodist Senior High School",
+      "region": "Greater Accra",
+      "institution_id": "14c5b629-2512-4c6c-aa87-8f1c2a183d59",
+      "source_url": "https://www.zaatu.com/listing/christian-methodist-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-173-63dd098f06f87b46.png?v=1795548781778546300"
+    },
+    {
+      "number": 174,
+      "name": "Collins Senior High/Commercial, Agogo",
+      "region": "Ashanti",
+      "institution_id": "0b770a07-8167-4c0b-8fb1-747ad5693244",
+      "source_url": "https://ghanahighschools.com/ghs_schools/collins-senior-high-commercial-agogo/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-174-7bc99f973c4d87ac.png?v=1795548781905080000"
+    },
+    {
+      "number": 175,
+      "name": "Comboni Technical School (COMBOTECH)",
+      "region": "Volta",
+      "institution_id": "88787bae-f43b-4b80-864d-4bf45f0c2a2d",
+      "source_url": "https://comboni-technical.gtvets.gov.gh/admissions/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-175-2e1049cb15b43aed.png?v=1795548781944833700"
+    },
+    {
+      "number": 177,
+      "name": "Corpus Christi Senior High School",
+      "region": "Greater Accra",
+      "institution_id": "c6e1ca6e-b720-4c68-9a36-960a6c411791",
+      "source_url": "https://www.zaatu.com/listing/corpus-christi-sec-school/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-177-19aa32d8d2ac6fa4.png?v=1795548782555532800"
+    },
+    {
+      "number": 178,
+      "name": "Crystal Heights International School",
+      "region": "Greater Accra",
+      "institution_id": "33a61fd8-7245-4404-a61f-0a7e971bd534",
+      "source_url": "https://www.ghanayello.com/company/59003/Crystal_Heights_International_School",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-178-16f23974f519e2cd.png?v=1795548782899481800"
+    },
+    {
+      "number": 179,
+      "name": "Dabala Senior High School",
+      "region": "Volta",
+      "institution_id": "cdb38ca5-80b4-48f6-9504-92f8792a806f",
+      "source_url": "https://www.modernghana.com/news/475841/dastech-turns-22.amp",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-179-890196ef29f8ef18.png?v=1795548782933557400"
+    },
+    {
+      "number": 184,
+      "name": "Danquah International School",
+      "region": "Greater Accra",
+      "institution_id": "a23a9cae-d26f-4ef8-979b-5ea315cc7496",
+      "source_url": "https://www.zaatu.com/listing/danquah-international-school/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-184-328d4111e98dabc7.png?v=1795548783241723900"
+    },
+    {
+      "number": 186,
+      "name": "Dansoman Senior High School",
+      "region": "Greater Accra",
+      "institution_id": "ddca4cb2-5fef-4d16-bb05-2bba47579998",
+      "source_url": "https://www.zaatu.com/listing/dansoman-sec-sch/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-186-c150124e8156fe5a.png?v=1795548783362185700"
+    },
+    {
+      "number": 189,
+      "name": "Derma Comm. Day School",
+      "region": "Ahafo",
+      "institution_id": "21150e81-9b53-4ac3-9ef6-cba2c7082f49",
+      "source_url": "https://ghanahighschools.com/ghs_schools/derma-comm-day-school/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-189-77bd358cd581a59f.png?v=1795548783646665200"
+    },
+    {
+      "number": 192,
+      "name": "Dofor Senior High",
+      "region": "Volta",
+      "institution_id": "2300184b-d61a-4eeb-b7b1-37963c7d65a2",
+      "source_url": "https://www.zaatu.com/listing/dofor-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-192-7cea281da94b4009.png?v=1795548784052250700"
+    },
+    {
+      "number": 193,
+      "name": "Don Bosco Voc./Tech. Inst.",
+      "region": "Bono",
+      "institution_id": "59e58322-50fc-4c73-b175-c664db01c479",
+      "source_url": "https://www.zaatu.com/listing/don-bosco-technical-institute/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-193-d5c174e1b8ce313a.png?v=1795548784363601500"
+    },
+    {
+      "number": 199,
+      "name": "Dzodze Penyi Senior High School",
+      "region": "Volta",
+      "institution_id": "b2b1bc31-91e0-465a-b6a0-d24d34d3fcc8",
+      "source_url": "https://www.zaatu.com/listing/dzodze-penyi-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-199-55072fb0bc8e22a6.png?v=1795548784419486000"
+    },
+    {
+      "number": 202,
+      "name": "E. P. Senior High School",
+      "region": "Volta",
+      "institution_id": "5489b83b-6486-4666-8f54-def5c2158a17",
+      "source_url": "https://www.zaatu.com/listing/e-p-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-202-d1f31c319098e57d.png?v=1795548784504675500"
+    },
+    {
+      "number": 203,
+      "name": "E.P.Church Mawuko Girls Senior High School",
+      "region": "Volta",
+      "institution_id": "b1c3d473-5d0a-4639-99d1-af97e61ac3d0",
+      "source_url": "https://mawuko.shsadmissions.com/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-203-00978697b0e2c6c6.png?v=1795548784923609600"
+    },
+    {
+      "number": 205,
+      "name": "Ebenezer Senior High School",
+      "region": "Greater Accra",
+      "institution_id": "8ccb23ed-3764-4295-a691-432778200b3a",
+      "source_url": "https://www.zaatu.com/listing/ebenezer-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-205-d11fc0cab79f539b.png?v=1795548784629993300"
+    },
+    {
+      "number": 207,
+      "name": "Effiduase Senior High School",
+      "region": "Ashanti",
+      "institution_id": "5e8c6bd7-7011-41db-89a4-881770794f3d",
+      "source_url": "https://www.zaatu.com/listing/effiduase-senior-high-com/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-207-80a350d2d5aeccc8.png?v=1795548784838491000"
+    },
+    {
+      "number": 209,
+      "name": "Effutu Senior High School",
+      "region": "Central",
+      "institution_id": "48289d37-9473-4729-b027-5b3b479a931d",
+      "source_url": "https://www.zaatu.com/listing/effutu-senior-high-tech/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-209-894abfb0976b50aa.png?v=1795548784688560500"
+    },
+    {
+      "number": 210,
+      "name": "Eguafo-Abrem Senior High School",
+      "region": "Central",
+      "institution_id": "7d6bbe4c-4cd8-4de6-8948-071229298314",
+      "source_url": "https://www.zaatu.com/listing/eguafo-abrem-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-210-d590c54a0053dbd0.png?v=1795548784773378900"
+    },
+    {
+      "number": 211,
+      "name": "Ejisu Senior High Technical School",
+      "region": "Ashanti",
+      "institution_id": "866513a1-60ba-4076-9606-76ed30ad31e5",
+      "source_url": "https://www.zaatu.com/listing/ejisu-senior-high-tech/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-211-329ae2d37708fe6a.png?v=1795548784772213300"
+    },
+    {
+      "number": 214,
+      "name": "Ekumfi T. I. Ahmadiiyya Senior High School",
+      "region": "Central",
+      "institution_id": "08bd8aa9-0088-4cd2-977f-db7bbacdcf37",
+      "source_url": "https://www.zaatu.com/listing/ekumfi-t-i-ahmadiiyya-snr-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-214-0b827f1d3879acea.png?v=1795548784921784900"
+    },
+    {
+      "number": 215,
+      "name": "Enyan Maim Comm. Day School",
+      "region": "Central",
+      "institution_id": "f7194754-ba1c-4826-be32-1ce79bfde784",
+      "source_url": "https://www.zaatu.com/listing/enyan-maim-comm-day-school/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-215-0644af0111c0c451.png?v=1795548785112498500"
+    },
+    {
+      "number": 216,
+      "name": "Enyan-Abaasa Technical Institute",
+      "region": "Central",
+      "institution_id": "1ae82e18-9c1f-4063-b109-4f72c5eddb73",
+      "source_url": "https://www.zaatu.com/listing/enyan-abaasa-technical-institute/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-216-ef115a34440e5770.png?v=1795548785562230700"
+    },
+    {
+      "number": 218,
+      "name": "Esase Bontefufuo Senior High School",
+      "region": "Ashanti",
+      "institution_id": "095a7983-7bb7-4bbb-9c22-f9236069fd6d",
+      "source_url": "https://ghanahighschools.com/ghs_schools/esaase-bontefufuo/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-218-2b7eb60423818509.png?v=1795548785877077000"
+    },
+    {
+      "number": 219,
+      "name": "Esiama Senior High Technical School",
+      "region": "Western",
+      "institution_id": "e855cbc3-81e3-4050-9a4b-fec064af2052",
+      "source_url": "https://www.zaatu.com/listing/esiama-senior-high-tech/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-219-ded9f424250f6f4b.png?v=1795548785956481200"
+    },
+    {
+      "number": 222,
+      "name": "Faith Montessori School and International College",
+      "region": "Greater Accra",
+      "institution_id": "c4b1a2b9-8be7-4e23-8fbf-29a2f97de064",
+      "source_url": "https://faithms.edu.gh/admission/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-222-0caf0640c66d83cb.png?v=1795548785971485300"
+    },
+    {
+      "number": 225,
+      "name": "Fettehman Senior High",
+      "region": "Central",
+      "institution_id": "30bff98e-4ba7-4a9e-8d78-6c3e5c10dded",
+      "source_url": "https://www.zaatu.com/listing/fettehman-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-225-7b761958e293a5d2.png?v=1795548786092836600"
+    },
+    {
+      "number": 227,
+      "name": "Fiaseman Senior High School",
+      "region": "Western",
+      "institution_id": "9c411443-d1b5-4edf-8932-4a03ef504491",
+      "source_url": "https://www.zaatu.com/listing/fiaseman-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-227-282a6ef3c7c9fa00.png?v=1795548786087787500"
+    },
+    {
+      "number": 228,
+      "name": "Fodoa Comm. Senior High",
+      "region": "Eastern",
+      "institution_id": "1681610d-a641-4da0-beb2-a00cb091c617",
+      "source_url": "https://www.zaatu.com/listing/fodoa-comm-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-228-71358d14367325f8.png?v=1795548786164408200"
+    },
+    {
+      "number": 231,
+      "name": "Frafraha Comm. Senior High",
+      "region": "Greater Accra",
+      "institution_id": "a9c7bbe0-94a9-446f-adf9-c8a24cf53f96",
+      "source_url": "https://www.zaatu.com/listing/frafraha-comm-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-231-89dfab2114bcca9b.png?v=1795548786186681700"
+    },
+    {
+      "number": 233,
+      "name": "Funsi Senior High School",
+      "region": "Upper West",
+      "institution_id": "b0598b27-40cf-4d89-b432-5efd6773fe61",
+      "source_url": "https://www.zaatu.com/listing/funsi-senior-high-school/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-233-7c8cc164807b4934.png?v=1795548786246653200"
+    },
+    {
+      "number": 235,
+      "name": "Galaxy International School",
+      "region": "Greater Accra",
+      "institution_id": "a3fe995b-405f-4fc4-8185-30c7e230c11e",
+      "source_url": "https://galaxy.edu.gh/glx/admission",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-235-eaef221355079ad4.png?v=1795548786327656000"
+    },
+    {
+      "number": 236,
+      "name": "Gambaga Girls Senior High School",
+      "region": "Northern",
+      "institution_id": "fa4cbcd1-e2ef-4778-9971-53021c7eb913",
+      "source_url": "https://www.zaatu.com/listing/gambaga-girls-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-236-0b6c69a90e33d891.png?v=1795548786498062200"
+    },
+    {
+      "number": 242,
+      "name": "Ghana International School",
+      "region": "Greater Accra",
+      "institution_id": "3b47acdd-546d-4f79-b83f-c0331d21aa48",
+      "source_url": "https://yen.com.gh/116127-ghana-international-school-fees-location-contacts.html",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-242-4c59139f71eeaf2e.png?v=1795548786652433400"
+    },
+    {
+      "number": 243,
+      "name": "Ghana Muslim Mission Senior High",
+      "region": "Ashanti",
+      "institution_id": "430ff93e-1e8f-4dfd-ada8-9ddfed4a8f5c",
+      "source_url": "https://www.zaatu.com/listing/ghana-muslim-mission-shs/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-243-d3d77dd480ad1ded.png?v=1795548786982430400"
+    },
+    {
+      "number": 244,
+      "name": "Ghana Senior High School, Koforidua",
+      "region": "Eastern",
+      "institution_id": "6425ee36-b48f-4d04-a894-4c298dadc4f9",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AGhanass_Badge.png",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-244-e6b23e101c67a3f3.png?v=1795548787416865300"
+    },
+    {
+      "number": 245,
+      "name": "Ghana Senior High, Koforidua",
+      "region": "Eastern",
+      "institution_id": "0406e83a-4314-4755-87d3-295dd9178286",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AGhanass_Badge.png",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-245-e6b23e101c67a3f3.png?v=1795548787439926100"
+    },
+    {
+      "number": 247,
+      "name": "Ghana-Lebanon Islamic School (GLIS)",
+      "region": "Greater Accra",
+      "institution_id": "beaca51c-76c7-4027-b013-1318473fadb1",
+      "source_url": "https://x.com/GhanaLebanon",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-247-63af855c97a1ad12.png?v=1795548787521756300"
+    },
+    {
+      "number": 248,
+      "name": "Ghanata Senior High School",
+      "region": "Greater Accra",
+      "institution_id": "c8e3161c-ab67-4769-aab4-43770a0d36dd",
+      "source_url": "https://www.zaatu.com/listing/ghanata-senior-high-school/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-248-d06b3de7d71376a5.png?v=1795548787496627400"
+    },
+    {
+      "number": 249,
+      "name": "GIU International Christian Academy",
+      "region": "Greater Accra",
+      "institution_id": "194ad2f6-722a-4326-9570-e0a5346d97f8",
+      "source_url": "https://www.jobberman.com.gh/company/giu-international-christian-academy-16724c58fb1f05",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-249-84ab47781f5d6029.png?v=1795548787556689600"
+    },
+    {
+      "number": 253,
+      "name": "Gomoa Gyaman Senior High",
+      "region": "Central",
+      "institution_id": "90a65e04-0ed0-4c12-9ac8-efb68ff6392e",
+      "source_url": "https://www.zaatu.com/listing/gomoa-gyaman-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-253-5432b2c880ef6dca.png?v=1795548787613370000"
+    },
+    {
+      "number": 260,
+      "name": "Guakro Effah Senior High",
+      "region": "Bono East",
+      "institution_id": "503e98ee-6f1d-498e-9ee6-ddb43a3ea6a0",
+      "source_url": "https://www.zaatu.com/listing/guakro-effah-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-260-27e8cccf377a0280.png?v=1795548787596433900"
+    },
+    {
+      "number": 262,
+      "name": "Gyamfi Kumanini Senior High/Tech",
+      "region": "Ahafo",
+      "institution_id": "6ce6c92e-ce25-4ccb-ae70-ec5ce43baeaf",
+      "source_url": "https://www.zaatu.com/listing/gyamfi-kumanini-senior-high-tech/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-262-9171daa8d5283361.png?v=1795548788041029900"
+    },
+    {
+      "number": 263,
+      "name": "Gyarko Comm. Day Senior High",
+      "region": "Bono East",
+      "institution_id": "38c06af8-cfed-48b7-9b01-7002264d4c2d",
+      "source_url": "https://www.zaatu.com/listing/gyarko-comm-day-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-263-cd2106de3a71cba4.png?v=1795548787698114700"
+    },
+    {
+      "number": 264,
+      "name": "Gyeama Penson Senior High School",
+      "region": "Ashanti",
+      "institution_id": "a1e795ba-76b6-4549-acaf-b1e7ecbab5d9",
+      "source_url": "https://www.zaatu.com/listing/gyaama-pensan-senior-high-tech/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-264-34b86989cefd2cc9.png?v=1795548787921358500"
+    },
+    {
+      "number": 267,
+      "name": "Half Assini Senior High School",
+      "region": "Western",
+      "institution_id": "03a7982a-2ad4-489d-8615-59bf9f5fc6ff",
+      "source_url": "https://www.zaatu.com/listing/half-assini-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-267-d424c396861d9361.png?v=1795548788107626600"
+    },
+    {
+      "number": 269,
+      "name": "Hark Mount Sinai Senior High School",
+      "region": "Eastern",
+      "institution_id": "b7ecc6c0-84eb-4a98-95ca-6b4c3770a8cf",
+      "source_url": "https://www.zaatu.com/listing/hmount-sinai-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-269-57dbe669cc1cf693.png?v=1795548788379920500"
+    },
+    {
+      "number": 273,
+      "name": "Hidaayah Islamic Senior High School",
+      "region": "Bono",
+      "institution_id": "9d5abc18-6b07-4e95-93dd-f34ae0426eeb",
+      "source_url": "https://sis.uniflowtechnologies.com/sch/HIDAAYAH",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-273-bcaf90f4cb4a89da.png?v=1795548789019526400"
+    },
+    {
+      "number": 277,
+      "name": "Holy Child High School",
+      "region": "Central",
+      "institution_id": "16c39584-aa63-44d3-a251-2eb9c1affb3b",
+      "source_url": "https://localeplace.com/listing/holy-child-school/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-277-a8d8cb2151f29afe.png?v=1795548788872707900"
+    },
+    {
+      "number": 278,
+      "name": "Holy Child School",
+      "region": "Central",
+      "institution_id": "1d8c8a24-dce4-4024-a24e-22a2db005d73",
+      "source_url": "https://localeplace.com/listing/holy-child-school/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-278-a8d8cb2151f29afe.png?v=1795548788871104800"
+    },
+    {
+      "number": 280,
+      "name": "Holy Trinity Senior High School",
+      "region": "Greater Accra",
+      "institution_id": "13dbacdf-3289-48bf-baa1-30fb1a072128",
+      "source_url": "https://www.zaatu.com/listing/holy-trinity-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-280-14483f24087d3620.png?v=1795548788918997700"
+    },
+    {
+      "number": 281,
+      "name": "Huni Valley Senior High School",
+      "region": "Western",
+      "institution_id": "405266b7-3aa7-4940-ba25-952648800303",
+      "source_url": "https://www.zaatu.com/listing/huni-valley-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-281-edff7f06537ff75e.png?v=1795548789021085700"
+    },
+    {
+      "number": 282,
+      "name": "Hwidiem Senior High",
+      "region": "Ahafo",
+      "institution_id": "01e805f0-54e6-434b-9a81-d2a67d745b6e",
+      "source_url": "https://www.zaatu.com/listing/hwidiem-senior-high-school/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-282-af1a589351adbc3d.png?v=1795548789020754600"
+    },
+    {
+      "number": 284,
+      "name": "Ideal College",
+      "region": "Ashanti",
+      "institution_id": "088e1328-8165-4b54-8e51-d622cd1b1c8a",
+      "source_url": "https://www.zaatu.com/listing/ideal-college/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-284-69fd5995b3ebac8b.png?v=1795548789022482200"
+    },
+    {
+      "number": 287,
+      "name": "Islamic Senior High School",
+      "region": "Ashanti",
+      "institution_id": "765fb3aa-ae3f-4051-87e1-c63195977f2c",
+      "source_url": "https://www.zaatu.com/listing/islamic-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-287-37e4cc27d23f9d04.png?v=1795548789071559800"
+    },
+    {
+      "number": 289,
+      "name": "Istiquaama Snr. High",
+      "region": "Bono",
+      "institution_id": "4d6f2560-7305-44b2-baaa-42445d2b9ea9",
+      "source_url": "https://www.zaatu.com/listing/istiquaama-snr-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-289-d1c0b7aaca8d2011.png?v=1795548789313984400"
+    },
+    {
+      "number": 292,
+      "name": "J.E.A. Mills Senior High",
+      "region": "Central",
+      "institution_id": "c27b8fea-4fef-4a86-bbcd-22a083b64bf3",
+      "source_url": "https://www.zaatu.com/listing/j-e-a-mills-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-292-da50b072c1d6697e.png?v=1795548789387268800"
+    },
+    {
+      "number": 293,
+      "name": "J.G. Knol Technical Instititute",
+      "region": "Eastern",
+      "institution_id": "dd496ce6-0ded-4dd3-b9e2-544572ddc9a2",
+      "source_url": "https://highschoolgh.com/public%20schools/index.html",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-293-a80935702cfb2107.png?v=1795548789939162600"
+    },
+    {
+      "number": 294,
+      "name": "Jachie Pramso Senior High School",
+      "region": "Ashanti",
+      "institution_id": "c31fba0f-ebd0-425a-a471-d0510cf65c6f",
+      "source_url": "https://www.zaatu.com/listing/jachie-pramso-secondary-school-2/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-294-4b19823aead6f38c.png?v=1795548789780648500"
+    },
+    {
+      "number": 297,
+      "name": "Jamiat Al-Hidaya Islamic Girls",
+      "region": "Upper West",
+      "institution_id": "971ac086-6553-40eb-ba30-156454e2c052",
+      "source_url": "https://www.zaatu.com/listing/jamiat-al-hidaya-islamic-girls/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-297-a15367c5dac9eb2a.png?v=1795548790421850600"
+    },
+    {
+      "number": 300,
+      "name": "Jinijini Senior High",
+      "region": "Bono",
+      "institution_id": "9bf23c7d-625d-4015-ad0b-d24ed9f24cf8",
+      "source_url": "https://www.zaatu.com/listing/jinijini-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-300-1adf17c547cfb64d.png?v=1795548790289587300"
+    },
+    {
+      "number": 301,
+      "name": "Juaben Senior High School",
+      "region": "Ashanti",
+      "institution_id": "7036bc89-e36d-4d88-8828-ff586f336752",
+      "source_url": "https://www.zaatu.com/listing/juaben-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-301-c0bcdb8a69dd5f14.png?v=1795548790460243900"
+    },
+    {
+      "number": 304,
+      "name": "Jubile senior High school",
+      "region": "Ashanti",
+      "institution_id": "e92dcd03-c288-4511-b6c6-424a99f5f8bb",
+      "source_url": "https://www.zaatu.com/listing/jubilee-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-304-0626860c89a3d7fe.png?v=1795548790499737300"
+    },
+    {
+      "number": 305,
+      "name": "Jukwa Senior High School",
+      "region": "Central",
+      "institution_id": "3b538057-957f-45b9-bac6-62b8be559694",
+      "source_url": "https://www.zaatu.com/listing/jukwa-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-305-f43d8e2f1694edfb.png?v=1795548790497337700"
+    },
+    {
+      "number": 308,
+      "name": "Kade Senior High Technical School",
+      "region": "Eastern",
+      "institution_id": "ff8e0345-15a4-4d6d-96fd-5f7f16fe6d2c",
+      "source_url": "https://www.zaatu.com/listing/kade-senior-high-tech/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-308-91020da6e1bd2344.png?v=1795548790599460800"
+    },
+    {
+      "number": 309,
+      "name": "Kadjebi-Asato Senior High School",
+      "region": "Oti",
+      "institution_id": "6cc47c26-5575-4aed-8e98-90d0e968078a",
+      "source_url": "https://www.zaatu.com/listing/kadjebi-asato-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-309-e064694790637c32.png?v=1795548790615508400"
+    },
+    {
+      "number": 311,
+      "name": "Kaleo Senior High/Tech",
+      "region": "Upper West",
+      "institution_id": "ccc5626d-25a5-4058-ab5c-9001bcc1aac1",
+      "source_url": "https://www.zaatu.com/listing/kaleo-senior-high-tech/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-311-37e3d2b196d4b9f2.png?v=1795548790461777200"
+    },
+    {
+      "number": 312,
+      "name": "Kalpohin Senior High School",
+      "region": "Northern",
+      "institution_id": "1a58d69c-f6e3-4875-9eda-cfb85504e7ce",
+      "source_url": "https://www.zaatu.com/listing/kalpohin-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-312-e382d2a2f6776c42.png?v=1795548790897101200"
+    },
+    {
+      "number": 314,
+      "name": "Kaneshie Senior High School",
+      "region": "Greater Accra",
+      "institution_id": "2cdc754b-acf9-4f16-b974-ac2704a5080a",
+      "source_url": "https://www.zaatu.com/listing/kaneshie-senior-high-tech/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-314-76d7ad2cc6383ec1.png?v=1795548790972442300"
+    },
+    {
+      "number": 316,
+      "name": "Kanton Senior High School",
+      "region": "Upper West",
+      "institution_id": "f567f159-f0e9-4097-b2e1-ebf5908ab428",
+      "source_url": "https://www.zaatu.com/listing/kanton-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-316-e687b52a8c754ba6.png?v=1795548791346161300"
+    },
+    {
+      "number": 317,
+      "name": "Karaga Senior High",
+      "region": "Northern",
+      "institution_id": "fdb26f75-0796-4a40-809e-4acc264999dc",
+      "source_url": "https://www.zaatu.com/listing/karaga-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-317-e5ce29b72ced25ea.png?v=1795548791497867900"
+    },
+    {
+      "number": 318,
+      "name": "Kasuliyili Senior High School",
+      "region": "Northern",
+      "institution_id": "2b849783-8e23-404f-9792-e1dce07701c7",
+      "source_url": "https://www.zaatu.com/listing/kasuliyili-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-318-bfb407de3652488f.png?v=1795548791703743800"
+    },
+    {
+      "number": 322,
+      "name": "Keta Senior High Tech.School",
+      "region": "Volta",
+      "institution_id": "6098bc8e-219c-40bf-8c4d-1d0bb2af25bf",
+      "source_url": "https://www.zaatu.com/listing/keta-shts/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-322-040eb2f615bf34c5.png?v=1795548791888647100"
+    },
+    {
+      "number": 324,
+      "name": "Kibi Senior High Technical School",
+      "region": "Eastern",
+      "institution_id": "00fd105b-a44e-4aed-bbd9-d57ea3958d6f",
+      "source_url": "https://www.zaatu.com/listing/kibi-senior-high-tech/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-324-e30027031803aed1.png?v=1795548791859511900"
+    },
+    {
+      "number": 326,
+      "name": "Kikam Technical Institute",
+      "region": "Western",
+      "institution_id": "6e9103e0-5c51-4c38-b498-a4b71dd0cc47",
+      "source_url": "https://kimtech.myonlineadmission.com/admissions.php",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-326-15df2d26d90eddce.png?v=1795548792131462100"
+    },
+    {
+      "number": 327,
+      "name": "Kinbu Senior High and Technical School",
+      "region": "Greater Accra",
+      "institution_id": "b916323e-1a91-493b-822b-3aeab5dfaa38",
+      "source_url": "https://www.zaatu.com/listing/kinbu-senior-high-tech/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-327-7b1ad6d8afcc40e0.png?v=1795548791891271600"
+    },
+    {
+      "number": 328,
+      "name": "Kintampo Senior High School",
+      "region": "Bono East",
+      "institution_id": "2cd6653f-9e42-4895-aa18-24433d6a1ed8",
+      "source_url": "https://www.zaatu.com/listing/kintampo-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-328-1301075e0d265f90.png?v=1795548792054931700"
+    },
+    {
+      "number": 332,
+      "name": "Klo Agogo Senior High School",
+      "region": "Eastern",
+      "institution_id": "ded4b415-17b9-49a0-8ebc-83cda2892d16",
+      "source_url": "https://www.zaatu.com/listing/klo-agogo-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-332-dc1f26da09e0d219.png?v=1795548792076656100"
+    },
+    {
+      "number": 334,
+      "name": "Ko Senior High School",
+      "region": "Upper West",
+      "institution_id": "666055a2-1077-4ad6-8375-33d09e7bb1d0",
+      "source_url": "https://www.zaatu.com/listing/ko-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-334-f1f1504e36303e84.png?v=1795548792071074300"
+    },
+    {
+      "number": 335,
+      "name": "Koase Senior High School",
+      "region": "Bono",
+      "institution_id": "48dced9d-31b1-45c2-a51a-24cae5263952",
+      "source_url": "https://www.zaatu.com/listing/koase-senior-high-tech/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-335-2eaaa35749c4ffd0.png?v=1795548792290210200"
+    },
+    {
+      "number": 338,
+      "name": "Kofiase Adventist Senior High/Tech.",
+      "region": "Ashanti",
+      "institution_id": "ec54f6c1-9ca2-4b16-b56d-136ecba79d7b",
+      "source_url": "https://www.zaatu.com/listing/kofiase-adventist-shts/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-338-16d8174f89ae9ecc.png?v=1795548792376036200"
+    },
+    {
+      "number": 340,
+      "name": "Koforidua Senior High Technical School",
+      "region": "Eastern",
+      "institution_id": "284886b4-c79e-4e8c-ab81-bed6e2a11601",
+      "source_url": "https://www.zaatu.com/listing/koforidua-senior-high-tech/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-340-32fae99d48e95f4f.png?v=1795548792734356000"
+    },
+    {
+      "number": 341,
+      "name": "Koforidua Technical Institute",
+      "region": "Eastern",
+      "institution_id": "f2017793-b119-4cae-8d2b-6eaed070ccbe",
+      "source_url": "https://www.zaatu.com/listing/koforidua-tech-inst/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-341-857232541e4fd81b.png?v=1795548792952505900"
+    },
+    {
+      "number": 343,
+      "name": "Komenda Senior High School",
+      "region": "Central",
+      "institution_id": "36f6d7b6-ece9-4986-aa8b-0ad60499fb1e",
+      "source_url": "https://komendashts.com/index",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-343-2d759e549a0c3fcb.png?v=1795548793243428600"
+    },
+    {
+      "number": 345,
+      "name": "Kongo Senior High School",
+      "region": "Upper East",
+      "institution_id": "644bc1d7-4ac3-4a4f-b462-64a85e0da269",
+      "source_url": "https://www.zaatu.com/listing/kongo-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-345-5c3e77c6934a02c3.png?v=1795548793286871900"
+    },
+    {
+      "number": 347,
+      "name": "Konongo Odumase Senior High School",
+      "region": "Ashanti",
+      "institution_id": "1f278dda-60da-4f1f-83d6-d4cd8b26f5ac",
+      "source_url": "https://x.com/KOSS_GLOBAL",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-347-0c5195a8567f6e09.png?v=1795548793723198700"
+    },
+    {
+      "number": 349,
+      "name": "Kpandai Senior High",
+      "region": "Northern",
+      "institution_id": "5daf579b-764a-4ff8-8389-c43d0bfbed99",
+      "source_url": "https://www.zaatu.com/listing/kpandai-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-349-2e18b0a21fc076b0.png?v=1795548793321237700"
+    },
+    {
+      "number": 350,
+      "name": "Kpando Senior High School",
+      "region": "Volta",
+      "institution_id": "5853a8af-d7ed-48cf-93b7-7b8d4e1af666",
+      "source_url": "https://www.zaatu.com/listing/kpando-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-350-8db8cb3b44f848bb.png?v=1795548793482298000"
+    },
+    {
+      "number": 351,
+      "name": "Kpando Tech. Inst.",
+      "region": "Volta",
+      "institution_id": "e4898826-62c2-4e0d-9e7d-4d4752676f2e",
+      "source_url": "https://kpantech.edu.gh/src/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-351-6fff39832bcd658d.png?v=1795548793498582500"
+    },
+    {
+      "number": 352,
+      "name": "Kpasenpke STEM Senior High",
+      "region": "North East",
+      "institution_id": "e05a57b6-bb19-4533-bf0f-588f87d645f1",
+      "source_url": "https://e4usa.org/about-us/team-members/kpasenkpe-stem",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-352-130be1a638c27b32.png?v=1795548793618772600"
+    },
+    {
+      "number": 354,
+      "name": "Kpeve Senior High School",
+      "region": "Volta",
+      "institution_id": "69b4299c-4293-47f7-a70d-2258e64fccea",
+      "source_url": "https://www.zaatu.com/listing/kpeve-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-354-7f49e1bec0c6f217.png?v=1795548793607826000"
+    },
+    {
+      "number": 355,
+      "name": "Kpone Comm. Senior High",
+      "region": "Greater Accra",
+      "institution_id": "77266322-0985-4518-a20f-c8f824a0202c",
+      "source_url": "https://www.zaatu.com/listing/kpone-comm-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-355-b5494a5fc7ef9c37.png?v=1795548793753682700"
+    },
+    {
+      "number": 357,
+      "name": "Kraboa-Coaltar Presby Snr. High/Tech.",
+      "region": "Eastern",
+      "institution_id": "45f16697-c063-494b-ba27-9e43eeff9fb5",
+      "source_url": "https://www.zaatu.com/listing/kraboa-coaltar-presby-snr-high-tech/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-357-cdb594ed38bdc5de.png?v=1795548793787626000"
+    },
+    {
+      "number": 358,
+      "name": "Krachi Senior High School",
+      "region": "Oti",
+      "institution_id": "45504653-fe45-446e-b998-330acebe703c",
+      "source_url": "https://www.zaatu.com/listing/kete-krachi-senior-high-tech/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-358-847b8ecd6a55b883.png?v=1795548794201082600"
+    },
+    {
+      "number": 360,
+      "name": "Krobo Comm.Senior High",
+      "region": "Bono East",
+      "institution_id": "58cc5389-4f7a-40da-aa2d-82e359c92f37",
+      "source_url": "https://www.zaatu.com/listing/krobo-comm-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-360-aac671616a4a1b02.png?v=1795548794359085800"
+    },
+    {
+      "number": 361,
+      "name": "Krobo Girls' Senior High School",
+      "region": "Eastern",
+      "institution_id": "db38bdf3-7dd2-4634-9002-348b4c6c70d6",
+      "source_url": "https://www.graphic.com.gh/news/general-news/krobo-girls-inaugurates-students-parliament.html",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-361-4e250d9c441820c9.png?v=1795548794842404100"
+    },
+    {
+      "number": 363,
+      "name": "Kumasi Academy",
+      "region": "Ashanti",
+      "institution_id": "9d7fb1cc-ed3d-4294-89a6-ba791d0461f3",
+      "source_url": "https://www.zaatu.com/listing/kumasi-academy/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-363-9316e31f460bb225.png?v=1795548794718648000"
+    },
+    {
+      "number": 364,
+      "name": "Kumasi Girls Senior High School",
+      "region": "Ashanti",
+      "institution_id": "ac3e0972-a24e-4e11-b24a-08b72cc52397",
+      "source_url": "https://www.zaatu.com/listing/kumasi-girls-senior-high-school/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-364-a2c753c210cf3bc2.png?v=1795548794739054300"
+    },
+    {
+      "number": 370,
+      "name": "Kwabeng Anglican Senior High Technical",
+      "region": "Eastern",
+      "institution_id": "8a299da3-2d15-412a-8204-c3f706ab88fd",
+      "source_url": "https://www.zaatu.com/listing/kwabeng-anglican-senior-high-tech/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-370-1d6027f97760feb3.png?v=1795548794883038200"
+    },
+    {
+      "number": 371,
+      "name": "Kwabenya Comm. Senior High",
+      "region": "Greater Accra",
+      "institution_id": "ffc5a9b4-ba74-4d14-9d85-5ad1f75e0ddc",
+      "source_url": "https://www.zaatu.com/listing/kwabenya-comm-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-371-a8d2c14a8d9bca33.png?v=1795548794913415100"
+    },
+    {
+      "number": 373,
+      "name": "Kwahu Tafo Senior High",
+      "region": "Eastern",
+      "institution_id": "51d28da1-5dfa-46be-8313-b0713a18a365",
+      "source_url": "https://www.zaatu.com/listing/kwahu-tafo-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-373-208296b488888842.png?v=1795548795026269000"
+    },
+    {
+      "number": 374,
+      "name": "Kwame Danso Senior High/Tech",
+      "region": "Bono East",
+      "institution_id": "1b5f69cf-2f6b-4478-8c2c-363c1e9daa08",
+      "source_url": "https://www.zaatu.com/listing/kwame-danso-senior-high-tech/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-374-e8b62eefe6c388a7.png?v=1795548795061442500"
+    },
+    {
+      "number": 375,
+      "name": "Kwaobaah Nyanoa Comm. Senior High",
+      "region": "Eastern",
+      "institution_id": "a99971eb-2504-4edf-9dc3-d55f599ee02d",
+      "source_url": "https://www.zaatu.com/listing/kwaobaah-nyanoa-comm-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-375-f47fefa5aac03c2c.png?v=1795548795177086300"
+    },
+    {
+      "number": 377,
+      "name": "Kwegyir Aggrey Senior High School",
+      "region": "Central",
+      "institution_id": "e8495871-b12b-4353-bae0-79de1562957a",
+      "source_url": "https://www.zaatu.com/listing/kwegyir-aggrey-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-377-de314ae8187ef4fa.png?v=1795548795218366300"
+    },
+    {
+      "number": 384,
+      "name": "Lashibi Comm. Day",
+      "region": "Greater Accra",
+      "institution_id": "5a33d408-6403-4313-a9e4-0434c6033c3d",
+      "source_url": "https://www.zaatu.com/listing/lashibi-comm-day/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-384-d6386b7122d0c589.png?v=1795548795155056400"
+    },
+    {
+      "number": 385,
+      "name": "Lassia-Tuolu Senior High School",
+      "region": "Upper West",
+      "institution_id": "1a09d602-01e4-4162-9abf-11797c5c052a",
+      "source_url": "https://www.zaatu.com/listing/lassie-tuolu-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-385-cd2f8b8b5a567313.png?v=1795548795605166200"
+    },
+    {
+      "number": 386,
+      "name": "Leklebi Senior High School",
+      "region": "Volta",
+      "institution_id": "8ba0e8d1-36e3-4353-a15f-757dd043aa68",
+      "source_url": "https://www.zaatu.com/listing/leklebi-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-386-e0b63b57321aa160.png?v=1795548795736990200"
+    },
+    {
+      "number": 388,
+      "name": "Liberty American School(LAS)",
+      "region": "Greater Accra",
+      "institution_id": "868db9f0-da17-4a3f-9fde-ced491ba4e7b",
+      "source_url": "https://www.ghanayello.com/company/47391/Liberty_American_School",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-388-9682f92694979d0a.png?v=1795548796113921200"
+    },
+    {
+      "number": 389,
+      "name": "Likpe Senior High School",
+      "region": "Volta",
+      "institution_id": "f1c5c8eb-4ba6-4e62-8c2c-1adb37e93e31",
+      "source_url": "https://www.zaatu.com/listing/likpe-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-389-156993b144699718.png?v=1795548796125932700"
+    },
+    {
+      "number": 390,
+      "name": "Lincoln Community School",
+      "region": "Greater Accra",
+      "institution_id": "ff9856b4-b97c-435b-9b4d-cec687658b99",
+      "source_url": "https://www.lincoln.edu.gh/admissions/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-390-f416dcfc11cb58ae.png?v=1795548796269394700"
+    },
+    {
+      "number": 393,
+      "name": "Lydia Memorial School",
+      "region": "Eastern",
+      "institution_id": "6cb93a35-77e7-48f7-879f-fa209c0f3521",
+      "source_url": "https://www.academia.edu/figures/47126797/figure-2-enone-ee-ein-the-elements-of-the-schools-logo",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-393-1f5ee3a82723c360.png?v=1795548796398547500"
+    },
+    {
+      "number": 394,
+      "name": "Madina Senior High School",
+      "region": "Greater Accra",
+      "institution_id": "bfc3d61e-16fc-407e-9715-1209552933dc",
+      "source_url": "https://www.edusko.com/school/madina-senior-high-school-",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-394-e40e860d824736d2.png?v=1795548796449163300"
+    },
+    {
+      "number": 396,
+      "name": "Mafi Kumase Senior High Technical School",
+      "region": "Volta",
+      "institution_id": "d723d98c-f151-4ee2-970c-a75930d6d6ca",
+      "source_url": "https://www.zaatu.com/listing/mafi-kumase-shts/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-396-375bd0ff9f3802c7.png?v=1795548796399585600"
+    },
+    {
+      "number": 399,
+      "name": "Mampong/Akw Snr. High/Tech for the Deaf",
+      "region": "Eastern",
+      "institution_id": "141206e8-6fc8-4ebd-adda-ad6ba9dbe778",
+      "source_url": "https://www.zaatu.com/listing/mampong-akw-snr-high-tech-for-the-deaf/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-399-62ccd5e41510d36e.png?v=1795548796457153500"
+    },
+    {
+      "number": 402,
+      "name": "Mando Senior High Tech School",
+      "region": "Central",
+      "institution_id": "e6e65611-4cc7-456a-a183-8ea5d0d8a029",
+      "source_url": "https://www.zaatu.com/listing/mando-senior-high-tech/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-402-5a232bf6a772135e.png?v=1795548796666457200"
+    },
+    {
+      "number": 405,
+      "name": "Mansen Senior High",
+      "region": "Bono",
+      "institution_id": "79c242b7-8d76-4531-8aac-321885681b4a",
+      "source_url": "https://ghanahighschools.com/ghs_schools/mansen-senior-high-sch/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-405-0ef6c0e380f82142.png?v=1795548796664276300"
+    },
+    {
+      "number": 406,
+      "name": "Manso-Amenfi Comm. Day School",
+      "region": "Western",
+      "institution_id": "ce6b55ae-0f5f-4cec-95ca-bfccff5622e1",
+      "source_url": "https://www.zaatu.com/listing/manso-amenfi-comm-day-school/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-406-837a0474f332b27a.png?v=1795548796763687000"
+    },
+    {
+      "number": 407,
+      "name": "Manso-Amenfi Technical Institute",
+      "region": "Western",
+      "institution_id": "1bf17554-4e8f-46d0-8b30-853d27ff323a",
+      "source_url": "https://x.com/mansoamenfi_vti",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-407-98c95aa927ec46de.png?v=1795548797343997400"
+    },
+    {
+      "number": 409,
+      "name": "Mawuli School",
+      "region": "Volta",
+      "institution_id": "c939daf3-129e-4c1c-9d7f-0a09526bc4ee",
+      "source_url": "https://www.zaatu.com/listing/mawuli-senior-high-school/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-409-6cd84dd7aa571761.png?v=1795548797478636900"
+    },
+    {
+      "number": 411,
+      "name": "Methodist Girls' High School",
+      "region": "Eastern",
+      "institution_id": "e18f72f7-b2e8-41a1-af6d-98592c00df52",
+      "source_url": "https://x.com/Meghis_",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-411-78214cdcd54bf0e2.png?v=1795548797975716800"
+    },
+    {
+      "number": 412,
+      "name": "Methodist Technincal Institute",
+      "region": "Ashanti",
+      "institution_id": "70df45c1-b9a5-4339-80b3-75cb78aef9ef",
+      "source_url": "https://www.zaatu.com/listing/methodist-technincal-institute/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-412-599b1402e00253c5.png?v=1795548797648249800"
+    },
+    {
+      "number": 415,
+      "name": "Mmofraturo Girls Secondary School",
+      "region": "Ashanti",
+      "institution_id": "6569e646-f739-4808-aaee-90e263145c05",
+      "source_url": "https://x.com/turoonline",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-415-c60c86e32d0a1a23.png?v=1795548798165669800"
+    },
+    {
+      "number": 418,
+      "name": "Mozano Experimental Senior High School",
+      "region": "Central",
+      "institution_id": "b7d8f3b2-c469-4884-bf1f-eaa68e781fa2",
+      "source_url": "https://www.zaatu.com/listing/mozano-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-418-1be0e427f560be1e.png?v=1795548797813303100"
+    },
+    {
+      "number": 419,
+      "name": "Mpaha Comm. Senior High School",
+      "region": "Savannah",
+      "institution_id": "57bba741-c599-4df2-ad3b-3b1a6078c3a0",
+      "source_url": "https://www.zaatu.com/listing/mpaha-comm-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-419-90d1a34aa39fc1b7.png?v=1795548797853590000"
+    },
+    {
+      "number": 424,
+      "name": "Nakpanduri Senior High",
+      "region": "North East",
+      "institution_id": "98bb805e-6f2f-4f82-8798-090b9be94a84",
+      "source_url": "https://www.zaatu.com/listing/nakpanduri-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-424-4315f226f96822ef.png?v=1795548797939707000"
+    },
+    {
+      "number": 434,
+      "name": "Nchumuruman Comm. Day Senior High",
+      "region": "Oti",
+      "institution_id": "049d4734-3249-44a3-9c8a-fb39d71fae32",
+      "source_url": "https://www.zaatu.com/listing/nchumuruman-comm-day-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-434-a8608ac8c01fa1e3.png?v=1795548798217098300"
+    },
+    {
+      "number": 437,
+      "name": "New Abirem/Afosu Senior High",
+      "region": "Eastern",
+      "institution_id": "1db70fe5-d281-40c2-b8c1-23dfac76ef61",
+      "source_url": "https://schoolfindergh.com/schools/20702",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-437-d56b7e3c97b2277a.png?v=1795548798163392200"
+    },
+    {
+      "number": 441,
+      "name": "New Longoro Comm.School (Dega)",
+      "region": "Bono East",
+      "institution_id": "ba864f37-e585-4d7d-8797-197f9cd77c31",
+      "source_url": "https://ghanahighschools.com/ghs_schools/new-longoro-comm-school-dega/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-441-4a94a0cd6102c332.png?v=1795548798106640900"
+    },
+    {
+      "number": 442,
+      "name": "New-Juaben Senior High Commercial School",
+      "region": "Eastern",
+      "institution_id": "da4e2ad7-222d-485b-abf8-5f775ff1f996",
+      "source_url": "https://www.edusko.com/school/pope-john-senior-high-school-",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-442-b4163a59913d7cd8.png?v=1795548798536469800"
+    },
+    {
+      "number": 445,
+      "name": "Nkoranman Senior High School",
+      "region": "Bono",
+      "institution_id": "0d1d16a8-98fc-460f-830a-e042fd12fc95",
+      "source_url": "https://www.zaatu.com/listing/nkoranman-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-445-0da04cd38a333c11.png?v=1795548798919638100"
+    },
+    {
+      "number": 446,
+      "name": "Nkoranza Tech Inst.",
+      "region": "Bono East",
+      "institution_id": "1c414368-407e-4e0b-b896-98897c45047b",
+      "source_url": "https://www.zaatu.com/listing/nkoranza-tech-inst/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-446-944a6179c26e2ab0.png?v=1795548799173466300"
+    },
+    {
+      "number": 450,
+      "name": "Nkwatia Presby Senior High/Com",
+      "region": "Eastern",
+      "institution_id": "5f907498-62d4-4834-8666-1c2c41aaf5d8",
+      "source_url": "https://www.zaatu.com/listing/nkwatia-presby-senior-high-com/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-450-0bae4af3eb810761.png?v=1795548799368714000"
+    },
+    {
+      "number": 452,
+      "name": "Nkyeraa Senior High Sch.",
+      "region": "Bono",
+      "institution_id": "8f10e94b-d965-4451-b1f2-aef7f4855c51",
+      "source_url": "https://www.zaatu.com/listing/nkyeraa-senior-high-sch/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-452-8324340966159c28.png?v=1795548799226239500"
+    },
+    {
+      "number": 454,
+      "name": "Northern School of Business",
+      "region": "Northern",
+      "institution_id": "5c916903-1cc5-411f-b39c-c93c622670ec",
+      "source_url": "https://www.zaatu.com/listing/northern-school-of-business/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-454-a6d87b986f5a6b2a.png?v=1795548799360413300"
+    },
+    {
+      "number": 455,
+      "name": "Notre Dame Girls Senior High School, Sunyani",
+      "region": "Bono",
+      "institution_id": "383083d7-94db-43bb-90dc-4b646a313243",
+      "source_url": "https://ghanahighschools.com/ghs_schools/notre-dame-girls-senior-high-sunyani/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-455-d14f0f2191bf0e22.png?v=1795548799808231400"
+    },
+    {
+      "number": 457,
+      "name": "Nsawam Senior High School",
+      "region": "Eastern",
+      "institution_id": "df0ddd2a-fd11-43f1-ae4a-719918f223ac",
+      "source_url": "https://www.zaatu.com/listing/nsawam-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-457-6c2548dfdf4da487.png?v=1795548799433308100"
+    },
+    {
+      "number": 458,
+      "name": "Nsein Senior High School",
+      "region": "Western",
+      "institution_id": "cf6dd945-5566-4cbd-b2ee-142f48cef9d1",
+      "source_url": "https://www.zaatu.com/listing/nsein-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-458-3eab827fb15f1cd8.png?v=1795548799582788100"
+    },
+    {
+      "number": 464,
+      "name": "O'Reilly Senior High School",
+      "region": "Greater Accra",
+      "institution_id": "8b369594-ee93-418c-a06f-613e23fb8c8c",
+      "source_url": "https://www.zaatu.com/listing/oreilly-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-464-18e60050a5efac1d.png?v=1795548799661249100"
+    },
+    {
+      "number": 466,
+      "name": "Obuasi Senior High Technical School",
+      "region": "Ashanti",
+      "institution_id": "f7679e49-6c0f-4fca-b53e-ad06c09989ad",
+      "source_url": "https://www.zaatu.com/listing/obuasi-senior-high-tech/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-466-bf54bb11fcc8d962.png?v=1795548799657346400"
+    },
+    {
+      "number": 467,
+      "name": "Odupong Comm. Day School",
+      "region": "Central",
+      "institution_id": "4352bd31-2770-4371-901f-ca951c950e43",
+      "source_url": "https://www.zaatu.com/listing/odupong-comm-day-school/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-467-b45d4f28c01277c4.png?v=1795548799628843200"
+    },
+    {
+      "number": 471,
+      "name": "Okomfo Anokye Senior High School",
+      "region": "Ashanti",
+      "institution_id": "78639f45-a415-45f4-98ff-f9a636bc119d",
+      "source_url": "https://www.zaatu.com/listing/okomfo-anokye-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-471-af86d89ab58b93d2.png?v=1795548800012062200"
+    },
+    {
+      "number": 475,
+      "name": "Osei Adutwum Senior High",
+      "region": "Ashanti",
+      "institution_id": "b6c4f339-a204-480b-893f-8b3516ccb2a2",
+      "source_url": "https://www.zaatu.com/listing/osei-adutwum-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-475-4c4e185efa0f6cb0.png?v=1795548800313708400"
+    },
+    {
+      "number": 476,
+      "name": "Osei Bonsu Senior High",
+      "region": "Bono East",
+      "institution_id": "42105c73-928e-4453-9954-cf94f17394ca",
+      "source_url": "https://www.zaatu.com/listing/osei-bonsu-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-476-b8c71aab7a0085a5.png?v=1795548800631123100"
+    },
+    {
+      "number": 477,
+      "name": "Osu Presbyterian Senior High School",
+      "region": "Greater Accra",
+      "institution_id": "240dfc3b-5d91-4e4b-85ba-50c9d02f73bd",
+      "source_url": "https://x.com/presecosu",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-477-bf4179ca77241dab.png?v=1795548800899114300"
+    },
+    {
+      "number": 478,
+      "name": "Osudoku Secondary",
+      "region": "Greater Accra",
+      "institution_id": "45f1f9fd-5d04-4723-a3bc-46511a6c4fd9",
+      "source_url": "https://www.zaatu.com/listing/osudoku-senior-high-tech/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-478-0344e077ef1b1be3.png?v=1795548800759703800"
+    },
+    {
+      "number": 480,
+      "name": "Oti Senior High School",
+      "region": "Oti",
+      "institution_id": "30841e2c-66ec-4160-a6d4-33ffbae46bec",
+      "source_url": "https://www.zaatu.com/listing/oti-senior-high-tech-sch/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-480-26a17f6bd717874d.png?v=1795548800802702400"
+    },
+    {
+      "number": 482,
+      "name": "Our Lady of Providence Senior High School",
+      "region": "Bono",
+      "institution_id": "5b9bf4bb-0986-4979-aba3-8ed37282adf6",
+      "source_url": "https://ghanahighschools.com/ghs_schools/our-lady-of-providence-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-482-891742b811b7df88.png?v=1795548800971332300"
+    },
+    {
+      "number": 488,
+      "name": "Peki Senior High School",
+      "region": "Volta",
+      "institution_id": "c44a8248-0bfc-4570-ba8c-6c4f7c1a0325",
+      "source_url": "https://www.zaatu.com/listing/peki-senior-high-technical/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-488-81f95f7233db1659.png?v=1795548801022621100"
+    },
+    {
+      "number": 495,
+      "name": "Presbyterian Senior High Technical School, Adukrom",
+      "region": "Eastern",
+      "institution_id": "b4428ff0-c583-4267-b0e5-528277ca16f7",
+      "source_url": "https://www.zaatu.com/listing/presby-senior-high-tech-adukrom/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-495-a4a38569cc657b3e.png?v=1795548801058274800"
+    },
+    {
+      "number": 497,
+      "name": "Queen Of Peace Senior High School",
+      "region": "Upper West",
+      "institution_id": "5dd8ab8f-b05b-448b-9c6a-a6e3524c232e",
+      "source_url": "https://www.zaatu.com/listing/queen-of-peace-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-497-7383761e78c9c897.png?v=1795548801079282100"
+    },
+    {
+      "number": 498,
+      "name": "Ramseyer Technical Institute",
+      "region": "Ashanti",
+      "institution_id": "14d9317b-84ff-4dac-9094-299fa977d764",
+      "source_url": "https://www.zaatu.com/listing/ramseyer-vocational-institute-kumasi/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-498-c93d2d89615312af.png?v=1795548801195307500"
+    },
+    {
+      "number": 499,
+      "name": "Reverend John Teye Memorial Institute",
+      "region": "Greater Accra",
+      "institution_id": "37d44aed-9fd7-4f41-895b-30db810d3d1f",
+      "source_url": "https://www.johnteye.edu.gh/admissions/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-499-b20b487e867e7053.png?v=1795548801305109400"
+    },
+    {
+      "number": 500,
+      "name": "S.D.A. Senior High. Akim Sekyere",
+      "region": "Eastern",
+      "institution_id": "456e1e0f-80fa-473b-8485-fab3f00b4886",
+      "source_url": "https://www.zaatu.com/listing/s-d-a-senior-high-akim-sekyere/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-500-3119d49f838e8c65.png?v=1795548801633734600"
+    },
+    {
+      "number": 503,
+      "name": "Saint Paul Technical School",
+      "region": "Eastern",
+      "institution_id": "a670519d-327f-4c9b-bfab-04cafd1fff29",
+      "source_url": "https://www.myshsgh.com/SPATS/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-503-39f06c2f2fd4991c.png?v=1795548802012211800"
+    },
+    {
+      "number": 506,
+      "name": "Sakafia Islamic Senior High School",
+      "region": "Ashanti",
+      "institution_id": "efbd29c0-1b0b-4e7f-a0c7-767abafa18bb",
+      "source_url": "https://www.zaatu.com/listing/sakafia-islamic-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-506-93c2c48351a13c33.png?v=1795548802150256600"
+    },
+    {
+      "number": 507,
+      "name": "Sakogu Senior High/Tech",
+      "region": "North East",
+      "institution_id": "9cacb645-ed5d-435d-9af7-c862ef2aa18d",
+      "source_url": "https://www.zaatu.com/listing/sakogu-senior-high-tech/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-507-2d7b9363524257bc.png?v=1795548802258925700"
+    },
+    {
+      "number": 511,
+      "name": "Samuel Otu Presby Senior High.",
+      "region": "Ahafo",
+      "institution_id": "c44d6ae4-473d-459d-826f-f20320e663d5",
+      "source_url": "https://www.zaatu.com/listing/samuel-otu-presby-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-511-1f1d10ce788e91a5.png?v=1795548802358837300"
+    },
+    {
+      "number": 512,
+      "name": "Sandema Senior High Technical School",
+      "region": "Upper East",
+      "institution_id": "fff5153b-f3fa-46c0-8b4e-606950c443bd",
+      "source_url": "https://www.zaatu.com/listing/sandema-senior-high-tech/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-512-620dcec1a2da197b.png?v=1795548802397913900"
+    },
+    {
+      "number": 516,
+      "name": "Savelugu Senior High School",
+      "region": "Northern",
+      "institution_id": "d7459ff7-eead-4e76-b9b1-6eb4365ab5ab",
+      "source_url": "https://www.zaatu.com/listing/savelugu-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-516-2954906153ff4c2b.png?v=1795548802458773900"
+    },
+    {
+      "number": 520,
+      "name": "Serwaa Kesse Girls' Senior High School",
+      "region": "Ahafo",
+      "institution_id": "1636ee97-d0e1-45b3-93b2-b211f6a94359",
+      "source_url": "https://www.zaatu.com/listing/serwaa-kesse-girls-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-520-35d93f606f29a9c9.png?v=1795548802475640500"
+    },
+    {
+      "number": 521,
+      "name": "Shama Technical Institute",
+      "region": "Western",
+      "institution_id": "f0a39103-8ead-488e-92bc-44b54e1001d9",
+      "source_url": "https://www.myshsgh.com/SHATECH/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-521-6cc2c97d943c88b1.png?v=1795548802801348600"
+    },
+    {
+      "number": 522,
+      "name": "Shia Senior HighTechnical",
+      "region": "Volta",
+      "institution_id": "65ecb5fe-972c-4ff7-b39f-f624ebf5627a",
+      "source_url": "https://www.zaatu.com/listing/shia-senior-hightechnical/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-522-b3a24cd4c0d0d3f6.png?v=1795548802662407300"
+    },
+    {
+      "number": 527,
+      "name": "Somanya Senior High Technical School",
+      "region": "Eastern",
+      "institution_id": "a798d253-1994-4dbf-b169-322adc0fe748",
+      "source_url": "https://www.ghanayello.com/company/11733/Somanya_Secondary_Technical_School",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-527-2333d508dfc72ea6.png?v=1795548802920725400"
+    },
+    {
+      "number": 529,
+      "name": "Sombo Senior High",
+      "region": "Upper West",
+      "institution_id": "8fc02d61-2c10-414f-aa71-adde62ca4e46",
+      "source_url": "https://www.zaatu.com/listing/sombo-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-529-e6a0103b2411c341.png?v=1795548802843915700"
+    },
+    {
+      "number": 530,
+      "name": "Some Senior High School",
+      "region": "Volta",
+      "institution_id": "3388907d-ea48-4609-88f6-5a9ac736d36d",
+      "source_url": "https://www.zaatu.com/listing/some-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-530-551579d7006b20d5.png?v=1795548803059258100"
+    },
+    {
+      "number": 531,
+      "name": "SOS Hermann Gmeiner International College",
+      "region": "Greater Accra",
+      "institution_id": "317f9828-3c4a-410b-98e1-16a2059229ba",
+      "source_url": "https://www.sosic.edu.gh/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-531-7dcd203fa1dda992.png?v=1795548803452261900"
+    },
+    {
+      "number": 540,
+      "name": "St. Anthony of Padua Senior High/Tech",
+      "region": "Savannah",
+      "institution_id": "553798d2-7606-4074-92b5-31504b5a71cf",
+      "source_url": "https://www.zaatu.com/listing/st-anthony-of-padua-senior-high-tech/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-540-11e686ddd071b6cf.png?v=1795548803561831000"
+    },
+    {
+      "number": 541,
+      "name": "St. Augustine Senior High School",
+      "region": "Bono",
+      "institution_id": "9c945717-276c-4f7b-843c-e7a35ce9a6b6",
+      "source_url": "https://schoolfindergh.com/schools/60308",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-541-38f9141aba3852f2.png?v=1795548803632384500"
+    },
+    {
+      "number": 543,
+      "name": "St. Bernadettes Tech/Voc. Institute",
+      "region": "Upper East",
+      "institution_id": "0d84b357-3c1c-45a1-b94d-e8a030cf9128",
+      "source_url": "https://2ndcyclegh.com/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-543-421adfb6c0e9ed34.png?v=1795548803862071900"
+    },
+    {
+      "number": 545,
+      "name": "St. Daniel Comboni Technical Institute",
+      "region": "Volta",
+      "institution_id": "515d210f-9ff9-4383-9f72-623be4f6406d",
+      "source_url": "https://comboni-technical.gtvets.gov.gh/admissions/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-545-2e1049cb15b43aed.png?v=1795548803758966800"
+    },
+    {
+      "number": 546,
+      "name": "St. Francis Senior High Technical School",
+      "region": "Eastern",
+      "institution_id": "a3aaf2c1-1c41-40cf-a076-82e412ea2ff6",
+      "source_url": "https://www.zaatu.com/listing/st-francis-shts/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-546-57f788d337b86c91.png?v=1795548803960835800"
+    },
+    {
+      "number": 547,
+      "name": "St. George's Senior High Tech.",
+      "region": "Ashanti",
+      "institution_id": "cf1e09ff-0b03-4bda-a1bd-153751bca540",
+      "source_url": "https://www.zaatu.com/listing/st-georges-senior-high-tech/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-547-aeef0619eb6fa199.png?v=1795548804063258700"
+    },
+    {
+      "number": 549,
+      "name": "St. Jerome Senior High School",
+      "region": "Ashanti",
+      "institution_id": "41d07341-17bb-4a4e-8038-d5dc8127276b",
+      "source_url": "https://www.zaatu.com/listing/st-jerome-senor-high-school/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-549-96c0b4b7acd5b90c.png?v=1795548804063094500"
+    },
+    {
+      "number": 550,
+      "name": "St. John's Grammar Senior High",
+      "region": "Greater Accra",
+      "institution_id": "3c775f8f-5305-4e38-90b4-56d9e31c0f88",
+      "source_url": "https://www.modernghana.com/news/541150/st-johns-grammar-celebrates-anniversary.html",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-550-6ee3a0a20147c1e2.png?v=1795548804365864500"
+    },
+    {
+      "number": 554,
+      "name": "St. Joseph's Tech. Inst.",
+      "region": "Eastern",
+      "institution_id": "4f3dc9d0-e687-4942-8ae2-8f1becaadd7c",
+      "source_url": "https://www.zaatu.com/listing/st-josephs-tech-inst/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-554-de5b60f2ef5b0721.png?v=1795548804294758300"
+    },
+    {
+      "number": 556,
+      "name": "St. Louis Senior High School",
+      "region": "Ashanti",
+      "institution_id": "49d17c62-dbcf-4cdb-bda6-33ec52ed0aaa",
+      "source_url": "https://www.zaatu.com/listing/st-louis-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-556-d15b0166721cf086.png?v=1795548804326869300"
+    },
+    {
+      "number": 560,
+      "name": "St. Mary's Sem.& Senior High School",
+      "region": "Oti",
+      "institution_id": "e9b93fe3-aeb5-46af-9894-836c61bd36c7",
+      "source_url": "https://commons.wikimedia.org/wiki/File:St._Mary%27s_SeminarySenior_High_School.png",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-560-9e3b5e0f2639eca4.png?v=1795548804435564300"
+    },
+    {
+      "number": 561,
+      "name": "St. Mary's Seminary Senior High School",
+      "region": "Volta",
+      "institution_id": "356e8f89-3305-4381-9255-53e1e92355dc",
+      "source_url": "https://www.zaatu.com/listing/st-marys-seminary-shs/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-561-30399cadbb756017.png?v=1795548804889389500"
+    },
+    {
+      "number": 563,
+      "name": "St. Mary's Technical Institute,Tamale",
+      "region": "Northern",
+      "institution_id": "e8297799-a4ee-4840-9252-8ec76ce00339",
+      "source_url": "https://staging.stmarytvet-tamale.edu.gh/privacy",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-563-2cab0479c72ac484.png?v=1795548805127702300"
+    },
+    {
+      "number": 564,
+      "name": "St. Mary's Voc./Tech. Inst.",
+      "region": "Eastern",
+      "institution_id": "156c215b-d8be-41e1-b3f6-d7103c19347a",
+      "source_url": "https://www.zaatu.com/listing/st-marys-voc-tech-inst/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-564-25b30d1a74cf419a.png?v=1795548805099713000"
+    },
+    {
+      "number": 565,
+      "name": "St. Michael's Senior High, Ahenkro",
+      "region": "Ashanti",
+      "institution_id": "07f611a9-b7f7-4454-805d-d9c46feecadc",
+      "source_url": "https://www.zaatu.com/listing/st-michaels-senior-high-ahenkro/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-565-b88b340d48e7c205.png?v=1795548805139455300"
+    },
+    {
+      "number": 566,
+      "name": "St. Michael's Technical Institute",
+      "region": "Ashanti",
+      "institution_id": "beeb8c4a-989a-4e71-8ce2-93e5946dc89c",
+      "source_url": "https://www.zaatu.com/listing/st-michaels-tech-voc-institute/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-566-be3b39400ed243e9.png?v=1795548805277960000"
+    },
+    {
+      "number": 567,
+      "name": "St. Peter's Mission Schools (Day & Boarding)",
+      "region": "Greater Accra",
+      "institution_id": "a5ce553d-82d5-4171-822d-3e11e0ee861f",
+      "source_url": "https://www.stpetersmission.edu.gh/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-567-844898062d6b1b97.png?v=1795548805399325700"
+    },
+    {
+      "number": 570,
+      "name": "Suame Technical Institute",
+      "region": "Ashanti",
+      "institution_id": "01e40bea-af4a-4c36-9113-6e92055c4ab0",
+      "source_url": "https://www.myshsgh.com/SUTI/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-570-fe2440044ad81552.png?v=1795548805424472500"
+    },
+    {
+      "number": 574,
+      "name": "Sunyani Methodist Technical Inst.",
+      "region": "Bono",
+      "institution_id": "eb176e7d-87df-49b9-91a1-4aaf392722ef",
+      "source_url": "https://www.myshsgh.com/MTISUNYANI/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-574-ac1ef24ec588c3bb.png?v=1795548805589957200"
+    },
+    {
+      "number": 575,
+      "name": "Sunyani Senior High",
+      "region": "Bono",
+      "institution_id": "feb55820-10fc-45c7-8bd9-3406802a3725",
+      "source_url": "https://susec.edupage.org/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-575-697b806310dbf452.png?v=1795548805827206900"
+    },
+    {
+      "number": 577,
+      "name": "T.I. Ahmadiyya Girls Senior High School",
+      "region": "Ashanti",
+      "institution_id": "ec43f2b4-cb0f-49b7-9c10-350cba8e8215",
+      "source_url": "https://www.zaatu.com/listing/t-i-ahmadiyya-girls-shs/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-577-1949a36371097bcb.png?v=1795548805820632900"
+    },
+    {
+      "number": 578,
+      "name": "Takoradi Technical Institute",
+      "region": "Western",
+      "institution_id": "abbdd8bd-9739-47b2-8399-f73ea7d46ca3",
+      "source_url": "https://stti.myonlineadmission.com/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-578-f8a18fd1c607e854.png?v=1795548805924791700"
+    },
+    {
+      "number": 588,
+      "name": "Techimantia Presbyterian Senior High School",
+      "region": "Ahafo",
+      "institution_id": "6bcc3e58-4496-4d67-a795-bb40ad1ca581",
+      "source_url": "https://www.zaatu.com/listing/samuel-otu-presby-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-588-ed8f150339c6b510.png?v=1795548805834423300"
+    },
+    {
+      "number": 589,
+      "name": "Tema International College",
+      "region": "Greater Accra",
+      "institution_id": "eec0a54d-585a-4aee-b41d-f11160c0da6b",
+      "source_url": "https://www.tisgh.app/accounts/login/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-589-9cda78e028f1d5d7.png?v=1795548806404653400"
+    },
+    {
+      "number": 592,
+      "name": "Terchire Senior High",
+      "region": "Ahafo",
+      "institution_id": "75838758-0315-4e0a-9815-1b43d60b2e4b",
+      "source_url": "https://www.zaatu.com/listing/terchire-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-592-15e57dab71fc4a13.png?v=1795548806517121800"
+    },
+    {
+      "number": 593,
+      "name": "Teshie Presby Senior High School",
+      "region": "Greater Accra",
+      "institution_id": "3f644bbe-a5b9-4a6b-9ebc-9ad2b094168b",
+      "source_url": "https://www.zaatu.com/listing/presby-senior-high-teshie/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-593-b2db445d517e86ce.png?v=1795548806533534200"
+    },
+    {
+      "number": 596,
+      "name": "Three Town Senior High School",
+      "region": "Volta",
+      "institution_id": "bb933dff-ea7a-4cbb-874c-227d727cee1a",
+      "source_url": "https://www.zaatu.com/listing/three-town-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-596-d4bd0c7bd353e0aa.png?v=1795548806672038800"
+    },
+    {
+      "number": 598,
+      "name": "Toase Senior High School",
+      "region": "Ashanti",
+      "institution_id": "e73aa6e1-ef3c-411a-b1eb-c98a783639f0",
+      "source_url": "https://www.zaatu.com/listing/toase-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-598-bdf5db700ad2b1b1.png?v=1795548806818919600"
+    },
+    {
+      "number": 601,
+      "name": "Tongor Senior High Technical School",
+      "region": "Volta",
+      "institution_id": "9edf07e6-c1f2-448e-bcfc-1554751d8926",
+      "source_url": "https://www.zaatu.com/listing/tongor-senior-high-tech/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-601-9ee51ec4466b5765.png?v=1795548806868311300"
+    },
+    {
+      "number": 621,
+      "name": "Tsiame Senior High",
+      "region": "Volta",
+      "institution_id": "211f8208-feb6-4cd4-92ae-9aa9f65099eb",
+      "source_url": "https://www.zaatu.com/listing/tsiame-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-621-4797df31b16ccb2b.png?v=1795548806849567600"
+    },
+    {
+      "number": 623,
+      "name": "Tsito Senior High School",
+      "region": "Volta",
+      "institution_id": "9598ec8d-b496-4cea-851a-f39e905b42dc",
+      "source_url": "https://www.zaatu.com/listing/tsito-senior-high-tech/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-623-1251667679ac93d2.png?v=1795548806987039200"
+    },
+    {
+      "number": 624,
+      "name": "Tuna Senior High/Tech.",
+      "region": "Savannah",
+      "institution_id": "d1033343-a007-4f37-8f6d-2be627364e4c",
+      "source_url": "https://www.zaatu.com/listing/tuna-senior-high-tech/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-624-2bee14c100b3da97.png?v=1795548807252083200"
+    },
+    {
+      "number": 625,
+      "name": "Tuobodom Senior High/Tech",
+      "region": "Bono East",
+      "institution_id": "a32f38a5-ab99-4640-bbba-664821438336",
+      "source_url": "https://www.zaatu.com/listing/tuobodom-senior-high-technical/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-625-928fd88d00a11a09.png?v=1795548807291880600"
+    },
+    {
+      "number": 627,
+      "name": "Twedie Technical Institute",
+      "region": "Ashanti",
+      "institution_id": "a6c3a2ad-ff0f-45dd-80a5-a5c4334c9a7f",
+      "source_url": "https://www.twedietvet.org/mylab/home.php",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-627-6d9cc21e322b2a94.png?v=1795548807404570400"
+    },
+    {
+      "number": 628,
+      "name": "Twene Amanfo Senior High/Tech.",
+      "region": "Bono",
+      "institution_id": "4b897246-0dee-4f9e-bee9-4742f9cc0d45",
+      "source_url": "https://www.zaatu.com/listing/twene-amanfo-shts/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-628-dfdecfe19fe20e09.png?v=1795548807513657200"
+    },
+    {
+      "number": 631,
+      "name": "Uthmaniya Senior High, Tafo",
+      "region": "Ashanti",
+      "institution_id": "256ccbdd-881d-4cdf-b3db-25300b71f2a1",
+      "source_url": "https://www.zaatu.com/listing/uthmaniya-senior-high-tafo/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-631-82c79750dfa5843d.png?v=1795548807940470500"
+    },
+    {
+      "number": 632,
+      "name": "Vakpo Senior High School",
+      "region": "Volta",
+      "institution_id": "75dd67f7-7ce1-426d-b315-756eb3c2b6ea",
+      "source_url": "https://www.zaatu.com/listing/vakpo-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-632-fdd69780419e47b0.png?v=1795548807999444200"
+    },
+    {
+      "number": 633,
+      "name": "Vakpo Senior High Technical School",
+      "region": "Volta",
+      "institution_id": "479dab36-ff60-40a7-b02e-ea18892677d4",
+      "source_url": "https://www.zaatu.com/listing/vakpo-senior-high-tech/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-633-0c33ceb4941f3196.png?v=1795548808065082200"
+    },
+    {
+      "number": 634,
+      "name": "Ve Comm. Senior High School",
+      "region": "Volta",
+      "institution_id": "b0314db3-4f53-4743-b4bf-85fb92d5bbd1",
+      "source_url": "https://www.zaatu.com/listing/ve-comm-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-634-e01df8b2b11484aa.png?v=1795548808137074800"
+    },
+    {
+      "number": 636,
+      "name": "Volo Comm. Senior High",
+      "region": "Volta",
+      "institution_id": "d39e1068-3a87-4d6b-8fe7-0e1aa4094f12",
+      "source_url": "https://www.zaatu.com/listing/volo-comm-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-636-3c318976a371d1c1.png?v=1795548808282382700"
+    },
+    {
+      "number": 639,
+      "name": "W.B.M. Zion Senior High, Old Tafo",
+      "region": "Eastern",
+      "institution_id": "99e78631-b6d4-4978-8517-e0d7f605fc24",
+      "source_url": "https://ghanahighschools.com/ghs_schools/w-b-m-zion-senior-high-old-tafo/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-639-6ffce70f9374299a.png?v=1795548808543346700"
+    },
+    {
+      "number": 644,
+      "name": "Walewale Senior High",
+      "region": "North East",
+      "institution_id": "09576fcd-a35f-4533-9067-5fc1fb9d31f6",
+      "source_url": "https://www.zaatu.com/listing/walewale-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-644-08dc5edc5e900101.png?v=1795548808370851100"
+    },
+    {
+      "number": 648,
+      "name": "Wamanafo Senior High/Tech",
+      "region": "Bono",
+      "institution_id": "78732f1d-a482-40e5-9436-c478f8be8e99",
+      "source_url": "https://www.zaatu.com/listing/wamanafo-senior-high-tech/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-648-47dad8671a4782bb.png?v=1795548808713184900"
+    },
+    {
+      "number": 649,
+      "name": "Wenchi Methodist Senior High School",
+      "region": "Bono",
+      "institution_id": "6b3e07c0-070c-46d3-aea0-08259331619a",
+      "source_url": "https://www.zaatu.com/listing/wenchi-methodist-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-649-4c217cf7a9a633c2.png?v=1795548808916725800"
+    },
+    {
+      "number": 650,
+      "name": "West Africa Senior High School",
+      "region": "Greater Accra",
+      "institution_id": "d9e7fe19-d4d0-4076-9e2d-f2630fe8b711",
+      "source_url": "https://www.zaatu.com/listing/west-africa-senior-high-school/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-650-c5bc75d109bc8b01.png?v=1795548808962684900"
+    },
+    {
+      "number": 651,
+      "name": "Weta Senior High/Tech.",
+      "region": "Volta",
+      "institution_id": "d18c11aa-bb7d-41cd-9a43-83b6d984dc9f",
+      "source_url": "https://www.zaatu.com/listing/weta-senior-high-tech/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-651-057378ffe8903b07.png?v=1795548809053709700"
+    },
+    {
+      "number": 652,
+      "name": "Wiaga Comm. Senior High",
+      "region": "Upper East",
+      "institution_id": "f7789fbc-28f7-4aa8-b764-aacbbcc203c0",
+      "source_url": "https://www.zaatu.com/listing/wiaga-comm-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-652-78c2779c981d21cb.png?v=1795548809178830700"
+    },
+    {
+      "number": 657,
+      "name": "Worawora Secondary",
+      "region": "Oti",
+      "institution_id": "e761105c-4517-41a9-94b9-3c7ec577e190",
+      "source_url": "https://www.zaatu.com/listing/worawora-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-657-4ae0bd6759055c5f.png?v=1795548809425916000"
+    },
+    {
+      "number": 661,
+      "name": "Yabram Comm. Day School",
+      "region": "Oti",
+      "institution_id": "c8ac7ee5-7962-465a-b8f8-12a6ff6309e7",
+      "source_url": "https://www.zaatu.com/listing/yabram-comm-day-school/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-661-752202ea3c82d8f3.png?v=1795548809444247000"
+    },
+    {
+      "number": 663,
+      "name": "Yeboah Asuamah Senior High",
+      "region": "Bono East",
+      "institution_id": "78b53153-cb57-4a9c-a66c-cce004b58333",
+      "source_url": "https://www.zaatu.com/listing/yeboah-asuamah-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-663-3ee4ff374a3a0d06.png?v=1795548809533647600"
+    },
+    {
+      "number": 664,
+      "name": "Yeji Senior High/Tech",
+      "region": "Bono East",
+      "institution_id": "4535208d-0e3e-454a-82b5-0c3367f2c75e",
+      "source_url": "https://www.zaatu.com/listing/yeji-senior-high-tech/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-664-b6c5dd197e050157.png?v=1795548809574231800"
+    },
+    {
+      "number": 669,
+      "name": "Zion College",
+      "region": "Volta",
+      "institution_id": "e17f9d84-bf32-4478-876b-4def277057c3",
+      "source_url": "https://www.zaatu.com/listing/zion-senior-high/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-669-1b8012211eea4d87.png?v=1795548809697828300"
+    },
+    {
+      "number": 673,
+      "name": "Bolgatanga Technical University",
+      "region": "Upper East",
+      "institution_id": "c29d0bfd-8f6f-4980-881e-ab5b353f68df",
+      "source_url": "https://bolgatu.edu.gh/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-673-de029e6ad848b059.png?v=1795548809762383000"
+    },
+    {
+      "number": 674,
+      "name": "Cape Coast Technical University",
+      "region": "Central",
+      "institution_id": "e5d77579-1a41-4783-a90e-76acaf5c7aa7",
+      "source_url": "https://applyonline.cctu.edu.gh/login",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-674-a21c998a32994051.png?v=1795548810090891500"
+    },
+    {
+      "number": 675,
+      "name": "Ho Technical University",
+      "region": "Volta",
+      "institution_id": "9bcdda98-975f-4120-85d5-2874a57b2885",
+      "source_url": "https://htu.edu.gh",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-675-293eb936ad89fb18.png?v=1795548810371612100"
+    },
+    {
+      "number": 676,
+      "name": "Koforidua Technical University",
+      "region": "Eastern",
+      "institution_id": "5a9c2fb5-03c7-43cb-bf8b-182947c7f39c",
+      "source_url": "https://x.com/ktuedugh",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-676-c4c6134a781b0d0a.png?v=1795548810557217200"
+    },
+    {
+      "number": 677,
+      "name": "Sunyani Technical University",
+      "region": "Bono",
+      "institution_id": "a00d9c19-a430-47e2-8f57-0c2fe25f4de4",
+      "source_url": "https://www.stu.edu.gh",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-677-3cc32740b6ea25f6.png?v=1795548810586635700"
+    },
+    {
+      "number": 678,
+      "name": "Takoradi Technical University",
+      "region": "Western",
+      "institution_id": "3cd68f0e-9dd9-48c3-a408-64ccebf5b7bc",
+      "source_url": "https://ttu.edu.gh",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-678-4846b8acb0749219.png?v=1795548810625866200"
+    },
+    {
+      "number": 679,
+      "name": "Tamale Technical University",
+      "region": "Northern",
+      "institution_id": "aa376388-eead-4679-b608-06ca6f1e4dd4",
+      "source_url": "https://tatu.edu.gh",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-679-0fe36cebe8bf7bba.png?v=1795548810688842900"
+    },
+    {
+      "number": 681,
+      "name": "Wa Technical University",
+      "region": "Upper West",
+      "institution_id": "08bea9f6-f0c1-4f75-b9b4-cee46831e7dc",
+      "source_url": "https://cedirates.com/news/hilla-limann-technical-university-tutag-declares-indefinite-strike/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-681-d4a92e4514b21fb7.png?v=1795548811124460100"
+    },
+    {
+      "number": 682,
+      "name": "Academic City University",
+      "region": "Greater Accra",
+      "institution_id": "1aee6c15-621e-4fc0-abbf-22ed1a1dba89",
+      "source_url": "https://x.com/acitygh",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-682-ad919ee6e1c3549e.png?v=1795548810970320500"
+    },
+    {
+      "number": 683,
+      "name": "Academic City University College",
+      "region": "Greater Accra",
+      "institution_id": "4cdda9a9-cf1a-42e5-98ea-73a92cf1fb2d",
+      "source_url": "https://acityplus.acity.edu.gh/login",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-683-c3fc6a489a7f5aa3.png?v=1795548811061238800"
+    },
+    {
+      "number": 684,
+      "name": "Accra Institute of Technology",
+      "region": "Greater Accra",
+      "institution_id": "4449e8e3-f9a7-4c3e-ae28-2472702fc067",
+      "source_url": "https://www.ghanayello.com/company/45998/Accra_Institute_of_Technology_AIT",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-684-d6f988c88840bd00.png?v=1795548811157136600"
+    },
+    {
+      "number": 685,
+      "name": "Advanced Business University College",
+      "region": "Greater Accra",
+      "institution_id": "ee1a21f3-0321-4938-9f1d-59441ec080a9",
+      "source_url": "https://www.zaatu.com/listing/advanced-business-university-college/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-685-3dbd0e59a1dcbdf4.png?v=1795548811108361200"
+    },
+    {
+      "number": 686,
+      "name": "African University College of Communications",
+      "region": "Greater Accra",
+      "institution_id": "4a384311-ad9a-4131-b051-e3ee62d72c15",
+      "source_url": "https://auccdavid.wordpress.com/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-686-7a3308194ab8ca58.png?v=1795548811279699600"
+    },
+    {
+      "number": 687,
+      "name": "Akenten Appiah Menkah University of Skills Training and Entrepreneurial Development, Kumasi",
+      "region": "Ashanti",
+      "institution_id": "cb917eb2-9a65-4400-9856-edf950f672c3",
+      "source_url": "https://aamusted.edu.gh/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-687-9bc550363834f958.png?v=1795548811550789400"
+    },
+    {
+      "number": 688,
+      "name": "Akrofi-Christaller Institute of Theology, Mission and Culture",
+      "region": "Eastern",
+      "institution_id": "780567ff-0165-4888-b1ce-8b1c52e92d50",
+      "source_url": "https://www.aci.edu.gh",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-688-0084b009edeff377.png?v=1795548811786446100"
+    },
+    {
+      "number": 689,
+      "name": "BlueCrest College,",
+      "region": "Greater Accra",
+      "institution_id": "77c1a818-64e1-4434-b3b6-4d83bbc1a6b7",
+      "source_url": "https://bluecrest.edu.gh/SPSS/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-689-f46c83de159a82ad.png?v=1795548812147035400"
+    },
+    {
+      "number": 690,
+      "name": "BlueCrest University College",
+      "region": "Ashanti",
+      "institution_id": "906e6f7d-565c-4a8a-9d62-57674272328c",
+      "source_url": "https://bluecrest.edu.gh/SPSS/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-690-f46c83de159a82ad.png?v=1795548812145871700"
+    },
+    {
+      "number": 691,
+      "name": "Catholic Institute of Business and Technology",
+      "region": "Greater Accra",
+      "institution_id": "27f1dcb8-f123-40e3-8d5f-ddbe10b6f3e3",
+      "source_url": "https://www.zaatu.com/listing/cibt/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-691-75d96bb070bdbdb8.png?v=1795548812447278000"
+    },
+    {
+      "number": 692,
+      "name": "Central University",
+      "region": "Greater Accra",
+      "institution_id": "5009b647-a128-4b14-8211-bd3aedeafbdd",
+      "source_url": "https://www.zaatu.com/listing/central-university/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-692-d85fb4992cd02b13.png?v=1795548812131153200"
+    },
+    {
+      "number": 693,
+      "name": "Central University College",
+      "region": "Greater Accra",
+      "institution_id": "7cc4f5ec-04c8-4ba7-b326-54ee7bbeebec",
+      "source_url": "https://www.zaatu.com/listing/central-university/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-693-d85fb4992cd02b13.png?v=1795548812406900900"
+    },
+    {
+      "number": 694,
+      "name": "China Europe International Business School",
+      "region": "Greater Accra",
+      "institution_id": "85434235-3a4e-4b92-9694-376803575a98",
+      "source_url": "https://edu.cnr.cn/sy/20200303/t20200303_525000605.shtml",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-694-dcc6d21c08efac61.png?v=1795548812570695000"
+    },
+    {
+      "number": 695,
+      "name": "Christ Apostolic University College",
+      "region": "Ashanti",
+      "institution_id": "dd4e62c9-d409-435e-9ac4-ed5f4f2bbee5",
+      "source_url": "https://apply.cauc.edu.gh/index.php",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-695-433232cb4888b7a6.png?v=1795548812572360400"
+    },
+    {
+      "number": 698,
+      "name": "Data Link University College",
+      "region": "Greater Accra",
+      "institution_id": "3415ee2c-8989-4506-a593-5ee00e741317",
+      "source_url": "https://datalink.edu.gh/entry_requirements.php",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-698-9f1936794d5f6b77.png?v=1795548812881651200"
+    },
+    {
+      "number": 700,
+      "name": "Ensign Global University",
+      "region": "Eastern",
+      "institution_id": "24af6b42-6d0c-4aef-b1a4-76bbf92c3861",
+      "source_url": "https://www.uniranks.com/universities/ensign-college-of-public-health",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-700-790b450523786a6c.png?v=1795548812660573900"
+    },
+    {
+      "number": 701,
+      "name": "Entrepreneurship Training Institute",
+      "region": "Greater Accra",
+      "institution_id": "1bcb4684-a05a-4d65-805e-f5d9feb52ac4",
+      "source_url": "https://pilottechnicalinstitute.org/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-701-2c884558cc30cfd6.png?v=1795548813010030100"
+    },
+    {
+      "number": 703,
+      "name": "Family Health Medical School",
+      "region": "Greater Accra",
+      "institution_id": "44d3611d-6b91-4b32-9864-7a65aa3a5284",
+      "source_url": "https://fhu.edu.gh",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-703-465b08b3fb5e2743.png?v=1795548812979155800"
+    },
+    {
+      "number": 704,
+      "name": "Ghana Armed Forces Command and Staff College",
+      "region": "Greater Accra",
+      "institution_id": "7656d53a-ee6d-40d4-b1f2-96b5436022fd",
+      "source_url": "https://gafcscmil.edu.gh",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-704-d6758c587a3082ae.png?v=1795548813233967100"
+    },
+    {
+      "number": 705,
+      "name": "Ghana Armed Forces Command and Staff College - Master's degree",
+      "region": "Greater Accra",
+      "institution_id": "8eeeba8b-dc28-4118-ae78-6c18c4348194",
+      "source_url": "https://gafcscmil.edu.gh",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-705-d6758c587a3082ae.png?v=1795548813542390600"
+    },
+    {
+      "number": 706,
+      "name": "Ghana Communication Technology University",
+      "region": "Greater Accra",
+      "institution_id": "23b1bb7a-3d6f-42a5-89c0-63cce6cb7d31",
+      "source_url": "https://site.gctu.edu.gh",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-706-4ff3bf57948f1f69.png?v=1795548813692741900"
+    },
+    {
+      "number": 707,
+      "name": "Ghana Institute of Journalism",
+      "region": "Greater Accra",
+      "institution_id": "73d018e6-d282-456a-be55-65b5ba3c1f55",
+      "source_url": "https://www.bmia.org/programs/journalism/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-707-fce08bffb00f2ecc.png?v=1795548813839992700"
+    },
+    {
+      "number": 708,
+      "name": "Ghana Institute of Languages",
+      "region": "Greater Accra",
+      "institution_id": "1335f369-0db4-4051-a212-d6d4dc586d0f",
+      "source_url": "https://gh.linkedin.com/company/ghana-institute-of-languages-umac",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-708-2b14cf88ad59d95d.png?v=1795548813906763500"
+    },
+    {
+      "number": 709,
+      "name": "Ghana Institute of Surveying and Mapping",
+      "region": "Greater Accra",
+      "institution_id": "9d168357-c07b-4c20-b3c2-93dce668824c",
+      "source_url": "https://gssmitc.edu.gh",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-709-8ba4c32d9f1bf5b1.png?v=1795548813903518400"
+    },
+    {
+      "number": 710,
+      "name": "Good News Theological Seminary",
+      "region": "Greater Accra",
+      "institution_id": "e5aa7b2e-67ee-4e93-91ac-19f018d02d3d",
+      "source_url": "https://www.goodnewstheology.com/introduction",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-710-12a34bd7feeeb5a5.png?v=1795548813988353200"
+    },
+    {
+      "number": 711,
+      "name": "Institute Of Accountancy Training",
+      "region": "Greater Accra",
+      "institution_id": "34bc9b3c-f4b8-4664-9517-c357013b6baf",
+      "source_url": "https://iat.edu.gh/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-711-bd2783acaa83ba0f.png?v=1795548814180755300"
+    },
+    {
+      "number": 712,
+      "name": "Institution of Local Government Studies",
+      "region": "Greater Accra",
+      "institution_id": "a73f9e48-878b-4b46-941e-296a20bf18f5",
+      "source_url": "https://ilgs.edu.gh",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-712-82a6cc2a195aa364.png?v=1795548814179753300"
+    },
+    {
+      "number": 713,
+      "name": "Islamic University College, Ghana",
+      "region": "Greater Accra",
+      "institution_id": "4d196576-79f7-4f2f-a7a8-13dbfc6811dd",
+      "source_url": "https://x.com/IUCG_GHANA",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-713-d325167491efb0a9.png?v=1795548814614752500"
+    },
+    {
+      "number": 714,
+      "name": "Islamic University College<ref name=\"UG\">{{cite web",
+      "region": "Greater Accra",
+      "institution_id": "73992c4a-f701-49c8-89f8-eecb7370ffb3",
+      "source_url": "https://x.com/IUCG_GHANA",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-714-d325167491efb0a9.png?v=1795548814663647400"
+    },
+    {
+      "number": 715,
+      "name": "Jayee University College",
+      "region": "Greater Accra",
+      "institution_id": "15c83436-9a38-46b0-b33a-85811c63f037",
+      "source_url": "https://juc.edu.gh",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-715-2f2f68b0789a4cef.png?v=1795548814477668600"
+    },
+    {
+      "number": 716,
+      "name": "Kings University College",
+      "region": "Greater Accra",
+      "institution_id": "b5bfc930-69e1-4063-933d-e4c9cb750da8",
+      "source_url": "https://x.com/kucsrcgh",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-716-2ec9beb3467843cf.png?v=1795548814934352800"
+    },
+    {
+      "number": 717,
+      "name": "Kofi Annan International Peacekeeping Training Centre",
+      "region": "Greater Accra",
+      "institution_id": "e859cb03-9fc9-4c26-854d-d7af94a594ed",
+      "source_url": "https://www.uniranks.com/universities/kofi-annan-international-peacekeeping-training-centre",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-717-b484a665731cb120.png?v=1795548815293579700"
+    },
+    {
+      "number": 718,
+      "name": "Lancaster University",
+      "region": "Greater Accra",
+      "institution_id": "639bc5cf-5139-4913-9ccf-a1d03d4a1ec2",
+      "source_url": "https://www.modernghana.com/news/897289/lancaster-university-ghana-introduces-new-postgraduate-progr.html",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-718-dd5c79f0b4472733.png?v=1795548815100191400"
+    },
+    {
+      "number": 719,
+      "name": "Maranatha University College",
+      "region": "Greater Accra",
+      "institution_id": "4d56896b-6d9a-4321-81f8-2c847f0c9869",
+      "source_url": "https://www.uniranks.com/universities/maranatha-university-college",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-719-2824a3e4a99f2c39.png?v=1795548815373749900"
+    },
+    {
+      "number": 721,
+      "name": "Mountcrest University College",
+      "region": "Greater Accra",
+      "institution_id": "c6e41e55-5c6b-44e0-8ce2-f2a4a9285093",
+      "source_url": "https://www.uniranks.com/universities/mount-crest-university",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-721-b2001dc9d97dec98.png?v=1795548815402311200"
+    },
+    {
+      "number": 722,
+      "name": "National Film and Television Institute",
+      "region": "Greater Accra",
+      "institution_id": "999eca75-623f-4195-ade8-1450528a58dc",
+      "source_url": "https://www.ghanayello.com/company/11027/National_Film_Television_Institute_NAFTI",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-722-783ad748047b045f.png?v=1795548815418511200"
+    },
+    {
+      "number": 726,
+      "name": "Palm University College",
+      "region": "Greater Accra",
+      "institution_id": "c4e3cf30-8eb9-40c0-bec0-7fe50cf8c98f",
+      "source_url": "https://www.linkedin.com/posts/palm-university-college_april-newsletter-activity-7192580972268208128-Lvtp",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-726-ad750e3963093014.png?v=1795548815519471400"
+    },
+    {
+      "number": 727,
+      "name": "Pan African Christian University College",
+      "region": "Greater Accra",
+      "institution_id": "4124264b-3095-4835-a971-0f5abd8cd3bd",
+      "source_url": "https://perez.edu.gh",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-727-d63c00474bc1933f.png?v=1795548815583320800"
+    },
+    {
+      "number": 730,
+      "name": "Regent University College of Science and Technology",
+      "region": "Greater Accra",
+      "institution_id": "189c5c9b-2f31-4b10-85e8-e95d4d6eb837",
+      "source_url": "https://www.modernghana.com/news/709569/unpaid-regent-university-staff-issue-ultimatum-to-management.html",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-730-67b11dd3030feae4.png?v=1795548815749222100"
+    },
+    {
+      "number": 731,
+      "name": "Regional Maritime University",
+      "region": "Greater Accra",
+      "institution_id": "836fed2b-91c9-4e06-a1ed-7db69b0f8427",
+      "source_url": "https://rmu.edu.gh",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-731-1f9f245fb2fa73d8.png?v=1795548815876885100"
+    },
+    {
+      "number": 732,
+      "name": "Sikkim Manipal University, Kumasi",
+      "region": "Ashanti",
+      "institution_id": "484b7a3d-12d2-4bf4-bc1a-f9390e02a7f1",
+      "source_url": "https://xuanxiao.org/en/universities/sikkim-manipal-university-96e155",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-732-4acea6f167688218.png?v=1795548816073742900"
+    },
+    {
+      "number": 733,
+      "name": "Simon Diedong Dombo University for Business and Integrated Development Studies",
+      "region": "Upper West",
+      "institution_id": "14f723f2-2ce1-49f6-af96-6974efde1404",
+      "source_url": "https://ubids.edu.gh",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-733-ac11ace1fe631151.png?v=1795548816096382700"
+    },
+    {
+      "number": 734,
+      "name": "Simon Diedong Dombo University of Business and Integrated Development Studies",
+      "region": "Upper West",
+      "institution_id": "6d2f5b35-76b9-46e8-95b0-aad844ecc603",
+      "source_url": "https://ubids.edu.gh",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-734-ac11ace1fe631151.png?v=1795548816368365100"
+    },
+    {
+      "number": 735,
+      "name": "Spiritan University College",
+      "region": "Ashanti",
+      "institution_id": "edaf4bf1-6216-4ff0-8ca5-a7e4582cb9b7",
+      "source_url": "https://suc.edu.gh",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-735-00d27345070e1a43.png?v=1795548816755377400"
+    },
+    {
+      "number": 736,
+      "name": "St. Paul Seminary",
+      "region": "Greater Accra",
+      "institution_id": "6217cf8b-f70a-402f-8d61-4f82eda2e64b",
+      "source_url": "https://www.uniranks.com/universities/st.-paul-seminary-accra",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-736-1e2f8b94c0eb5c47.png?v=1795548816898171600"
+    },
+    {
+      "number": 737,
+      "name": "St. Peters Seminary",
+      "region": "Greater Accra",
+      "institution_id": "06099324-c214-4dc6-a772-7a79db05e226",
+      "source_url": "https://stpetersem.edu.gh",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-737-21cf7db3c4c42ba0.png?v=1795548816986684800"
+    },
+    {
+      "number": 738,
+      "name": "St. Victor's Seminary",
+      "region": "Greater Accra",
+      "institution_id": "e97da2a0-c07d-44f7-bbfe-f0bea9a923b7",
+      "source_url": "https://svsgh.org",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-738-aae4de262b2361f4.png?v=1795548817028761000"
+    },
+    {
+      "number": 739,
+      "name": "The Bible University College of Ghana",
+      "region": "Eastern",
+      "institution_id": "2b0020c9-b73b-4028-9a71-f164a5a3be26",
+      "source_url": "https://www.ghanabiblecollege.edu.gh",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-739-1fdf93c5c18dbb36.png?v=1795548817400730800"
+    },
+    {
+      "number": 740,
+      "name": "Trinity Theological Seminary, Legon",
+      "region": "Greater Accra",
+      "institution_id": "6d2cd676-bf62-417e-bbea-046b5e407c94",
+      "source_url": "https://x.com/TrinityLegon",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-740-8585d4f3bde24036.png?v=1795548817224678600"
+    },
+    {
+      "number": 742,
+      "name": "University College of Design and Technology",
+      "region": "Greater Accra",
+      "institution_id": "2a2d4b34-1749-41da-9fc0-9e55cab20418",
+      "source_url": "https://aucdt.edu.gh/",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-742-1acbadc5184fdb20.png?v=1795548817234070900"
+    },
+    {
+      "number": 744,
+      "name": "University of Environment and Sustainable Development",
+      "region": "Eastern",
+      "institution_id": "13091e6a-a8b7-43fa-92e0-d7ba68b800b6",
+      "source_url": "https://www.uesd.edu.gh",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-744-ecd82a5ecae98737.png?v=1795548817287320000"
+    },
+    {
+      "number": 745,
+      "name": "Webster University Ghana",
+      "region": "Greater Accra",
+      "institution_id": "38d18d82-eb37-40a0-9acb-ee126ae9987b",
+      "source_url": "https://www.pink-orange.co.uk/case-studies/webster-university-ghana",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-745-71824d537e48daae.png?v=1795548817316518900"
+    },
+    {
+      "number": 746,
+      "name": "Webster University Ghana Campus",
+      "region": "Greater Accra",
+      "institution_id": "10d875e6-9d5a-43f8-add3-ece297620d3a",
+      "source_url": "https://www.pink-orange.co.uk/case-studies/webster-university-ghana",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-746-71824d537e48daae.png?v=1795548817509025200"
+    },
+    {
+      "number": 747,
+      "name": "Zenith University College",
+      "region": "Ashanti",
+      "institution_id": "78f0ca90-a9e2-489b-921d-c5f79c1b3175",
+      "source_url": "https://www.modernghana.com/news/697611/zenith-university-college-ready-for-new-prograames.html",
+      "logo_url": "https://ik.imagekit.io/dera/institution-logos/school-catalogue/catalogue-747-d356830f27321edd.png?v=1795548817906082700"
+    }
+  ],
+  "exceptions": [
+    {
+      "number": 9,
+      "name": "Navrongo Nurses Training College",
+      "region": "Northern",
+      "type": "college_of_education",
+      "page": 1,
+      "source_url": "https://navrongochntc.edu.gh",
+      "hash": "f0585e8c650d103be4d49f50b9eed45b01d914da50a028dd3c25f93c72d3ae3b",
+      "reason": "Crest identifies Navrongo Community Health Nursing Training College."
+    },
+    {
+      "number": 12,
+      "name": "St. Teresa's College of Education",
+      "region": "Volta",
+      "type": "college_of_education",
+      "page": 1,
+      "source_url": "https://www.teresa.edu.ug/apply",
+      "hash": "1a55d249ceb5fcfb786f0180da62c26e5f0b0f77f4e3e4ed725c7e437c142bee",
+      "reason": "Crest belongs to St. Teresa Education Centre in Uganda."
+    },
+    {
+      "number": 15,
+      "name": "Asanteman Nursing and Midwifery Training College",
+      "region": "Ashanti",
+      "type": "nursing_training_college",
+      "page": 2,
+      "source_url": "https://cnmma.edu.gh",
+      "hash": "6790750105fbb50baae05094936467d3d132b9dc9c5a3d42150b8845f382a3db",
+      "reason": "Crest names the College of Nursing and Midwifery, Mampong-Ashanti."
+    },
+    {
+      "number": 16,
+      "name": "Bolgatanga Nursing Training College",
+      "region": "Upper East",
+      "type": "nursing_training_college",
+      "page": 2,
+      "source_url": "https://www.zaatu.com/listing/bolgatanga-nursing-training-college/",
+      "hash": "252b9c1e3e6529014cb53ce03b0cfe45813c18f4b107ab09f2204edbbcdea06c",
+      "reason": "Crest names the Bolgatanga Midwifery Training School."
+    },
+    {
+      "number": 103,
+      "name": "Archimedes College of Science and Technology",
+      "region": "Central",
+      "type": "school",
+      "page": 7,
+      "source_url": "https://ghanahighschools.com/ghs_schools/archimedes-college-of-science-and-technology/",
+      "hash": "d16e724d190ebde9d2986660fc1c345385bf3df42b9362955447f50b9d4421f3",
+      "reason": "Catalogue supplies a building photograph."
+    },
+    {
+      "number": 142,
+      "name": "Berekum Senior High",
+      "region": "Bono",
+      "type": "school",
+      "page": 10,
+      "source_url": "https://www.zaatu.com/listing/berekum-senior-high-school/",
+      "hash": "96ce622be62d099ffc832e44fa5fefc7148a92aef6492b22a157a601df591486",
+      "reason": "Crest matches Berekum Presbyterian Senior High School."
+    },
+    {
+      "number": 143,
+      "name": "Biakoye Comm. School",
+      "region": "Oti",
+      "type": "school",
+      "page": 10,
+      "source_url": "https://ghanahighschools.com/ghs_schools/biakoye-comm-day-school/",
+      "hash": "89d500928da9e721a4dc0aa91216892caeb9db2ed9e44a6b62c50a544df5929b",
+      "reason": "Crest names Gbewaa College of Education."
+    },
+    {
+      "number": 279,
+      "name": "Holy Child Senior High School",
+      "region": "Upper West",
+      "type": "school",
+      "page": 19,
+      "source_url": "https://www.hopsa99.com/executives",
+      "hash": "dcb19019a7de91f33053501bff11d74b4e10fde727dc964f451aa530f79c7ab8",
+      "reason": "Crest belongs to Holy Child School in Cape Coast. The catalogue record is in Upper West."
+    },
+    {
+      "number": 285,
+      "name": "Islamic Girls Senior High,Suhum",
+      "region": "Eastern",
+      "type": "school",
+      "page": 20,
+      "source_url": "https://www.zaatu.com/listing/islamic-girls-senior-high/",
+      "hash": "9c5a025efdeb47d90ac3a3f312df37c30ccd8e2c95e8158261a60b43b0b0c3cd",
+      "reason": "Crest identifies Islamic Senior High School in Kumasi."
+    },
+    {
+      "number": 333,
+      "name": "KNUST Senior High School",
+      "region": "Ashanti",
+      "type": "school",
+      "page": 23,
+      "source_url": "https://www.knust.edu.gh/index.php/about/knust/emblem",
+      "hash": "190354c02ba2c11e79e09193d7079fb12a38699579c33da8580b33bcff138f99",
+      "reason": "Image is the university emblem."
+    },
+    {
+      "number": 494,
+      "name": "Presbyterian Senior High School",
+      "region": "Eastern",
+      "type": "school",
+      "page": 33,
+      "source_url": "https://www.zaatu.com/listing/presby-senior-high/",
+      "hash": "d6c1b1121933980a227e091cafc17bab3aa713d044049b2d81dfa8c03cab4c7e",
+      "reason": "Crest identifies Begoro Presbyterian Senior High School. The generic database name does not establish that campus."
+    },
+    {
+      "number": 551,
+      "name": "St. John's Integrated Snr. High/Tech",
+      "region": "Upper East",
+      "type": "school",
+      "page": 37,
+      "source_url": "https://www.zaatu.com/listing/st-johns-integrated-snr-high-tech/",
+      "hash": "7897d3d21a854969055dcbe2ec38e7f39679cb5ce2adfecb4e51102086cd3740",
+      "reason": "Crest matches the previously sourced Chiana Senior High School image."
+    },
+    {
+      "number": 553,
+      "name": "St. Joseph's Senior High Technical School",
+      "region": "Northern",
+      "type": "school",
+      "page": 37,
+      "source_url": "https://www.zaatu.com/listing/st-joseph-senior-high-technical/",
+      "hash": "52dcf9469824f3a00813dc24d1f52e4889c1a6938d0a754ae80bc685ac18cd2e",
+      "reason": "Crest matches the Ahwiren school in Ashanti. The catalogue record is in Northern."
+    },
+    {
+      "number": 571,
+      "name": "Suhum Senior High School",
+      "region": "Eastern",
+      "type": "school",
+      "page": 39,
+      "source_url": "https://www.modernghana.com/news/1016152/covid-19-sutesco-student-quarantined.html",
+      "hash": "0b160d6e285675f948f943bde22fdaecc9127ad50c97cba8c2de1ae88d31ad1a",
+      "reason": "Crest identifies Suhum Secondary Technical School, which has a separately named record with a logo."
+    },
+    {
+      "number": 586,
+      "name": "Taviefe Comm. Senior High School",
+      "region": "Volta",
+      "type": "school",
+      "page": 40,
+      "source_url": "https://www.zaatu.com/listing/taviefe-comm-senior-high/",
+      "hash": "8307db02979ff26fd0accf2b407f2c290abc4a0b5610a8083674e4d2f9346015",
+      "reason": "Crest matches the previously sourced Gbekor Senior High School image."
+    },
+    {
+      "number": 600,
+      "name": "Tongo Senior High School",
+      "region": "Upper East",
+      "type": "school",
+      "page": 41,
+      "source_url": "https://www.zaatu.com/listing/tongo-senior-high-tech/",
+      "hash": "ebb5e8eef1303f4936ded72d146140fff58565545e76914137da170b567cea10",
+      "reason": "Crest is for Tongor Senior High Technical School in Volta."
+    },
+    {
+      "number": 680,
+      "name": "Technical University College",
+      "region": "Northern",
+      "type": "technical_university",
+      "page": 46,
+      "source_url": "https://www.uniranks.com/universities/technical-university-college",
+      "hash": "fe6cf229a2e3f83e93ad7cd2961fb520468bbda95e22cd68e075024702a7738e",
+      "reason": "The supplied crest has no legible institution name and its assignment could not be verified."
+    },
+    {
+      "number": 723,
+      "name": "North American Center for Professional Studies",
+      "region": "Central",
+      "type": "university",
+      "page": 49,
+      "source_url": "https://fips.ac/",
+      "hash": "49fa40c416f2fecc5e22407169995d080835e5d12e52c23f2fe4b34a6319e666",
+      "reason": "The source identifies the crest as Festari Institute of Professional Studies."
+    }
+  ]
+}

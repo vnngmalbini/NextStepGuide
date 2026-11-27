@@ -14,7 +14,6 @@ from careers.models import Scholarship
 from common.groq_client import GroqServiceError
 
 from .site_assistant import (
-    PATHWAY_PAGES,
     SITE_PAGES,
     StreamingLinkCleaner,
     build_prompt,
@@ -116,7 +115,6 @@ class SiteAssistantHelperTests(TestCase):
         routes |= set(re.findall(r"'(/dashboard[^']*)':", (FRONTEND_SRC / 'config' / 'dashboardRoutes.jsx').read_text(
             encoding='utf-8')))
         paths = {path for _, _, path, _, _ in SITE_PAGES}
-        paths |= {path for pages in PATHWAY_PAGES.values() for _, _, path, _ in pages}
         self.assertEqual(paths - routes, set())
 
     def test_clean_history_keeps_recent_well_formed_turns(self):
@@ -222,8 +220,8 @@ CONTACT_URL = '/api/contact-messages/'
 
 
 @override_settings(
-    CONTACT_NOTIFICATION_EMAIL='team@dera.example',
-    DEFAULT_FROM_EMAIL='NextStepGuide <dera-mailer@dera.example>',
+    CONTACT_NOTIFICATION_EMAIL='team@nextstepguide.example',
+    DEFAULT_FROM_EMAIL='NextStepGuide <nextstepguide-mailer@nextstepguide.example>',
     CONTACT_SEND_CONFIRMATION=True,
 )
 class ContactMessageEmailTests(TestCase):
@@ -241,9 +239,9 @@ class ContactMessageEmailTests(TestCase):
         self.assertEqual(response.status_code, 201)
         saved = ContactMessage.objects.get()
         self.assertEqual(saved.message, self.payload['message'])
-        notification = next(m for m in mail.outbox if m.to == ['team@dera.example'])
+        notification = next(m for m in mail.outbox if m.to == ['team@nextstepguide.example'])
         self.assertEqual(notification.subject, 'New contact message from the NextStepGuide website')
-        self.assertEqual(notification.from_email, 'NextStepGuide <dera-mailer@dera.example>')
+        self.assertEqual(notification.from_email, 'NextStepGuide <nextstepguide-mailer@nextstepguide.example>')
         self.assertEqual(notification.reply_to, ['ama@example.com'])
         for detail in ('Ama Mensah', 'ama@example.com', 'We would like to partner with NextStepGuide.',
                        'Contact Us (general enquiry)', 'GMT', f'/admin/helpcentre/contactmessage/{saved.pk}/change/'):
@@ -258,7 +256,7 @@ class ContactMessageEmailTests(TestCase):
         confirmation = next(m for m in mail.outbox if m.to == ['ama@example.com'])
         self.assertEqual(confirmation.subject, 'NextStepGuide: we received your message')
         self.assertIn('Thank you for contacting NextStepGuide', confirmation.body)
-        self.assertEqual(confirmation.reply_to, ['team@dera.example'])
+        self.assertEqual(confirmation.reply_to, ['team@nextstepguide.example'])
         self.assertEqual(len(mail.outbox), 2)
 
     @override_settings(CONTACT_SEND_CONFIRMATION=False)
@@ -266,7 +264,7 @@ class ContactMessageEmailTests(TestCase):
         from django.core import mail
 
         self.client.post(CONTACT_URL, self.payload, format='json')
-        self.assertEqual([m.to for m in mail.outbox], [['team@dera.example']])
+        self.assertEqual([m.to for m in mail.outbox], [['team@nextstepguide.example']])
 
     def test_html_in_message_is_escaped_in_notification(self):
         from django.core import mail
@@ -298,7 +296,7 @@ class ContactMessageEmailTests(TestCase):
         self.client.post(CONTACT_URL, {**self.payload, 'to': 'attacker@example.com',
                                        'recipient': 'attacker@example.com'}, format='json')
         recipients = {address for m in mail.outbox for address in m.recipients()}
-        self.assertEqual(recipients, {'team@dera.example', 'ama@example.com'})
+        self.assertEqual(recipients, {'team@nextstepguide.example', 'ama@example.com'})
 
     def test_honeypot_submissions_are_dropped_silently(self):
         from django.core import mail
@@ -328,7 +326,7 @@ class ContactMessageEmailTests(TestCase):
             response = self.client.post(CONTACT_URL, self.payload, format='json')
         body = response.content.decode()
         self.assertNotIn('super-secret-app-password', body)
-        self.assertNotIn('team@dera.example', body)
+        self.assertNotIn('team@nextstepguide.example', body)
 
     def test_only_staff_can_read_messages(self):
         self.client.post(CONTACT_URL, self.payload, format='json')

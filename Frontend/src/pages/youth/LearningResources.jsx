@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import DashboardPageHeader from '../../components/dashboard/DashboardPageHeader'
 import ContentCard from '../../components/dashboard/ContentCard'
 import { apiGet } from '../../services/apiClient'
+import { ResourceGridSkeleton } from '../../components/ui/Skeleton'
 
 export default function LearningResources() {
   const [resources, setResources] = useState([])
@@ -22,7 +23,7 @@ export default function LearningResources() {
         description="Free courses and study materials to help you get ahead."
       />
       {loading ? (
-        <p className="text-on-surface-variant">Loading…</p>
+        <ResourceGridSkeleton />
       ) : loadError ? (
         <p className="text-error">{loadError}</p>
       ) : resources.length === 0 ? (

@@ -20,7 +20,7 @@ const PILLARS = [
     icon: 'verified',
     title: 'Integrity & Trust',
     description:
-      'Honest, reliable career guidance. Our career information is rooted in real local needs, with verified course, school and scholarship pathways.',
+      'We aim to make guidance traceable to its sources, identify missing or outdated information, and distinguish educational guidance from official decisions.',
     variant: 'light',
   },
 ]
@@ -80,7 +80,7 @@ export default function About() {
       {/* Hero Section */}
       <section className="relative w-full h-[618px] flex items-center justify-center overflow-hidden">
         <div
-          className="absolute inset-0 z-0 bg-cover bg-center"
+          className="absolute inset-0 z-0 bg-contain bg-no-repeat bg-center bg-surface-container-low"
           style={{
             backgroundImage:
               `url(${imagekitUrl('site/about-hero-1747889268735-31192c2a6df4.jpg', 'w-1600,q-80')})`,
@@ -124,22 +124,11 @@ export default function About() {
               deep in the soil of Ghana, and our branches reach for a future where opportunity is not determined by
               geography.
             </p>
-            <div className="flex items-center gap-md">
-              <div className="flex flex-col">
-                <span className="font-headline-sm text-headline-sm text-secondary">10k+</span>
-                <span className="font-label-sm text-on-surface-variant">Youth Empowered</span>
-              </div>
-              <div className="w-[1px] h-12 bg-outline-variant" />
-              <div className="flex flex-col">
-                <span className="font-headline-sm text-headline-sm text-secondary">50+</span>
-                <span className="font-label-sm text-on-surface-variant">Rural Communities</span>
-              </div>
-            </div>
           </div>
           <div className="order-1 md:order-2">
             <div className="relative rounded-xl overflow-hidden shadow-xl aspect-square">
               <div
-                className="w-full h-full bg-cover bg-center"
+                className="w-full h-full bg-contain bg-no-repeat bg-center bg-surface-container-low"
                 style={{
                   backgroundImage:
                     `url(${imagekitUrl('site/about-1-1655720348590-c739c860beed.jpg', 'w-1200,q-80')})`,
@@ -237,7 +226,7 @@ export default function About() {
           </div>
           <div className="md:w-1/2 h-64 md:h-auto relative">
             <div
-              className="w-full h-full bg-cover bg-center"
+              className="w-full h-full bg-contain bg-no-repeat bg-center bg-surface-container-low"
               style={{
                 backgroundImage:
                   `url(${imagekitUrl('site/about-2-1573164574511-73c773193279.jpg', 'w-1200,q-80')})`,

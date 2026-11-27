@@ -1,3 +1,4 @@
+import SafeImage from '../../components/ui/SafeImage'
 import { useEffect, useState } from 'react'
 import Icon from '../../components/ui/Icon'
 import { useAuth } from '../../context/AuthContext'
@@ -114,12 +115,12 @@ export default function DashboardProfile() {
         <div className="flex items-center gap-4 mb-lg pb-lg border-b border-outline-variant/30">
           <div className="relative shrink-0">
             {user?.profile_picture ? (
-              <img
+              <SafeImage
                 src={user.profile_picture}
                 alt=""
                 loading="lazy"
                 decoding="async"
-                className="w-16 h-16 rounded-full object-cover"
+                className="w-16 h-16 rounded-lg bg-surface-container-low object-contain"
               />
             ) : (
               <div className="w-16 h-16 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-headline-md text-headline-md">

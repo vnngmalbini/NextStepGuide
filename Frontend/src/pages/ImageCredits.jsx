@@ -1,3 +1,4 @@
+import SafeImage from '../components/ui/SafeImage'
 import credits from '../data/imageCredits.json'
 import { PHOTO_ALT } from '../data/careerImages'
 
@@ -19,13 +20,13 @@ export default function ImageCredits() {
       <ul className="mt-8 divide-y divide-outline-variant/40 border-y border-outline-variant/40">
         {entries.map(([slug, c]) => (
           <li key={slug} className="flex gap-4 py-4">
-            <img
+            <SafeImage
               src={`/images/careers/${slug}-384.webp`}
               alt=""
               width="96"
               height="72"
               loading="lazy"
-              className="h-[72px] w-24 shrink-0 rounded-lg object-cover"
+              className="h-[72px] w-24 shrink-0 rounded-lg object-contain"
             />
             <div className="min-w-0 text-sm leading-relaxed">
               <p className="font-semibold text-[#14231a]">{PHOTO_ALT[slug] || c.title}</p>

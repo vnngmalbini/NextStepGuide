@@ -1,7 +1,9 @@
 from django.conf import settings
 from django.contrib.auth.tokens import PasswordResetTokenGenerator
 from django.core.mail import send_mail
-from django.db.models import Count
+from django.db.models import Count, IntegerField, OuterRef, Prefetch, Q, Subquery
+from django.db.models.functions import Coalesce
+from programme_imports.visibility import public_course_query
 from django.utils.encoding import force_bytes
 from django.utils.http import urlsafe_base64_encode
 from django_filters.rest_framework import DjangoFilterBackend
@@ -18,13 +20,15 @@ from common.permissions import (
     IsSelfProfileOrCounselorOrAdmin,
 )
 
-from .models import CounselorProfile, District, DonorProfile, Institution, Notification, User, YouthProfile
+from .models import SHS_ELECTIVE_TITLES, CounselorProfile, District, DonorProfile, Institution, Notification, SHSProgramme, User, YouthProfile
 from .serializers import (
     AdminUserSerializer,
     ChangePasswordSerializer,
     CounselorProfileSerializer,
     DistrictSerializer,
     DonorProfileSerializer,
+    InstitutionDetailSerializer,
+    InstitutionDirectorySerializer,
     InstitutionSerializer,
     NotificationSerializer,
     PasswordResetConfirmSerializer,
@@ -134,13 +138,73 @@ class UserViewSet(viewsets.ModelViewSet):
 
 
 class InstitutionViewSet(viewsets.ModelViewSet):
-    queryset = Institution.objects.annotate(courses_count=Count('courses', distinct=True)).order_by('name')
+    queryset = Institution.objects.annotate(
+        courses_count=Count('courses', filter=public_course_query('courses__'), distinct=True),
+        shs_programme_count=Count('shs_programmes', distinct=True) - Count(
+            'shs_programmes', filter=Q(shs_programmes__title__in=SHS_ELECTIVE_TITLES), distinct=True,
+        ),
+    ).order_by('name')
     serializer_class = InstitutionSerializer
     permission_classes = [IsAuthenticatedCreateOrAdminWrite]
     filter_backends = [DjangoFilterBackend, filters.SearchFilter]
     filterset_fields = ['type', 'region']
     search_fields = ['name', 'location', 'region', 'description']
     pagination_class = None  # frontend dropdowns need the complete filtered list, not one page of it
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        if self.action == 'list' and self.request.query_params.get('view') == 'directory':
+            from careers.models import Course
+
+            courses = Course.objects.filter(public_course_query())
+            course_counts = courses.filter(institution_id=OuterRef('pk')).order_by().values('institution_id').annotate(total=Count('pk')).values('total')
+            reviewed_course_counts = courses.filter(
+                institution_id=OuterRef('pk'),
+                import_record__publication_status='published',
+                offerings__source_urls__0__isnull=False,
+            ).order_by().values('institution_id').annotate(total=Count('pk', distinct=True)).values('total')
+            school_counts = Institution.shs_programmes.through.objects.filter(
+                institution_id=OuterRef('pk'),
+            ).exclude(shsprogramme__title__in=SHS_ELECTIVE_TITLES).order_by().values('institution_id').annotate(total=Count('pk')).values('total')
+            return Institution.objects.exclude(type=Institution.Type.TVET_CENTRE).only(
+                'id', 'name', 'type', 'region', 'location', 'logo_url', 'description', 'application_url', 'verification_source',
+            ).annotate(
+                courses_count=Coalesce(Subquery(course_counts, output_field=IntegerField()), 0),
+                shs_programme_count=Coalesce(Subquery(school_counts, output_field=IntegerField()), 0),
+                source_backed_programme_count=Coalesce(Subquery(reviewed_course_counts, output_field=IntegerField()), 0)
+                + Coalesce(Subquery(school_counts, output_field=IntegerField()), 0),
+            ).prefetch_related(
+                'application_fees',
+                Prefetch('courses', queryset=courses.only('title', 'institution_id').order_by('title', 'pk')[:3], to_attr='directory_course_preview'),
+                Prefetch('shs_programmes', queryset=SHSProgramme.objects.exclude(
+                    title__in=SHS_ELECTIVE_TITLES,
+                ).only('title').order_by('title', 'pk')[:3], to_attr='directory_shs_preview'),
+            )
+        if self.action == 'retrieve':
+            return queryset.prefetch_related('application_fees', 'shs_programmes')
+        return queryset
+
+    def get_serializer_class(self):
+        if self.action == 'retrieve':
+            return InstitutionDetailSerializer
+        if self.action == 'list' and self.request.query_params.get('view') == 'directory':
+            return InstitutionDirectorySerializer
+        return super().get_serializer_class()
+
+    def paginate_queryset(self, queryset):
+        if self.action == 'list' and self.request.query_params.get('view') == 'directory':
+            from rest_framework.pagination import PageNumberPagination
+            self._directory_paginator = PageNumberPagination()
+            self._directory_paginator.page_size = 24
+            return self._directory_paginator.paginate_queryset(
+                queryset.order_by('type', 'name', 'id'), self.request, view=self
+            )
+        return super().paginate_queryset(queryset)
+
+    def get_paginated_response(self, data):
+        if hasattr(self, '_directory_paginator'):
+            return self._directory_paginator.get_paginated_response(data)
+        return super().get_paginated_response(data)
 
 
 class DistrictViewSet(viewsets.ModelViewSet):
@@ -189,6 +253,15 @@ class NotificationViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = NotificationSerializer
     permission_classes = [permissions.IsAuthenticated]
     pagination_class = None
+
+    def list(self, request, *args, **kwargs):
+        from rest_framework.pagination import PageNumberPagination
+        qs = self.filter_queryset(self.get_queryset())
+        if 'page' in request.query_params:
+            paginator = PageNumberPagination()
+            page = paginator.paginate_queryset(qs, request, view=self)
+            return paginator.get_paginated_response(self.get_serializer(page, many=True).data)
+        return Response(self.get_serializer(qs.order_by('is_read', '-created_at')[:100], many=True).data)
 
     def get_queryset(self):
         return Notification.objects.filter(user=self.request.user)

@@ -1,19 +1,11 @@
-import { useEffect, useState } from 'react'
 import ContentCard from '../components/dashboard/ContentCard'
 import NextStep from '../components/ui/NextStep'
-import { apiGet } from '../services/apiClient'
+import { useApiResource } from '../hooks/useApiResource'
+import { ResourceGridSkeleton } from '../components/ui/Skeleton'
 
 export default function LearningHub() {
-  const [resources, setResources] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [loadError, setLoadError] = useState('')
-
-  useEffect(() => {
-    apiGet('/learning-resources/')
-      .then((data) => setResources(data.results ?? data))
-      .catch(() => setLoadError('Could not load learning resources right now.'))
-      .finally(() => setLoading(false))
-  }, [])
+  const { data, loading, error: loadError, reload } = useApiResource('/learning-resources/')
+  const resources = data?.results ?? data ?? []
 
   return (
     <div className="mx-auto max-w-7xl px-margin-mobile py-10 md:px-margin-desktop">
@@ -26,18 +18,31 @@ export default function LearningHub() {
         your options better.
       </p>
 
-      {loading ? (
-        <p className="mt-10 text-on-surface-variant">Loading learning resources…</p>
-      ) : loadError ? (
-        <p className="mt-10 text-error">{loadError}</p>
+      {loading && resources.length === 0 ? (
+        <ResourceGridSkeleton />
+      ) : loadError && resources.length === 0 ? (
+        <div className="mt-10 rounded-2xl border border-red-200 bg-red-50 p-6 text-center text-error" role="alert">
+          <p>{loadError}</p>
+          <button type="button" onClick={() => reload()} className="mt-3 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white">
+            Try again
+          </button>
+        </div>
       ) : resources.length === 0 ? (
         <p className="mt-10 text-on-surface-variant">No learning resources are listed yet. Check back soon.</p>
       ) : (
-        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {resources.map((item) => (
-            <ContentCard key={item.id} {...item} actionLabel="Start learning" />
-          ))}
-        </div>
+        <>
+          {loadError && (
+            <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="alert">
+              {loadError} Showing the last available resources.
+              <button type="button" onClick={() => reload()} className="ml-2 font-semibold underline">Retry</button>
+            </div>
+          )}
+          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {resources.map((item) => (
+              <ContentCard key={item.id} {...item} actionLabel="Start learning" />
+            ))}
+          </div>
+        </>
       )}
 
       <div className="mt-12">

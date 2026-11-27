@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import Icon from '../ui/Icon'
+import { Skeleton } from '../ui/Skeleton'
 
 /**
- * A 4:3 photo from data/careerImages.js (`photo` = the object returned by
+ * A contained photo from data/careerImages.js (`photo` = the object returned by
  * photo()/careerPhoto()/fieldPhoto(), or null). Shows a neutral placeholder
  * when there is no photo for this career or the file fails to load, so the
  * card layout never jumps and never shows a broken image.
@@ -15,13 +16,16 @@ export default function CareerPhoto({
   className = '',
   eager = false,
   decorative = false,
-  fit = 'cover',
+  aspect = '4/3',
 }) {
-  const [failed, setFailed] = useState(false)
+  const [failedSrc, setFailedSrc] = useState(null)
+  const [loadedSrc, setLoadedSrc] = useState(null)
+  const aspectClass = aspect === '16/10' ? 'aspect-[16/10]' : 'aspect-[4/3]'
 
   return (
-    <div className={`relative aspect-[4/3] w-full overflow-hidden bg-[#eef2e9] ${className}`}>
-      {photo && !failed ? (
+    <div className={`media-frame ${aspectClass} w-full ${className}`}>
+      {photo && failedSrc !== photo.src && loadedSrc !== photo.src && <Skeleton className="absolute inset-0 h-full w-full" />}
+      {photo && failedSrc !== photo.src ? (
         <img
           src={photo.src}
           srcSet={photo.srcSet}
@@ -31,11 +35,12 @@ export default function CareerPhoto({
           height="480"
           loading={eager ? 'eager' : 'lazy'}
           decoding="async"
-          onError={() => setFailed(true)}
-          className={`h-full w-full ${fit === 'contain' ? 'object-contain' : 'object-cover'} object-center`}
+          onLoad={() => setLoadedSrc(photo.src)}
+          onError={() => setFailedSrc(photo.src)}
+          className="media-frame-image"
         />
       ) : (
-        <div className="flex h-full w-full items-center justify-center" aria-hidden="true">
+        <div className="media-frame-placeholder" aria-hidden="true">
           <Icon name="work" className="text-[40px] text-primary/35" />
         </div>
       )}

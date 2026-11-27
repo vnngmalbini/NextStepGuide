@@ -10,6 +10,7 @@ import DashboardLayout from './components/layout/DashboardLayout'
 import PageLayout from './components/layout/PageLayout'
 import { DASHBOARD_PAGES } from './config/dashboardRoutes'
 import Home from './pages/Home'
+import { CardGridSkeleton, LoadingStatus, Skeleton } from './components/ui/Skeleton'
 
 // Everything but Home is code-split: most visits only ever touch the
 // public site, so the ~30 dashboard/admin pages (and their dependencies)
@@ -29,6 +30,7 @@ const OpportunitiesHub = lazy(() => import('./pages/OpportunitiesHub'))
 const CareerDetail = lazy(() => import('./pages/CareerDetail'))
 const CourseDetail = lazy(() => import('./pages/CourseDetail'))
 const InstitutionsDirectory = lazy(() => import('./pages/InstitutionsDirectory'))
+const ProgrammesDirectory = lazy(() => import('./pages/ProgrammesDirectory'))
 const InstitutionDetail = lazy(() => import('./pages/InstitutionDetail'))
 const Stories = lazy(() => import('./pages/Stories'))
 const HelpCentre = lazy(() => import('./pages/HelpCentre'))
@@ -39,6 +41,7 @@ const Donate = lazy(() => import('./pages/Donate'))
 const SearchResults = lazy(() => import('./pages/SearchResults'))
 const PurchaseForm = lazy(() => import('./pages/PurchaseForm'))
 const About = lazy(() => import('./pages/About'))
+const InformationStandards = lazy(() => import('./pages/InformationStandards'))
 const HowItWorks = lazy(() => import('./pages/HowItWorks'))
 const ImageCredits = lazy(() => import('./pages/ImageCredits'))
 const ContactUs = lazy(() => import('./pages/ContactUs'))
@@ -50,8 +53,14 @@ const BooksHub = lazy(() => import('./pages/BooksHub'))
 
 function RouteFallback() {
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <span className="material-symbols-outlined text-primary text-3xl animate-spin">progress_activity</span>
+    <div className="flex min-h-screen items-center justify-center bg-surface px-6" aria-busy="true">
+      <LoadingStatus label="Loading page" />
+      <div className="w-full max-w-5xl space-y-6">
+        <Skeleton className="h-8 w-40 rounded-lg" />
+        <Skeleton className="h-14 w-3/4 rounded-lg" />
+        <Skeleton className="h-5 w-full max-w-xl rounded-lg" />
+        <CardGridSkeleton count={3} className="sm:grid-cols-3" />
+      </div>
     </div>
   )
 }
@@ -62,8 +71,11 @@ function RouteFallback() {
 // way RouteFallback would.
 function PageFallback() {
   return (
-    <div className="flex items-center justify-center py-24">
-      <span className="material-symbols-outlined text-primary text-3xl animate-spin">progress_activity</span>
+    <div className="space-y-6 py-8" aria-busy="true">
+      <LoadingStatus label="Loading content" />
+      <Skeleton className="h-9 w-2/3 max-w-md rounded-lg" />
+      <Skeleton className="h-5 w-full max-w-xl rounded-lg" />
+      <CardGridSkeleton count={3} />
     </div>
   )
 }
@@ -118,6 +130,8 @@ export default function App() {
           <Route path="/careers/:careerId" element={withPageLayout(CareerDetail)} />
           <Route path="/courses/:courseId" element={withPageLayout(CourseDetail)} />
           <Route path="/institutions" element={withPageLayout(InstitutionsDirectory)} />
+          <Route path="/programmes" element={withPageLayout(ProgrammesDirectory)} />
+          <Route path="/information-standards" element={withPageLayout(InformationStandards)} />
           <Route path="/institutions/:institutionId" element={withPageLayout(InstitutionDetail)} />
           <Route path="/stories" element={withPageLayout(Stories)} />
           <Route path="/help" element={withPageLayout(HelpCentre)} />

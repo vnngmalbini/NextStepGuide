@@ -23,7 +23,7 @@ Run with: python manage.py seed_college_of_education_forms [--dry-run]
 from django.core.management.base import BaseCommand
 from django.db import transaction
 
-from accounts.models import Institution
+from accounts.models import Institution, normalize_institution_name
 from marketplace.models import ApplicationForm
 
 PORTAL_URL = 'https://admission.coeportal.edu.gh'
@@ -103,7 +103,14 @@ class Command(BaseCommand):
                     # cleaned, so look for either spelling.
                     institution = (
                         Institution.objects.filter(name=existing_name, type=COE).first()
-                        or Institution.objects.get(name=display_name, type=COE)
+                        or Institution.objects.filter(
+                            normalized_name=normalize_institution_name(existing_name),
+                            type=COE,
+                        ).first()
+                        or Institution.objects.get(
+                            normalized_name=normalize_institution_name(display_name),
+                            type=COE,
+                        )
                     )
                     changes = []
                     # Clean the stored name only where it differs (scraping
@@ -121,10 +128,9 @@ class Command(BaseCommand):
                         updated_institutions.append(f'{display_name}: ' + '; '.join(changes))
                         institution.save()
                 else:
-                    institution, was_created = Institution.objects.get_or_create(
-                        name=display_name,
-                        type=COE,
-                        defaults={'region': region, 'application_url': PORTAL_URL},
+                    institution, was_created = Institution.objects.get_or_create_by_name(
+                        display_name,
+                        defaults={'type': COE, 'region': region, 'application_url': PORTAL_URL},
                     )
                     if was_created:
                         created_institutions.append(f'{display_name} ({region})')

@@ -12,3 +12,7 @@ media/
 # Dropout model artifacts and private training data (student records) never go in git.
 risk/model_artifacts/
 data/private/
+var/
+
+# Purchase receipts must never be published or committed.
+private_uploads/

@@ -1,0 +1,572 @@
+[
+  {
+    "title": "BSc Computerized Accounting",
+    "level": "bachelors",
+    "pathway": "fulltime",
+    "duration": "4 Years",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/degree-programmes/"
+  },
+  {
+    "title": "BSc Computerized Accounting (Weekend Top-up)",
+    "level": "bachelors",
+    "pathway": "topup",
+    "duration": "",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/degree-programmes/"
+  },
+  {
+    "title": "BSc Applied Statistics and Computing",
+    "level": "bachelors",
+    "pathway": "fulltime",
+    "duration": "4 Years",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/degree-programmes/"
+  },
+  {
+    "title": "BSc Applied Statistics and Computing (Weekend Top-up)",
+    "level": "bachelors",
+    "pathway": "topup",
+    "duration": "",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/degree-programmes/"
+  },
+  {
+    "title": "BSc Tourism Management",
+    "level": "bachelors",
+    "pathway": "fulltime",
+    "duration": "4 Years",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/degree-programmes/"
+  },
+  {
+    "title": "BSc Tourism Management (Weekend Top-up)",
+    "level": "bachelors",
+    "pathway": "topup",
+    "duration": "",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/degree-programmes/"
+  },
+  {
+    "title": "BSc Medical Laboratory Technology",
+    "level": "bachelors",
+    "pathway": "fulltime",
+    "duration": "4 Years",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/degree-programmes/"
+  },
+  {
+    "title": "BSc Medical Laboratory Technology (Weekend Top-up)",
+    "level": "bachelors",
+    "pathway": "topup",
+    "duration": "",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/degree-programmes/"
+  },
+  {
+    "title": "BSc Food Processing Technology",
+    "level": "bachelors",
+    "pathway": "fulltime",
+    "duration": "4 Years",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/degree-programmes/"
+  },
+  {
+    "title": "BSc Food Processing Technology (Weekend Top-up)",
+    "level": "bachelors",
+    "pathway": "topup",
+    "duration": "",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/degree-programmes/"
+  },
+  {
+    "title": "BSc Mechanical Engineering",
+    "level": "bachelors",
+    "pathway": "fulltime",
+    "duration": "4 Years",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/degree-programmes/"
+  },
+  {
+    "title": "BSc Mechanical Engineering (Weekend Top-up)",
+    "level": "bachelors",
+    "pathway": "topup",
+    "duration": "",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/degree-programmes/"
+  },
+  {
+    "title": "BSc Electrical and Electronic Engineering",
+    "level": "bachelors",
+    "pathway": "fulltime",
+    "duration": "4 Years",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/degree-programmes/"
+  },
+  {
+    "title": "BSc Electrical and Electronic Engineering (Weekend Top-up)",
+    "level": "bachelors",
+    "pathway": "topup",
+    "duration": "",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/degree-programmes/"
+  },
+  {
+    "title": "BSc Automobile Engineering",
+    "level": "bachelors",
+    "pathway": "fulltime",
+    "duration": "4 Years",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/degree-programmes/"
+  },
+  {
+    "title": "BSc Automobile Engineering (Weekend Top-up)",
+    "level": "bachelors",
+    "pathway": "topup",
+    "duration": "",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/degree-programmes/"
+  },
+  {
+    "title": "BSc Marketing and Communication Studies",
+    "level": "bachelors",
+    "pathway": "fulltime",
+    "duration": "4 Years",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/degree-programmes/"
+  },
+  {
+    "title": "BSc Management Studies",
+    "level": "bachelors",
+    "pathway": "fulltime",
+    "duration": "4 Years",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/degree-programmes/"
+  },
+  {
+    "title": "BTech Data Communication and Networking",
+    "level": "bachelors",
+    "pathway": "fulltime",
+    "duration": "4 Years",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/degree-programmes/"
+  },
+  {
+    "title": "BTech Ecological Agriculture",
+    "level": "bachelors",
+    "pathway": "fulltime",
+    "duration": "4 Years",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/degree-programmes/"
+  },
+  {
+    "title": "BTech Ecological Agriculture (Weekend Top-up)",
+    "level": "bachelors",
+    "pathway": "topup",
+    "duration": "",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/degree-programmes/"
+  },
+  {
+    "title": "BTech Agricultural Engineering",
+    "level": "bachelors",
+    "pathway": "fulltime",
+    "duration": "4 Years",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/degree-programmes/"
+  },
+  {
+    "title": "BTech Agricultural Engineering (Weekend Top-up)",
+    "level": "bachelors",
+    "pathway": "topup",
+    "duration": "",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/degree-programmes/"
+  },
+  {
+    "title": "BTech Hospitality Management",
+    "level": "bachelors",
+    "pathway": "fulltime",
+    "duration": "4 Years",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/degree-programmes/"
+  },
+  {
+    "title": "BTech Hospitality Management (Weekend Top-up)",
+    "level": "bachelors",
+    "pathway": "topup",
+    "duration": "",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/degree-programmes/"
+  },
+  {
+    "title": "BTech Civil Engineering",
+    "level": "bachelors",
+    "pathway": "fulltime",
+    "duration": "4 Years",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/degree-programmes/"
+  },
+  {
+    "title": "BTech Civil Engineering (Weekend Top-up)",
+    "level": "bachelors",
+    "pathway": "topup",
+    "duration": "",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/degree-programmes/"
+  },
+  {
+    "title": "BTech Building Technology",
+    "level": "bachelors",
+    "pathway": "fulltime",
+    "duration": "4 Years",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/degree-programmes/"
+  },
+  {
+    "title": "BTech Building Technology (Weekend Top-up)",
+    "level": "bachelors",
+    "pathway": "topup",
+    "duration": "",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/degree-programmes/"
+  },
+  {
+    "title": "BTech Industrial Art",
+    "level": "bachelors",
+    "pathway": "fulltime",
+    "duration": "4 Years",
+    "campus": "Sumbrungu",
+    "options": "Options: Graphics/Communication Design, Fashion Design and Textiles, Sculpture, Ceramics, and Painting and Decorating.",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/degree-programmes/"
+  },
+  {
+    "title": "BTech Industrial Art (Weekend Top-up)",
+    "level": "bachelors",
+    "pathway": "topup",
+    "duration": "",
+    "campus": "Sumbrungu",
+    "options": "Options: Graphic Design, Fashion Design and Textiles, Sculpture, Ceramics, and Painting and Decorating.",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/degree-programmes/"
+  },
+  {
+    "title": "BTech Procurement, Logistics and Supply Chain Management",
+    "level": "bachelors",
+    "pathway": "fulltime",
+    "duration": "4 Years",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/degree-programmes/"
+  },
+  {
+    "title": "BTech Procurement and Supply Chain Management (Weekend Top-up)",
+    "level": "bachelors",
+    "pathway": "topup",
+    "duration": "",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/degree-programmes/"
+  },
+  {
+    "title": "BTech Marketing (Weekend Top-up)",
+    "level": "bachelors",
+    "pathway": "topup",
+    "duration": "",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/degree-programmes/"
+  },
+  {
+    "title": "BTech Secretaryship and Management Studies (Weekend Top-up)",
+    "level": "bachelors",
+    "pathway": "topup",
+    "duration": "",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/degree-programmes/"
+  },
+  {
+    "title": "MSc in Animal Science",
+    "level": "masters",
+    "pathway": "masters",
+    "duration": "2 Years",
+    "campus": "",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/post-graduate-programmes/"
+  },
+  {
+    "title": "MSc in Crop Science",
+    "level": "masters",
+    "pathway": "masters",
+    "duration": "2 Years",
+    "campus": "",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/post-graduate-programmes/"
+  },
+  {
+    "title": "MSc in Agricultural Farm Power and Machinery Engineering",
+    "level": "masters",
+    "pathway": "masters",
+    "duration": "2 Years",
+    "campus": "",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/post-graduate-programmes/"
+  },
+  {
+    "title": "MSc in Irrigation and Drainage Engineering",
+    "level": "masters",
+    "pathway": "masters",
+    "duration": "2 Years",
+    "campus": "",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/post-graduate-programmes/"
+  },
+  {
+    "title": "MSc in Postharvest Engineering",
+    "level": "masters",
+    "pathway": "masters",
+    "duration": "2 Years",
+    "campus": "",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/post-graduate-programmes/"
+  },
+  {
+    "title": "HND Accountancy",
+    "level": "hnd",
+    "pathway": "hnd",
+    "duration": "",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": true,
+    "source_url": "https://bolgatu.edu.gh/diploma-programmes/"
+  },
+  {
+    "title": "HND Agricultural Engineering",
+    "level": "hnd",
+    "pathway": "hnd",
+    "duration": "",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/diploma-programmes/"
+  },
+  {
+    "title": "HND Civil Engineering",
+    "level": "hnd",
+    "pathway": "hnd",
+    "duration": "",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/diploma-programmes/"
+  },
+  {
+    "title": "HND Hotel Catering and Institutional Management",
+    "level": "hnd",
+    "pathway": "hnd",
+    "duration": "",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/diploma-programmes/"
+  },
+  {
+    "title": "HND Marketing",
+    "level": "hnd",
+    "pathway": "hnd",
+    "duration": "",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": true,
+    "source_url": "https://bolgatu.edu.gh/diploma-programmes/"
+  },
+  {
+    "title": "HND Secretaryship and Management Studies",
+    "level": "hnd",
+    "pathway": "hnd",
+    "duration": "",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": true,
+    "source_url": "https://bolgatu.edu.gh/diploma-programmes/"
+  },
+  {
+    "title": "HND Statistics",
+    "level": "hnd",
+    "pathway": "hnd",
+    "duration": "",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/diploma-programmes/"
+  },
+  {
+    "title": "HND Procurement and Logistics Management",
+    "level": "hnd",
+    "pathway": "hnd",
+    "duration": "",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": true,
+    "source_url": "https://bolgatu.edu.gh/diploma-programmes/"
+  },
+  {
+    "title": "HND Building Technology",
+    "level": "hnd",
+    "pathway": "hnd",
+    "duration": "",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/diploma-programmes/"
+  },
+  {
+    "title": "HND Industrial Art",
+    "level": "hnd",
+    "pathway": "hnd",
+    "duration": "",
+    "campus": "Sumbrungu",
+    "options": "Options: Graphic Design, Fashion Design and Textiles, Ceramics, Leather Work, Sculpture, and Painting and Decorating.",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/diploma-programmes/"
+  },
+  {
+    "title": "HND Ecological Agriculture",
+    "level": "hnd",
+    "pathway": "hnd",
+    "duration": "",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/diploma-programmes/"
+  },
+  {
+    "title": "HND Electrical/Electronic Engineering",
+    "level": "hnd",
+    "pathway": "hnd",
+    "duration": "",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/diploma-programmes/"
+  },
+  {
+    "title": "HND Mechanical Engineering",
+    "level": "hnd",
+    "pathway": "hnd",
+    "duration": "",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/diploma-programmes/"
+  },
+  {
+    "title": "HND Automobile Engineering",
+    "level": "hnd",
+    "pathway": "hnd",
+    "duration": "",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/diploma-programmes/"
+  },
+  {
+    "title": "HND Welding and Fabrication Engineering",
+    "level": "hnd",
+    "pathway": "hnd",
+    "duration": "",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/diploma-programmes/"
+  },
+  {
+    "title": "HND Medical Laboratory Technology",
+    "level": "hnd",
+    "pathway": "hnd",
+    "duration": "",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/diploma-programmes/"
+  },
+  {
+    "title": "HND Banking and Finance",
+    "level": "hnd",
+    "pathway": "hnd",
+    "duration": "",
+    "campus": "Sumbrungu",
+    "options": "",
+    "evening": false,
+    "source_url": "https://bolgatu.edu.gh/diploma-programmes/"
+  }
+]

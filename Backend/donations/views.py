@@ -98,7 +98,7 @@ class DonationViewSet(mixins.CreateModelMixin, mixins.ListModelMixin, viewsets.G
             donor_name=donor_name or None,
             donor_email=donor_email,
             amount=amount,
-            reference=f'DERA-{uuid.uuid4().hex[:20].upper()}',
+            reference=f'NextStepGuide-{uuid.uuid4().hex[:20].upper()}',
         )
         data = self.get_serializer(donation).data
         data['public_key'] = settings.PAYSTACK_PUBLIC_KEY

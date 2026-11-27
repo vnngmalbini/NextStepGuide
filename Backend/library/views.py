@@ -3,6 +3,7 @@ from datetime import timedelta
 import re
 
 import requests
+from django.db import transaction
 from django.db.models import Count, Q
 from django.db.models.functions import Coalesce
 from django.http import HttpResponse
@@ -35,7 +36,7 @@ class LibrarianUnavailable(APIException):
 class LibrarianMessageViewSet(viewsets.ModelViewSet):
     serializer_class = LibrarianMessageSerializer
     permission_classes = [permissions.IsAuthenticated]
-    http_method_names = ['get', 'post', 'head', 'options']
+    http_method_names = ['get', 'post', 'delete', 'head', 'options']
     pagination_class = None
 
     def get_queryset(self):
@@ -81,6 +82,22 @@ class LibrarianMessageViewSet(viewsets.ModelViewSet):
 
         serializer = self.get_serializer([user_message, assistant_message], many=True)
         return Response(serializer.data, status=status.HTTP_201_CREATED)
+
+    @action(detail=False, methods=['delete'], url_path='reset')
+    @transaction.atomic
+    def reset(self, request):
+        youth_profile = getattr(request.user, 'youth_profile', None)
+        if youth_profile is None:
+            raise PermissionDenied('Only youth accounts can use the Growth Librarian.')
+
+        conversation, _ = LibrarianConversation.objects.get_or_create(youth=youth_profile)
+        conversation.messages.all().delete()
+        welcome = LibrarianMessage.objects.create(
+            conversation=conversation,
+            role=LibrarianMessage.Role.ASSISTANT,
+            content=build_welcome_message(youth_profile),
+        )
+        return Response(self.get_serializer(welcome).data)
 
 
 def _safe_filename(book, ext, label=None):
