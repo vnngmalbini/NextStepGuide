@@ -1,3 +1,4 @@
+import ErrorState, { ErrorNotice } from '../components/ui/ErrorState'
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import Icon from '../components/ui/Icon'
@@ -93,13 +94,13 @@ export default function SearchResults() {
         </form>
 
         {loading && hasResults && <p role="status" className="mb-4 text-sm text-on-surface-variant">Updating search results...</p>}
-        {loadError && <p role="alert" className="mb-4 text-error">{loadError} <button onClick={() => setRetryKey(n => n + 1)} className="underline">Retry</button></p>}
+        {loadError && hasResults && <ErrorNotice className="mb-4" message={loadError} onRetry={() => setRetryKey(n => n + 1)} />}
         {!query.trim() ? (
           <p className="text-on-surface-variant text-center py-xl">Type something above to start searching.</p>
         ) : loading && !hasResults ? (
           <ListSkeleton className="py-xl" />
         ) : loadError && !hasResults ? (
-          <p className="text-error text-center py-xl">{loadError}</p>
+          <ErrorState className="my-8" title="We couldn't search right now" message={loadError} onRetry={() => setRetryKey(n => n + 1)} />
         ) : totalResults === 0 ? (
           <p className="text-on-surface-variant text-center py-xl">
             No results for &quot;{query}&quot;. Try a different search term.

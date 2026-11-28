@@ -54,15 +54,15 @@ export default function NavDrawer({ open, onClose }) {
 
   return (
     <div
-      className={`fixed inset-0 z-[60] transition-opacity duration-300 ${
+      className={`fixed inset-0 z-[75] transition-opacity duration-300 ease-emphasized ${
         open ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
       }`}
       aria-hidden={!open}
     >
       <div className="absolute inset-0 bg-on-background/40 backdrop-blur-sm" onClick={onClose} />
       <aside
-        className={`absolute top-0 left-0 flex h-full w-full max-w-sm flex-col bg-surface-container-lowest shadow-2xl transition-transform duration-300 ease-out ${
-          open ? 'translate-x-0' : '-translate-x-full'
+        className={`absolute top-0 right-0 flex h-full w-full max-w-sm flex-col bg-surface-container-lowest shadow-2xl transition-transform ${
+          open ? 'translate-x-0 duration-[420ms] ease-out-soft' : 'translate-x-full duration-[260ms] ease-emphasized'
         }`}
         aria-label="Site menu"
       >
@@ -73,7 +73,7 @@ export default function NavDrawer({ open, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full p-2 text-on-surface-variant transition-colors hover:bg-surface-container"
+            className="pressable rounded-full p-2 text-on-surface-variant hover:bg-surface-container"
             aria-label="Close menu"
           >
             <Icon name="close" />
@@ -91,8 +91,8 @@ export default function NavDrawer({ open, onClose }) {
                     aria-current={active ? 'page' : undefined}
                     className={
                       active
-                        ? 'flex items-center gap-3 rounded-xl bg-primary-container px-sm py-3 font-label-lg text-label-lg text-on-primary-container'
-                        : 'flex items-center gap-3 rounded-xl px-sm py-3 font-label-lg text-label-lg text-on-surface transition-colors hover:bg-surface-container'
+                        ? 'pressable flex items-center gap-3 rounded-xl bg-primary-container px-sm py-3 font-label-lg text-label-lg text-on-primary-container'
+                        : 'pressable flex items-center gap-3 rounded-xl px-sm py-3 font-label-lg text-label-lg text-on-surface hover:bg-surface-container'
                     }
                   >
                     <Icon name={section.icon || 'home'} filled={active} />
@@ -117,8 +117,8 @@ export default function NavDrawer({ open, onClose }) {
                         aria-current={active ? 'page' : undefined}
                         className={
                           active
-                            ? 'flex items-center gap-3 rounded-xl bg-primary-container px-sm py-3 font-label-lg text-label-lg text-on-primary-container'
-                            : 'flex items-center gap-3 rounded-xl px-sm py-3 font-label-lg text-label-lg text-on-surface transition-colors hover:bg-surface-container'
+                            ? 'pressable flex items-center gap-3 rounded-xl bg-primary-container px-sm py-3 font-label-lg text-label-lg text-on-primary-container'
+                            : 'pressable flex items-center gap-3 rounded-xl px-sm py-3 font-label-lg text-label-lg text-on-surface hover:bg-surface-container'
                         }
                       >
                         <Icon name={link.icon} filled={active} />
@@ -137,7 +137,7 @@ export default function NavDrawer({ open, onClose }) {
             <button
               type="button"
               onClick={handleLogout}
-              className="w-full rounded-full border-2 border-outline py-3 text-center font-label-md text-label-md text-on-surface-variant transition-all hover:bg-surface-container"
+              className="pressable w-full rounded-xl border border-outline-variant py-3 text-center font-label-md text-label-md text-[#14231a] hover:bg-surface-container"
             >
               Log Out
             </button>
@@ -145,13 +145,13 @@ export default function NavDrawer({ open, onClose }) {
             <>
               <Link
                 to="/signup"
-                className="w-full rounded-full bg-primary py-3 text-center font-label-md text-label-md text-on-primary transition-all hover:shadow-lg"
+                className="pressable w-full rounded-xl bg-primary py-3 text-center font-label-md text-label-md text-on-primary shadow-sm hover:shadow-md"
               >
                 Sign Up
               </Link>
               <Link
                 to="/login"
-                className="w-full rounded-full border-2 border-outline py-3 text-center font-label-md text-label-md text-on-surface-variant transition-all hover:bg-surface-container"
+                className="pressable w-full rounded-xl border border-outline-variant py-3 text-center font-label-md text-label-md text-[#14231a] hover:bg-surface-container"
               >
                 Log In
               </Link>

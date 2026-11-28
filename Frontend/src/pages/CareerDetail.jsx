@@ -1,3 +1,4 @@
+import ErrorState, { ErrorNotice } from '../components/ui/ErrorState'
 import { Link, useParams } from 'react-router-dom'
 import {
   DetailBanner,
@@ -27,10 +28,14 @@ export default function CareerDetail() {
       {loading && !career ? (
         <DetailSkeleton photo />
       ) : !career ? (
-        <DetailStatus>{loadError || 'Career not found.'}<button onClick={reload} className="ml-3 underline">Retry</button></DetailStatus>
+        loadError ? (
+        <ErrorState className="my-10" title="We couldn't load this career" message={loadError} onRetry={reload} />
+      ) : (
+        <DetailStatus>Career not found.</DetailStatus>
+      )
       ) : (
         <>
-          {loadError && <p role="alert">{loadError} <button onClick={reload} className="underline">Retry</button></p>}
+          {loadError && <ErrorNotice className="mb-4" message={loadError} onRetry={reload} />}
           <DetailBanner eyebrow={career.career_path.title} title={career.title} icon="work" photo={careerPhoto(career.title)}>
             {career.summary && <p>{career.summary}</p>}
           </DetailBanner>

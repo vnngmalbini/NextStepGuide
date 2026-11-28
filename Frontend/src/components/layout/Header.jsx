@@ -8,16 +8,16 @@ import { getDashboardMetaForUser } from '../../config/dashboardNav'
 import { PUBLIC_NAV, pathIsActive } from '../../config/publicNav'
 
 const linkClass = (active) =>
-  `rounded-lg px-2 py-2 text-[14px] transition-colors xl:px-3 xl:text-[15px] ${
+  `pressable rounded-lg px-2 py-2 text-[14px] xl:px-3 xl:text-[15px] ${
     active
       ? 'bg-[#eef2e9] font-semibold text-[#14231a]'
       : 'font-medium text-on-surface-variant hover:bg-[#f1f4ee] hover:text-[#14231a]'
   }`
 
 const outlineBtn =
-  'inline-flex items-center justify-center rounded-xl border border-outline-variant bg-white font-label-md text-label-md text-[#14231a] transition-colors hover:bg-[#f1f4ee]'
+  'inline-flex items-center justify-center rounded-xl border border-outline-variant bg-white font-label-md text-label-md text-[#14231a] pressable hover:bg-[#f1f4ee]'
 const primaryBtn =
-  'inline-flex items-center justify-center gap-1.5 rounded-xl bg-primary px-4 py-2.5 font-label-md text-label-md text-on-primary shadow-sm transition-shadow hover:shadow-md whitespace-nowrap'
+  'inline-flex items-center justify-center gap-1.5 rounded-xl bg-primary px-4 py-2.5 font-label-md text-label-md text-on-primary shadow-sm pressable hover:shadow-md whitespace-nowrap'
 
 function NavDropdown({ link, active }) {
   const location = useLocation()
@@ -88,8 +88,10 @@ function NavDropdown({ link, active }) {
         />
       </Link>
       <div
-        className={`absolute left-1/2 top-full w-72 -translate-x-1/2 pt-3 transition-all duration-150 ${
-          open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-1 opacity-0'
+        className={`absolute left-1/2 top-full w-72 -translate-x-1/2 origin-top pt-3 transition-[opacity,transform,visibility] ${
+          open
+            ? 'visible translate-y-0 scale-100 opacity-100 duration-300 ease-spring'
+            : 'invisible -translate-y-1 scale-95 opacity-0 duration-150 ease-emphasized'
         }`}
       >
         <div className="flex flex-col gap-0.5 rounded-2xl border border-outline-variant/30 bg-surface-container-lowest p-2 shadow-2xl dark:bg-surface-container">
@@ -101,7 +103,7 @@ function NavDropdown({ link, active }) {
                 to={child.to}
                 tabIndex={open ? 0 : -1}
                 aria-current={childActive ? 'page' : undefined}
-                className={`flex items-center gap-3 whitespace-nowrap rounded-xl px-3 py-2.5 font-label-md text-label-md transition-colors ${
+                className={`pressable flex items-center gap-3 whitespace-nowrap rounded-xl px-3 py-2.5 font-label-md text-label-md ${
                   childActive
                     ? 'bg-primary-container text-on-primary-container'
                     : 'text-on-surface hover:bg-surface-container hover:text-primary'
@@ -131,14 +133,6 @@ export default function Header() {
       <header className="fixed top-0 left-0 z-50 h-16 w-full border-b border-outline-variant/30 bg-white/90 pt-safe backdrop-blur-md">
         <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-margin-mobile md:px-margin-desktop">
           <div className="flex min-w-0 items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setMenuOpen(true)}
-              className="lg:hidden material-symbols-outlined -ml-2 cursor-pointer rounded-full p-2.5 text-2xl text-[#14231a] transition-colors hover:bg-[#f1f4ee]"
-              aria-label="Open menu"
-            >
-              menu
-            </button>
             <Link to="/" className="flex min-w-0 items-center" aria-label="NextStepGuide home">
               <BrandLogo />
             </Link>
@@ -174,7 +168,7 @@ export default function Header() {
               <>
                 <Link
                   to="/login"
-                  className="hidden px-2 font-label-md text-label-md text-on-surface-variant transition-colors hover:text-[#14231a] xl:inline-block"
+                  className="hidden whitespace-nowrap px-2 font-label-md text-label-md text-on-surface-variant pressable hover:text-[#14231a] lg:inline-block"
                 >
                   Log in
                 </Link>
@@ -183,6 +177,19 @@ export default function Header() {
                 </Link>
               </>
             )}
+            {/* Sits beside search on phones and tablets so both controls are
+                within thumb reach on the same side; the drawer opens from the
+                right to match. Hidden from lg, where the full nav shows. */}
+            <button
+              type="button"
+              onClick={() => setMenuOpen(true)}
+              className={`${outlineBtn} h-10 w-10 lg:hidden`}
+              aria-label="Open menu"
+              aria-haspopup="dialog"
+              aria-expanded={menuOpen}
+            >
+              <Icon name="menu" className="text-[22px]" />
+            </button>
           </div>
         </div>
       </header>

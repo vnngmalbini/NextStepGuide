@@ -105,6 +105,12 @@ export default {
       // consistent whether it's a page section, a modal, or a button press.
       transitionTimingFunction: {
         emphasized: 'cubic-bezier(0.2, 0, 0, 1)',
+        // Spring-like: overshoots slightly, then settles. For things that
+        // arrive or respond to a touch (menus, pressed buttons, the drawer).
+        spring: 'cubic-bezier(0.34, 1.36, 0.64, 1)',
+        // Fast start, long gentle stop, like an object coming to rest.
+        // For larger surfaces where an overshoot would feel wobbly.
+        'out-soft': 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
       keyframes: {
         'fade-in-up': {

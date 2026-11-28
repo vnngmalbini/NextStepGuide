@@ -1,3 +1,4 @@
+import ErrorState from '../components/ui/ErrorState'
 import InstitutionLogo from '../components/institution/InstitutionLogo'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
@@ -112,6 +113,19 @@ export default function InstitutionDetail() {
     )
   }
 
+  if (!institution && error) {
+    return (
+      <div className="min-h-screen bg-stone-50/50 py-16 px-4 sm:px-6 lg:px-8">
+        <ErrorState className="mx-auto max-w-md" title="We couldn't load this institution" message={error} onRetry={reload} />
+        <div className="mt-6 text-center">
+          <BackButton to={directoryUrl} className="pressable inline-flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-5 py-2.5 text-sm font-semibold text-stone-800 hover:bg-stone-50">
+            Back to Institutions
+          </BackButton>
+        </div>
+      </div>
+    )
+  }
+
   if (!institution) {
     return (
       <div className="min-h-screen bg-stone-50/50 py-16 px-4 sm:px-6 lg:px-8 text-center">
@@ -123,12 +137,11 @@ export default function InstitutionDetail() {
             Institution Not Found
           </h2>
           <p className="text-sm text-stone-600 mb-6">
-            {error || "We couldn't find the institution you are looking for."}
+            We couldn&apos;t find the institution you are looking for.
           </p>
-          <button onClick={reload} className="mb-4 block w-full text-sm font-semibold text-primary underline">Try again</button>
           <BackButton
             to={directoryUrl}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1a2614] text-white text-sm font-semibold hover:bg-stone-800 transition-colors"
+            className="pressable inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-[#2f5c00]"
           >
             Back to Institutions
           </BackButton>

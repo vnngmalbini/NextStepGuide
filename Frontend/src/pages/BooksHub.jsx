@@ -1,3 +1,4 @@
+import ErrorState, { ErrorNotice } from '../components/ui/ErrorState'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from '../components/ui/Icon'
@@ -342,16 +343,11 @@ export default function BooksHub() {
 
       {/* Content Area */}
       {loading && currentList.length > 0 && <p role="status" className="mt-4 text-sm text-on-surface-variant">Updating books...</p>}
-      {loadError && currentList.length > 0 && <p role="alert" className="mt-4 text-error">{loadError} <button onClick={active.reload} className="underline">Retry</button></p>}
+      {loadError && currentList.length > 0 && <ErrorNotice className="mt-4" message={loadError} onRetry={active.reload} />}
       {loading && currentList.length === 0 ? (
         <CardGridSkeleton count={6} variant="book" className="mt-12 gap-6" />
       ) : loadError && currentList.length === 0 ? (
-        <div className="mt-12 rounded-2xl border border-dashed border-red-200 bg-red-50/50 p-8 text-center text-red-700" role="alert">
-          <p>{loadError}</p>
-          <button type="button" onClick={active.reload} className="mt-3 rounded-xl bg-red-700 px-4 py-2 text-xs font-semibold text-white">
-            Try again
-          </button>
-        </div>
+        <ErrorState className="mt-12" title="We couldn't load the books" message={loadError} onRetry={active.reload} />
       ) : filteredBooks.length === 0 ? (
         <div className="mt-12 rounded-3xl border border-stone-200 bg-white p-12 text-center">
           <Icon name="search_off" className="text-4xl text-stone-300 mx-auto mb-2" />

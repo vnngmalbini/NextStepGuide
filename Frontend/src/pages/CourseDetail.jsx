@@ -1,3 +1,4 @@
+import ErrorState, { ErrorNotice } from '../components/ui/ErrorState'
 import { Link, useParams } from 'react-router-dom'
 import CareerRoleLinks from '../components/career/CareerRoleLinks'
 import {
@@ -47,10 +48,14 @@ export default function CourseDetail() {
       {loading && !course ? (
         <DetailSkeleton />
       ) : !course ? (
-        <DetailStatus>{loadError || 'Course not found.'}<button onClick={reload} className="ml-3 underline">Retry</button></DetailStatus>
+        loadError ? (
+        <ErrorState className="my-10" title="We couldn't load this course" message={loadError} onRetry={reload} />
+      ) : (
+        <DetailStatus>Course not found.</DetailStatus>
+      )
       ) : (
         <>
-          {loadError && <p role="alert">{loadError} <button onClick={reload} className="underline">Retry</button></p>}
+          {loadError && <ErrorNotice className="mb-4" message={loadError} onRetry={reload} />}
           <DetailBanner
             eyebrow={[course.career_path.title, LEVEL_LABELS[course.level] || course.level].filter(Boolean).join(' · ')}
             title={course.title}

@@ -49,8 +49,8 @@ export const PUBLIC_NAV = [
 export const MOBILE_BOTTOM_NAV = [
   { label: 'Home', to: '/', icon: 'home' },
   { label: 'Careers', to: '/career-quiz', icon: 'work', prefixes: ['/career-quiz', '/career-fields', '/careers'] },
-  { label: 'Schools', to: '/institutions', icon: 'account_balance', prefixes: ['/institutions', '/courses'] },
-  { label: 'Funding', to: '/scholarships', icon: 'school', prefixes: ['/scholarships'] },
+  { label: 'Schools', to: '/institutions', icon: 'school', prefixes: ['/institutions', '/courses'] },
+  { label: 'Funding', to: '/scholarships', icon: 'emoji_events', prefixes: ['/scholarships'] },
 ]
 
 export const FOOTER_GROUPS = [

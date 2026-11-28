@@ -19,8 +19,8 @@ export default function MobileBottomNav() {
             aria-current={active ? 'page' : undefined}
             className={
               active
-                ? 'flex min-w-0 flex-1 flex-col items-center justify-center rounded-xl bg-primary-container px-2 py-1.5 text-on-primary-container transition-transform duration-150 active:scale-90'
-                : 'flex min-w-0 flex-1 flex-col items-center justify-center py-1.5 text-on-surface-variant transition-all hover:text-primary'
+                ? 'flex min-w-0 flex-1 flex-col items-center justify-center rounded-xl bg-primary-container px-2 py-1.5 text-on-primary-container pressable'
+                : 'flex min-w-0 flex-1 flex-col items-center justify-center py-1.5 text-on-surface-variant pressable hover:text-primary'
             }
           >
             <Icon name={item.icon} filled={active} />

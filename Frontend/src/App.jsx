@@ -50,6 +50,7 @@ const BecomePartner = lazy(() => import('./pages/BecomePartner'))
 const AiChat = lazy(() => import('./pages/AiChat'))
 const GrowthLibrarian = lazy(() => import('./pages/GrowthLibrarian'))
 const BooksHub = lazy(() => import('./pages/BooksHub'))
+const NotFound = lazy(() => import('./pages/NotFound'))
 
 function RouteFallback() {
   return (
@@ -169,6 +170,8 @@ export default function App() {
               />
             )),
           )}
+
+          <Route path="*" element={withPageLayout(NotFound)} />
         </Routes>
       </Suspense>
     </ProfileCompletionGate>

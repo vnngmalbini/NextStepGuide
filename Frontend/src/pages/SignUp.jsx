@@ -1,6 +1,6 @@
 import SafeImage from '../components/ui/SafeImage'
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import Icon from '../components/ui/Icon'
 import {
   AuthAlert,
@@ -23,6 +23,7 @@ const PASSWORD_RULES = 'At least 8 characters, not all numbers, and not a common
 
 export default function SignUp() {
   const navigate = useNavigate()
+  const location = useLocation()
   const [role, setRole] = useState('youth')
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
@@ -31,12 +32,17 @@ export default function SignUp() {
   const [showPassword, setShowPassword] = useState(false)
   const [confirmPassword, setConfirmPassword] = useState('')
   const [confirmPasswordError, setConfirmPasswordError] = useState('')
-  const [errorMessage, setErrorMessage] = useState('')
+  const [errorMessage, setErrorMessage] = useState(location.state?.message || '')
 
   // Nothing is sent to the server here: the details travel to
   // /complete-profile, which creates the account together with the profile.
   function handleSubmit(e) {
     e.preventDefault()
+
+    if (password.length < 8) {
+      setErrorMessage('Please choose a password with at least 8 characters.')
+      return
+    }
 
     if (password !== confirmPassword) {
       setConfirmPasswordError('Passwords do not match.')
@@ -68,7 +74,7 @@ export default function SignUp() {
   return (
     <div className="flex min-h-screen flex-col bg-[#f5f5f0] text-[#1a2614] md:flex-row">
       {/* Brand panel */}
-      <aside className="relative overflow-hidden bg-[#15210f] px-6 py-6 text-white md:w-1/2 md:px-10 md:py-10">
+      <aside className="relative overflow-hidden border-b border-[#e3e5dc] bg-[#f5f5f0] px-6 py-4 md:w-1/2 md:border-0 md:bg-[#15210f] md:px-10 md:py-10 md:text-white">
         <svg
           viewBox="0 0 400 520"
           fill="none"
@@ -112,7 +118,7 @@ export default function SignUp() {
           <h1 className="font-headline-lg text-[30px] font-bold leading-tight tracking-[-0.02em] md:text-[32px]">
             Join the community
           </h1>
-          <p className="mt-1.5 text-[15px] text-[#4a5142]">It takes less than a minute.</p>
+          <p className="mt-1.5 text-[15px] text-[#4a5142]">Step 1 of 2: your account. Next, a few profile details.</p>
 
           <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
             {errorMessage && (
@@ -158,6 +164,7 @@ export default function SignUp() {
                 placeholder="Enter your full name"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
+                required
                 className={inputClass}
               />
             </div>
@@ -205,6 +212,7 @@ export default function SignUp() {
                 autoComplete="new-password"
                 placeholder="At least 8 characters"
                 minLength={8}
+                required
                 aria-describedby="password-rules"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -224,19 +232,21 @@ export default function SignUp() {
                 autoComplete="new-password"
                 placeholder="Re-enter your password"
                 value={confirmPassword}
+                required
                 aria-invalid={!!confirmPasswordError}
+                aria-describedby={confirmPasswordError ? 'confirm-password-error' : undefined}
                 onChange={(e) => {
                   setConfirmPassword(e.target.value)
                   if (confirmPasswordError) setConfirmPasswordError('')
                 }}
                 className={`${inputClass} ${confirmPasswordError ? '!border-error focus:!ring-error/20' : ''}`}
               />
-              {confirmPasswordError && <p className="text-xs font-medium text-error">{confirmPasswordError}</p>}
+              {confirmPasswordError && <p id="confirm-password-error" role="alert" className="text-xs font-medium text-error">{confirmPasswordError}</p>}
             </div>
 
             <div className="pt-2">
               <button type="submit" className={primaryButtonClass}>
-                Create account <Icon name="arrow_forward" className="text-[18px]" />
+                Continue <Icon name="arrow_forward" className="text-[18px]" />
               </button>
             </div>
           </form>

@@ -25,7 +25,7 @@ export default function Login() {
   const location = useLocation()
   const { login } = useAuth()
   const [mode, setMode] = useState('login') // 'login' | 'forgot' | 'sent'
-  const [identifier, setIdentifier] = useState('')
+  const [identifier, setIdentifier] = useState(location.state?.email || '')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [resetIdentifier, setResetIdentifier] = useState('')
@@ -89,7 +89,7 @@ export default function Login() {
   return (
     <div className="flex min-h-screen flex-col bg-[#f5f5f0] text-[#1a2614] md:flex-row">
       {/* Brand panel */}
-      <aside className="relative flex flex-col justify-between overflow-hidden bg-[#15210f] px-6 py-6 text-white md:w-1/2 md:px-14 md:py-14">
+      <aside className="relative flex flex-col justify-between overflow-hidden border-b border-[#e3e5dc] bg-[#f5f5f0] px-6 py-4 md:w-1/2 md:border-0 md:bg-[#15210f] md:px-14 md:py-14 md:text-white">
         <svg
           viewBox="0 0 400 520"
           fill="none"

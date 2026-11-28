@@ -1,3 +1,4 @@
+import ErrorState, { ErrorNotice } from '../components/ui/ErrorState'
 import { useState } from 'react'
 import { useApiResource } from '../hooks/useApiResource'
 import { Link } from 'react-router-dom'
@@ -24,20 +25,11 @@ export default function CareerFields() {
       </p>
 
       {loading && data && <p role="status" className="mt-6 text-sm text-on-surface-variant">Updating careers...</p>}
-      {error && data && <p role="alert" className="mt-6 text-error">{error} <button onClick={reload} className="underline">Retry</button></p>}
+      {error && data && <ErrorNotice className="mt-6" message={error} onRetry={reload} />}
       {loading && !data ? (
         <CardGridSkeleton count={6} variant="career" className="mt-10" />
       ) : error && !data ? (
-        <div className="mt-10 rounded-2xl border border-dashed border-outline-variant bg-white p-8 text-center">
-          <p className="text-on-surface">{error}</p>
-          <button
-            type="button"
-            onClick={reload}
-            className="mt-auto pt-5 inline-flex min-h-11 items-center rounded-xl bg-primary px-4 font-label-md text-on-primary"
-          >
-            Try again
-          </button>
-        </div>
+        <ErrorState className="mt-10" title="We couldn't load the careers" message={error} onRetry={reload} />
       ) : careers.length === 0 ? (
         <p className="mt-10 text-on-surface-variant">Careers will appear here once they are published.</p>
       ) : (

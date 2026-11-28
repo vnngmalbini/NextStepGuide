@@ -1,3 +1,4 @@
+import ErrorState, { ErrorNotice } from '../components/ui/ErrorState'
 import { useParams } from 'react-router-dom'
 import CareerFieldResults from '../components/career/CareerFieldResults'
 import { DetailBanner, DetailContainer, DetailStatus } from '../components/career/DetailPage'
@@ -21,10 +22,14 @@ export default function CareerFieldDetail() {
       {loading && !careerPath ? (
         <DetailSkeleton photo />
       ) : !careerPath ? (
-        <DetailStatus>{loadError || 'Career field not found.'}<button onClick={reload} className="ml-3 underline">Retry</button></DetailStatus>
+        loadError ? (
+        <ErrorState className="my-10" title="We couldn't load this career field" message={loadError} onRetry={reload} />
+      ) : (
+        <DetailStatus>Career field not found.</DetailStatus>
+      )
       ) : (
         <>
-          {loadError && <p role="alert">{loadError} <button onClick={reload} className="underline">Retry</button></p>}
+          {loadError && <ErrorNotice className="mb-4" message={loadError} onRetry={reload} />}
           <DetailBanner eyebrow="Career field" title={careerPath.title} icon="explore" photo={fieldPhoto(careerPath.title)}>
             {careerPath.description && <p>{careerPath.description}</p>}
           </DetailBanner>

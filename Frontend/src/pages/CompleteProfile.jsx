@@ -42,7 +42,7 @@ const PROFILE_ID_KEY = {
 }
 
 export default function CompleteProfile() {
-  const { user, isLoggedIn, register, refreshUser, loading: authLoading } = useAuth()
+  const { user, isLoggedIn, register, login, refreshUser, loading: authLoading } = useAuth()
   const location = useLocation()
   const navigate = useNavigate()
   const [status, setStatus] = useState('idle') // idle | submitting | error
@@ -50,20 +50,34 @@ export default function CompleteProfile() {
   const [institutions, setInstitutions] = useState([])
   const registration = location.state?.registration
   const isRegistrationFlow = Boolean(registration)
+  // During sign-up nobody is logged in yet, so the role comes from the
+  // registration details; afterwards it comes from the account itself.
+  const role = isRegistrationFlow ? registration.role : user?.role
 
   useEffect(() => {
-    if (user?.role === 'youth' || user?.role === 'counselor') {
+    if (role === 'youth' || role === 'counselor') {
       apiGet('/institutions/')
         .then((data) => setInstitutions(data.results ?? data))
         .catch(() => setInstitutions([]))
     }
-  }, [user?.role])
+  }, [role])
 
   if (authLoading && !isRegistrationFlow) return null
-  if (!isLoggedIn && !isRegistrationFlow) return <Navigate to="/login" replace />
+  // Sign-up details only live in this navigation's state, so a direct visit
+  // has none. Send people back to the start of sign-up (not to log in, since
+  // their account doesn't exist yet) with an explanation.
+  if (!isLoggedIn && !isRegistrationFlow) {
+    return (
+      <Navigate
+        to="/signup"
+        replace
+        state={{ message: 'Your sign-up was interrupted before your account was created. Please enter your details again.' }}
+      />
+    )
+  }
   if (user?.profileComplete) return <Navigate to={getDashboardMetaForUser(user)?.basePath ?? '/'} replace />
 
-  const meta = ROLE_META[user?.role] ?? ROLE_META.youth
+  const meta = ROLE_META[role] ?? ROLE_META.youth
   const { Form, label } = meta
 
   async function handleSubmit(values) {
@@ -72,12 +86,20 @@ export default function CompleteProfile() {
     try {
       if (isRegistrationFlow) {
         await register({ ...registration, ...toSnakeCasePayload(registration.role, values, registration.full_name) })
-        navigate('/login', {
-          state: {
-            email: registration.email,
-            message: 'Profile saved successfully. Please log in to continue.',
-          },
-        })
+        // The account is active straight away, so sign the person in rather
+        // than making them type the password they just chose a second time.
+        try {
+          const me = await login(registration.email, registration.password)
+          navigate(getDashboardMetaForUser(me)?.basePath ?? '/', { replace: true })
+        } catch {
+          navigate('/login', {
+            replace: true,
+            state: {
+              email: registration.email,
+              message: 'Your account was created. Please log in to continue.',
+            },
+          })
+        }
         return
       }
       const profile = user[PROFILE_ID_KEY[user.role]]

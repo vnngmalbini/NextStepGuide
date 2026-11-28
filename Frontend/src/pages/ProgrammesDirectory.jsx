@@ -1,3 +1,4 @@
+import ErrorState, { ErrorNotice } from '../components/ui/ErrorState'
 import { useSearchParams, Link } from 'react-router-dom'
 import { useApiResource } from '../hooks/useApiResource'
 import { CardGridSkeleton } from '../components/ui/Skeleton'
@@ -34,10 +35,10 @@ export default function ProgrammesDirectory() {
         <input aria-label="Qualification" name="qualification" defaultValue={params.get('qualification') || ''} placeholder="Qualification, e.g. BSc" className="rounded-lg border p-2" />
         <input aria-label="Campus" name="campus" defaultValue={params.get('campus') || ''} placeholder="Campus" className="rounded-lg border p-2" />
         <select aria-label="Study mode" name="mode" defaultValue={params.get('mode') || ''} className="rounded-lg border p-2"><option value="">All study modes</option>{['full-time', 'part-time', 'morning', 'evening', 'weekend', 'distance', 'online', 'sandwich'].map((mode) => <option key={mode}>{mode}</option>)}</select>
-        <button className="rounded-lg bg-emerald-800 px-4 py-2 font-semibold text-white">Search & filter</button>
+        <button className="pressable rounded-lg bg-primary px-4 py-2 font-semibold text-white hover:bg-[#2f5c00]">Search & filter</button>
       </form>
       <p role="status" className="text-sm">{data ? `${data.count} listed programmes` : ''} {loading && (data ? 'Updating…' : 'Loading programmes…')}</p>
-      {error && <p role="alert" className="rounded-xl bg-error-container p-4">{error} <button onClick={reload} className="underline">Retry</button></p>}
+      {error && (data ? <ErrorNotice message={error} onRetry={reload} /> : <ErrorState title="We couldn't load the programmes" message={error} onRetry={reload} />)}
       {loading && !data ? <CardGridSkeleton count={6} /> : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {(data?.results ?? []).map(course => (

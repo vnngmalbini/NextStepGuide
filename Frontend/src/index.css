@@ -53,6 +53,22 @@ textarea:focus-visible,
   }
 }
 
+/* Shared press feedback. Anything tappable gets the same quick, slight
+   shrink while pressed and springs back on release, so every button, link
+   and tab answers a touch in the same way. Reduced-motion users still get
+   the state change (the global rule above just removes the travel time). */
+.pressable {
+  transition-property: transform, background-color, border-color, color, box-shadow, opacity;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.34, 1.36, 0.64, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+.pressable:active {
+  transform: scale(0.96);
+  transition-duration: 80ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
 #root {
   min-height: 100vh;
 }

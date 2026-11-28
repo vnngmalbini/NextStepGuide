@@ -1,3 +1,4 @@
+import ErrorState, { ErrorNotice } from '../components/ui/ErrorState'
 import ContentCard from '../components/dashboard/ContentCard'
 import NextStep from '../components/ui/NextStep'
 import { useApiResource } from '../hooks/useApiResource'
@@ -21,21 +22,13 @@ export default function LearningHub() {
       {loading && resources.length === 0 ? (
         <ResourceGridSkeleton />
       ) : loadError && resources.length === 0 ? (
-        <div className="mt-10 rounded-2xl border border-red-200 bg-red-50 p-6 text-center text-error" role="alert">
-          <p>{loadError}</p>
-          <button type="button" onClick={() => reload()} className="mt-3 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white">
-            Try again
-          </button>
-        </div>
+        <ErrorState className="mt-10" title="We couldn't load the learning resources" message={loadError} onRetry={reload} />
       ) : resources.length === 0 ? (
         <p className="mt-10 text-on-surface-variant">No learning resources are listed yet. Check back soon.</p>
       ) : (
         <>
           {loadError && (
-            <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="alert">
-              {loadError} Showing the last available resources.
-              <button type="button" onClick={() => reload()} className="ml-2 font-semibold underline">Retry</button>
-            </div>
+            <ErrorNotice className="mt-6" message={`${loadError} Showing the last available resources.`} onRetry={reload} />
           )}
           <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {resources.map((item) => (

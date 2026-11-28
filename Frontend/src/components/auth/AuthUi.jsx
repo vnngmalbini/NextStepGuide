@@ -7,7 +7,7 @@ export const inputClass =
   'w-full rounded-xl border border-[#d5d9cc] bg-white px-4 py-3.5 text-[15px] text-[#1a2614] placeholder:text-[#8a907f] transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20'
 
 export const primaryButtonClass =
-  'flex w-full items-center justify-center gap-2 rounded-xl bg-[#2d5a0e] py-3.5 text-[15px] font-semibold text-white transition-all hover:bg-[#244a0b] active:scale-[0.99] disabled:opacity-70'
+  'flex w-full items-center justify-center gap-2 rounded-xl bg-[#2d5a0e] py-3.5 text-[15px] font-semibold text-white pressable hover:bg-[#244a0b] disabled:opacity-70 disabled:active:scale-100'
 
 export const textLinkClass = 'font-semibold text-[#2d5a0e] hover:underline underline-offset-4'
 
@@ -24,7 +24,15 @@ export function Sprout({ className }) {
 export function AuthLogo() {
   return (
     <Link to="/" className="relative flex w-fit items-center" aria-label="NextStepGuide home">
-      <BrandLogo size="lg" onDark />
+      {/* Light on phones, where the brand panel is just a slim top bar on the
+          page's own background; the white-tile dark version only on the
+          full-height dark panel from md up. */}
+      <span className="md:hidden">
+        <BrandLogo size="lg" />
+      </span>
+      <span className="hidden md:block">
+        <BrandLogo size="lg" onDark />
+      </span>
     </Link>
   )
 }

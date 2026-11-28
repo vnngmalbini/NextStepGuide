@@ -18,6 +18,18 @@ async function timedFetch(url, options) {
   try { return await fetch(url, { ...options, signal: AbortSignal.timeout(20000) }) }
   catch (error) {
     if (error.name === 'TimeoutError' || error.name === 'AbortError') throw new ApiError('The request timed out. Please try again.', 408, null)
+    // fetch() rejects with a bare TypeError ("Failed to fetch") when the
+    // network or server can't be reached. Turn it into words a student can act on.
+    if (error instanceof TypeError) {
+      const offline = typeof navigator !== 'undefined' && navigator.onLine === false
+      throw new ApiError(
+        offline
+          ? "You're offline. Check your internet connection and try again."
+          : "We couldn't connect to NextStepGuide right now. Please check your connection and try again.",
+        0,
+        null,
+      )
+    }
     throw error
   }
 }

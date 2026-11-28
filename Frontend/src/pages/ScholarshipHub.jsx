@@ -1,3 +1,4 @@
+import ErrorState, { ErrorNotice } from '../components/ui/ErrorState'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { LEVEL_GROUPS, levelGroupsOf, matchesScholarship, scholarshipOptions } from '../utils/scholarshipFilters'
@@ -106,9 +107,9 @@ function Pill({ active, onClick, children, ...props }) {
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-5 py-2.5 text-sm font-medium transition-colors ${
+      className={`pressable inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-5 py-2.5 text-sm font-medium ${
         active
-          ? 'border-[#1a2614] bg-[#1a2614] text-white'
+          ? 'border-primary bg-primary text-on-primary'
           : 'border-[#dfe2d8] bg-white text-[#1a2614] hover:border-[#1a2614]/40'
       }`}
       {...props}
@@ -376,10 +377,17 @@ export default function ScholarshipHub() {
             Explore scholarship listings and their source and review details. Confirm availability, deadlines, and eligibility on the provider’s website before applying.
           </p>
         </div>
-        <div className="relative w-full lg:w-[270px] lg:shrink-0">
+      </header>
+
+      {/* Level tabs + more filters */}
+      <div className="mb-10">
+        {/* Search sits with the filters it works alongside: on its own row
+            on phones, to the right of the level pills on wide screens. */}
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+        <div className="relative w-full lg:order-2 lg:w-[320px] lg:shrink-0">
           <Icon name="search" className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[20px] text-outline" />
           <input
-            className="w-full rounded-xl border border-[#dfe2d8] bg-white py-3 pl-11 pr-4 text-sm text-[#1a2614] placeholder:text-outline focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+            className="w-full rounded-full border border-[#dfe2d8] bg-white py-3 pl-11 pr-4 text-sm text-[#1a2614] placeholder:text-outline focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
             placeholder="Search by name, country or field"
             aria-label="Search scholarships"
             type="search"
@@ -387,11 +395,7 @@ export default function ScholarshipHub() {
             onChange={(e) => setDraft({ source: search, value: e.target.value })}
           />
         </div>
-      </header>
-
-      {/* Level tabs + more filters */}
-      <div className="mb-10">
-        <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1" role="group" aria-label="Filter by study level">
+        <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] lg:order-1 [&::-webkit-scrollbar]:hidden" role="group" aria-label="Filter by study level">
           <Pill active={level === ALL} onClick={() => setLevel(ALL)}>
             All
           </Pill>
@@ -404,6 +408,7 @@ export default function ScholarshipHub() {
             <Icon name="tune" className="text-[18px]" />
             Filters{extraFilterCount > 0 && ` (${extraFilterCount})`}
           </Pill>
+        </div>
         </div>
 
         {showFilters && (
@@ -430,19 +435,11 @@ export default function ScholarshipHub() {
       {loading && scholarships.length === 0 ? (
         <CardGridSkeleton count={6} variant="scholarship" className="gap-5" />
       ) : loadError && scholarships.length === 0 ? (
-        <div className="py-12 text-center">
-          <p className="text-sm font-medium text-error">{loadError}</p>
-          <button type="button" onClick={reload} className="mt-3 text-sm font-medium text-primary hover:underline">
-            Try again
-          </button>
-        </div>
+        <ErrorState title="We couldn't load the scholarships" message={loadError} onRetry={reload} />
       ) : (
         <>
           {loadError && (
-            <div className="mb-6 flex items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="alert">
-              <span>{loadError} Showing the last available scholarships.</span>
-              <button type="button" onClick={reload} className="font-semibold underline">Retry</button>
-            </div>
+            <ErrorNotice className="mb-6" message={`${loadError} Showing the last available scholarships.`} onRetry={reload} />
           )}
           {!filtering && closingSoon.length > 0 && (
             <section className="mb-14">

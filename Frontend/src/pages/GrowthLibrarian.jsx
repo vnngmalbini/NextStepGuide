@@ -1,3 +1,4 @@
+import ErrorState from '../components/ui/ErrorState'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from '../components/ui/Icon'
@@ -170,16 +171,12 @@ export default function GrowthLibrarian() {
 
   if (historyError && messages.length === 0) {
     return (
-      <div className="mx-auto max-w-xl rounded-2xl border border-red-200 bg-red-50 p-6 text-center">
-        <p role="alert" className="text-sm text-red-800">{historyError}</p>
-        <button
-          type="button"
-          onClick={() => setHistoryReload((value) => value + 1)}
-          className="mt-3 font-semibold text-red-900 underline"
-        >
-          Try again
-        </button>
-      </div>
+      <ErrorState
+        className="mx-auto max-w-xl"
+        title="We couldn't load your conversation"
+        message={historyError}
+        onRetry={() => setHistoryReload((value) => value + 1)}
+      />
     )
   }
 

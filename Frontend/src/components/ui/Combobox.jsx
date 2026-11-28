@@ -1,11 +1,18 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
+
+const MAX_VISIBLE = 100
 
 /**
  * Type-to-filter select: the user types into a text input and matching
- * options appear below it to click, instead of scrolling a long native
- * <select>. Fires onChange with the same {target:{value}} shape a native
- * select would, so it's a drop-in replacement wherever handleChange(field)
+ * options appear below it, instead of scrolling a long native <select>.
+ * Fires onChange with the same {target:{value}} shape a native select
+ * would, so it's a drop-in replacement wherever handleChange(field)
  * expects e.target.value.
+ *
+ * Follows the WAI-ARIA combobox pattern so it works without a mouse:
+ * ArrowDown/ArrowUp move through matches, Enter picks the highlighted one,
+ * Escape closes the list, and Tab picks an exact (or single) match before
+ * moving on. Screen readers hear the highlighted option and the match count.
  */
 export default function Combobox({
   id,
@@ -18,10 +25,16 @@ export default function Combobox({
   placeholder = 'Type to search...',
   disabled = false,
 }) {
+  const autoId = useId()
+  const inputId = id || autoId
+  const listboxId = `${inputId}-listbox`
+  const errorId = `${inputId}-error`
   const selected = options.find((opt) => opt.value === value)
   const [inputText, setInputText] = useState(selected?.label ?? '')
   const [isOpen, setIsOpen] = useState(false)
+  const [activeIndex, setActiveIndex] = useState(-1)
   const containerRef = useRef(null)
+  const listRef = useRef(null)
 
   // Keep the displayed text in sync if the selected value changes from
   // outside (e.g. parent resets it when education level changes), or if the
@@ -35,47 +48,131 @@ export default function Combobox({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value, options.length])
 
-  useEffect(() => {
-    function handleClickOutside(e) {
-      if (containerRef.current && !containerRef.current.contains(e.target)) {
-        setIsOpen(false)
-        // Revert to the last confirmed selection if the typed text doesn't match anything.
-        const match = options.find((opt) => opt.value === value)
-        setInputText(match?.label ?? '')
-      }
-    }
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [value, options])
-
   const filtered =
     inputText.trim() === ''
       ? options
       : options.filter((opt) => opt.label.toLowerCase().includes(inputText.trim().toLowerCase()))
+  const visible = filtered.slice(0, MAX_VISIBLE)
+
+  // Close and revert to the last confirmed selection if the typed text
+  // doesn't match anything. Used for clicks outside and for focus leaving.
+  function closeAndRevert() {
+    setIsOpen(false)
+    setActiveIndex(-1)
+    const match = options.find((opt) => opt.value === value)
+    setInputText(match?.label ?? '')
+  }
+
+  useEffect(() => {
+    function handleClickOutside(e) {
+      if (containerRef.current && !containerRef.current.contains(e.target)) closeAndRevert()
+    }
+    document.addEventListener('pointerdown', handleClickOutside)
+    return () => document.removeEventListener('pointerdown', handleClickOutside)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [value, options])
+
+  // Keep the highlighted option scrolled into view while arrowing through.
+  useEffect(() => {
+    if (!isOpen || activeIndex < 0) return
+    listRef.current?.querySelector(`[data-index="${activeIndex}"]`)?.scrollIntoView({ block: 'nearest' })
+  }, [activeIndex, isOpen])
 
   function selectOption(opt) {
     setInputText(opt.label)
     setIsOpen(false)
+    setActiveIndex(-1)
     onChange({ target: { value: opt.value } })
   }
 
+  function handleKeyDown(e) {
+    switch (e.key) {
+      case 'ArrowDown':
+        e.preventDefault()
+        if (!isOpen) {
+          setIsOpen(true)
+          setActiveIndex(visible.length ? 0 : -1)
+        } else if (visible.length) {
+          setActiveIndex((i) => (i + 1) % visible.length)
+        }
+        break
+      case 'ArrowUp':
+        e.preventDefault()
+        if (!isOpen) setIsOpen(true)
+        if (visible.length) setActiveIndex((i) => (i <= 0 ? visible.length - 1 : i - 1))
+        break
+      case 'Home':
+        if (isOpen && visible.length) {
+          e.preventDefault()
+          setActiveIndex(0)
+        }
+        break
+      case 'End':
+        if (isOpen && visible.length) {
+          e.preventDefault()
+          setActiveIndex(visible.length - 1)
+        }
+        break
+      case 'Enter':
+        if (isOpen && activeIndex >= 0 && visible[activeIndex]) {
+          // Stop Enter from submitting the surrounding form mid-selection.
+          e.preventDefault()
+          selectOption(visible[activeIndex])
+        }
+        break
+      case 'Escape':
+        if (isOpen) {
+          e.preventDefault()
+          closeAndRevert()
+        }
+        break
+      case 'Tab': {
+        if (!isOpen) break
+        const typed = inputText.trim().toLowerCase()
+        const exact = filtered.find((opt) => opt.label.toLowerCase() === typed)
+        const pick = (activeIndex >= 0 && visible[activeIndex]) || exact || (filtered.length === 1 ? filtered[0] : null)
+        if (pick && typed) selectOption(pick)
+        else closeAndRevert()
+        break
+      }
+      default:
+        break
+    }
+  }
+
+  const activeDescendant = isOpen && activeIndex >= 0 ? `${inputId}-option-${activeIndex}` : undefined
+  const statusText = !isOpen
+    ? ''
+    : filtered.length === 0
+      ? 'No matches found.'
+      : `${filtered.length} ${filtered.length === 1 ? 'match' : 'matches'}. Use the up and down arrow keys to choose.`
+
   return (
     <div className="space-y-xs relative" ref={containerRef}>
-      <label className="block font-label-lg text-label-lg text-on-surface" htmlFor={id}>
-        {label} {required && <span className="text-error">*</span>}
+      <label className="block font-label-lg text-label-lg text-on-surface" htmlFor={inputId}>
+        {label} {required && <span className="text-error" aria-hidden="true">*</span>}
       </label>
       <input
-        id={id}
+        id={inputId}
         type="text"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-expanded={isOpen && filtered.length > 0}
+        aria-controls={listboxId}
+        aria-activedescendant={activeDescendant}
+        aria-required={required || undefined}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? errorId : undefined}
         autoComplete="off"
         disabled={disabled}
         value={inputText}
         placeholder={placeholder}
         onFocus={() => setIsOpen(true)}
+        onKeyDown={handleKeyDown}
         onChange={(e) => {
           setInputText(e.target.value)
           setIsOpen(true)
+          setActiveIndex(-1)
           // Typing invalidates the previous confirmed selection until they pick again.
           if (value) onChange({ target: { value: '' } })
         }}
@@ -85,35 +182,55 @@ export default function Combobox({
             : 'border-outline-variant focus:ring-secondary-container focus:border-secondary'
         }`}
       />
-      {isOpen && filtered.length > 0 && (
-        <ul className="absolute z-20 mt-1 w-full max-h-60 overflow-y-auto rounded-lg border border-outline-variant bg-surface shadow-lg">
-          {filtered.slice(0, 100).map((opt) => (
-            <li key={opt.value}>
-              <button
-                type="button"
-                onMouseDown={(e) => e.preventDefault()}
-                onClick={() => selectOption(opt)}
-                className={`w-full text-left px-md py-2 text-body-md hover:bg-secondary-container/30 ${
-                  opt.value === value ? 'bg-secondary-container/40 font-semibold' : ''
-                }`}
-              >
-                {opt.label}
-              </button>
+      <ul
+        id={listboxId}
+        ref={listRef}
+        role="listbox"
+        aria-label={label}
+        hidden={!isOpen || filtered.length === 0}
+        className="absolute z-20 mt-1 w-full max-h-60 overflow-y-auto rounded-lg border border-outline-variant bg-surface shadow-lg"
+      >
+        {visible.map((opt, index) => {
+          const isSelected = opt.value === value
+          const isActive = index === activeIndex
+          return (
+            <li
+              key={opt.value}
+              id={`${inputId}-option-${index}`}
+              data-index={index}
+              role="option"
+              aria-selected={isSelected}
+              // Keep focus in the input so typing can continue after a click.
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => selectOption(opt)}
+              onMouseEnter={() => setActiveIndex(index)}
+              className={`cursor-pointer px-md py-2 text-body-md ${isActive ? 'bg-secondary-container/50' : ''} ${
+                isSelected ? 'font-semibold' : ''
+              }`}
+            >
+              {opt.label}
             </li>
-          ))}
-          {filtered.length > 100 && (
-            <li className="px-md py-2 text-label-sm text-on-surface-variant italic">
-              Keep typing to narrow down {filtered.length} matches…
-            </li>
-          )}
-        </ul>
-      )}
+          )
+        })}
+        {filtered.length > MAX_VISIBLE && (
+          <li role="presentation" className="px-md py-2 text-label-sm text-on-surface-variant italic">
+            Keep typing to narrow down {filtered.length} matches…
+          </li>
+        )}
+      </ul>
       {isOpen && filtered.length === 0 && (
-        <ul className="absolute z-20 mt-1 w-full rounded-lg border border-outline-variant bg-surface shadow-lg">
-          <li className="px-md py-2 text-label-sm text-on-surface-variant italic">No matches found.</li>
-        </ul>
+        <div className="absolute z-20 mt-1 w-full rounded-lg border border-outline-variant bg-surface px-md py-2 text-label-sm text-on-surface-variant italic shadow-lg">
+          No matches found.
+        </div>
       )}
-      {error && <p className="font-label-sm text-label-sm text-error">{error}</p>}
+      <span className="sr-only" role="status" aria-live="polite">
+        {statusText}
+      </span>
+      {error && (
+        <p id={errorId} className="font-label-sm text-label-sm text-error">
+          {error}
+        </p>
+      )}
     </div>
   )
 }

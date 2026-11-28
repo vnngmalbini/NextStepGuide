@@ -1,3 +1,4 @@
+import ErrorState, { ErrorNotice } from '../../components/ui/ErrorState'
 import { Link } from 'react-router-dom'
 import OverviewHeader from '../../components/dashboard/OverviewHeader'
 import DashboardStatCard from '../../components/dashboard/DashboardStatCard'
@@ -23,17 +24,14 @@ export default function AdminOverview() {
           />
       {!summary ? (
         error ? (
-          <div className="rounded-2xl border border-red-200 bg-red-50 p-8 text-center text-error" role="alert">
-            <p>{error}</p>
-            <button type="button" onClick={reload} className="mt-3 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white">Try again</button>
-          </div>
+          <ErrorState title="We couldn't load your dashboard" message={error} onRetry={reload} />
         ) : (
         <DashboardSkeleton />
         )
       ) : (
         <>
           {loading && <p role="status" className="mb-3 text-sm text-on-surface-variant">Updating dashboard...</p>}
-          {error && <div role="alert" className="mb-4 text-sm text-error">{error} <button onClick={reload} className="underline">Retry</button></div>}
+          {error && <ErrorNotice className="mb-4" message={error} onRetry={reload} />}
 
 
           <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 mb-xl">

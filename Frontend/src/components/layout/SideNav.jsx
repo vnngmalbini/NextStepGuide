@@ -7,7 +7,10 @@ import { useAuth } from '../../context/AuthContext'
 import { getDashboardMetaForUser } from '../../config/dashboardNav'
 import { PUBLIC_NAV, pathIsActive } from '../../config/publicNav'
 
-const SECTIONS = PUBLIC_NAV.map((section) => ({
+// Only grouped entries become sidebar sections. Top-level links such as
+// "Home" have no children; mapping them through crashed the sidebar (and
+// with it the Complete Profile step of sign-up) for logged-out visitors.
+const SECTIONS = PUBLIC_NAV.filter((section) => Array.isArray(section.children)).map((section) => ({
   label: section.label,
   links: section.children,
 }))

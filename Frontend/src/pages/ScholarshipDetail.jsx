@@ -1,3 +1,4 @@
+import ErrorState from '../components/ui/ErrorState'
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import Icon from '../components/ui/Icon'
@@ -109,16 +110,11 @@ export default function ScholarshipDetail() {
         {loading ? (
           <DetailSkeleton className="py-8" />
         ) : (
-          <div className="py-12 text-center">
-            <p className="text-error font-label-md text-label-md">{loadError || 'Scholarship not found.'}</p>
-            <button
-              type="button"
-              onClick={() => setReloadKey((k) => k + 1)}
-              className="mt-3 font-label-md text-label-md text-primary hover:underline"
-            >
-              Try again
-            </button>
-          </div>
+          loadError ? (
+            <ErrorState className="my-10" title="We couldn't load this scholarship" message={loadError} onRetry={() => setReloadKey((k) => k + 1)} />
+          ) : (
+            <p className="py-12 text-center font-label-md text-label-md text-on-surface-variant">Scholarship not found.</p>
+          )
         )}
       </div>
     )

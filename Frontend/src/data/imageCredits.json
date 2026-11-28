@@ -1002,5 +1002,40 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "source": "https://commons.wikimedia.org/wiki/File:Ketanji_Brown_Jackson_(robe_photo).jpg",
     "changes": "Resized to WebP without cropping."
+  },
+  "step-discover": {
+    "title": "Boy writing on printer paper near girl",
+    "creator": "Santi Vedrí",
+    "license": "Unsplash License",
+    "license_url": "https://unsplash.com/license",
+    "source": "https://unsplash.com/photos/boy-writing-on-printer-paper-near-girl-O5EMzfdxedg"
+  },
+  "step-careers": {
+    "title": "Scientist using pipette in laboratory",
+    "creator": "CDC",
+    "license": "Unsplash License",
+    "license_url": "https://unsplash.com/license",
+    "source": "https://unsplash.com/photos/scientist-using-pipette-in-laboratory-_N7I1JyPYJw"
+  },
+  "step-institutions": {
+    "title": "Students attentively listening in a lecture hall",
+    "creator": "Vitaly Gariev",
+    "license": "Unsplash License",
+    "license_url": "https://unsplash.com/license",
+    "source": "https://unsplash.com/photos/students-attentively-listening-in-a-lecture-hall-RDBb3JUdOnc"
+  },
+  "step-scholarships": {
+    "title": "Smiling woman wearing academic dress and black academic hat",
+    "creator": "Felipe Gregate",
+    "license": "Unsplash License",
+    "license_url": "https://unsplash.com/license",
+    "source": "https://unsplash.com/photos/smiling-woman-wearing-academic-dress-and-black-academic-hat-Ph2KD5qr7VQ"
+  },
+  "step-next": {
+    "title": "A man sitting at a desk talking to another man",
+    "creator": "Ninthgrid",
+    "license": "Unsplash License",
+    "license_url": "https://unsplash.com/license",
+    "source": "https://unsplash.com/photos/a-man-sitting-at-a-desk-talking-to-another-man-XzHAcQoxngk"
   }
 }

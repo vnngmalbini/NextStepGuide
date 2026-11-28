@@ -1,3 +1,4 @@
+import { ErrorNotice } from '../../components/ui/ErrorState'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from '../../components/ui/Icon'
@@ -197,10 +198,7 @@ export default function ReadingTracker() {
         </div>
       )}
       {statsError && (
-        <p role="alert" className="mb-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
-          {statsError}{' '}
-          <button type="button" onClick={refreshStats} className="font-semibold underline">Retry</button>
-        </p>
+        <ErrorNotice className="mb-4" message={statsError} onRetry={refreshStats} />
       )}
 
       <div className="mb-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
@@ -228,18 +226,12 @@ export default function ReadingTracker() {
           </Panel>
         )}
         {challengesError && (
-          <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
-            {challengesError}{' '}
-            <button type="button" onClick={refreshStats} className="font-semibold underline">Retry</button>
-          </p>
+          <ErrorNotice message={challengesError} onRetry={refreshStats} />
         )}
       </div>
 
       {loadError && (
-        <p role="alert" className="mb-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
-          {loadError}{' '}
-          <button type="button" onClick={reload} className="font-semibold underline">Retry</button>
-        </p>
+        <ErrorNotice className="mb-4" message={loadError} onRetry={reload} />
       )}
 
       <Panel

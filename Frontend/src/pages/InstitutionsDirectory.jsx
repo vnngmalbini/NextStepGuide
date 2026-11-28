@@ -1,3 +1,4 @@
+import ErrorState, { ErrorNotice } from '../components/ui/ErrorState'
 import InstitutionLogo from '../components/institution/InstitutionLogo'
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
@@ -170,7 +171,7 @@ export default function InstitutionsDirectory() {
             </div>
             <button
               type="submit"
-              className="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow transition-colors shrink-0"
+              className="pressable px-5 py-3 rounded-xl bg-primary hover:bg-[#2f5c00] text-white font-bold text-sm shadow shrink-0"
             >
               Search
             </button>
@@ -181,9 +182,9 @@ export default function InstitutionsDirectory() {
       {/* Main Content Area */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-20 space-y-6">
         {/* Type Filter Pills & Region Filter */}
-        <div className="bg-white p-4 rounded-2xl border border-stone-200/80 shadow-sm flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+        <div className="bg-white p-4 rounded-2xl border border-stone-200/80 shadow-sm flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-4 overflow-hidden">
           {/* Scrollable Type Pills */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 scrollbar-none">
+          <div className="-mr-4 flex items-center gap-1.5 overflow-x-auto pb-1 pr-8 [mask-image:linear-gradient(to_right,black_calc(100%-3rem),transparent)] [scrollbar-width:none] md:mr-0 md:flex-wrap md:overflow-visible md:pb-0 md:pr-0 md:[mask-image:none] [&::-webkit-scrollbar]:hidden">
             {INSTITUTION_TYPES.map((t) => {
               const active = activeType === t.key
               return (
@@ -191,9 +192,10 @@ export default function InstitutionsDirectory() {
                   key={t.key}
                   type="button"
                   onClick={() => handleTypeChange(t.key)}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+                  aria-pressed={active}
+                  className={`pressable inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap ${
                     active
-                      ? 'bg-stone-900 text-white shadow-sm'
+                      ? 'bg-primary text-on-primary shadow-sm'
                       : 'bg-stone-100 hover:bg-stone-200 text-stone-700'
                   }`}
                 >
@@ -221,8 +223,8 @@ export default function InstitutionsDirectory() {
           </div>
         </div>
 
-        {/* Status Count Bar */}
-        <div className="flex items-center justify-between text-xs text-stone-500 px-1">
+        {/* Status Count Bar (hidden while the list failed to load) */}
+        <div className={`flex items-center justify-between text-xs text-stone-500 px-1 ${error && institutions.length === 0 ? 'hidden' : ''}`}>
           <span role="status">
             Showing <strong className="text-stone-800">{institutions.length}</strong> of {data?.count ?? institutions.length} institutions
             {activeType !== 'all' && ` in ${INSTITUTION_TYPES.find(t => t.key === activeType)?.label}`}
@@ -241,17 +243,10 @@ export default function InstitutionsDirectory() {
 
         {/* Institutions Grid */}
         {loading && data && <p role="status" className="mb-3 text-sm text-on-surface-variant">Updating institutions...</p>}
-        {error && data && <p role="alert" className="mb-3 text-error">{error} <button onClick={reload} className="underline">Retry</button></p>}
         {loading && !data ? (
           <CardGridSkeleton count={6} variant="institution" className="gap-4" />
         ) : error && institutions.length === 0 ? (
-          <div className="bg-white p-12 rounded-3xl border border-stone-200 text-center">
-            <span className="material-symbols-outlined text-red-500 text-4xl mb-2">error</span>
-            <p className="text-sm font-semibold text-stone-700">{error}</p>
-            <button type="button" onClick={() => reload()} className="mt-4 rounded-xl bg-stone-900 px-4 py-2 text-xs font-bold text-white">
-              Try again
-            </button>
-          </div>
+          <ErrorState title="We couldn't load the institutions" message={error} onRetry={reload} />
         ) : institutions.length === 0 ? (
           <div className="bg-white rounded-3xl border border-stone-200 p-12 text-center space-y-3">
             <span className="material-symbols-outlined text-stone-300 text-5xl">
@@ -274,10 +269,7 @@ export default function InstitutionsDirectory() {
         ) : (
           <>
           {error && (
-            <div className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900" role="alert">
-              <span>{error} Showing the last available results.</span>
-              <button type="button" onClick={() => reload()} className="font-bold underline">Retry</button>
-            </div>
+            <ErrorNotice className="mb-4" message={`${error} Showing the last available results.`} onRetry={reload} />
           )}
           <div className="space-y-8">
             {institutionGroups.map((group) => (
@@ -363,7 +355,7 @@ export default function InstitutionsDirectory() {
                         <Link
                           to={`/institutions/${inst.id}#institution-programmes`}
                           state={{ directorySearch: location.search, hasCourses: inst.courses_count > 0, school: inst.type === 'school' }}
-                          className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-stone-900 hover:bg-emerald-800 text-white text-xs font-bold transition-colors shadow-sm"
+                          className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-primary hover:bg-[#2f5c00] text-white text-xs font-bold shadow-sm pressable"
                         >
                           <span>View all programmes</span>
                           <span className="material-symbols-outlined text-sm">arrow_forward</span>
@@ -390,9 +382,11 @@ export default function InstitutionsDirectory() {
           </>
         )}
         <nav aria-label="Institution pages" className="flex flex-wrap items-center justify-center gap-4 py-6">
+          {Math.ceil((data?.count ?? institutions.length) / 24) > 1 && (<>
           <button type="button" disabled={loading || page <= 1} onClick={() => { const next = new URLSearchParams(searchParams); next.set('page', String(page - 1)); setSearchParams(next) }} className="rounded-xl border px-4 py-2 disabled:opacity-40">Previous</button>
           <span className="text-sm">Page {page} of {Math.max(1, Math.ceil((data?.count ?? institutions.length) / 24))}</span>
           <button type="button" disabled={loading || !data?.next} onClick={() => { const next = new URLSearchParams(searchParams); next.set('page', String(page + 1)); setSearchParams(next) }} className="rounded-xl border px-4 py-2 disabled:opacity-40">Next</button>
+          </>)}
           <Link to="/programmes" className="text-sm font-semibold text-emerald-800 underline">Browse all programmes</Link>
         </nav>
       </div>
