@@ -47,7 +47,7 @@ function FreeBookCard({ book, onRead }) {
                 {book.category_display}
               </span>
             )}
-            <span className="inline-flex items-center gap-1 rounded-md bg-stone-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-stone-600">
+            <span className="inline-flex items-center gap-1 rounded-md bg-[#f1f4ee] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-on-surface-variant">
               <Icon name="menu_book" className="text-[12px] text-primary" />
               Full Book
             </span>
@@ -88,17 +88,17 @@ function CuratedBookCard({ book }) {
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-1.5">
             {book.category_display && (
-              <span className="inline-block rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-800 border border-emerald-200/60">
+              <span className="inline-block rounded-md bg-[#eef5e6] px-2 py-0.5 text-[11px] font-semibold text-primary border border-primary/25">
                 {book.category_display}
               </span>
             )}
             {book.reading_level_display && (
-              <span className="inline-block rounded-md bg-stone-100 px-2 py-0.5 text-[10px] font-semibold text-stone-600">
+              <span className="inline-block rounded-md bg-[#f1f4ee] px-2 py-0.5 text-[10px] font-semibold text-on-surface-variant">
                 {book.reading_level_display}
               </span>
             )}
             {book.estimated_reading_time && (
-              <span className="inline-flex items-center gap-1 text-[11px] text-stone-500">
+              <span className="inline-flex items-center gap-1 text-[11px] text-outline">
                 <Icon name="schedule" className="text-[12px]" />
                 {book.estimated_reading_time}
               </span>
@@ -121,8 +121,8 @@ function CuratedBookCard({ book }) {
 
       {Array.isArray(book.key_lessons) && book.key_lessons.length > 0 && (
         <div className="mt-3">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-1">Key Lessons:</p>
-          <ul className="space-y-1 text-xs text-stone-700">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-outline mb-1">Key Lessons:</p>
+          <ul className="space-y-1 text-xs text-on-surface-variant">
             {book.key_lessons.map((lesson, idx) => (
               <li key={idx} className="flex items-start gap-1.5">
                 <Icon name="check" className="text-[14px] text-primary shrink-0 mt-0.5" />
@@ -134,7 +134,7 @@ function CuratedBookCard({ book }) {
       )}
 
       {book.who_should_read && (
-        <p className="mt-3 text-xs text-stone-600 italic">
+        <p className="mt-3 text-xs text-on-surface-variant italic">
           <strong>Best for:</strong> {book.who_should_read}
         </p>
       )}
@@ -154,7 +154,7 @@ function CuratedBookCard({ book }) {
             className="flex flex-1 items-center justify-center gap-1 rounded-xl border border-outline-variant bg-white py-2.5 text-xs font-semibold text-[#14231a] transition-colors hover:bg-[#f1f4ee]"
           >
             <span>Read Book</span>
-            <Icon name="open_in_new" className="text-[14px] text-stone-500" />
+            <Icon name="open_in_new" className="text-[14px] text-outline" />
           </a>
         )}
       </div>
@@ -259,14 +259,14 @@ export default function BooksHub() {
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition-all ${
               activeTab === 'free'
                 ? 'bg-[#14231a] text-white shadow-sm'
-                : 'bg-white text-stone-600 hover:bg-stone-100'
+                : 'bg-white text-on-surface-variant hover:bg-[#f1f4ee]'
             }`}
           >
             <Icon name="menu_book" className="text-[18px]" />
             <span>Books to Read for Free</span>
             <span
               className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
-                activeTab === 'free' ? 'bg-white/20 text-white' : 'bg-stone-200 text-stone-700'
+                activeTab === 'free' ? 'bg-white/20 text-white' : 'bg-[#e6ebe0] text-on-surface-variant'
               }`}
             >
               {freeBooks.length}
@@ -281,14 +281,14 @@ export default function BooksHub() {
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition-all ${
               activeTab === 'curated'
                 ? 'bg-[#14231a] text-white shadow-sm'
-                : 'bg-white text-stone-600 hover:bg-stone-100'
+                : 'bg-white text-on-surface-variant hover:bg-[#f1f4ee]'
             }`}
           >
             <Icon name="recommend" className="text-[18px]" />
             <span>Curated Recommendations</span>
             <span
               className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
-                activeTab === 'curated' ? 'bg-white/20 text-white' : 'bg-stone-200 text-stone-700'
+                activeTab === 'curated' ? 'bg-white/20 text-white' : 'bg-[#e6ebe0] text-on-surface-variant'
               }`}
             >
               {curatedBooks.length}
@@ -298,14 +298,14 @@ export default function BooksHub() {
 
         {/* Search Input */}
         <div className="relative w-full sm:w-72">
-          <Icon name="search" className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[18px] text-stone-400" />
+          <Icon name="search" className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[18px] text-outline" />
           <input
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by title or author…"
             aria-label="Search books"
-            className="w-full rounded-xl border border-stone-200 bg-white py-2 pl-10 pr-4 text-xs font-medium text-[#14231a] placeholder:text-stone-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+            className="w-full rounded-xl border border-outline-variant/60 bg-white py-2 pl-10 pr-4 text-xs font-medium text-[#14231a] placeholder:text-outline focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
           />
         </div>
       </div>
@@ -319,7 +319,7 @@ export default function BooksHub() {
             className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
               selectedCategory === 'all'
                 ? 'bg-primary text-white'
-                : 'bg-white text-stone-700 border border-stone-200 hover:border-primary/40'
+                : 'bg-white text-on-surface-variant border border-outline-variant/60 hover:border-primary/40'
             }`}
           >
             All Categories
@@ -332,7 +332,7 @@ export default function BooksHub() {
               className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                 selectedCategory === val
                   ? 'bg-primary text-white'
-                  : 'bg-white text-stone-700 border border-stone-200 hover:border-primary/40'
+                  : 'bg-white text-on-surface-variant border border-outline-variant/60 hover:border-primary/40'
               }`}
             >
               {label}
@@ -349,17 +349,17 @@ export default function BooksHub() {
       ) : loadError && currentList.length === 0 ? (
         <ErrorState className="mt-12" title="We couldn't load the books" message={loadError} onRetry={active.reload} />
       ) : filteredBooks.length === 0 ? (
-        <div className="mt-12 rounded-3xl border border-stone-200 bg-white p-12 text-center">
-          <Icon name="search_off" className="text-4xl text-stone-300 mx-auto mb-2" />
-          <h3 className="text-base font-bold text-stone-800">No books found</h3>
-          <p className="mt-1 text-xs text-stone-500">Try adjusting your search terms or selecting All Categories.</p>
+        <div className="mt-12 rounded-3xl border border-outline-variant/60 bg-white p-12 text-center">
+          <Icon name="search_off" className="text-4xl text-outline-variant mx-auto mb-2" />
+          <h3 className="text-base font-bold text-[#14231a]">No books found</h3>
+          <p className="mt-1 text-xs text-outline">Try adjusting your search terms or selecting All Categories.</p>
           <button
             type="button"
             onClick={() => {
               setSearch('')
               setSelectedCategory('all')
             }}
-            className="mt-4 inline-flex items-center gap-1 rounded-xl bg-stone-100 px-3.5 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-200"
+            className="mt-4 inline-flex items-center gap-1 rounded-xl bg-[#f1f4ee] px-3.5 py-2 text-xs font-semibold text-on-surface-variant hover:bg-[#e6ebe0]"
           >
             <Icon name="restart_alt" className="text-sm" />
             Reset Filters

@@ -100,6 +100,26 @@ class Course(models.Model):
     )
     career_opportunities = models.JSONField(blank=True, default=list)
 
+    # Fees and verification. Fees are only recorded with the official schedule
+    # they came from; anything that could not be confirmed against an official
+    # source is listed in `unverified_fields` instead of being estimated.
+    class VerificationStatus(models.TextChoices):
+        UNREVIEWED = 'unreviewed', 'Not yet reviewed'
+        VERIFIED = 'verified', 'Verified against an official source'
+        UNVERIFIED = 'unverified', 'Could not be verified'
+        CONFLICTING = 'conflicting', 'Conflicts with the official source'
+
+    tuition_fee = models.CharField(max_length=255, blank=True, default='', db_default='')
+    tuition_academic_year = models.CharField(max_length=50, blank=True, default='', db_default='')
+    tuition_source_url = models.URLField(max_length=500, blank=True, default='', db_default='')
+    verification_status = models.CharField(
+        max_length=20, choices=VerificationStatus.choices,
+        default=VerificationStatus.UNREVIEWED, db_default=VerificationStatus.UNREVIEWED,
+    )
+    unverified_fields = models.JSONField(blank=True, default=list, db_default=models.Value([], output_field=models.JSONField()))
+    verification_notes = models.TextField(blank=True, default='', db_default='')
+    last_verified_at = models.DateField(blank=True, null=True)
+
     class Meta:
         db_table = 'courses'
         ordering = ['title']

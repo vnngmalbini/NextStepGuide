@@ -25,8 +25,8 @@ export default function ProgrammesDirectory() {
   function move(step) { const next = new URLSearchParams(params); next.set('page', String(page + step)); setParams(next) }
   return (
     <div className="mx-auto max-w-6xl space-y-6 px-5 py-10">
-      <h1 className="text-3xl font-bold text-stone-900">Programme directory</h1>
-      <p className="text-sm text-stone-600">Explore listed qualifications and study options. Missing details are marked “Not published”; confirm current requirements with the institution.</p>
+      <h1 className="text-3xl font-bold text-[#14231a]">Programme directory</h1>
+      <p className="text-sm text-on-surface-variant">Explore listed qualifications and study options. Missing details are marked “Not published”; confirm current requirements with the institution.</p>
       <form onSubmit={submit} className="grid gap-3 rounded-2xl border bg-white p-4 sm:grid-cols-2 lg:grid-cols-3">
         <input aria-label="Search programmes or institution" name="search" defaultValue={params.get('search') || ''} placeholder="Programme or institution" className="rounded-lg border p-2" />
         <select aria-label="Qualification level" name="level" defaultValue={params.get('level') || ''} className="rounded-lg border p-2">
@@ -42,15 +42,15 @@ export default function ProgrammesDirectory() {
       {loading && !data ? <CardGridSkeleton count={6} /> : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {(data?.results ?? []).map(course => (
-            <article key={course.id} className="flex min-w-0 flex-col gap-2 rounded-2xl border border-stone-200 bg-white p-5">
-              <h2 className="break-words text-lg font-bold text-stone-900">{course.title}</h2>
-              <Link to={`/institutions/${course.institution_id}`} className="break-words text-sm text-emerald-800 underline">{course.institution_name}</Link>
-              <p className="text-sm text-stone-600">{[LEVELS[course.level], course.duration, course.faculty].filter(Boolean).join(' · ')}</p>
-              {course.cutoff_point && <p className="text-sm text-stone-700">Reported cut-off {course.cutoff_point}</p>}
+            <article key={course.id} className="flex min-w-0 flex-col gap-2 rounded-2xl border border-outline-variant/60 bg-white p-5">
+              <h2 className="break-words text-lg font-bold text-[#14231a]">{course.title}</h2>
+              <Link to={`/institutions/${course.institution_id}`} className="break-words text-sm text-primary underline">{course.institution_name}</Link>
+              <p className="text-sm text-on-surface-variant">{[LEVELS[course.level], course.duration, course.faculty].filter(Boolean).join(' · ')}</p>
+              {course.cutoff_point && <p className="text-sm text-on-surface-variant">Reported cut-off {course.cutoff_point}</p>}
               <CareerRoleLinks
                 careers={course.careers ?? []}
               />
-              <Link to={`/courses/${course.id}`} className="mt-auto flex min-h-11 items-center self-start text-sm font-semibold text-emerald-800 underline">View programme details</Link>
+              <Link to={`/courses/${course.id}`} className="mt-auto flex min-h-11 items-center self-start text-sm font-semibold text-primary underline">View programme details</Link>
             </article>
           ))}
         </div>

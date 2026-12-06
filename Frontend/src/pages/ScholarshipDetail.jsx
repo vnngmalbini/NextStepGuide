@@ -211,7 +211,7 @@ export default function ScholarshipDetail() {
         )}
       </section>
 
-      <p className="mb-6 rounded-xl border border-stone-200 bg-stone-50 p-4 text-sm text-stone-600">
+      <p className="mb-6 rounded-xl border border-outline-variant/60 bg-[#f6f8f3] p-4 text-sm text-on-surface-variant">
         {s.verification_status === 'verified' && s.source_url && s.last_verified_at
           ? `Source review recorded: ${formatDate(s.last_verified_at)}. Confirm the current cycle and deadline with the provider.`
           : 'A complete source and review date are not recorded for this listing. Confirm all details with the provider before applying.'}

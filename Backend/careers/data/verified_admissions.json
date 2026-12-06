@@ -1,0 +1,208 @@
+{
+  "about": "Programme admission data verified against official institutional documents. Every figure is quoted from the source named in its record; nothing is estimated. Fields that the official source does not state are listed in unverified_fields and left blank. Applied by: python manage.py seed_verified_admissions",
+  "sources": {
+    "uds-ug-admissions-2025-26": {
+      "name": "University for Development Studies: Admission of Candidates to Diploma and First-Degree Programmes, 2025/2026 Academic Year (official PDF)",
+      "url": "https://uds.edu.gh/logmein/uploads/documents/Undergraduate_Programmes-2025-2026-Academic-Year.pdf",
+      "academic_year": "2025/2026",
+      "retrieved": "2026-12-06"
+    }
+  },
+  "records": [
+    {
+      "institution": "University for Development Studies",
+      "match_title": "MBChB Agg. 9",
+      "set_title": "MBChB Medicine",
+      "source": "uds-ug-admissions-2025-26",
+      "cutoff_point": "09 or better (shortlisted for entrance examination and interview)",
+      "cutoff_point_system": "WASSCE aggregate: English, Core Mathematics, Integrated Science + Chemistry, Biology, Physics or Elective Mathematics",
+      "unverified_fields": ["tuition_fee"],
+      "notes": "Official document: 'Prospective candidates with WASSCE results of aggregate nine (09) or better will be shortlisted for an entrance examination and interview.' Examination/interview fee GHC 350.00. Title corrected from the imported 'MBChB Agg. 9'. Tuition is not published in this admissions document."
+    },
+    {
+      "institution": "University for Development Studies",
+      "match_title": "BSc Community Nutrition",
+      "source": "uds-ug-admissions-2025-26",
+      "cutoff_point": "14 or better (WASSCE); 12 or better (SSSCE)",
+      "cutoff_point_system": "WASSCE/SSSCE aggregate, three core + three electives (Biology, Chemistry and Physics or Mathematics)",
+      "unverified_fields": ["tuition_fee"],
+      "notes": "Official document: 'Aggregate scores of 14 or less for WASSCE applicants and 12 or less for SSSCE applicants are required for admission.' Home Economics applicants with aggregate 10 are considered if they did Food and Nutrition and Biology or Chemistry. Entrance examination and interview required."
+    },
+    {
+      "institution": "University for Development Studies",
+      "match_title": "BSc DIETETICS Agg. 16",
+      "set_title": "BSc Dietetics",
+      "source": "uds-ug-admissions-2025-26",
+      "cutoff_point": "14 or better (WASSCE); 12 or better (SSSCE)",
+      "cutoff_point_system": "WASSCE/SSSCE aggregate, three core + three electives (Biology, Chemistry and Physics or Mathematics)",
+      "unverified_fields": ["tuition_fee"],
+      "notes": "Official document: 'Aggregate scores of 14 or less for WASSCE applicants and 12 or less for SSSCE applicants are required for admission.' Home Economics applicants with aggregate 9 are considered if they did Food and Nutrition and Biology or Chemistry. The previously imported title carried 'Agg. 16', which the official document does not support; title corrected."
+    },
+    {
+      "institution": "University for Development Studies",
+      "match_title": "BSc Medical Imaging Technology",
+      "source": "uds-ug-admissions-2025-26",
+      "cutoff_point": "6-11 (WASSCE regular); 12-16 (WASSCE Ghanaian fee-paying)",
+      "cutoff_point_system": "WASSCE aggregate, three core + three science electives",
+      "unverified_fields": ["tuition_fee"],
+      "notes": "Official document, cut-off by admission category: WASSCE Regular aggregates 6-11; WASSCE Ghanaian Fee-Paying aggregates 12-16; Top-up: Second Class Lower or better at Diploma, HND or Degree level."
+    },
+    {
+      "institution": "University for Development Studies",
+      "match_title": "BSc Midwifery",
+      "source": "uds-ug-admissions-2025-26",
+      "cutoff_point": "10 (science students); 9 (non-science students)",
+      "cutoff_point_system": "WASSCE aggregate, three core (English, Mathematics, Integrated Science; Social Studies not accepted) + three electives",
+      "unverified_fields": ["tuition_fee"],
+      "notes": "Official document, generic WASSCE category for BSc Nursing, BSc Midwifery and BSc Public Health Nursing: aggregate cut-off point science students 10, non-science 9."
+    },
+    {
+      "institution": "University for Development Studies",
+      "match_title": "BSc Public Health Nursing",
+      "source": "uds-ug-admissions-2025-26",
+      "cutoff_point": "10 (science students); 9 (non-science students)",
+      "cutoff_point_system": "WASSCE aggregate, three core (English, Mathematics, Integrated Science; Social Studies not accepted) + three electives",
+      "unverified_fields": ["tuition_fee"],
+      "notes": "Official document, generic WASSCE category for BSc Nursing, BSc Midwifery and BSc Public Health Nursing: aggregate cut-off point science students 10, non-science 9."
+    },
+    {
+      "institution": "University for Development Studies",
+      "match_title": "BSc Microbiology",
+      "source": "uds-ug-admissions-2025-26",
+      "cutoff_point": "15",
+      "cutoff_point_system": "WASSCE aggregate",
+      "unverified_fields": ["tuition_fee"],
+      "notes": "Official document: 'The cut-off point for admission into the BSc Microbiology programme is aggregate 15.'"
+    },
+    {
+      "institution": "University for Development Studies",
+      "match_title": "BSc Environmental Management and Sustainability",
+      "source": "uds-ug-admissions-2025-26",
+      "cutoff_point": "36 or better",
+      "cutoff_point_system": "WASSCE aggregate, minimum C6 in three core and three electives",
+      "unverified_fields": ["tuition_fee"],
+      "notes": "Official document: 'Applicants with aggregate 36 or better qualify to be admitted into this programme.'"
+    },
+    {
+      "institution": "University for Development Studies",
+      "match_title": "BSc Forest Resource Conservation and Management",
+      "source": "uds-ug-admissions-2025-26",
+      "cutoff_point": "36 or better",
+      "cutoff_point_system": "WASSCE aggregate, minimum C6 in three core and three electives",
+      "unverified_fields": ["tuition_fee"],
+      "notes": "Official document (BSc Forest Resources Conservation and Management): 'Applicants with aggregate 36 or better qualify to be admitted into this programme.'"
+    },
+    {
+      "institution": "University for Development Studies",
+      "match_title": "BSc Accounting",
+      "source": "uds-ug-admissions-2025-26",
+      "cutoff_point": "36 or better",
+      "cutoff_point_system": "WASSCE aggregate, three core + three electives",
+      "unverified_fields": ["tuition_fee"],
+      "notes": "Official document: WASSCE applicants with a total aggregate of 36 or better."
+    },
+    {
+      "institution": "University for Development Studies",
+      "match_title": "BSc Banking and Finance",
+      "source": "uds-ug-admissions-2025-26",
+      "cutoff_point": "36 or better",
+      "cutoff_point_system": "WASSCE aggregate, three core + three electives",
+      "unverified_fields": ["tuition_fee"],
+      "notes": "Official document: WASSCE applicants with a total aggregate of 36 or better."
+    },
+    {
+      "institution": "University for Development Studies",
+      "match_title": "BSc Finance and Economics",
+      "source": "uds-ug-admissions-2025-26",
+      "cutoff_point": "36 or better",
+      "cutoff_point_system": "WASSCE aggregate, three core + three electives",
+      "unverified_fields": ["tuition_fee"],
+      "notes": "Official document: WASSCE applicants with a total aggregate of 36 or better."
+    },
+    {
+      "institution": "University for Development Studies",
+      "match_title": "BSc Business Information Systems",
+      "source": "uds-ug-admissions-2025-26",
+      "cutoff_point": "36 or better",
+      "cutoff_point_system": "WASSCE aggregate, three core + three electives",
+      "unverified_fields": ["tuition_fee"],
+      "notes": "Official document: WASSCE applicants with a total aggregate of 36 or better."
+    },
+    {
+      "institution": "University for Development Studies",
+      "match_title": "BSc Human Resource Management",
+      "source": "uds-ug-admissions-2025-26",
+      "cutoff_point": "36 or better",
+      "cutoff_point_system": "WASSCE aggregate, three core + three electives",
+      "unverified_fields": ["tuition_fee"],
+      "notes": "Official document: WASSCE applicants with a total aggregate of 36 or better."
+    },
+    {
+      "institution": "University for Development Studies",
+      "match_title": "BSc Marketing",
+      "source": "uds-ug-admissions-2025-26",
+      "cutoff_point": "36 or better",
+      "cutoff_point_system": "WASSCE aggregate, three core + three electives",
+      "unverified_fields": ["tuition_fee"],
+      "notes": "Official document: WASSCE applicants with a total aggregate of 36 or better."
+    }
+  ],
+  "flags": [
+    {
+      "institution": "University for Development Studies",
+      "match_title": "BSc COMMUNITY NUTRITION Agg. 18",
+      "status": "conflicting",
+      "source": "uds-ug-admissions-2025-26",
+      "notes": "Imported title embeds aggregate 18; the official 2025/2026 document states 14 or better (WASSCE) for BSc Community Nutrition. Duplicate of the 'BSc Community Nutrition' record."
+    },
+    {
+      "institution": "University for Development Studies",
+      "match_title": "BSc HEALTH INFORMATION MANAGEMENT Agg. 18",
+      "status": "unverified",
+      "source": "uds-ug-admissions-2025-26",
+      "notes": "Imported title embeds aggregate 18; no cut-off for this programme appears in the official 2025/2026 admissions document."
+    },
+    {
+      "institution": "University for Development Studies",
+      "match_title": "PharmD Agg. 12",
+      "status": "unverified",
+      "source": "uds-ug-admissions-2025-26",
+      "notes": "Imported title embeds aggregate 12; the official 2025/2026 document's Doctor of Pharmacy section states no cut-off."
+    },
+    {
+      "institution": "University for Development Studies",
+      "match_title": "BSc Nursing is available for only NAC holders and the level of entry is Level 200.",
+      "status": "unverified",
+      "source": "uds-ug-admissions-2025-26",
+      "notes": "Record title is entry-requirement text captured as a programme name during an earlier import; needs editorial review."
+    },
+    {
+      "institution": "University for Development Studies",
+      "match_title": "BSc in Statistics, Mathematics, Actuarial Science or related disciplines with a minimum of second-class lower division.",
+      "status": "unverified",
+      "source": "uds-ug-admissions-2025-26",
+      "notes": "Record title is entry-requirement text captured as a programme name during an earlier import; needs editorial review."
+    },
+    {
+      "institution": "University for Development Studies",
+      "match_title": "Diploma and HND holders",
+      "status": "unverified",
+      "source": "uds-ug-admissions-2025-26",
+      "notes": "Record title is entry-requirement text captured as a programme name during an earlier import; needs editorial review."
+    },
+    {
+      "institution": "University for Development Studies",
+      "match_title": "HND any field.",
+      "status": "unverified",
+      "source": "uds-ug-admissions-2025-26",
+      "notes": "Record title is entry-requirement text captured as a programme name during an earlier import; needs editorial review."
+    },
+    {
+      "institution": "University for Development Studies",
+      "match_title": "HND Dispensing Technology – with a minimum of a second-class upper division",
+      "status": "unverified",
+      "source": "uds-ug-admissions-2025-26",
+      "notes": "Record title is entry-requirement text captured as a programme name during an earlier import; needs editorial review."
+    }
+  ]
+}

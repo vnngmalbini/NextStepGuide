@@ -105,7 +105,7 @@ export default function InstitutionDetail() {
 
   if (loading && !institution) {
     return (
-      <div className="min-h-screen bg-stone-50/50 py-12 px-4 sm:px-6 lg:px-8">
+      <div className="min-h-screen bg-[#f6f8f3]/50 py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
           <DetailSkeleton />
         </div>
@@ -115,10 +115,10 @@ export default function InstitutionDetail() {
 
   if (!institution && error) {
     return (
-      <div className="min-h-screen bg-stone-50/50 py-16 px-4 sm:px-6 lg:px-8">
+      <div className="min-h-screen bg-[#f6f8f3]/50 py-16 px-4 sm:px-6 lg:px-8">
         <ErrorState className="mx-auto max-w-md" title="We couldn't load this institution" message={error} onRetry={reload} />
         <div className="mt-6 text-center">
-          <BackButton to={directoryUrl} className="pressable inline-flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-5 py-2.5 text-sm font-semibold text-stone-800 hover:bg-stone-50">
+          <BackButton to={directoryUrl} className="pressable inline-flex items-center gap-2 rounded-xl border border-outline-variant/60 bg-white px-5 py-2.5 text-sm font-semibold text-[#14231a] hover:bg-[#f6f8f3]">
             Back to Institutions
           </BackButton>
         </div>
@@ -128,15 +128,15 @@ export default function InstitutionDetail() {
 
   if (!institution) {
     return (
-      <div className="min-h-screen bg-stone-50/50 py-16 px-4 sm:px-6 lg:px-8 text-center">
-        <div className="max-w-md mx-auto bg-white p-8 rounded-3xl border border-stone-200/80 shadow-sm">
-          <span className="material-symbols-outlined text-red-500 text-5xl mb-3">
+      <div className="min-h-screen bg-[#f6f8f3]/50 py-16 px-4 sm:px-6 lg:px-8 text-center">
+        <div className="max-w-md mx-auto bg-white p-8 rounded-3xl border border-outline-variant/60 shadow-sm">
+          <span className="material-symbols-outlined text-error text-5xl mb-3">
             error_outline
           </span>
-          <h2 className="text-xl font-bold text-stone-900 mb-2">
+          <h2 className="text-xl font-bold text-[#14231a] mb-2">
             Institution Not Found
           </h2>
-          <p className="text-sm text-stone-600 mb-6">
+          <p className="text-sm text-on-surface-variant mb-6">
             We couldn&apos;t find the institution you are looking for.
           </p>
           <BackButton
@@ -151,19 +151,19 @@ export default function InstitutionDetail() {
   }
 
   return (
-    <div className="min-h-screen bg-stone-50/60 pb-20">
+    <div className="min-h-screen bg-[#f6f8f3]/60 pb-20">
       {/* Breadcrumb Header */}
-      <div className="border-b border-stone-200/70 bg-white/80 backdrop-blur-sm sticky top-0 z-10">
+      <div className="border-b border-outline-variant/60 bg-white/80 backdrop-blur-sm sticky top-0 z-10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
           <BackButton
             to={directoryUrl}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-600 hover:text-stone-900 transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-on-surface-variant hover:text-[#14231a] transition-colors"
           >
             <span>All Institutions</span>
           </BackButton>
 
-          <span className="inline-flex items-center gap-1 text-xs font-medium text-stone-500">
-            <span className="material-symbols-outlined text-sm text-emerald-700">verified</span>
+          <span className="inline-flex items-center gap-1 text-xs font-medium text-outline">
+            <span className="material-symbols-outlined text-sm text-primary">verified</span>
             <span>NextStepGuide Education Directory</span>
           </span>
         </div>
@@ -171,7 +171,7 @@ export default function InstitutionDetail() {
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-8">
         {/* School Hero Card */}
-        <div className="bg-white rounded-3xl border border-stone-200/80 shadow-sm overflow-hidden p-6 sm:p-8">
+        <div className="bg-white rounded-3xl border border-outline-variant/60 shadow-sm overflow-hidden p-6 sm:p-8">
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
             {/* Logo */}
             <InstitutionLogo src={institution.logo_url} large />
@@ -179,30 +179,30 @@ export default function InstitutionDetail() {
             {/* School Info */}
             <div className="flex-1 min-w-0">
               <div className="flex flex-wrap items-center gap-2 mb-2">
-                <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/60 capitalize">
+                <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#eef5e6] text-primary border border-primary/25 capitalize">
                   {formatType(institution.type)}
                 </span>
                 {institution.region && (
-                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium bg-stone-100 text-stone-700">
+                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium bg-[#f1f4ee] text-on-surface-variant">
                     <span className="material-symbols-outlined text-[13px]">location_on</span>
                     {institution.region} Region
                   </span>
                 )}
                 {institution.verification_source && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200/60">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#fbf1dc] text-[#5c3c00] border border-[#ecd9ad]/60">
                     <span className="material-symbols-outlined text-[14px]">verified</span>
                     Source listed
                   </span>
                 )}
               </div>
 
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight leading-tight">
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#14231a] tracking-tight leading-tight">
                 {institution.name}
               </h1>
 
               {institution.location && (
-                <p className="text-sm text-stone-600 mt-1 flex items-center gap-1">
-                  <span className="material-symbols-outlined text-base text-stone-400">place</span>
+                <p className="text-sm text-on-surface-variant mt-1 flex items-center gap-1">
+                  <span className="material-symbols-outlined text-base text-outline">place</span>
                   <span>{institution.location}</span>
                 </p>
               )}
@@ -215,7 +215,7 @@ export default function InstitutionDetail() {
                   href={institution.application_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm hover:shadow transition-all"
+                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary text-white text-xs font-bold shadow-sm hover:shadow transition-all"
                 >
                   <span>Apply Online</span>
                   <span className="material-symbols-outlined text-sm">open_in_new</span>
@@ -226,7 +226,7 @@ export default function InstitutionDetail() {
                   href={institution.website_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-stone-200 text-stone-700 hover:bg-stone-50 text-xs font-semibold transition-colors"
+                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-outline-variant/60 text-on-surface-variant hover:bg-[#f6f8f3] text-xs font-semibold transition-colors"
                 >
                   <span>Official Website</span>
                   <span className="material-symbols-outlined text-sm">language</span>
@@ -236,65 +236,65 @@ export default function InstitutionDetail() {
           </div>
 
           {/* Description & Contact Details */}
-          <div className="mt-6 pt-6 border-t border-stone-100 grid gap-6 lg:grid-cols-3">
+          <div className="mt-6 pt-6 border-t border-outline-variant/60 grid gap-6 lg:grid-cols-3">
             <div className="lg:col-span-2 space-y-3">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-stone-400">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-outline">
                 About the Institution
               </h2>
-              <p className="text-sm text-stone-700 leading-relaxed">
+              <p className="text-sm text-on-surface-variant leading-relaxed">
                 {institution.description ||
                   `Institution profile details have not yet been published. Consult the institution for current information.`}
               </p>
             </div>
 
             {/* Contact Box */}
-            <div className="bg-stone-50/80 rounded-2xl p-4 border border-stone-200/70 space-y-2.5 text-xs">
-              <h3 className="font-bold text-stone-900 flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-sm text-emerald-700">contact_phone</span>
+            <div className="bg-[#f6f8f3]/80 rounded-2xl p-4 border border-outline-variant/60 space-y-2.5 text-xs">
+              <h3 className="font-bold text-[#14231a] flex items-center gap-1.5">
+                <span className="material-symbols-outlined text-sm text-primary">contact_phone</span>
                 Admissions & Inquiries
               </h3>
               {institution.admissions_phone ? (
-                <p className="flex items-center gap-2 text-stone-600">
-                  <span className="material-symbols-outlined text-stone-400 text-sm">call</span>
-                  <a href={`tel:${institution.admissions_phone}`} className="hover:text-emerald-700 font-medium">
+                <p className="flex items-center gap-2 text-on-surface-variant">
+                  <span className="material-symbols-outlined text-outline text-sm">call</span>
+                  <a href={`tel:${institution.admissions_phone}`} className="hover:text-primary font-medium">
                     {institution.admissions_phone}
                   </a>
                 </p>
               ) : null}
               {institution.admissions_email ? (
-                <p className="flex items-center gap-2 text-stone-600 truncate">
-                  <span className="material-symbols-outlined text-stone-400 text-sm">mail</span>
-                  <a href={`mailto:${institution.admissions_email}`} className="hover:text-emerald-700 font-medium truncate">
+                <p className="flex items-center gap-2 text-on-surface-variant truncate">
+                  <span className="material-symbols-outlined text-outline text-sm">mail</span>
+                  <a href={`mailto:${institution.admissions_email}`} className="hover:text-primary font-medium truncate">
                     {institution.admissions_email}
                   </a>
                 </p>
               ) : null}
-              <div className="pt-2 border-t border-stone-200/60 flex items-center justify-between text-stone-500">
+              <div className="pt-2 border-t border-outline-variant/60 flex items-center justify-between text-outline">
                 <span>Available Programs:</span>
-                <span className="font-bold text-stone-900">{(institution.shs_programme_count ?? 0) + (institution.courses_count ?? 0)}</span>
+                <span className="font-bold text-[#14231a]">{(institution.shs_programme_count ?? 0) + (institution.courses_count ?? 0)}</span>
               </div>
             </div>
           </div>
         </div>
 
         {isSchool && (
-          <section id="institution-programmes" aria-labelledby="shs-programmes-heading" className="scroll-mt-24 rounded-2xl border border-stone-200 bg-white p-5 sm:p-7">
+          <section id="institution-programmes" aria-labelledby="shs-programmes-heading" className="scroll-mt-24 rounded-2xl border border-outline-variant/60 bg-white p-5 sm:p-7">
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <h2 id="shs-programmes-heading" className="text-2xl font-extrabold text-stone-900">Programmes Offered</h2>
-              <span className="text-sm text-stone-600">{schoolProgrammes.length} {schoolProgrammes.length === 1 ? 'programme' : 'programmes'}</span>
+              <h2 id="shs-programmes-heading" className="text-2xl font-extrabold text-[#14231a]">Programmes Offered</h2>
+              <span className="text-sm text-on-surface-variant">{schoolProgrammes.length} {schoolProgrammes.length === 1 ? 'programme' : 'programmes'}</span>
             </div>
-            {institution.shs_category && <p className="mt-2 text-sm text-stone-600">Category {institution.shs_category}</p>}
+            {institution.shs_category && <p className="mt-2 text-sm text-on-surface-variant">Category {institution.shs_category}</p>}
             {schoolProgrammes.length > 0 ? (
               <ul className="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2">
                 {schoolProgrammes.map((programme) => (
-                  <li key={programme} className="min-w-0 break-words rounded-lg bg-stone-50 px-3 py-2 text-sm text-stone-800">{programme}</li>
+                  <li key={programme} className="min-w-0 break-words rounded-lg bg-[#f6f8f3] px-3 py-2 text-sm text-[#14231a]">{programme}</li>
                 ))}
               </ul>
-            ) : !loadCourses && <p className="mt-4 text-sm text-stone-600">Programme information unavailable.</p>}
+            ) : !loadCourses && <p className="mt-4 text-sm text-on-surface-variant">Programme information unavailable.</p>}
             {electives.length > 0 && (
-              <div className="mt-4 border-t border-stone-200 pt-4">
-                <h3 className="text-sm font-bold text-stone-900">Elective subjects</h3>
-                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-stone-700">
+              <div className="mt-4 border-t border-outline-variant/60 pt-4">
+                <h3 className="text-sm font-bold text-[#14231a]">Elective subjects</h3>
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-on-surface-variant">
                   {electives.map(title => <li key={title}>{title}</li>)}
                 </ul>
               </div>
@@ -308,49 +308,49 @@ export default function InstitutionDetail() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-emerald-700 text-2xl">
+                <span className="material-symbols-outlined text-primary text-2xl">
                   menu_book
                 </span>
-                <h2 className="text-2xl font-extrabold text-stone-900 tracking-tight">
+                <h2 className="text-2xl font-extrabold text-[#14231a] tracking-tight">
                   Programmes offered
                 </h2>
               </div>
-              <p className="text-sm text-stone-600 mt-1">
+              <p className="text-sm text-on-surface-variant mt-1">
                 Browse listed programs and admission guidance. Confirm current requirements with the institution.
               </p>
             </div>
 
-            <span className="text-xs font-semibold text-stone-500 bg-white px-3 py-1.5 rounded-xl border border-stone-200 self-start sm:self-auto">
+            <span className="text-xs font-semibold text-outline bg-white px-3 py-1.5 rounded-xl border border-outline-variant/60 self-start sm:self-auto">
               Showing {filteredCourses.length} of {courses.length} {courses.length === 1 ? 'program' : 'programs'}
             </span>
           </div>
 
-          <p className="text-xs leading-relaxed text-stone-500">Independent admission guidance; confirm current requirements with the institution. <Link to="/information-standards" className="underline">Sources & information standards</Link></p>
+          <p className="text-xs leading-relaxed text-outline">Independent admission guidance; confirm current requirements with the institution. <Link to="/information-standards" className="underline">Sources & information standards</Link></p>
           {admissionGuide && (
-            <section aria-labelledby="institution-admission-guide" className="overflow-hidden rounded-2xl border border-emerald-200 bg-white shadow-sm">
+            <section aria-labelledby="institution-admission-guide" className="overflow-hidden rounded-2xl border border-primary/25 bg-white shadow-sm">
               <div className="flex flex-col gap-5 p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between">
                 <div className="flex items-start gap-4">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-800">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#eef5e6] text-primary">
                     <span aria-hidden="true" className="material-symbols-outlined text-2xl">picture_as_pdf</span>
                   </div>
                   <div>
-                    {!isUniversityOfGhana && <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">{admissionGuide.institution} admissions resource</p>}
-                    <h3 id="institution-admission-guide" className="mt-1 text-lg font-bold text-stone-900">{isUniversityOfGhana ? 'Undergraduate Cut-off Points' : 'Undergraduate Programs & Cut-off Points'}</h3>
-                    {!isUniversityOfGhana && <p className="mt-1 max-w-2xl text-sm leading-relaxed text-stone-600">
+                    {!isUniversityOfGhana && <p className="text-xs font-bold uppercase tracking-wider text-primary">{admissionGuide.institution} admissions resource</p>}
+                    <h3 id="institution-admission-guide" className="mt-1 text-lg font-bold text-[#14231a]">{isUniversityOfGhana ? 'Undergraduate Cut-off Points' : 'Undergraduate Programs & Cut-off Points'}</h3>
+                    {!isUniversityOfGhana && <p className="mt-1 max-w-2xl text-sm leading-relaxed text-on-surface-variant">
                       {admissionGuide.description}
                     </p>}
-                    {!isUniversityOfGhana && <p className="mt-2 text-xs font-medium text-stone-500">{admissionGuide.details}</p>}
+                    {!isUniversityOfGhana && <p className="mt-2 text-xs font-medium text-outline">{admissionGuide.details}</p>}
                   </div>
                 </div>
                 {!isUniversityOfGhana && <div className="flex flex-wrap gap-2 lg:shrink-0">
-                  <a href={admissionGuideUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">
+                  <a href={admissionGuideUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
                     View guide
                     <span aria-hidden="true" className="material-symbols-outlined text-base">open_in_new</span>
                     <span className="sr-only"> (PDF, opens in a new tab)</span>
                   </a>
                 </div>}
               </div>
-              <p className="border-t border-emerald-100 bg-emerald-50/60 px-5 py-3 text-xs leading-relaxed text-emerald-900 sm:px-6">
+              <p className="border-t border-primary/25 bg-[#eef5e6]/60 px-5 py-3 text-xs leading-relaxed text-[#2f5c00] sm:px-6">
                 {isUniversityOfGhana ? 'Confirm current cut-off points and entry requirements with UG admissions before applying.' : <><strong>Planning your application:</strong> {admissionGuide.notice}</>}
               </p>
             </section>
@@ -360,10 +360,10 @@ export default function InstitutionDetail() {
           {coursesError && <div role="alert" className="rounded-xl bg-error-container p-4">{coursesError} <button onClick={reloadCourses} className="underline">Retry programs</button></div>}
           {error && <p role="alert">{error} <button onClick={reload}>Retry institution</button></p>}
           {/* Search and Filters Bar */}
-          <div className="bg-white p-4 rounded-2xl border border-stone-200/80 shadow-sm flex flex-col md:flex-row gap-3">
+          <div className="bg-white p-4 rounded-2xl border border-outline-variant/60 shadow-sm flex flex-col md:flex-row gap-3">
             {/* Search Input */}
             <div className="relative flex-1">
-              <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-lg">
+              <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-lg">
                 search
               </span>
               <input
@@ -371,13 +371,13 @@ export default function InstitutionDetail() {
                 placeholder="Search programs by name, faculty, or keyword..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 text-sm bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-700/20 focus:border-emerald-700"
+                className="w-full pl-10 pr-4 py-2 text-sm bg-[#f6f8f3] border border-outline-variant/60 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
               />
               {searchTerm && (
                 <button
                   type="button"
                   onClick={() => setSearchTerm('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface-variant"
                 >
                   <span className="material-symbols-outlined text-sm">close</span>
                 </button>
@@ -389,7 +389,7 @@ export default function InstitutionDetail() {
               <select
                 value={selectedLevel}
                 onChange={(e) => setSelectedLevel(e.target.value)}
-                className="w-full px-3 py-2 text-sm bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-700/20 focus:border-emerald-700 font-medium text-stone-700"
+                className="w-full px-3 py-2 text-sm bg-[#f6f8f3] border border-outline-variant/60 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary font-medium text-on-surface-variant"
               >
                 <option value="all">All qualification levels</option>
                 {levels.map(level => <option key={level} value={level}>{PROGRAMME_LEVELS[level] || 'Other programmes'}</option>)}
@@ -402,7 +402,7 @@ export default function InstitutionDetail() {
                 <select
                   value={selectedFaculty}
                   onChange={(e) => setSelectedFaculty(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-700/20 focus:border-emerald-700 font-medium text-stone-700 truncate"
+                  className="w-full px-3 py-2 text-sm bg-[#f6f8f3] border border-outline-variant/60 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary font-medium text-on-surface-variant truncate"
                 >
                   <option value="all">All Faculties / Colleges</option>
                   {faculties.map((f, i) => (
@@ -418,25 +418,25 @@ export default function InstitutionDetail() {
 
         {/* Program Cards Grid / List */}
         {coursesLoading && !courseData || coursesError && !courseData ? null : !courses.length ? (
-          <p className="rounded-2xl border border-stone-200 bg-white p-5 text-stone-700">Programme information unavailable.</p>
+          <p className="rounded-2xl border border-outline-variant/60 bg-white p-5 text-on-surface-variant">Programme information unavailable.</p>
         ) : filteredCourses.length > 0 ? (
           <div className="space-y-8">
             {Array.from(groupedCourses, ([level, programmes]) => (
               <section key={level} className="space-y-4">
-                <h3 className="text-lg font-bold text-stone-900">{PROGRAMME_LEVELS[level] || 'Other programmes'}</h3>
+                <h3 className="text-lg font-bold text-[#14231a]">{PROGRAMME_LEVELS[level] || 'Other programmes'}</h3>
                 {programmes.map(course => <ProgramCard key={course.id} course={course} />)}
               </section>
             ))}
           </div>
         ) : (
-          <div className="bg-white rounded-3xl border border-stone-200 p-12 text-center">
-            <span className="material-symbols-outlined text-stone-300 text-5xl mb-3">
+          <div className="bg-white rounded-3xl border border-outline-variant/60 p-12 text-center">
+            <span className="material-symbols-outlined text-outline-variant text-5xl mb-3">
               search_off
             </span>
-            <h3 className="text-lg font-bold text-stone-800 mb-1">
+            <h3 className="text-lg font-bold text-[#14231a] mb-1">
               No programs match your search
             </h3>
-            <p className="text-sm text-stone-500 max-w-sm mx-auto mb-4">
+            <p className="text-sm text-outline max-w-sm mx-auto mb-4">
               Try adjusting your search terms or clearing the level/faculty filters.
             </p>
             <button
@@ -446,7 +446,7 @@ export default function InstitutionDetail() {
                 setSelectedLevel('all')
                 setSelectedFaculty('all')
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#f1f4ee] hover:bg-[#e6ebe0] text-on-surface-variant text-xs font-semibold transition-colors"
             >
               <span className="material-symbols-outlined text-sm">restart_alt</span>
               Reset All Filters

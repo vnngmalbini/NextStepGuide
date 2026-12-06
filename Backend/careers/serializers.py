@@ -107,6 +107,8 @@ class CourseMiniSerializer(CourseSourceMixin, serializers.ModelSerializer):
             'description', 'cutoff_point', 'cutoff_point_year',
             'cutoff_source_name', 'cutoff_source_url', 'cutoff_source_kind',
             'offerings', 'qualification', 'careers', 'career_opportunities',
+            'tuition_fee', 'tuition_academic_year', 'tuition_source_url',
+            'verification_status', 'unverified_fields', 'verification_notes', 'last_verified_at',
         ]
 
 
@@ -139,6 +141,8 @@ class CourseDirectorySerializer(CourseSourceMixin, serializers.ModelSerializer):
         fields = [
             'id', 'title', 'institution_id', 'institution_name', 'level',
             'duration', 'faculty', 'cutoff_point', 'careers', 'career_opportunities',
+            'tuition_fee', 'tuition_academic_year', 'tuition_source_url',
+            'verification_status', 'unverified_fields', 'verification_notes', 'last_verified_at',
         ]
 
 
@@ -186,6 +190,8 @@ class CourseSerializer(CourseSourceMixin, serializers.ModelSerializer):
             'cutoff_point_system', 'career_opportunities',
             'cutoff_source_name', 'cutoff_source_url', 'cutoff_source_kind',
             'offerings', 'qualification',
+            'tuition_fee', 'tuition_academic_year', 'tuition_source_url',
+            'verification_status', 'unverified_fields', 'verification_notes', 'last_verified_at',
         ]
 
 

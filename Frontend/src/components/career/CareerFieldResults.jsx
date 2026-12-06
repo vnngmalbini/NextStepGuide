@@ -87,7 +87,7 @@ function CareerCard({ career, matchContext }) {
           )}
 
           {career.typical_earnings && (
-            <div className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-emerald-200/60 bg-emerald-50/80 px-2.5 py-1 text-xs font-semibold text-emerald-900">
+            <div className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-primary/25 bg-[#eef5e6]/80 px-2.5 py-1 text-xs font-semibold text-[#2f5c00]">
               <Icon name="payments" className="text-[16px] text-primary" aria-hidden="true" />
               <span>Unverified earnings estimate: {career.typical_earnings}</span>
             </div>
@@ -127,7 +127,7 @@ function CourseCard({ course }) {
         <div className="flex items-start justify-between gap-3">
           <h5 className="min-w-0 break-words font-headline-sm text-[16px] font-bold leading-snug text-[#14231a]">{course.title}</h5>
           {level && (
-            <span className="shrink-0 rounded-md bg-stone-100 px-2 py-0.5 text-[11px] font-semibold text-stone-700">
+            <span className="shrink-0 rounded-md bg-[#f1f4ee] px-2 py-0.5 text-[11px] font-semibold text-on-surface-variant">
               {level}
             </span>
           )}
@@ -162,16 +162,16 @@ function CourseCard({ course }) {
         </div>
 
         {course.cutoff_point ? (
-          <div className="mt-3 flex items-center gap-1.5 rounded-lg border border-amber-200/80 bg-amber-50 px-2.5 py-2 text-xs font-bold text-amber-900">
-            <Icon name="info" className="text-[15px] text-amber-700" aria-hidden="true" />
+          <div className="mt-3 flex items-center gap-1.5 rounded-lg border border-[#ecd9ad]/80 bg-[#fbf1dc] px-2.5 py-2 text-xs font-bold text-[#5c3c00]">
+            <Icon name="info" className="text-[15px] text-[#7a4f00]" aria-hidden="true" />
             <span>Reported cut-off: Aggregate {course.cutoff_point}</span>
             {course.cutoff_point_year && (
-              <span className="font-normal text-amber-800/80">({course.cutoff_point_year})</span>
+              <span className="font-normal text-[#5c3c00]/80">({course.cutoff_point_year})</span>
             )}
           </div>
         ) : (
-          <div className="mt-3 flex items-center gap-1.5 rounded-lg border border-stone-200 bg-stone-50 px-2.5 py-2 text-xs font-medium text-stone-600">
-            <Icon name="info" className="text-[15px] text-stone-400" aria-hidden="true" />
+          <div className="mt-3 flex items-center gap-1.5 rounded-lg border border-outline-variant/60 bg-[#f6f8f3] px-2.5 py-2 text-xs font-medium text-on-surface-variant">
+            <Icon name="info" className="text-[15px] text-outline" aria-hidden="true" />
             <span>Cut-off: Check admissions office</span>
           </div>
         )}
@@ -210,7 +210,7 @@ function InstitutionCard({ inst, relatedCourse }) {
             <SafeImage
               src={inst.logo_url}
               alt=""
-              className="h-11 w-11 shrink-0 rounded-xl border border-stone-200 bg-white object-contain p-1 shadow-xs"
+              className="h-11 w-11 shrink-0 rounded-xl border border-outline-variant/60 bg-white object-contain p-1 shadow-xs"
             />
           ) : (
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-secondary-container text-primary">
@@ -220,7 +220,7 @@ function InstitutionCard({ inst, relatedCourse }) {
           <div className="min-w-0 flex-1">
             <h5 className="break-words font-headline-sm text-[16px] font-bold text-[#14231a] leading-snug">{inst.name}</h5>
             <div className="mt-1 flex flex-wrap items-center gap-1.5">
-              <span className="rounded-md bg-stone-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-stone-600">
+              <span className="rounded-md bg-[#f1f4ee] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">
                 {typeLabel}
               </span>
               <span className="text-xs text-on-surface-variant">

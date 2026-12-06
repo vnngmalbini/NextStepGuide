@@ -15,6 +15,7 @@ import NextStep from '../components/ui/NextStep'
 import { useApiResource } from '../hooks/useApiResource'
 import { DetailSkeleton } from '../components/ui/Skeleton'
 import AdmissionSource from '../components/institution/AdmissionSource'
+import VerificationBadge from '../components/institution/VerificationBadge'
 import ProgrammeOfferings from '../components/institution/ProgrammeOfferings'
 
 const LEVEL_LABELS = {
@@ -110,11 +111,18 @@ export default function CourseDetail() {
                         value={`Aggregate ${course.cutoff_point} (${course.cutoff_point_year || 'Academic year not recorded'})`}
                       />
                     )}
+                    {course.tuition_fee && (
+                      <Fact
+                        icon="payments"
+                        label="Tuition"
+                        value={`${course.tuition_fee}${course.tuition_academic_year ? ` (${course.tuition_academic_year})` : ''}`}
+                      />
+                    )}
                   </div>
                   {course.institution.id && (
                     <Link
                       to={`/institutions/${course.institution.id}`}
-                      className="mt-5 flex h-11 items-center justify-center gap-2 rounded-full border border-primary/40 bg-emerald-50/50 px-5 font-label-lg text-label-lg text-primary hover:bg-emerald-100/70 transition-colors"
+                      className="mt-5 flex h-11 items-center justify-center gap-2 rounded-full border border-primary/40 bg-[#eef5e6]/50 px-5 font-label-lg text-label-lg text-primary hover:bg-secondary-container/70 transition-colors"
                     >
                       <Icon name="school" className="text-lg" aria-hidden="true" />
                       View All Programs at School
@@ -145,18 +153,19 @@ export default function CourseDetail() {
 
             {course.cutoff_point && (
               <DetailSection icon="analytics" title="Cut-off Point & Admission Standards">
-                <div className="bg-amber-50/60 border border-amber-200/80 rounded-2xl p-4 space-y-2">
+                <div className="bg-[#fbf1dc]/60 border border-[#ecd9ad]/80 rounded-2xl p-4 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-amber-950 text-base">
+                    <span className="font-bold text-[#5c3c00] text-base">
                       Reported cut-off: Aggregate {course.cutoff_point}
                     </span>
                     {course.cutoff_point_year && (
-                      <span className="text-xs font-semibold text-amber-800 bg-amber-100/80 px-2.5 py-0.5 rounded-full">
+                      <span className="text-xs font-semibold text-[#5c3c00] bg-[#f6e6c2]/80 px-2.5 py-0.5 rounded-full">
                         {course.cutoff_point_year}
                       </span>
                     )}
                   </div>
-                  <p className="text-sm text-amber-900/80 leading-relaxed">
+                  <VerificationBadge course={course} />
+                  <p className="text-sm text-[#5c3c00]/80 leading-relaxed">
                     {course.cutoff_point_system ||
                       'Confirm the scoring system and applicant category with the institution.'}
                   </p>
@@ -173,24 +182,24 @@ export default function CourseDetail() {
 
             {(course.core_requirements || course.elective_requirements || course.additional_requirements || course.entry_requirements) && (
               <DetailSection icon="checklist" title="Entry & Subject Requirements">
-                <p className="mb-3 text-sm text-stone-600">Confirm full requirements with the institution. A recorded cut-off source does not verify every subject requirement or assessment listed below.</p>
+                <p className="mb-3 text-sm text-on-surface-variant">Confirm full requirements with the institution. A recorded cut-off source does not verify every subject requirement or assessment listed below.</p>
                 <div className="space-y-3">
                   {course.core_requirements && (
-                    <div className="bg-white p-3.5 rounded-xl border border-stone-200">
-                      <span className="font-bold text-stone-900 block text-sm mb-1">Core Subjects Requirement:</span>
-                      <p className="text-stone-700 text-sm leading-relaxed">{course.core_requirements}</p>
+                    <div className="bg-white p-3.5 rounded-xl border border-outline-variant/60">
+                      <span className="font-bold text-[#14231a] block text-sm mb-1">Core Subjects Requirement:</span>
+                      <p className="text-on-surface-variant text-sm leading-relaxed">{course.core_requirements}</p>
                     </div>
                   )}
                   {course.elective_requirements && (
-                    <div className="bg-white p-3.5 rounded-xl border border-stone-200">
-                      <span className="font-bold text-stone-900 block text-sm mb-1">Elective Subjects Requirement:</span>
-                      <p className="text-stone-700 text-sm leading-relaxed">{course.elective_requirements}</p>
+                    <div className="bg-white p-3.5 rounded-xl border border-outline-variant/60">
+                      <span className="font-bold text-[#14231a] block text-sm mb-1">Elective Subjects Requirement:</span>
+                      <p className="text-on-surface-variant text-sm leading-relaxed">{course.elective_requirements}</p>
                     </div>
                   )}
                   {course.additional_requirements && (
-                    <div className="bg-white p-3.5 rounded-xl border border-stone-200">
-                      <span className="font-bold text-stone-900 block text-sm mb-1">Source Notes & Additional Conditions:</span>
-                      <p className="text-stone-700 text-sm leading-relaxed">{course.additional_requirements}</p>
+                    <div className="bg-white p-3.5 rounded-xl border border-outline-variant/60">
+                      <span className="font-bold text-[#14231a] block text-sm mb-1">Source Notes & Additional Conditions:</span>
+                      <p className="text-on-surface-variant text-sm leading-relaxed">{course.additional_requirements}</p>
                     </div>
                   )}
                   {!course.core_requirements && !course.elective_requirements && course.entry_requirements && (

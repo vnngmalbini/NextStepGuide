@@ -57,7 +57,7 @@ export default function CareerFields() {
                     <p className="mt-2 text-sm leading-relaxed text-on-surface-variant">{career.summary}</p>
                   )}
                   {career.typical_earnings && (
-                    <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-emerald-900">
+                    <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-[#2f5c00]">
                       <Icon name="payments" className="text-[16px] text-primary" aria-hidden="true" />
                       {career.typical_earnings}
                     </p>

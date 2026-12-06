@@ -125,7 +125,7 @@ function FormCard({ form }) {
         {institution.id && (
           <Link
             to={`/institutions/${institution.id}`}
-            className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-primary/20 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-emerald-50"
+            className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-primary/20 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-[#eef5e6]"
           >
             <Icon name="school" className="text-[16px]" />
             View School & Programs

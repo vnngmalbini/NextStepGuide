@@ -299,3 +299,91 @@ class CourseCareerSerializationTests(TestCase):
                 self.assertEqual(result['careers'][0]['id'], str(career.id))
                 self.assertEqual(result['careers'][0]['title'], career.title)
 
+
+
+class SeedVerifiedAdmissionsTests(TestCase):
+    """The verified-admissions seed records only what its source states,
+    flags rather than deletes, and is safe to run repeatedly."""
+
+    def setUp(self):
+        import json
+        import tempfile
+        from accounts.models import Institution
+        from careers.models import CareerPath, Course
+        self.Course = Course
+        inst = Institution.objects.create(name='Test University', type='university')
+        path = CareerPath.objects.create(title='Health')
+        self.course = Course.objects.create(title='BSc Test Nutrition', institution=inst, career_path=path)
+        self.bad = Course.objects.create(title='BSc TEST Agg. 18', institution=inst, career_path=path)
+        self.renamed = Course.objects.create(title='MBChB Agg. 9', institution=inst, career_path=path)
+        self.data = {
+            'sources': {'doc': {'name': 'Official admissions document', 'url': 'https://example.edu/doc.pdf',
+                                'academic_year': '2025/2026', 'retrieved': '2026-12-06'}},
+            'records': [
+                {'institution': 'Test University', 'match_title': 'BSc Test Nutrition', 'source': 'doc',
+                 'cutoff_point': '14 or better', 'cutoff_point_system': 'WASSCE aggregate',
+                 'unverified_fields': ['tuition_fee'], 'notes': 'Quoted from the document.'},
+                {'institution': 'Test University', 'match_title': 'MBChB Agg. 9', 'set_title': 'MBChB Medicine',
+                 'source': 'doc', 'cutoff_point': '09 or better'},
+                {'institution': 'Test University', 'match_title': 'Not In Database', 'source': 'doc',
+                 'cutoff_point': '20'},
+            ],
+            'flags': [{'institution': 'Test University', 'match_title': 'BSc TEST Agg. 18', 'source': 'doc',
+                       'status': 'conflicting', 'notes': 'Title figure contradicts the source.'}],
+        }
+        self.tmp = tempfile.NamedTemporaryFile('w', suffix='.json', delete=False)
+        json.dump(self.data, self.tmp)
+        self.tmp.close()
+
+    def run_seed(self, *extra):
+        from io import StringIO
+        out = StringIO()
+        call_command('seed_verified_admissions', '--data', self.tmp.name, *extra, stdout=out)
+        return out.getvalue()
+
+    def test_applies_verified_values_with_source_and_year(self):
+        self.run_seed()
+        self.course.refresh_from_db()
+        self.assertEqual(self.course.cutoff_point, '14 or better')
+        self.assertEqual(self.course.cutoff_point_year, '2025/2026')
+        self.assertEqual(self.course.cutoff_source_kind, 'publisher')
+        self.assertEqual(self.course.cutoff_source_url, 'https://example.edu/doc.pdf')
+        self.assertEqual(self.course.verification_status, 'verified')
+        self.assertEqual(self.course.unverified_fields, ['tuition_fee'])
+        self.assertEqual(self.course.tuition_fee, '')
+
+    def test_renames_and_flags_without_deleting(self):
+        self.run_seed()
+        self.renamed.refresh_from_db()
+        self.bad.refresh_from_db()
+        self.assertEqual(self.renamed.title, 'MBChB Medicine')
+        self.assertEqual(self.bad.verification_status, 'conflicting')
+        self.assertEqual(self.bad.cutoff_point, '')
+        self.assertEqual(self.Course.objects.count(), 3)
+
+    def test_is_idempotent(self):
+        first = self.run_seed()
+        second = self.run_seed()
+        self.assertIn('3 course(s) changed', first)
+        # Renamed records are still recognised; only the genuinely missing one is skipped.
+        self.assertIn('0 course(s) changed; 1 skipped', second)
+
+    def test_dry_run_writes_nothing(self):
+        out = self.run_seed('--dry-run')
+        self.course.refresh_from_db()
+        self.assertIn('DRY RUN', out)
+        self.assertEqual(self.course.cutoff_point, '')
+
+    def test_missing_programmes_are_reported_not_created(self):
+        out = self.run_seed()
+        self.assertIn("not found: 'Not In Database'", out)
+        self.assertFalse(self.Course.objects.filter(title='Not In Database').exists())
+
+    def test_rejects_records_without_a_valid_source(self):
+        import json
+        from django.core.management.base import CommandError
+        self.data['sources']['doc']['url'] = 'http://insecure.example/doc.pdf'
+        with open(self.tmp.name, 'w') as fh:
+            json.dump(self.data, fh)
+        with self.assertRaises(CommandError):
+            self.run_seed()
