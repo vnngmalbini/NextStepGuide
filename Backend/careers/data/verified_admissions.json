@@ -30,6 +30,30 @@
       "url": "https://www.ug.edu.gh/aad/sites/academic.ug.edu.gh/files/2026-01/2025_26%20COLLEGE%20OF%20HUMANITIES%20FEES.pdf",
       "academic_year": "2025/2026",
       "retrieved": "2026-12-06"
+    },
+    "ucc-cutoffs-2025": {
+      "name": "University of Cape Coast, Directorate of Academic Affairs: Cut-Off Point table (official page; Post-WASSCE 2025 and Awaiting 2024 applicants)",
+      "url": "https://daa.ucc.edu.gh/cut-point",
+      "academic_year": "2025 (post-WASSCE applicants)",
+      "retrieved": "2026-12-06"
+    },
+    "kstu-fees-2025-26": {
+      "name": "Kumasi Technical University: 2025/26 Provisional School Fees Publication (official PDF)",
+      "url": "https://kstu.edu.gh/sites/default/files/2025-10/KSTU%202025-26%20PROVISIONAL%20SCHOOL%20FEES%20PUBLICATION.pdf",
+      "academic_year": "2025/2026",
+      "retrieved": "2026-12-06"
+    },
+    "ktu-hnd-fees-2025-26": {
+      "name": "Koforidua Technical University: Provisional Fees Structure for 2025/2026, HND Regular Session (official PDF)",
+      "url": "https://www.ktu.edu.gh/download/1-hnd-regular",
+      "academic_year": "2025/2026",
+      "retrieved": "2026-12-06"
+    },
+    "uew-ug-freshers-fees-2025-26": {
+      "name": "University of Education, Winneba: Provisional Fees for 2025/2026, Ghanaian Regular (Full-Time On-Campus) Undergraduate Freshers (official PDF)",
+      "url": "https://uew.edu.gh/sites/default/files/2026-01/provisonal_fees_for_2025-2026_regular_ug_freshers.pdf",
+      "academic_year": "2025/2026",
+      "retrieved": "2026-12-06"
     }
   },
   "records": [
@@ -199,6 +223,171 @@
         "tuition_fee"
       ],
       "notes": "Official document: WASSCE applicants with a total aggregate of 36 or better."
+    },
+    {
+      "institution": "University of Cape Coast",
+      "match_title": "BCom Entrepreneurship with Graphic Design",
+      "source": "ucc-cutoffs-2025",
+      "cutoff_point": "18 (post-WASSCE 2025)",
+      "cutoff_point_system": "WASSCE aggregate; lower is more competitive",
+      "unverified_fields": [
+        "tuition_fee"
+      ],
+      "notes": "Official UCC Directorate of Academic Affairs table, row 'Bachelor of Commerce (Entrepreneurship with Graphic Design)': Post-WASSCE (2025) 18; Awaiting (2024) not stated. UCC does not publish its fee schedule openly."
+    },
+    {
+      "institution": "University of Cape Coast",
+      "match_title": "BCom Accounting Accounting Degree",
+      "source": "ucc-cutoffs-2025",
+      "cutoff_point": "15 (post-WASSCE 2025); 15 (awaiting results, 2024)",
+      "cutoff_point_system": "WASSCE aggregate; lower is more competitive",
+      "unverified_fields": [
+        "tuition_fee"
+      ],
+      "notes": "Official UCC Directorate of Academic Affairs table, row 'Bachelor of Commerce (Accounting)': Post-WASSCE (2025) 15; Awaiting (2024) 15. UCC does not publish its fee schedule openly."
+    },
+    {
+      "institution": "University of Cape Coast",
+      "match_title": "BEd Automobile and Metal Technology",
+      "source": "ucc-cutoffs-2025",
+      "cutoff_point": "18 (post-WASSCE 2025)",
+      "cutoff_point_system": "WASSCE aggregate; lower is more competitive",
+      "unverified_fields": [
+        "tuition_fee"
+      ],
+      "notes": "Official UCC Directorate of Academic Affairs table, row 'Bachelor of Education (Automobile and Metal Technology)': Post-WASSCE (2025) 18; Awaiting (2024) not stated. UCC does not publish its fee schedule openly."
+    },
+    {
+      "institution": "University of Cape Coast",
+      "match_title": "BMus Music",
+      "source": "ucc-cutoffs-2025",
+      "cutoff_point": "21 (post-WASSCE 2025); 19 (awaiting results, 2024)",
+      "cutoff_point_system": "WASSCE aggregate; lower is more competitive",
+      "unverified_fields": [
+        "tuition_fee"
+      ],
+      "notes": "Official UCC Directorate of Academic Affairs table, row 'Bachelor of Music': Post-WASSCE (2025) 21; Awaiting (2024) 19. UCC does not publish its fee schedule openly."
+    },
+    {
+      "institution": "University of Cape Coast",
+      "match_title": "LLB Llb",
+      "source": "ucc-cutoffs-2025",
+      "cutoff_point": "12 (post-WASSCE 2025); 10 (awaiting results, 2024)",
+      "cutoff_point_system": "WASSCE aggregate; lower is more competitive",
+      "unverified_fields": [
+        "tuition_fee"
+      ],
+      "notes": "Official UCC Directorate of Academic Affairs table, row 'Bachelor of Laws (LLB)': Post-WASSCE (2025) 12; Awaiting (2024) 10. UCC does not publish its fee schedule openly."
+    },
+    {
+      "institution": "University of Cape Coast",
+      "match_title": "BSc Biomedical Science",
+      "source": "ucc-cutoffs-2025",
+      "cutoff_point": "16 (post-WASSCE 2025); 12 (awaiting results, 2024)",
+      "cutoff_point_system": "WASSCE aggregate; lower is more competitive",
+      "unverified_fields": [
+        "tuition_fee"
+      ],
+      "notes": "Official UCC Directorate of Academic Affairs table, row 'BSc (Biomedical Sciences)': Post-WASSCE (2025) 16; Awaiting (2024) 12. UCC does not publish its fee schedule openly."
+    },
+    {
+      "institution": "University of Cape Coast",
+      "match_title": "BSc DIT (Radiography)",
+      "source": "ucc-cutoffs-2025",
+      "cutoff_point": "14 (post-WASSCE 2025); 12 (awaiting results, 2024)",
+      "cutoff_point_system": "WASSCE aggregate; lower is more competitive",
+      "unverified_fields": [
+        "tuition_fee"
+      ],
+      "notes": "Official UCC Directorate of Academic Affairs table, row 'BSc (Diagnostic Imaging Technology)': Post-WASSCE (2025) 14; Awaiting (2024) 12. UCC does not publish its fee schedule openly."
+    },
+    {
+      "institution": "University of Cape Coast",
+      "match_title": "BSc DMS (Ultrasonography)",
+      "source": "ucc-cutoffs-2025",
+      "cutoff_point": "14 (post-WASSCE 2025); 13 (awaiting results, 2024)",
+      "cutoff_point_system": "WASSCE aggregate; lower is more competitive",
+      "unverified_fields": [
+        "tuition_fee"
+      ],
+      "notes": "Official UCC Directorate of Academic Affairs table, row 'BSc (Diagnostic Medical Sonography)': Post-WASSCE (2025) 14; Awaiting (2024) 13. UCC does not publish its fee schedule openly."
+    },
+    {
+      "institution": "University of Cape Coast",
+      "match_title": "BSc Medical Laboratory Science",
+      "source": "ucc-cutoffs-2025",
+      "cutoff_point": "12 (post-WASSCE 2025); 12 (awaiting results, 2024)",
+      "cutoff_point_system": "WASSCE aggregate; lower is more competitive",
+      "unverified_fields": [
+        "tuition_fee"
+      ],
+      "notes": "Official UCC Directorate of Academic Affairs table, row 'BSc (Medical Laboratory Science)': Post-WASSCE (2025) 12; Awaiting (2024) 12. UCC does not publish its fee schedule openly."
+    },
+    {
+      "institution": "University of Cape Coast",
+      "match_title": "BSc NURSING (B.Sc. (NURSING)",
+      "source": "ucc-cutoffs-2025",
+      "cutoff_point": "12 (post-WASSCE 2025); 11 (awaiting results, 2024)",
+      "cutoff_point_system": "WASSCE aggregate; lower is more competitive",
+      "unverified_fields": [
+        "tuition_fee"
+      ],
+      "notes": "Official UCC Directorate of Academic Affairs table, row 'BSc (Nursing)': Post-WASSCE (2025) 12; Awaiting (2024) 11. UCC does not publish its fee schedule openly."
+    },
+    {
+      "institution": "University of Cape Coast",
+      "match_title": "BSc Sports and Excercise Science",
+      "source": "ucc-cutoffs-2025",
+      "cutoff_point": "22 (post-WASSCE 2025); 20 (awaiting results, 2024)",
+      "cutoff_point_system": "WASSCE aggregate; lower is more competitive",
+      "unverified_fields": [
+        "tuition_fee"
+      ],
+      "notes": "Official UCC Directorate of Academic Affairs table, row 'BSc (Sport and Exercise Science)': Post-WASSCE (2025) 22; Awaiting (2024) 20. UCC does not publish its fee schedule openly."
+    },
+    {
+      "institution": "University of Cape Coast",
+      "match_title": "BSc Geography and Regional Planning Geography and Regional Planning Degree",
+      "source": "ucc-cutoffs-2025",
+      "cutoff_point": "17 (post-WASSCE 2025); 16 (awaiting results, 2024)",
+      "cutoff_point_system": "WASSCE aggregate; lower is more competitive",
+      "unverified_fields": [
+        "tuition_fee"
+      ],
+      "notes": "Official UCC Directorate of Academic Affairs table, row 'BSc (Geography and Regional Planning)': Post-WASSCE (2025) 17; Awaiting (2024) 16. UCC does not publish its fee schedule openly."
+    },
+    {
+      "institution": "University of Cape Coast",
+      "match_title": "BSc Agribusiness Agricultural Economics and Extension Degree",
+      "source": "ucc-cutoffs-2025",
+      "cutoff_point": "20 (post-WASSCE 2025); 18 (awaiting results, 2024)",
+      "cutoff_point_system": "WASSCE aggregate; lower is more competitive",
+      "unverified_fields": [
+        "tuition_fee"
+      ],
+      "notes": "Official UCC Directorate of Academic Affairs table, row 'BSc (Agribusiness)': Post-WASSCE (2025) 20; Awaiting (2024) 18. UCC does not publish its fee schedule openly."
+    },
+    {
+      "institution": "University of Cape Coast",
+      "match_title": "BSc Agriculture Extension and Community Development Agricultural Economics and Extension Degree",
+      "source": "ucc-cutoffs-2025",
+      "cutoff_point": "21 (post-WASSCE 2025); 17 (awaiting results, 2024)",
+      "cutoff_point_system": "WASSCE aggregate; lower is more competitive",
+      "unverified_fields": [
+        "tuition_fee"
+      ],
+      "notes": "Official UCC Directorate of Academic Affairs table, row 'BSc (Agricultural Extension and Community Development)': Post-WASSCE (2025) 21; Awaiting (2024) 17. UCC does not publish its fee schedule openly."
+    },
+    {
+      "institution": "University of Cape Coast",
+      "match_title": "BSc Agro Processing Agri-Food Systems and Technology Degree",
+      "source": "ucc-cutoffs-2025",
+      "cutoff_point": "20 (post-WASSCE 2025); 18 (awaiting results, 2024)",
+      "cutoff_point_system": "WASSCE aggregate; lower is more competitive",
+      "unverified_fields": [
+        "tuition_fee"
+      ],
+      "notes": "Official UCC Directorate of Academic Affairs table, row 'BSc (Agro Processing)': Post-WASSCE (2025) 20; Awaiting (2024) 18. UCC does not publish its fee schedule openly."
     }
   ],
   "flags": [
@@ -257,6 +446,27 @@
       "status": "unverified",
       "source": "uds-ug-admissions-2025-26",
       "notes": "Record title is entry-requirement text captured as a programme name during an earlier import; needs editorial review."
+    },
+    {
+      "institution": "Koforidua Technical University",
+      "match_title": "HND GH¢600.00",
+      "source": "ktu-hnd-fees-2025-26",
+      "status": "unverified",
+      "notes": "Record title is fee or entry text captured as a programme name during an earlier import; needs editorial review."
+    },
+    {
+      "institution": "Koforidua Technical University",
+      "match_title": "BTech GH¢600.00",
+      "source": "ktu-hnd-fees-2025-26",
+      "status": "unverified",
+      "notes": "Record title is fee or entry text captured as a programme name during an earlier import; needs editorial review."
+    },
+    {
+      "institution": "Koforidua Technical University",
+      "match_title": "HND any option of Mechanical, Automotive, Energy Systems and Electrical Engineering will enroll on level 100.",
+      "source": "ktu-hnd-fees-2025-26",
+      "status": "unverified",
+      "notes": "Record title is fee or entry text captured as a programme name during an earlier import; needs editorial review."
     }
   ],
   "fees": [
@@ -409,6 +619,1494 @@
       "match_title": "Bachelor of Laws",
       "source": "ug-fees-humanities-2025-26",
       "tuition_fee": "GHC 2,814.00 for 2025/26 (Level 100 regular Ghanaian freshmen, Humanities (Admin/Law): GHC 2,459.00 approved fees + GHC 355.00 third-party; excludes residence)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "BTech Accounting with Computing",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 3,194 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "HND Accounting With Computing",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 2,972 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "BTech Banking and Finance",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 3,185 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "HND Banking Technology And Finance",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 2,899 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "HND Secretaryship and Management Studies",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 2,796 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "BSc Marketing",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 2,994 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "BTech Marketing",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 2,994 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "HND Marketing",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 2,772 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "HND Purchasing and Supply",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 2,772 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "BSc Procurement and Supply Chain Management",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 2,994 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "BTech Artificial Intelligence",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 3,055 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "BTech Computer Technology",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 3,055 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "HND Computer Science",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 2,833 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "BSc Information Science",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 3,025 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "BSc Applied Mathematics",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 3,145 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "BSc Applied Statistics (Health Statistics)",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 3,025 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "BTech Data Science",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 3,025 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "BTech Environmental Statistics",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 3,025 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "HND Statistics",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 2,803 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "BTech Building Technology",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 3,572 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "BSc Estate Management",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 3,572 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "BSc Facilities Management",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 3,572 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "HND Estate Management",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 3,053 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "BA Communication Design",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 3,375 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "BTech Fashion Design and Textiles Studies",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 3,525 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "BSc Agribusiness with Entrepreneurship",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 3,375 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "BTech Agribusiness with Entrepreneurship",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 3,375 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "HND Agribusiness and Entrepreneurship (Regular)",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 3,153 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "BTech Entrepreneurship",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 3,275 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "HND Entrepreneurship and Finance",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 3,053 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "BTech Automotive Engineering",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 3,558 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "HND Automotive Engineering",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 3,039 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "BTech Chemical Engineering",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 3,558 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "HND Chemical Engineering",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 3,039 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "BTech Civil Engineering",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 3,558 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "HND Civil Engineering",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 3,039 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "BTech Electrical & Electronic Engineering",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 3,558 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "HND Electrical and Electronic Engineering",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 3,039 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "BTech Mechanical Engineering",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 3,558 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "BTech Oil and Gas Engineering",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 3,598 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "HND Mechanical Engineering (Production Option)",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 3,039 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "BTech Industrial Laboratory Technology",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 3,175 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "BTech Medical Laboratory Technology",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 3,175 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "HND Medical Laboratory Technology",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 2,953 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "HND Science and Industrial Laboratory Technology",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 2,953 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "HND Dispensing Technology",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 2,953 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "MTech Construction Technology",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 7,878 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "MTech Accounting With Information Systems",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 11,008 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "MTech Automotive Engineering",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 7,878 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "MTech Health Statistics",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 7,878 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Kumasi Technical University",
+      "match_title": "MSc Information Science",
+      "source": "kstu-fees-2025-26",
+      "tuition_fee": "GHC 7,878 for 2025/26 (freshers, regular session; provisional)"
+    },
+    {
+      "institution": "Koforidua Technical University",
+      "match_title": "HND Statistics",
+      "source": "ktu-hnd-fees-2025-26",
+      "tuition_fee": "GHC 3,059.00 for 2025/26 (Level 100, HND regular session; provisional)"
+    },
+    {
+      "institution": "Koforidua Technical University",
+      "match_title": "HND Computer Science",
+      "source": "ktu-hnd-fees-2025-26",
+      "tuition_fee": "GHC 3,279.00 for 2025/26 (Level 100, HND regular session; provisional)"
+    },
+    {
+      "institution": "Koforidua Technical University",
+      "match_title": "HND Computer Network Mgt.",
+      "source": "ktu-hnd-fees-2025-26",
+      "tuition_fee": "GHC 3,279.00 for 2025/26 (Level 100, HND regular session; provisional)"
+    },
+    {
+      "institution": "Koforidua Technical University",
+      "match_title": "HND Food Technology",
+      "source": "ktu-hnd-fees-2025-26",
+      "tuition_fee": "GHC 3,279.00 for 2025/26 (Level 100, HND regular session; provisional)"
+    },
+    {
+      "institution": "Koforidua Technical University",
+      "match_title": "HND Post Harvest Technology",
+      "source": "ktu-hnd-fees-2025-26",
+      "tuition_fee": "GHC 3,279.00 for 2025/26 (Level 100, HND regular session; provisional)"
+    },
+    {
+      "institution": "Koforidua Technical University",
+      "match_title": "HND Hospitality Management",
+      "source": "ktu-hnd-fees-2025-26",
+      "tuition_fee": "GHC 3,382.00 for 2025/26 (Level 100, HND regular session; provisional)"
+    },
+    {
+      "institution": "Koforidua Technical University",
+      "match_title": "HND Fashion Design and Textiles",
+      "source": "ktu-hnd-fees-2025-26",
+      "tuition_fee": "GHC 3,382.00 for 2025/26 (Level 100, HND regular session; provisional)"
+    },
+    {
+      "institution": "Koforidua Technical University",
+      "match_title": "HND Environmental Mgt. and Tech.",
+      "source": "ktu-hnd-fees-2025-26",
+      "tuition_fee": "GHC 3,861.00 for 2025/26 (Level 100, HND regular session; provisional)"
+    },
+    {
+      "institution": "Koforidua Technical University",
+      "match_title": "HND Building Technology",
+      "source": "ktu-hnd-fees-2025-26",
+      "tuition_fee": "GHC 3,861.00 for 2025/26 (Level 100, HND regular session; provisional)"
+    },
+    {
+      "institution": "Koforidua Technical University",
+      "match_title": "HND Accountancy",
+      "source": "ktu-hnd-fees-2025-26",
+      "tuition_fee": "GHC 3,100.00 for 2025/26 (Level 100, HND regular session; provisional)"
+    },
+    {
+      "institution": "Koforidua Technical University",
+      "match_title": "HND Marketing",
+      "source": "ktu-hnd-fees-2025-26",
+      "tuition_fee": "GHC 3,100.00 for 2025/26 (Level 100, HND regular session; provisional)"
+    },
+    {
+      "institution": "Koforidua Technical University",
+      "match_title": "HND Purchasing And Supply",
+      "source": "ktu-hnd-fees-2025-26",
+      "tuition_fee": "GHC 3,100.00 for 2025/26 (Level 100, HND regular session; provisional)"
+    },
+    {
+      "institution": "Koforidua Technical University",
+      "match_title": "HND Renewable Energy Systems Eng.",
+      "source": "ktu-hnd-fees-2025-26",
+      "tuition_fee": "GHC 3,494.00 for 2025/26 (Level 100, HND regular session; provisional)"
+    },
+    {
+      "institution": "Koforidua Technical University",
+      "match_title": "HND Mechanical Engineering",
+      "source": "ktu-hnd-fees-2025-26",
+      "tuition_fee": "GHC 3,494.00 for 2025/26 (Level 100, HND regular session; provisional)"
+    },
+    {
+      "institution": "Koforidua Technical University",
+      "match_title": "HND Automotive Engineering",
+      "source": "ktu-hnd-fees-2025-26",
+      "tuition_fee": "GHC 3,494.00 for 2025/26 (Level 100, HND regular session; provisional)"
+    },
+    {
+      "institution": "Koforidua Technical University",
+      "match_title": "HND Electrical/electronics Eng.",
+      "source": "ktu-hnd-fees-2025-26",
+      "tuition_fee": "GHC 3,494.00 for 2025/26 (Level 100, HND regular session; provisional)"
+    },
+    {
+      "institution": "Koforidua Technical University",
+      "match_title": "HND Civil Engineering",
+      "source": "ktu-hnd-fees-2025-26",
+      "tuition_fee": "GHC 3,494.00 for 2025/26 (Level 100, HND regular session; provisional)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BEd Counselling Psychology",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BEd Psychology",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BEd Special Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BEd Early Grade Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BEd Integrated Home Economics Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BEd Clothing and Textiles Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BEd Social Studies Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BEd French Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BEd English Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BEd Basic Education (JHS)",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BEd Basic Education (Upper Primary P4 - P6)",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BEd Community-Based Rehabilitation and Disability Studies",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA English Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA French Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA French Education with English",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA French Education with German",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA French Education with Linguistics",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA French Education with (English,German,Linguistics)",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Linguistics and French Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Linguistics and Dagaare Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Linguistics and Dagbani Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Linguistics and Dangme Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Linguistics and Ewe Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Linguistics and Fante Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Linguistics and Ga Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Linguistics and Gonja Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Linguistics and Gurene Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Linguistics and Kasem Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Linguistics and Kusaal Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Linguistics and Nzema Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Linguistics and Twi Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Economics Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Geography Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA History Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Political Science Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Religions and Moral Studies Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Social Studies Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Geography Education with Economics",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Geography Education with History",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Geography Education with Political Science",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Geography Education with Social Studies",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA History Education with Economics",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA History Education with Geography",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA History Education with Political Science",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA History Education with Social Studies",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Political Science Education with Economics",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Political Science Education with Geography",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Political Science Education with History",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Political Science Education with Social Studies",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Social Studies Education with Economics",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Social Studies Education with Geography",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Social Studies Education with History",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Social Studies Education with Political Science",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Geography Education with (Economics,History,Political Science,Social Studies)",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Political Science Education with (Economics,Geography,History,Social Studies)",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Social Studies Education with(Economics, Geography, History, Political Science)",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Economics Education with Geography",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,094.80 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Economics Education with History",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,094.80 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Economics Education with Political Science",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,094.80 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Economics Education with Social Studies",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,094.80 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Economics Education with (Geography,History,Political Science,Social Studies)",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,094.80 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Development Communication",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Journalism and Media Studies",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Strategic Communication (Public Relations and Advertising)",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Art Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Creative Arts and Design Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Fashion Design and Textile Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Graphic Design",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Music",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Music Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Theatre Arts",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Dagaare Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Dagbani Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Dangme Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Ewe Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Fante Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Ga Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Gonja Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Gurune Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Kasem Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Kusaal Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Likpakpaanl Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Nzema Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Sisaali Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Twi Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Dagaare Education with English",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Dagaare Education with French",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Dagaare Education with German",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Dagaare Education with Linguistics",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Dagbani Education with English",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Dagbani Education with French",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Dagbani Education with German",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Dagbani Education with Linguistics",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Dangme Education with English",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Dangme Education with French",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Dangme Education with German",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Dangme Education with Linguistics",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Ewe Education with English",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Ewe Education with French",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Ewe Education with German",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Ewe Education with Linguistics",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Fante Education with English",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Fante Education with French",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Fante Education with German",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Fante Education with Linguistics",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Ga Education with English",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Ga Education with French",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Ga Education with German",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Ga Education with Linguistics",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Gonja Education with English",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Gonja Education with French",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Gonja Education with German",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Gonja Education with Linguistics",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Gurune Education with English",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Gurune Education with French",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Gurune Education with German",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Gurune Education with Linguistics",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Kasem Education with English",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Kasem Education with French",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Kasem Education with German",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Kasem Education with Linguistics",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Kusaal Education with English",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Kusaal Education with French",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Kusaal Education with German",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Kusaal Education with Linguistics",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Likpakpaanl Education with English",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Likpakpaanl Education with French",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Likpakpaanl Education with German",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Likpakpaanl Education with Linguistics",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Nzema Education with English",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Nzema Education with French",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Nzema Education with German",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Nzema Education with Linguistics",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Sisaali Education with English",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Sisaali Education with French",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Sisaali Education with German",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Sisaali Education with Linguistics",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Twi Education with English",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Twi Education with French",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Twi Education with German",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Twi Education with Linguistics",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Dagaare Education with (English,French,German,Linguistics)",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Dagbani Education with (English,French,German,Linguistics)",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Dangme Education with (English,French,German,Linguistics)",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Ewe Education with (English,French,German,Linguistics)",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Fante Education with (English,French,German,Linguistics)",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Ga Education with (English,French,German,Linguistics)",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Gonja Education with (English,French,German,Linguistics)",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Gurune Education with (English,French,German,Linguistics)",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Kasem Education with (English,French,German,Linguistics)",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Kusaal Education with (English,French,German,Linguistics)",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Likpakpaanl Education with (English,French,German,Linguistics)",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Nzema Education with (English,French,German,Linguistics)",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Sisaali Education with (English,French,German,Linguistics)",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BA Twi Education with (English,French,German,Linguistics)",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,095.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BSc Clothing and Textiles Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,234.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BSc Family Life Management Education.",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,234.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BSc Food and Nutrition Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,234.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BSc Integrated Home Economics Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,234.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BSc Health Administration and Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,234.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BSc Physical Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,234.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BSc Environmental Health and Sanitation Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,234.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BSc Sports Coaching",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,234.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BSc Agriculture Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,234.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BSc Biology Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,234.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BSc Chemistry Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,234.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BSc Integrated Science Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,234.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BSc Mathematics Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,234.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BSc Mathematics Education with Economics",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,234.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BSc Physics Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,234.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BSc Information & Communication Technology Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,783.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BBA Accounting",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,850.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BBA Banking & Finance",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,850.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BBA Business Information Systems",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,850.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BBA Human Resource Management",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,850.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BBA Marketing and Entrepreneurship",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,850.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BBA Procurement and Supply Chain Management",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,850.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BSc Accounting Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,850.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BSc Insurance and Risk Management",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,850.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
+    },
+    {
+      "institution": "University of Education, Winneba",
+      "match_title": "BSc Management Education",
+      "source": "uew-ug-freshers-fees-2025-26",
+      "tuition_fee": "GHC 3,850.00 total for 2025/26 (Ghanaian regular full-time freshers; provisional; practical and field costs are separate)"
     }
   ],
   "fee_flags": [
@@ -585,6 +2283,18 @@
       "match_title": "Bachelor of Music",
       "source": "ug-fees-humanities-2025-26",
       "notes": "The schedule does not name the fee group for this programme; fee not assigned."
+    },
+    {
+      "institution": "Koforidua Technical University",
+      "match_title": "HND Biomedical Engineering",
+      "source": "ktu-hnd-fees-2025-26",
+      "notes": "Schedule lists 'HND Biomedical Technology'; name differs, fee not assigned."
+    },
+    {
+      "institution": "Koforidua Technical University",
+      "match_title": "HND Graphic Design",
+      "source": "ktu-hnd-fees-2025-26",
+      "notes": "Not listed in the HND regular schedule."
     }
   ]
 }
