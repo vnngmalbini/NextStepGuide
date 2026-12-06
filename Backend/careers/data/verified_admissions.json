@@ -1,9 +1,33 @@
 {
-  "about": "Programme admission data verified against official institutional documents. Every figure is quoted from the source named in its record; nothing is estimated. Fields that the official source does not state are listed in unverified_fields and left blank. Applied by: python manage.py seed_verified_admissions",
+  "about": "Programme admission data verified against official institutional documents. Every figure is quoted from the source named in its record; nothing is estimated. Fields that the official source does not state are listed in unverified_fields and left blank. Applied by: python manage.py seed_verified_admissions Fees come from official fee schedules and apply only the tuition fields.",
   "sources": {
     "uds-ug-admissions-2025-26": {
       "name": "University for Development Studies: Admission of Candidates to Diploma and First-Degree Programmes, 2025/2026 Academic Year (official PDF)",
       "url": "https://uds.edu.gh/logmein/uploads/documents/Undergraduate_Programmes-2025-2026-Academic-Year.pdf",
+      "academic_year": "2025/2026",
+      "retrieved": "2026-12-06"
+    },
+    "ug-fees-cbas-2025-26": {
+      "name": "University of Ghana, College of Basic and Applied Sciences: Schedule of Academic Fees 2025-26 (official PDF, January 2026 revision, marked provisional)",
+      "url": "https://www.ug.edu.gh/aad/sites/academic.ug.edu.gh/files/2026-01/2025-26%20COL.%20OF%20BASC.%20&%20APPLIED%20SCI.%20FEES.pdf",
+      "academic_year": "2025/2026",
+      "retrieved": "2026-12-06"
+    },
+    "ug-fees-education-2025-26": {
+      "name": "University of Ghana, College of Education: Schedule of Academic Fees 2025-26 (official PDF, January 2026 revision, marked provisional)",
+      "url": "https://www.ug.edu.gh/aad/sites/academic.ug.edu.gh/files/2026-01/2025_26%20COLLEGE%20OF%20EDUCATION%20FEES.pdf",
+      "academic_year": "2025/2026",
+      "retrieved": "2026-12-06"
+    },
+    "ug-fees-health-2025-26": {
+      "name": "University of Ghana, College of Health Sciences: Schedule of Academic Fees 2025-26 (official PDF, marked provisional)",
+      "url": "https://www.ug.edu.gh/aad/sites/academic.ug.edu.gh/files/2025-12/2025-26_COLLEGE_OF_HEALTH_SCI_FEES.pdf",
+      "academic_year": "2025/2026",
+      "retrieved": "2026-12-06"
+    },
+    "ug-fees-humanities-2025-26": {
+      "name": "University of Ghana, College of Humanities: Schedule of Academic Fees 2025-26 (official PDF, January 2026 revision, marked provisional)",
+      "url": "https://www.ug.edu.gh/aad/sites/academic.ug.edu.gh/files/2026-01/2025_26%20COLLEGE%20OF%20HUMANITIES%20FEES.pdf",
       "academic_year": "2025/2026",
       "retrieved": "2026-12-06"
     }
@@ -16,7 +40,9 @@
       "source": "uds-ug-admissions-2025-26",
       "cutoff_point": "09 or better (shortlisted for entrance examination and interview)",
       "cutoff_point_system": "WASSCE aggregate: English, Core Mathematics, Integrated Science + Chemistry, Biology, Physics or Elective Mathematics",
-      "unverified_fields": ["tuition_fee"],
+      "unverified_fields": [
+        "tuition_fee"
+      ],
       "notes": "Official document: 'Prospective candidates with WASSCE results of aggregate nine (09) or better will be shortlisted for an entrance examination and interview.' Examination/interview fee GHC 350.00. Title corrected from the imported 'MBChB Agg. 9'. Tuition is not published in this admissions document."
     },
     {
@@ -25,7 +51,9 @@
       "source": "uds-ug-admissions-2025-26",
       "cutoff_point": "14 or better (WASSCE); 12 or better (SSSCE)",
       "cutoff_point_system": "WASSCE/SSSCE aggregate, three core + three electives (Biology, Chemistry and Physics or Mathematics)",
-      "unverified_fields": ["tuition_fee"],
+      "unverified_fields": [
+        "tuition_fee"
+      ],
       "notes": "Official document: 'Aggregate scores of 14 or less for WASSCE applicants and 12 or less for SSSCE applicants are required for admission.' Home Economics applicants with aggregate 10 are considered if they did Food and Nutrition and Biology or Chemistry. Entrance examination and interview required."
     },
     {
@@ -35,7 +63,9 @@
       "source": "uds-ug-admissions-2025-26",
       "cutoff_point": "14 or better (WASSCE); 12 or better (SSSCE)",
       "cutoff_point_system": "WASSCE/SSSCE aggregate, three core + three electives (Biology, Chemistry and Physics or Mathematics)",
-      "unverified_fields": ["tuition_fee"],
+      "unverified_fields": [
+        "tuition_fee"
+      ],
       "notes": "Official document: 'Aggregate scores of 14 or less for WASSCE applicants and 12 or less for SSSCE applicants are required for admission.' Home Economics applicants with aggregate 9 are considered if they did Food and Nutrition and Biology or Chemistry. The previously imported title carried 'Agg. 16', which the official document does not support; title corrected."
     },
     {
@@ -44,7 +74,9 @@
       "source": "uds-ug-admissions-2025-26",
       "cutoff_point": "6-11 (WASSCE regular); 12-16 (WASSCE Ghanaian fee-paying)",
       "cutoff_point_system": "WASSCE aggregate, three core + three science electives",
-      "unverified_fields": ["tuition_fee"],
+      "unverified_fields": [
+        "tuition_fee"
+      ],
       "notes": "Official document, cut-off by admission category: WASSCE Regular aggregates 6-11; WASSCE Ghanaian Fee-Paying aggregates 12-16; Top-up: Second Class Lower or better at Diploma, HND or Degree level."
     },
     {
@@ -53,7 +85,9 @@
       "source": "uds-ug-admissions-2025-26",
       "cutoff_point": "10 (science students); 9 (non-science students)",
       "cutoff_point_system": "WASSCE aggregate, three core (English, Mathematics, Integrated Science; Social Studies not accepted) + three electives",
-      "unverified_fields": ["tuition_fee"],
+      "unverified_fields": [
+        "tuition_fee"
+      ],
       "notes": "Official document, generic WASSCE category for BSc Nursing, BSc Midwifery and BSc Public Health Nursing: aggregate cut-off point science students 10, non-science 9."
     },
     {
@@ -62,7 +96,9 @@
       "source": "uds-ug-admissions-2025-26",
       "cutoff_point": "10 (science students); 9 (non-science students)",
       "cutoff_point_system": "WASSCE aggregate, three core (English, Mathematics, Integrated Science; Social Studies not accepted) + three electives",
-      "unverified_fields": ["tuition_fee"],
+      "unverified_fields": [
+        "tuition_fee"
+      ],
       "notes": "Official document, generic WASSCE category for BSc Nursing, BSc Midwifery and BSc Public Health Nursing: aggregate cut-off point science students 10, non-science 9."
     },
     {
@@ -71,7 +107,9 @@
       "source": "uds-ug-admissions-2025-26",
       "cutoff_point": "15",
       "cutoff_point_system": "WASSCE aggregate",
-      "unverified_fields": ["tuition_fee"],
+      "unverified_fields": [
+        "tuition_fee"
+      ],
       "notes": "Official document: 'The cut-off point for admission into the BSc Microbiology programme is aggregate 15.'"
     },
     {
@@ -80,7 +118,9 @@
       "source": "uds-ug-admissions-2025-26",
       "cutoff_point": "36 or better",
       "cutoff_point_system": "WASSCE aggregate, minimum C6 in three core and three electives",
-      "unverified_fields": ["tuition_fee"],
+      "unverified_fields": [
+        "tuition_fee"
+      ],
       "notes": "Official document: 'Applicants with aggregate 36 or better qualify to be admitted into this programme.'"
     },
     {
@@ -89,7 +129,9 @@
       "source": "uds-ug-admissions-2025-26",
       "cutoff_point": "36 or better",
       "cutoff_point_system": "WASSCE aggregate, minimum C6 in three core and three electives",
-      "unverified_fields": ["tuition_fee"],
+      "unverified_fields": [
+        "tuition_fee"
+      ],
       "notes": "Official document (BSc Forest Resources Conservation and Management): 'Applicants with aggregate 36 or better qualify to be admitted into this programme.'"
     },
     {
@@ -98,7 +140,9 @@
       "source": "uds-ug-admissions-2025-26",
       "cutoff_point": "36 or better",
       "cutoff_point_system": "WASSCE aggregate, three core + three electives",
-      "unverified_fields": ["tuition_fee"],
+      "unverified_fields": [
+        "tuition_fee"
+      ],
       "notes": "Official document: WASSCE applicants with a total aggregate of 36 or better."
     },
     {
@@ -107,7 +151,9 @@
       "source": "uds-ug-admissions-2025-26",
       "cutoff_point": "36 or better",
       "cutoff_point_system": "WASSCE aggregate, three core + three electives",
-      "unverified_fields": ["tuition_fee"],
+      "unverified_fields": [
+        "tuition_fee"
+      ],
       "notes": "Official document: WASSCE applicants with a total aggregate of 36 or better."
     },
     {
@@ -116,7 +162,9 @@
       "source": "uds-ug-admissions-2025-26",
       "cutoff_point": "36 or better",
       "cutoff_point_system": "WASSCE aggregate, three core + three electives",
-      "unverified_fields": ["tuition_fee"],
+      "unverified_fields": [
+        "tuition_fee"
+      ],
       "notes": "Official document: WASSCE applicants with a total aggregate of 36 or better."
     },
     {
@@ -125,7 +173,9 @@
       "source": "uds-ug-admissions-2025-26",
       "cutoff_point": "36 or better",
       "cutoff_point_system": "WASSCE aggregate, three core + three electives",
-      "unverified_fields": ["tuition_fee"],
+      "unverified_fields": [
+        "tuition_fee"
+      ],
       "notes": "Official document: WASSCE applicants with a total aggregate of 36 or better."
     },
     {
@@ -134,7 +184,9 @@
       "source": "uds-ug-admissions-2025-26",
       "cutoff_point": "36 or better",
       "cutoff_point_system": "WASSCE aggregate, three core + three electives",
-      "unverified_fields": ["tuition_fee"],
+      "unverified_fields": [
+        "tuition_fee"
+      ],
       "notes": "Official document: WASSCE applicants with a total aggregate of 36 or better."
     },
     {
@@ -143,7 +195,9 @@
       "source": "uds-ug-admissions-2025-26",
       "cutoff_point": "36 or better",
       "cutoff_point_system": "WASSCE aggregate, three core + three electives",
-      "unverified_fields": ["tuition_fee"],
+      "unverified_fields": [
+        "tuition_fee"
+      ],
       "notes": "Official document: WASSCE applicants with a total aggregate of 36 or better."
     }
   ],
@@ -203,6 +257,334 @@
       "status": "unverified",
       "source": "uds-ug-admissions-2025-26",
       "notes": "Record title is entry-requirement text captured as a programme name during an earlier import; needs editorial review."
+    }
+  ],
+  "fees": [
+    {
+      "institution": "University of Ghana",
+      "match_title": "BSc. Actuarial Science",
+      "source": "ug-fees-cbas-2025-26",
+      "tuition_fee": "GHC 3,462.00 for 2025/26 (Level 100 regular Ghanaian freshmen: GHC 3,107.00 approved fees + GHC 355.00 third-party; excludes residence)"
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "BSc. Biological Sciences",
+      "source": "ug-fees-cbas-2025-26",
+      "tuition_fee": "GHC 3,462.00 for 2025/26 (Level 100 regular Ghanaian freshmen: GHC 3,107.00 approved fees + GHC 355.00 third-party; excludes residence)"
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "BSc. Computer Science",
+      "source": "ug-fees-cbas-2025-26",
+      "tuition_fee": "GHC 3,462.00 for 2025/26 (Level 100 regular Ghanaian freshmen: GHC 3,107.00 approved fees + GHC 355.00 third-party; excludes residence)"
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "BSc. Earth Science",
+      "source": "ug-fees-cbas-2025-26",
+      "tuition_fee": "GHC 3,462.00 for 2025/26 (Level 100 regular Ghanaian freshmen: GHC 3,107.00 approved fees + GHC 355.00 third-party; excludes residence)"
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "BSc. Information Technology",
+      "source": "ug-fees-cbas-2025-26",
+      "tuition_fee": "GHC 3,462.00 for 2025/26 (Level 100 regular Ghanaian freshmen: GHC 3,107.00 approved fees + GHC 355.00 third-party; excludes residence)"
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "BSc. Mathematical Sciences",
+      "source": "ug-fees-cbas-2025-26",
+      "tuition_fee": "GHC 3,462.00 for 2025/26 (Level 100 regular Ghanaian freshmen: GHC 3,107.00 approved fees + GHC 355.00 third-party; excludes residence)"
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "BSc. Physical Sciences",
+      "source": "ug-fees-cbas-2025-26",
+      "tuition_fee": "GHC 3,462.00 for 2025/26 (Level 100 regular Ghanaian freshmen: GHC 3,107.00 approved fees + GHC 355.00 third-party; excludes residence)"
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "BSc. Agriculture Science",
+      "source": "ug-fees-cbas-2025-26",
+      "tuition_fee": "GHC 3,544.00 for 2025/26 (Level 100 regular Ghanaian freshmen: GHC 3,189.00 approved fees + GHC 355.00 third-party; excludes residence)"
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "Doctor of Veterinary Medicine",
+      "source": "ug-fees-cbas-2025-26",
+      "tuition_fee": "GHC 3,621.00 for 2025/26 (Level 100 regular Ghanaian freshmen: GHC 3,266.00 approved fees + GHC 355.00 third-party; excludes residence)"
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "Bachelor of Arts (College of Education)",
+      "source": "ug-fees-education-2025-26",
+      "tuition_fee": "GHC 2,698.00 for 2025/26 (Level 100 regular Ghanaian freshmen: GHC 2,343.00 approved fees + GHC 355.00 third-party; excludes residence)"
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "Bachelor of Medicine and Bachelor of Surgery",
+      "source": "ug-fees-health-2025-26",
+      "tuition_fee": "GHC 3,276.00 for 2025/26 (Year 1 regular Ghanaian students: GHC 3,021.00 approved fees + GHC 255.00 third-party; excludes residence)"
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "Bachelor of Dental Surgery",
+      "source": "ug-fees-health-2025-26",
+      "tuition_fee": "GHC 3,266.00 for 2025/26 (Year 1 regular Ghanaian students: GHC 3,011.00 approved fees + GHC 255.00 third-party; excludes residence)"
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "Doctor of Pharmacy",
+      "source": "ug-fees-health-2025-26",
+      "tuition_fee": "GHC 4,837.00 for 2025/26 (Year 1 regular Ghanaian students: GHC 4,582.00 approved fees + GHC 255.00 third-party; excludes residence)"
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "BSc. Nursing",
+      "source": "ug-fees-health-2025-26",
+      "tuition_fee": "GHC 4,149.00 for 2025/26 (Year 1 regular Ghanaian students, School of Nursing: GHC 3,894.00 approved fees + GHC 255.00 third-party; excludes residence)"
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "BSc. Diagnostic Radiography",
+      "source": "ug-fees-health-2025-26",
+      "tuition_fee": "GHC 4,576.00 for 2025/26 (Year 1 regular Ghanaian students, School of Biomedical & Allied Health Sciences: GHC 4,321.00 approved fees + GHC 255.00 third-party; excludes residence)"
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "BSc. Medical Laboratory Sciences",
+      "source": "ug-fees-health-2025-26",
+      "tuition_fee": "GHC 4,576.00 for 2025/26 (Year 1 regular Ghanaian students, School of Biomedical & Allied Health Sciences: GHC 4,321.00 approved fees + GHC 255.00 third-party; excludes residence)"
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "BSc. Nutrition and Dietetics",
+      "source": "ug-fees-health-2025-26",
+      "tuition_fee": "GHC 4,576.00 for 2025/26 (Year 1 regular Ghanaian students, School of Biomedical & Allied Health Sciences: GHC 4,321.00 approved fees + GHC 255.00 third-party; excludes residence)"
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "BSc. Occupational Therapy",
+      "source": "ug-fees-health-2025-26",
+      "tuition_fee": "GHC 4,576.00 for 2025/26 (Year 1 regular Ghanaian students, School of Biomedical & Allied Health Sciences: GHC 4,321.00 approved fees + GHC 255.00 third-party; excludes residence)"
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "BSc. Physiotherapy",
+      "source": "ug-fees-health-2025-26",
+      "tuition_fee": "GHC 4,576.00 for 2025/26 (Year 1 regular Ghanaian students, School of Biomedical & Allied Health Sciences: GHC 4,321.00 approved fees + GHC 255.00 third-party; excludes residence)"
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "BSc. Respiratory Therapy",
+      "source": "ug-fees-health-2025-26",
+      "tuition_fee": "GHC 4,576.00 for 2025/26 (Year 1 regular Ghanaian students, School of Biomedical & Allied Health Sciences: GHC 4,321.00 approved fees + GHC 255.00 third-party; excludes residence)"
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "Bachelor of Arts (General Arts Background)",
+      "source": "ug-fees-humanities-2025-26",
+      "tuition_fee": "GHC 2,698.00 for 2025/26 (Level 100 regular Ghanaian freshmen: GHC 2,343.00 approved fees + GHC 355.00 third-party; excludes residence)"
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "Bachelor of Arts (Business/Science/Vocational Background)",
+      "source": "ug-fees-humanities-2025-26",
+      "tuition_fee": "GHC 2,698.00 for 2025/26 (Level 100 regular Ghanaian freshmen: GHC 2,343.00 approved fees + GHC 355.00 third-party; excludes residence)"
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "Bachelor of Arts (Bouquets with a Business Subject)",
+      "source": "ug-fees-humanities-2025-26",
+      "tuition_fee": "GHC 2,698.00 for 2025/26 (Level 100 regular Ghanaian freshmen: GHC 2,343.00 approved fees + GHC 355.00 third-party; excludes residence)"
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "BSc. Administration",
+      "source": "ug-fees-humanities-2025-26",
+      "tuition_fee": "GHC 2,814.00 for 2025/26 (Level 100 regular Ghanaian freshmen, Humanities (Admin/Law): GHC 2,459.00 approved fees + GHC 355.00 third-party; excludes residence)"
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "Bachelor of Laws",
+      "source": "ug-fees-humanities-2025-26",
+      "tuition_fee": "GHC 2,814.00 for 2025/26 (Level 100 regular Ghanaian freshmen, Humanities (Admin/Law): GHC 2,459.00 approved fees + GHC 355.00 third-party; excludes residence)"
+    }
+  ],
+  "fee_flags": [
+    {
+      "institution": "University of Ghana",
+      "match_title": "BSc. Agricultural Engineering",
+      "source": "ug-fees-cbas-2025-26",
+      "notes": "The schedule does not name the fee group for this programme; fee not assigned."
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "BSc. Biomedical Engineering",
+      "source": "ug-fees-cbas-2025-26",
+      "notes": "The schedule does not name the fee group for this programme; fee not assigned."
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "BSc. Computer Engineering",
+      "source": "ug-fees-cbas-2025-26",
+      "notes": "The schedule does not name the fee group for this programme; fee not assigned."
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "BSc. Food Process Engineering",
+      "source": "ug-fees-cbas-2025-26",
+      "notes": "The schedule does not name the fee group for this programme; fee not assigned."
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "BSc. Materials Science & Engineering",
+      "source": "ug-fees-cbas-2025-26",
+      "notes": "The schedule does not name the fee group for this programme; fee not assigned."
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "BSc. Family and Consumer Sciences (Family & Child Studies)",
+      "source": "ug-fees-cbas-2025-26",
+      "notes": "The schedule does not name the fee group for this programme; fee not assigned."
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "BSc. Family and Consumer Sciences (Food & Clothing)",
+      "source": "ug-fees-cbas-2025-26",
+      "notes": "The schedule does not name the fee group for this programme; fee not assigned."
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "BSc. Psychology",
+      "source": "ug-fees-cbas-2025-26",
+      "notes": "The schedule does not name the fee group for this programme; fee not assigned."
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "Bachelor of Education (Early Grade Specialism)",
+      "source": "ug-fees-education-2025-26",
+      "notes": "The schedule does not name the fee group for this programme; fee not assigned."
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "Bachelor of Education (JHS Specialism)",
+      "source": "ug-fees-education-2025-26",
+      "notes": "The schedule does not name the fee group for this programme; fee not assigned."
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "Bachelor of Education (Upper Grade Specialism)",
+      "source": "ug-fees-education-2025-26",
+      "notes": "The schedule does not name the fee group for this programme; fee not assigned."
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "Bachelor of Education in Arabic",
+      "source": "ug-fees-education-2025-26",
+      "notes": "The schedule does not name the fee group for this programme; fee not assigned."
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "Bachelor of Education in Computer Science",
+      "source": "ug-fees-education-2025-26",
+      "notes": "The schedule does not name the fee group for this programme; fee not assigned."
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "Bachelor of Education in Consumer Sciences",
+      "source": "ug-fees-education-2025-26",
+      "notes": "The schedule does not name the fee group for this programme; fee not assigned."
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "Bachelor of Education in English",
+      "source": "ug-fees-education-2025-26",
+      "notes": "The schedule does not name the fee group for this programme; fee not assigned."
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "Bachelor of Education in French",
+      "source": "ug-fees-education-2025-26",
+      "notes": "The schedule does not name the fee group for this programme; fee not assigned."
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "Bachelor of Education in Information and Communication Technology",
+      "source": "ug-fees-education-2025-26",
+      "notes": "The schedule does not name the fee group for this programme; fee not assigned."
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "Bachelor of Education in Mathematics",
+      "source": "ug-fees-education-2025-26",
+      "notes": "The schedule does not name the fee group for this programme; fee not assigned."
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "Bachelor of Education in Performing Arts (Music, Dance, Theatre Arts)",
+      "source": "ug-fees-education-2025-26",
+      "notes": "The schedule does not name the fee group for this programme; fee not assigned."
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "Bachelor of Education in Physical Education and Health",
+      "source": "ug-fees-education-2025-26",
+      "notes": "The schedule does not name the fee group for this programme; fee not assigned."
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "Bachelor of Education in Science (Biology)",
+      "source": "ug-fees-education-2025-26",
+      "notes": "The schedule does not name the fee group for this programme; fee not assigned."
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "Bachelor of Education in Science (Chemistry)",
+      "source": "ug-fees-education-2025-26",
+      "notes": "The schedule does not name the fee group for this programme; fee not assigned."
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "Bachelor of Education in Science (Physics)",
+      "source": "ug-fees-education-2025-26",
+      "notes": "The schedule does not name the fee group for this programme; fee not assigned."
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "Bachelor of Education in Social Studies",
+      "source": "ug-fees-education-2025-26",
+      "notes": "The schedule does not name the fee group for this programme; fee not assigned."
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "Bachelor of Education in Spanish",
+      "source": "ug-fees-education-2025-26",
+      "notes": "The schedule does not name the fee group for this programme; fee not assigned."
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "BSc. Midwifery",
+      "source": "ug-fees-health-2025-26",
+      "notes": "The schedule does not name the fee group for this programme; fee not assigned."
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "Bachelor of Public Health",
+      "source": "ug-fees-health-2025-26",
+      "notes": "The schedule does not name the fee group for this programme; fee not assigned."
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "Bachelor of Fine Arts",
+      "source": "ug-fees-humanities-2025-26",
+      "notes": "The schedule does not name the fee group for this programme; fee not assigned."
+    },
+    {
+      "institution": "University of Ghana",
+      "match_title": "Bachelor of Music",
+      "source": "ug-fees-humanities-2025-26",
+      "notes": "The schedule does not name the fee group for this programme; fee not assigned."
     }
   ]
 }

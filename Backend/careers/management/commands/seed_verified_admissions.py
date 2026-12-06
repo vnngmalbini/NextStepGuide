@@ -33,7 +33,7 @@ def load_data(path):
                 raise CommandError(f'Source {key!r} is missing {field!r}.')
         if not src['url'].startswith('https://'):
             raise CommandError(f'Source {key!r} must have an HTTPS URL.')
-    for kind in ('records', 'flags'):
+    for kind in ('records', 'flags', 'fees', 'fee_flags'):
         for item in data.get(kind, []):
             if item.get('source') not in sources:
                 raise CommandError(f'{kind[:-1].title()} {item.get("match_title")!r} names unknown source {item.get("source")!r}.')
@@ -41,6 +41,8 @@ def load_data(path):
                 raise CommandError(f'Record {item["match_title"]!r} has no cut-off; record only what the source states.')
             if kind == 'flags' and item.get('status') not in ('unverified', 'conflicting'):
                 raise CommandError(f'Flag {item["match_title"]!r} must be unverified or conflicting.')
+            if kind == 'fees' and not item.get('tuition_fee'):
+                raise CommandError(f'Fee {item["match_title"]!r} has no amount; record only what the schedule states.')
     return data
 
 
@@ -62,7 +64,9 @@ def record_changes(course, record, source):
         'cutoff_source_url': source['url'],
         'cutoff_source_kind': 'publisher',
         'verification_status': VERIFIED,
-        'unverified_fields': sorted(record.get('unverified_fields', [])),
+        # Once a sourced fee is on record, tuition is no longer unverified.
+        'unverified_fields': sorted(f for f in record.get('unverified_fields', [])
+                                    if not (f == 'tuition_fee' and course.tuition_fee)),
         'verification_notes': record.get('notes', ''),
         'last_verified_at': date.fromisoformat(source['retrieved']),
     }
@@ -83,6 +87,24 @@ def flag_changes(course, flag, source):
     return {k: v for k, v in wanted.items() if getattr(course, k) != v}
 
 
+def fee_changes(course, fee, source):
+    # Fees only: the cut-off and the record's overall status are untouched.
+    wanted = {
+        'tuition_fee': fee['tuition_fee'],
+        'tuition_academic_year': source['academic_year'],
+        'tuition_source_url': source['url'],
+        'unverified_fields': sorted(set(course.unverified_fields or []) - {'tuition_fee'}),
+    }
+    return {k: v for k, v in wanted.items() if getattr(course, k) != v}
+
+
+def fee_flag_changes(course, flag, source):
+    if course.tuition_fee:
+        return {}
+    wanted = {'unverified_fields': sorted(set(course.unverified_fields or []) | {'tuition_fee'})}
+    return {k: v for k, v in wanted.items() if getattr(course, k) != v}
+
+
 class Command(BaseCommand):
     help = 'Apply programme admission data verified against official sources (idempotent).'
 
@@ -97,7 +119,9 @@ class Command(BaseCommand):
         plan, problems = [], []
 
         for kind, items, changes_for in (('record', data.get('records', []), record_changes),
-                                          ('flag', data.get('flags', []), flag_changes)):
+                                          ('flag', data.get('flags', []), flag_changes),
+                                          ('fee', data.get('fees', []), fee_changes),
+                                          ('fee flag', data.get('fee_flags', []), fee_flag_changes)):
             for item in items:
                 course, problem = find_course(item['institution'], item['match_title'])
                 if problem and item.get('set_title'):
@@ -119,6 +143,8 @@ class Command(BaseCommand):
                 self.stdout.write(f'    cut-off: {course.cutoff_point or "(blank)"!s} -> {changes["cutoff_point"]}')
             if 'title' in changes:
                 self.stdout.write(f'    title: {course.title} -> {changes["title"]}')
+            if 'tuition_fee' in changes:
+                self.stdout.write(f'    tuition: {course.tuition_fee or "(blank)"} -> {changes["tuition_fee"]}')
             if 'verification_status' in changes:
                 self.stdout.write(f'    status: {course.verification_status} -> {changes["verification_status"]}')
         for problem in problems:
@@ -134,5 +160,5 @@ class Command(BaseCommand):
         verb = 'would change' if dry else 'changed'
         self.stdout.write(self.style.SUCCESS(
             f'{len(plan)} course(s) {verb}; {len(problems)} skipped; '
-            f'{len(data.get("records", [])) + len(data.get("flags", [])) - len(plan) - len(problems)} already up to date.'
+            f'{sum(len(data.get(k, [])) for k in ("records", "flags", "fees", "fee_flags")) - len(plan) - len(problems)} already up to date.'
         ))

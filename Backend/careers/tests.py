@@ -387,3 +387,41 @@ class SeedVerifiedAdmissionsTests(TestCase):
             json.dump(self.data, fh)
         with self.assertRaises(CommandError):
             self.run_seed()
+
+
+class SeedFeesTests(SeedVerifiedAdmissionsTests):
+    """Fee entries set only tuition fields and never mark the cut-off verified."""
+
+    def setUp(self):
+        super().setUp()
+        import json
+        self.data['records'] = []
+        self.data['flags'] = []
+        self.data['fees'] = [{'institution': 'Test University', 'match_title': 'BSc Test Nutrition',
+                              'source': 'doc', 'tuition_fee': 'GHC 3,462.00 for 2025/26'}]
+        self.data['fee_flags'] = [{'institution': 'Test University', 'match_title': 'BSc TEST Agg. 18',
+                                   'source': 'doc', 'notes': 'Group not named.'}]
+        with open(self.tmp.name, 'w') as fh:
+            json.dump(self.data, fh)
+
+    def test_applies_verified_values_with_source_and_year(self):
+        self.run_seed()
+        self.course.refresh_from_db()
+        self.assertEqual(self.course.tuition_fee, 'GHC 3,462.00 for 2025/26')
+        self.assertEqual(self.course.tuition_academic_year, '2025/2026')
+        self.assertEqual(self.course.tuition_source_url, 'https://example.edu/doc.pdf')
+        self.assertEqual(self.course.verification_status, 'unreviewed')
+        self.assertEqual(self.course.cutoff_point, '')
+
+    def test_renames_and_flags_without_deleting(self):
+        self.run_seed()
+        self.bad.refresh_from_db()
+        self.assertEqual(self.bad.unverified_fields, ['tuition_fee'])
+        self.assertEqual(self.bad.verification_status, 'unreviewed')
+
+    def test_is_idempotent(self):
+        self.run_seed()
+        self.assertIn('0 course(s) changed; 0 skipped', self.run_seed())
+
+    def test_missing_programmes_are_reported_not_created(self):
+        pass

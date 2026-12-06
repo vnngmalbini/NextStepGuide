@@ -1,4 +1,5 @@
-export default function AdmissionSource({ course }) {
+// `hideTuition`: the programme card shows tuition on its own line already.
+export default function AdmissionSource({ course, hideTuition = false }) {
   const recorded = course.cutoff_source_kind && course.cutoff_source_kind !== 'unrecorded' && course.cutoff_source_name
   const url = /^https:\/\//i.test(course.cutoff_source_url || '') ? course.cutoff_source_url : null
   return (
@@ -11,7 +12,7 @@ export default function AdmissionSource({ course }) {
       {course.verification_notes && course.verification_status !== 'unreviewed' && (
         <p><span className="font-semibold text-[#14231a]">From the official source: </span>{course.verification_notes}</p>
       )}
-      {course.tuition_fee ? (
+      {hideTuition ? null : course.tuition_fee ? (
         <p>
           <span className="font-semibold text-[#14231a]">Tuition: </span>{course.tuition_fee}
           {course.tuition_academic_year && ` (${course.tuition_academic_year})`}

@@ -90,8 +90,19 @@ export default function ProgramCard({ course }) {
           </p>
         )}
 
+        {/* Tuition from an official fee schedule; the detail and source are in the course page. */}
+        {course.tuition_fee && (
+          <p className="mt-2.5 flex items-center gap-1.5 text-xs text-on-surface-variant">
+            <span className="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">payments</span>
+            <span className="font-semibold text-[#14231a]">Tuition:</span>
+            {course.tuition_fee.split(' (')[0]}
+            {/^https:\/\//i.test(course.tuition_source_url || '') && (
+              <a href={course.tuition_source_url} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline underline-offset-2">fee schedule</a>
+            )}
+          </p>
+        )}
         {!course.cutoff_point && course.cutoff_source_name && course.cutoff_source_kind !== 'unrecorded' && (
-          <div className="mt-3 rounded-xl border border-outline-variant/60 bg-[#f6f8f3] p-3"><AdmissionSource course={course} /></div>
+          <div className="mt-3 rounded-xl border border-outline-variant/60 bg-[#f6f8f3] p-3"><AdmissionSource course={course} hideTuition /></div>
         )}
         <ProgrammeOfferings course={course} />
         <CareerRoleLinks
@@ -106,7 +117,7 @@ export default function ProgramCard({ course }) {
             <div className="leading-relaxed">
               <span className="font-semibold text-[#14231a]">Scoring system: </span>
               {course.cutoff_point_system || 'Confirm the scoring system and applicant category with the institution.'}
-              <div className="mt-2"><AdmissionSource course={course} /></div>
+              <div className="mt-2"><AdmissionSource course={course} hideTuition /></div>
             </div>
           </div>
         )}
