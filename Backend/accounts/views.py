@@ -138,7 +138,7 @@ class UserViewSet(viewsets.ModelViewSet):
 
 
 class InstitutionViewSet(viewsets.ModelViewSet):
-    queryset = Institution.objects.annotate(
+    queryset = Institution.objects.filter(is_listed=True).annotate(
         courses_count=Count('courses', filter=public_course_query('courses__'), distinct=True),
         shs_programme_count=Count('shs_programmes', distinct=True) - Count(
             'shs_programmes', filter=Q(shs_programmes__title__in=SHS_ELECTIVE_TITLES), distinct=True,
@@ -166,7 +166,7 @@ class InstitutionViewSet(viewsets.ModelViewSet):
             school_counts = Institution.shs_programmes.through.objects.filter(
                 institution_id=OuterRef('pk'),
             ).exclude(shsprogramme__title__in=SHS_ELECTIVE_TITLES).order_by().values('institution_id').annotate(total=Count('pk')).values('total')
-            return Institution.objects.exclude(type=Institution.Type.TVET_CENTRE).only(
+            return Institution.objects.filter(is_listed=True).exclude(type=Institution.Type.TVET_CENTRE).only(
                 'id', 'name', 'type', 'region', 'location', 'logo_url', 'description', 'application_url', 'verification_source',
             ).annotate(
                 courses_count=Coalesce(Subquery(course_counts, output_field=IntegerField()), 0),

@@ -366,7 +366,8 @@ class SeedVerifiedAdmissionsTests(TestCase):
         second = self.run_seed()
         self.assertIn('3 course(s) changed', first)
         # Renamed records are still recognised; only the genuinely missing one is skipped.
-        self.assertIn('0 course(s) changed; 1 skipped', second)
+        self.assertIn('0 course(s) changed', second)
+        self.assertIn('; 1 skipped', second)
 
     def test_dry_run_writes_nothing(self):
         out = self.run_seed('--dry-run')
@@ -421,7 +422,72 @@ class SeedFeesTests(SeedVerifiedAdmissionsTests):
 
     def test_is_idempotent(self):
         self.run_seed()
-        self.assertIn('0 course(s) changed; 0 skipped', self.run_seed())
+        again = self.run_seed()
+        self.assertIn('0 course(s) changed', again)
+        self.assertIn('; 0 skipped', again)
 
     def test_missing_programmes_are_reported_not_created(self):
         pass
+
+
+class SeedProgrammesAndFixesTests(TestCase):
+    """Register programmes are created once; junk is hidden, never deleted."""
+
+    def setUp(self):
+        import json
+        import tempfile
+        from accounts.models import Institution
+        from careers.models import CareerPath
+        self.college = Institution.objects.create(name='Test Nursing College', type='college_of_education')
+        self.junk = Institution.objects.create(name='Not A Real College', type='college_of_education')
+        CareerPath.objects.create(title='Healthcare, Education & Social Services')
+        data = {
+            'sources': {'nmc': {'name': 'Regulator register', 'url': 'https://example.gov/register',
+                                'academic_year': 'Current register', 'retrieved': '2026-12-06'}},
+            'programmes': [{'institution': 'Test Nursing College', 'title': 'Diploma in Registered General Nursing',
+                            'level': 'diploma', 'career_path': 'Healthcare, Education & Social Services',
+                            'source': 'nmc', 'unverified_fields': ['cutoff_point', 'tuition_fee'], 'notes': 'Listed.'}],
+            'institution_fixes': [
+                {'name': 'Test Nursing College', 'set_type': 'nursing_training_college', 'source': 'nmc'},
+                {'name': 'Not A Real College', 'hide': True, 'source': 'nmc'},
+            ],
+        }
+        self.tmp = tempfile.NamedTemporaryFile('w', suffix='.json', delete=False)
+        json.dump(data, self.tmp)
+        self.tmp.close()
+
+    def run_seed(self):
+        from io import StringIO
+        out = StringIO()
+        call_command('seed_verified_admissions', '--data', self.tmp.name, stdout=out)
+        return out.getvalue()
+
+    def test_creates_programme_once_with_source_notes(self):
+        from careers.models import Course
+        self.run_seed()
+        self.run_seed()
+        courses = Course.objects.filter(institution=self.college)
+        self.assertEqual(courses.count(), 1)
+        self.assertEqual(courses[0].verification_status, 'verified')
+        self.assertEqual(courses[0].unverified_fields, ['cutoff_point', 'tuition_fee'])
+
+    def test_fixes_type_and_hides_without_deleting(self):
+        from accounts.models import Institution
+        self.run_seed()
+        self.college.refresh_from_db()
+        self.junk.refresh_from_db()
+        self.assertEqual(self.college.type, 'nursing_training_college')
+        self.assertFalse(self.junk.is_listed)
+        self.assertTrue(Institution.objects.filter(pk=self.junk.pk).exists())
+
+    def test_hidden_institutions_leave_public_lists(self):
+        self.run_seed()
+        names = [i['name'] for i in APIClient().get('/api/institutions/').json()]
+        self.assertIn('Test Nursing College', names)
+        self.assertNotIn('Not A Real College', names)
+
+    def test_second_run_changes_nothing(self):
+        self.run_seed()
+        out = self.run_seed()
+        self.assertIn('0 programme(s) created', out)
+        self.assertIn('0 institution(s) changed', out)

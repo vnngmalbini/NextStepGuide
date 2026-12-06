@@ -54,6 +54,12 @@
       "url": "https://uew.edu.gh/sites/default/files/2026-01/provisonal_fees_for_2025-2026_regular_ug_freshers.pdf",
       "academic_year": "2025/2026",
       "retrieved": "2026-12-06"
+    },
+    "nmc-accredited-institutions": {
+      "name": "Nursing and Midwifery Council of Ghana: Find Accredited Institutions (official register of accredited training institutions and programmes)",
+      "url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+      "academic_year": "Current register",
+      "retrieved": "2026-12-06"
     }
   },
   "records": [
@@ -2295,6 +2301,2927 @@
       "match_title": "HND Graphic Design",
       "source": "ktu-hnd-fees-2025-26",
       "notes": "Not listed in the HND regular schedule."
+    }
+  ],
+  "programmes": [
+    {
+      "institution": "Central University College",
+      "title": "BSc Registered General Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc)') for 'Central University College, Miotso'."
+    },
+    {
+      "institution": "St. Karol School of Nursing",
+      "title": "BSc Registered General Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc)') for 'St. Karol Sch. of Nursing, Weija, Accra'."
+    },
+    {
+      "institution": "West End University College",
+      "title": "BSc Registered General Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc)') for 'West End University College, Weija Accra'."
+    },
+    {
+      "institution": "West End University College",
+      "title": "BSc Registered Midwifery",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM (BSc)') for 'West End University College, Weija Accra'."
+    },
+    {
+      "institution": "West End University College",
+      "title": "BSc Registered Public Health Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RPHN (BSc)') for 'West End University College, Weija Accra'."
+    },
+    {
+      "institution": "Korle-Bu Nurses Training College",
+      "title": "BSc Registered General Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc, Dip)') for 'Nursing & Midwifery Training School ,Korle-Bu, Accra'."
+    },
+    {
+      "institution": "Korle-Bu Nurses Training College",
+      "title": "Diploma in Registered General Nursing",
+      "level": "diploma",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc, Dip)') for 'Nursing & Midwifery Training School ,Korle-Bu, Accra'."
+    },
+    {
+      "institution": "Korle-Bu Nurses Training College",
+      "title": "Diploma in Registered Midwifery",
+      "level": "diploma",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM (Dip)') for 'Nursing & Midwifery Training School ,Korle-Bu, Accra'."
+    },
+    {
+      "institution": "Western Hills Nurses’ Training College",
+      "title": "Diploma in Registered General Nursing",
+      "level": "diploma",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (Dip)') for 'Western Hills School of Nursing, Accra.'."
+    },
+    {
+      "institution": "Western Hills Nurses’ Training College",
+      "title": "Nurse Assistant Clinical",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAC') for 'Western Hills School of Nursing, Accra.'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nightingale School Of Nursing",
+      "title": "BSc Registered General Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc, Dip)') for 'Nightingale School of Nursing, Accra.'."
+    },
+    {
+      "institution": "Nightingale School Of Nursing",
+      "title": "Diploma in Registered General Nursing",
+      "level": "diploma",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc, Dip)') for 'Nightingale School of Nursing, Accra.'."
+    },
+    {
+      "institution": "Narh-Bita School of Nursing",
+      "title": "BSc Registered General Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc, Dip)') for 'Narh Bita College , Tema'."
+    },
+    {
+      "institution": "Narh-Bita School of Nursing",
+      "title": "Diploma in Registered General Nursing",
+      "level": "diploma",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc, Dip)') for 'Narh Bita College , Tema'."
+    },
+    {
+      "institution": "Narh-Bita School of Nursing",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'Narh Bita College , Tema'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Narh-Bita School of Nursing",
+      "title": "Nurse Assistant Clinical",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAC') for 'Narh Bita College , Tema'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Pantang Nurses Training College",
+      "title": "Registered Mental Health Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RMN') for 'Nurses Training College, Pantang.'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Pantang",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'Nursing & Midwifery Training College, Pantang.'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Pantang",
+      "title": "Nurse Assistant Clinical",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAC') for 'Nursing & Midwifery Training College, Pantang.'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Pantang",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Nursing & Midwifery Training College, Pantang.'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College - Teshie",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Nursing & Midwifery Training College, Teshie.'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College - Teshie",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'Nursing & Midwifery Training College, Teshie.'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College - Teshie",
+      "title": "Nurse Assistant Clinical",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAC') for 'Nursing & Midwifery Training College, Teshie.'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Martin Luther Health Training School",
+      "title": "Nurse Assistant Clinical",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAC') for 'Martin Luther Health Training School,'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Family Health University School of Nursing and Midwifery, Teshie",
+      "title": "BSc Registered General Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc, Dip)') for 'Family Health University College School of Nursing and Midwifery, Teshie- Nungua, Accra'."
+    },
+    {
+      "institution": "Family Health University School of Nursing and Midwifery, Teshie",
+      "title": "Diploma in Registered General Nursing",
+      "level": "diploma",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc, Dip)') for 'Family Health University College School of Nursing and Midwifery, Teshie- Nungua, Accra'."
+    },
+    {
+      "institution": "Family Health University School of Nursing and Midwifery, Teshie",
+      "title": "BSc Registered Midwifery",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM (BSc, Dip)') for 'Family Health University College School of Nursing and Midwifery, Teshie- Nungua, Accra'."
+    },
+    {
+      "institution": "Family Health University School of Nursing and Midwifery, Teshie",
+      "title": "Diploma in Registered Midwifery",
+      "level": "diploma",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM (BSc, Dip)') for 'Family Health University College School of Nursing and Midwifery, Teshie- Nungua, Accra'."
+    },
+    {
+      "institution": "Family Health University School of Nursing and Midwifery, Teshie",
+      "title": "Nurse Assistant Clinical",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAC') for 'Family Health University College School of Nursing and Midwifery, Teshie- Nungua, Accra'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Health Concern Ghana, Accra",
+      "title": "Nurse Assistant Clinical",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAC') for 'Health Concern Ghana, Accra'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nyaniba Health College",
+      "title": "Nurse Assistant Clinical",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAC') for 'Nyaniba Health Assistant Training School, Kasoa'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Ophthalmic Nursing School, Korle-Bu",
+      "title": "Ophthalmic Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('OPN') for 'Ophthalmic Nursing School, Korle-Bu'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Peri-Operative and Critical Care Nursing School, Korle Bu",
+      "title": "Critical Care Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('CCN') for 'Critical Care Nursing & Peri Operative Nursing School'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Peri-Operative and Critical Care Nursing School, Korle Bu",
+      "title": "Peri-Operative Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('PON') for 'Critical Care Nursing & Peri Operative Nursing School'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Public Health Nurses Training School, Korle-Bu",
+      "title": "BSc Registered Public Health Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RPHN (BSc, Dip)') for 'Public Health Nurses Training School, Korle-Bu'."
+    },
+    {
+      "institution": "Public Health Nurses Training School, Korle-Bu",
+      "title": "Diploma in Registered Public Health Nursing",
+      "level": "diploma",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RPHN (BSc, Dip)') for 'Public Health Nurses Training School, Korle-Bu'."
+    },
+    {
+      "institution": "Ghana Christian University College",
+      "title": "BSc Registered General Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc)') for 'Ghana Christian University College, Adenta-Accra'."
+    },
+    {
+      "institution": "Oak City International College Madina-Accra",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Oak City International College Madina-Accra'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Knutsford University College",
+      "title": "BSc Registered General Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc)') for 'Knutsford University College'."
+    },
+    {
+      "institution": "Christian Service University College",
+      "title": "BSc Registered General Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc)') for 'Christian Service University College, Kumasi'."
+    },
+    {
+      "institution": "Christian Service University College",
+      "title": "BSc Registered Midwifery",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM (BSc)') for 'Christian Service University College, Kumasi'."
+    },
+    {
+      "institution": "Garden City University College",
+      "title": "BSc Registered General Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc)') for 'Garden City University College, Kumasi (Dip. & BSc)'."
+    },
+    {
+      "institution": "Garden City University College",
+      "title": "BSc Registered Midwifery",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM (BSc)') for 'Garden City University College, Kumasi (Dip. & BSc)'."
+    },
+    {
+      "institution": "Agogo Nursing Training College",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Presby Nursing and Midwifery Training College , Agogo'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Agogo Nursing Training College",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'Presby Nursing and Midwifery Training College , Agogo'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Kumasi Nursing and Midwifery Training College",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Nursing & Midwifery Training College, Kumasi'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Kumasi Nursing and Midwifery Training College",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'Nursing & Midwifery Training College, Kumasi'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Seventh-day Adventist Nursing and Midwifery Training College, Kwadaso",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'SDA Nurses Training College, Kwadaso'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Seventh-day Adventist Nursing and Midwifery Training College, Kwadaso",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'SDA Nurses Training College, Kwadaso'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Premier Nurses Training College",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Premier School of Nursing, Moshie Zongo-Kumasi'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Premier Nurses Training College",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'Premier School of Nursing, Moshie Zongo-Kumasi'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Premier Nurses Training College",
+      "title": "Nurse Assistant Clinical",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAC') for 'Premier School of Nursing, Moshie Zongo-Kumasi'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Mampong Nursing and Midwifery Training College",
+      "title": "BSc Registered General Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc, Dip)') for 'Nursing and Midwifery Training College,Ashanti Mampong'."
+    },
+    {
+      "institution": "Mampong Nursing and Midwifery Training College",
+      "title": "Diploma in Registered General Nursing",
+      "level": "diploma",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc, Dip)') for 'Nursing and Midwifery Training College,Ashanti Mampong'."
+    },
+    {
+      "institution": "Mampong Nursing and Midwifery Training College",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'Nursing and Midwifery Training College,Ashanti Mampong'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Mampong Nursing and Midwifery Training College",
+      "title": "Nurse Assistant Clinical",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAC') for 'Nursing and Midwifery Training College,Ashanti Mampong'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Samlee Nursing and Midwifery Training College, Kumasi",
+      "title": "Nurse Assistant Clinical",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAC') for 'Samlee Nursing and Midwifery Training College, Kumasi'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nurses Training College, Kokofu",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Nurses Training College, Kokofu'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nurses Training College, Kokofu",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'Nurses Training College, Kokofu'. The register does not state the qualification level."
+    },
+    {
+      "institution": "ENT Nurses Training School, Kumasi",
+      "title": "Ear, Nose and Throat Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('ENT') for 'ENT Nurses Training School, Kumasi'. The register does not state the qualification level."
+    },
+    {
+      "institution": "College of Integrated Healthcare",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'College of Integrated Healthcare, Obuasi'. The register does not state the qualification level."
+    },
+    {
+      "institution": "College of Integrated Healthcare",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'College of Integrated Healthcare, Obuasi'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Royal Ann College of Health, Kumasi",
+      "title": "BSc Registered General Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc, Dip)') for 'Royal Ann College of Health, Kumasi'."
+    },
+    {
+      "institution": "Royal Ann College of Health, Kumasi",
+      "title": "Diploma in Registered General Nursing",
+      "level": "diploma",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc, Dip)') for 'Royal Ann College of Health, Kumasi'."
+    },
+    {
+      "institution": "Royal Ann College of Health, Kumasi",
+      "title": "BSc Registered Midwifery",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM (BSc, Dip)') for 'Royal Ann College of Health, Kumasi'."
+    },
+    {
+      "institution": "Royal Ann College of Health, Kumasi",
+      "title": "Diploma in Registered Midwifery",
+      "level": "diploma",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM (BSc, Dip)') for 'Royal Ann College of Health, Kumasi'."
+    },
+    {
+      "institution": "SDA Midwifery Training College, Asamang",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'SDA Midwifery Training College, Asamang'. The register does not state the qualification level."
+    },
+    {
+      "institution": "SDA Midwifery Training College, Asamang",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'SDA Midwifery Training College, Asamang'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Neumann College, Kumasi",
+      "title": "BSc Registered General Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc)') for 'Neumann College, Kumasi'."
+    },
+    {
+      "institution": "Withrow College",
+      "title": "BSc Registered General Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc)') for 'Withrow College'."
+    },
+    {
+      "institution": "Catholic University College of Ghana",
+      "title": "BSc Registered General Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc)') for 'Catholic University College, Fiapre'."
+    },
+    {
+      "institution": "Catholic University College of Ghana",
+      "title": "BSc Registered Midwifery",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM (BSc)') for 'Catholic University College, Fiapre'."
+    },
+    {
+      "institution": "Catholic University College of Ghana",
+      "title": "BSc Registered Public Health Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RPHN (BSc)') for 'Catholic University College, Fiapre'."
+    },
+    {
+      "institution": "Sunyani Nursing and Midwifery Training College",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Nursing and Midwifery Training College, Sunyani'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Sunyani Nursing and Midwifery Training College",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'Nursing and Midwifery Training College, Sunyani'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Sunyani Nursing and Midwifery Training College",
+      "title": "Nurse Assistant Clinical",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAC') for 'Nursing and Midwifery Training College, Sunyani'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Berekum Nursing and Midwifery Training College",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Holy Family Nursing and Midwifery Training College ,Berekum'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Berekum Nursing and Midwifery Training College",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'Holy Family Nursing and Midwifery Training College ,Berekum'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Presbyterian Nursing and Midwifery Training College, Dormaa Ahenkro",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Nursing and Midwifery Training School, Dormaa Ahenkro'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Presbyterian Nursing and Midwifery Training College, Dormaa Ahenkro",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'Nursing and Midwifery Training School, Dormaa Ahenkro'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Seikwa",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Nurses Training College, Seikwa'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Seikwa",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'Nurses Training College, Seikwa'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Seikwa",
+      "title": "Nurse Assistant Clinical",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAC') for 'Nurses Training College, Seikwa'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nurses’ Training College, Sampa",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Nurses’ Training College, Sampa'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nurses Training College, Techiman-Krobo",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Nurses Training College, Techiman Krobo'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nurses Training College, Techiman-Krobo",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'Nurses Training College, Techiman Krobo'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nurses Training College, Techiman-Krobo",
+      "title": "Registered Public Health Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RPHN') for 'Nurses Training College, Techiman Krobo'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nurses Training College, Techiman-Krobo",
+      "title": "Nurse Assistant Preventive",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAP') for 'Nurses Training College, Techiman Krobo'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Holy Family Nursing and Midwifery Training College, Techiman",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Holy Family NMTC, Kenten, Techiman'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Holy Family Nursing and Midwifery Training College, Techiman",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'Holy Family NMTC, Kenten, Techiman'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Anglican University College of Technology",
+      "title": "BSc Registered General Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc)') for 'Anglican University College of Technology, Kumasi Campus'."
+    },
+    {
+      "institution": "Midwifery Training School, Goaso",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Midwifery Training School, Goaso'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Midwifery Training School, Goaso",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'Midwifery Training School, Goaso'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Community Health Nurses Training School, Tanoso",
+      "title": "Registered Public Health Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RPHN') for 'Community Health Nurses Training School, Tanoso'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Community Health Nurses Training School, Tanoso",
+      "title": "Nurse Assistant Preventive",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAP') for 'Community Health Nurses Training School, Tanoso'. The register does not state the qualification level."
+    },
+    {
+      "institution": "College of Nursing, Ntotroso",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'College of Nursing, Ntotroso'. The register does not state the qualification level."
+    },
+    {
+      "institution": "College of Nursing, Ntotroso",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'College of Nursing, Ntotroso'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing Training College, Kwapong",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Nursing Training College, Kwapong'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing Training College, Kwapong",
+      "title": "Nurse Assistant Clinical",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAC') for 'Nursing Training College, Kwapong'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Dadiesoaba",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Nursing and Midwifery Training College, Dadiesoaba'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Dadiesoaba",
+      "title": "Nurse Assistant Clinical",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAC') for 'Nursing and Midwifery Training College, Dadiesoaba'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Presbyterian Midwifery Training College, Duayaw-Nkwanta",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Presbyterian Midwifery Training College, Duayaw-Nkwanta'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Presbyterian Midwifery Training College, Duayaw-Nkwanta",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'Presbyterian Midwifery Training College, Duayaw-Nkwanta'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Koforidua Nursing and Midwifery Training College",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Nursing and Midwifery Training College, Koforidua'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Koforidua Nursing and Midwifery Training College",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'Nursing and Midwifery Training College, Koforidua'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Holy Family Nursing and Midwifery Training College, Nkawkaw",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Holy Family Nurses Training College, Nkawkaw'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Holy Family Nursing and Midwifery Training College, Nkawkaw",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'Holy Family Nurses Training College, Nkawkaw'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Community Health Nurses Training School, Akim Oda",
+      "title": "BSc Registered Public Health Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RPHN (BSc, Dip)') for 'Community Health Nurses Training School, Akim Oda'."
+    },
+    {
+      "institution": "Community Health Nurses Training School, Akim Oda",
+      "title": "Diploma in Registered Public Health Nursing",
+      "level": "diploma",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RPHN (BSc, Dip)') for 'Community Health Nurses Training School, Akim Oda'."
+    },
+    {
+      "institution": "Community Health Nurses Training School, Akim Oda",
+      "title": "Nurse Assistant Preventive",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAP') for 'Community Health Nurses Training School, Akim Oda'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Saviour Church Nursing and Midwifery Training College, Osiem",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Nurses Training College, Osiem'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Saviour Church Nursing and Midwifery Training College, Osiem",
+      "title": "Nurse Assistant Clinical",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAC') for 'Nurses Training College, Osiem'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Afosu",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Nursing and Midwifery Training College, Afosu'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Afosu",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'Nursing and Midwifery Training College, Afosu'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Afosu",
+      "title": "Nurse Assistant Clinical",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAC') for 'Nursing and Midwifery Training College, Afosu'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Odumase-Krobo",
+      "title": "Registered Public Health Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RPHN') for 'Nursing and Midwifery Training College, Odumase-Krobo'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Odumase-Krobo",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'Nursing and Midwifery Training College, Odumase-Krobo'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Odumase-Krobo",
+      "title": "Nurse Assistant Preventive",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAP') for 'Nursing and Midwifery Training College, Odumase-Krobo'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Hohoe Midwifery Training College",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'Midwifery Training School, Hohoe'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Hohoe Midwifery Training College",
+      "title": "BSc Registered Public Health Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RPHN (BSc, Dip)') for 'Midwifery Training School, Hohoe'."
+    },
+    {
+      "institution": "Hohoe Midwifery Training College",
+      "title": "Diploma in Registered Public Health Nursing",
+      "level": "diploma",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RPHN (BSc, Dip)') for 'Midwifery Training School, Hohoe'."
+    },
+    {
+      "institution": "Nurses Training College, Keta",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Nurses Training College, Keta'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nurses Training College, Keta",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'Nurses Training College, Keta'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nurses Training College, Keta",
+      "title": "Registered Public Health Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RPHN') for 'Nurses Training College, Keta'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Modal College, Sogakope",
+      "title": "BSc Registered General Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc, Dip)') for 'Modal College, Sgakope'."
+    },
+    {
+      "institution": "Modal College, Sogakope",
+      "title": "Diploma in Registered General Nursing",
+      "level": "diploma",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc, Dip)') for 'Modal College, Sgakope'."
+    },
+    {
+      "institution": "Midwifery Training School, Kete Krachi",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Midwifery Training School, Kete Krachi'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Midwifery Training School, Kete Krachi",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'Midwifery Training School, Kete Krachi'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Midwifery Training School, Kete Krachi",
+      "title": "Nurse Assistant Clinical",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAC') for 'Midwifery Training School, Kete Krachi'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Cape Coast Nursing and Midwifery Training College",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Nursing and Midwifery Training College Cape Coast'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Cape Coast Nursing and Midwifery Training College",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'Nursing and Midwifery Training College Cape Coast'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Ankaful Nursing and Midwifery Training College",
+      "title": "Registered Mental Health Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RMN') for 'Nurses Training College, Ankaful, Cape Coast'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Winneba Community Nursing Training College",
+      "title": "BSc Registered Public Health Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RPHN (BSc, Dip)') for 'Community Health Nurses Training College, Winneba'."
+    },
+    {
+      "institution": "Winneba Community Nursing Training College",
+      "title": "Diploma in Registered Public Health Nursing",
+      "level": "diploma",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RPHN (BSc, Dip)') for 'Community Health Nurses Training College, Winneba'."
+    },
+    {
+      "institution": "Winneba Community Nursing Training College",
+      "title": "Nurse Assistant Preventive",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAP') for 'Community Health Nurses Training College, Winneba'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Winneba Community Nursing Training College",
+      "title": "BSc Registered General Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc)') for 'Community Health Nurses Training College, Winneba'."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Twifo Praso",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Nursing and Midwifery Training College, Twifo Praso'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Twifo Praso",
+      "title": "Registered Public Health Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RPHN') for 'Nursing and Midwifery Training College, Twifo Praso'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Twifo Praso",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'Nursing and Midwifery Training College, Twifo Praso'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Dunkwa-on-Offin",
+      "title": "BSc Registered General Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc, Dip)') for 'Nursing and Midwifery Training College, Dunkwa -On-Offin'."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Dunkwa-on-Offin",
+      "title": "Diploma in Registered General Nursing",
+      "level": "diploma",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc, Dip)') for 'Nursing and Midwifery Training College, Dunkwa -On-Offin'."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Dunkwa-on-Offin",
+      "title": "BSc Registered Midwifery",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM (BSc, Dip)') for 'Nursing and Midwifery Training College, Dunkwa -On-Offin'."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Dunkwa-on-Offin",
+      "title": "Diploma in Registered Midwifery",
+      "level": "diploma",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM (BSc, Dip)') for 'Nursing and Midwifery Training College, Dunkwa -On-Offin'."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Dunkwa-on-Offin",
+      "title": "Nurse Assistant Clinical",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAC') for 'Nursing and Midwifery Training College, Dunkwa -On-Offin'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Sekondi Nursing and Midwifery Training College",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Nursing and Midwifery Training College Sekondi'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Sekondi Nursing and Midwifery Training College",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'Nursing and Midwifery Training College Sekondi'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Midwifery Training School, Tarkwa",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Midwifery Training School, Tarkwa'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Midwifery Training School, Tarkwa",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'Midwifery Training School, Tarkwa'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Asakrangwa",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Nursing and Midwifery Training College, Asakrangwa'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Asakrangwa",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'Nursing and Midwifery Training College, Asakrangwa'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Asakrangwa",
+      "title": "Nurse Assistant Clinical",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAC') for 'Nursing and Midwifery Training College, Asakrangwa'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Asanta",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Nursing and Midwifery Training College, Asanta'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Asanta",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'Nursing and Midwifery Training College, Asanta'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Asanta",
+      "title": "Nurse Assistant Clinical",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAC') for 'Nursing and Midwifery Training College, Asanta'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Bibiani College of Health Science",
+      "title": "Registered Public Health Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RPHN') for 'Bibiani College of Health Science'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Bibiani College of Health Science",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'Bibiani College of Health Science'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Sefwi Wiawso",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Nursing and Midwifery Training College, Sefwi Wiawso'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Sefwi Wiawso",
+      "title": "Nurse Assistant Clinical",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAC') for 'Nursing and Midwifery Training College, Sefwi Wiawso'. The register does not state the qualification level."
+    },
+    {
+      "institution": "College of Health, Sefwi Asafo",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'College of Health, Sefwi Asafo'. The register does not state the qualification level."
+    },
+    {
+      "institution": "College of Health, Sefwi Asafo",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'College of Health, Sefwi Asafo'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Tamale Nurses' Training College",
+      "title": "BSc Registered General Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc, Dip)') for 'Nursing and Midwifery Training School, Tamale'."
+    },
+    {
+      "institution": "Tamale Nurses' Training College",
+      "title": "Diploma in Registered General Nursing",
+      "level": "diploma",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc, Dip)') for 'Nursing and Midwifery Training School, Tamale'."
+    },
+    {
+      "institution": "Tamale Nurses' Training College",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'Nursing and Midwifery Training School, Tamale'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Community Health Nurses Training School, Tamale",
+      "title": "BSc Registered Public Health Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RPHN (BSc, Dip)') for 'Community Health Nurses Training School, Tamale'."
+    },
+    {
+      "institution": "Community Health Nurses Training School, Tamale",
+      "title": "Diploma in Registered Public Health Nursing",
+      "level": "diploma",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RPHN (BSc, Dip)') for 'Community Health Nurses Training School, Tamale'."
+    },
+    {
+      "institution": "Community Health Nurses Training School, Tamale",
+      "title": "Nurse Assistant Preventive",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAP') for 'Community Health Nurses Training School, Tamale'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing and Midwifery Training School, Gushegu",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'Nursing and Midwifery Training School, Gushegu'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing and Midwifery Training School, Gushegu",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Nursing and Midwifery Training School, Gushegu'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing and Midwifery Training School, Gushegu",
+      "title": "Nurse Assistant Clinical",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAC') for 'Nursing and Midwifery Training School, Gushegu'. The register does not state the qualification level."
+    },
+    {
+      "institution": "New Life College, Tamale",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'New Life College, Tamale'. The register does not state the qualification level."
+    },
+    {
+      "institution": "College of Nursing and Midwifery, Nalerigu",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'College of Nursing and Midwifery, Nalerigu'. The register does not state the qualification level."
+    },
+    {
+      "institution": "College of Nursing and Midwifery, Nalerigu",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'College of Nursing and Midwifery, Nalerigu'. The register does not state the qualification level."
+    },
+    {
+      "institution": "College of Nursing and Midwifery, Nalerigu",
+      "title": "Nurse Assistant Clinical",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAC') for 'College of Nursing and Midwifery, Nalerigu'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Community Health Nurses Training College, Bole",
+      "title": "Registered Public Health Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RPHN') for 'Community Health Nurses Training School, Bole'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Community Health Nurses Training College, Bole",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'Community Health Nurses Training School, Bole'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Community Health Nurses Training College, Bole",
+      "title": "Nurse Assistant Preventive",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAP') for 'Community Health Nurses Training School, Bole'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Kpembe",
+      "title": "BSc Registered General Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc, Dip)') for 'Nursing and Midwifery Training College, Kpembe'."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Kpembe",
+      "title": "Diploma in Registered General Nursing",
+      "level": "diploma",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc, Dip)') for 'Nursing and Midwifery Training College, Kpembe'."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Kpembe",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'Nursing and Midwifery Training College, Kpembe'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Kpembe",
+      "title": "Nurse Assistant Clinical",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAC') for 'Nursing and Midwifery Training College, Kpembe'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Kpembe",
+      "title": "Nurse Assistant Preventive",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAP') for 'Nursing and Midwifery Training College, Kpembe'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Kpembe",
+      "title": "BSc Registered Public Health Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RPHN (BSc)') for 'Nursing and Midwifery Training College, Kpembe'."
+    },
+    {
+      "institution": "Bolgatanga Nursing Training College",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Nurses Training College Bolgatanga'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Bawku Nursing and Midwifery Training College",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Presbyterian Nurses Training College, Bawku'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Zuarungu",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Nursing and Midwifery Training College, Zuarungu'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Zuarungu",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'Nursing and Midwifery Training College, Zuarungu'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nursing and Midwifery Training College, Zuarungu",
+      "title": "Nurse Assistant Clinical",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAC') for 'Nursing and Midwifery Training College, Zuarungu'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Bolgatanga Midwifery Training College",
+      "title": "BSc Registered Midwifery",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM (BSc, Dip)') for 'Midwifery Training School, Bolgatanga'."
+    },
+    {
+      "institution": "Bolgatanga Midwifery Training College",
+      "title": "Diploma in Registered Midwifery",
+      "level": "diploma",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM (BSc, Dip)') for 'Midwifery Training School, Bolgatanga'."
+    },
+    {
+      "institution": "Community Health Nurses' Training College, Navrongo",
+      "title": "BSc Registered Public Health Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RPHN (BSc, Dip)') for 'Community Health Nurses Training College, Navrongo'."
+    },
+    {
+      "institution": "Community Health Nurses' Training College, Navrongo",
+      "title": "Diploma in Registered Public Health Nursing",
+      "level": "diploma",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RPHN (BSc, Dip)') for 'Community Health Nurses Training College, Navrongo'."
+    },
+    {
+      "institution": "Community Health Nurses' Training College, Navrongo",
+      "title": "Nurse Assistant Preventive",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAP') for 'Community Health Nurses Training College, Navrongo'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Jirapa Nurses Training College",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Nurses Training College, Jirapa'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Midwifery Training School, Tumu",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'Midwifery Training School, Tumu'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Midwifery Training School, Tumu",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Midwifery Training School, Tumu'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Midwifery Training School, Nandom",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'Midwifery Training School, Nandom'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Midwifery Training School, Nandom",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Midwifery Training School, Nandom'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Community Health Nursing Training College, Jirapa",
+      "title": "Registered Public Health Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RPHN') for 'Community Health Nurses Training School, Jirapa'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Community Health Nursing Training College, Jirapa",
+      "title": "Nurse Assistant Preventive",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAP') for 'Community Health Nurses Training School, Jirapa'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nurses Training College, Wa",
+      "title": "BSc Registered General Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc, Dip)') for 'Nurses Training College, Wa.'."
+    },
+    {
+      "institution": "Nurses Training College, Wa",
+      "title": "Diploma in Registered General Nursing",
+      "level": "diploma",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc, Dip)') for 'Nurses Training College, Wa.'."
+    },
+    {
+      "institution": "Nurses Training College, Wa",
+      "title": "Nurse Assistant Clinical",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAC') for 'Nurses Training College, Wa.'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nurses Training College, Lawra",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'Nurses Training College, Lawra'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Nurses Training College, Lawra",
+      "title": "Nurse Assistant Clinical",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAC') for 'Nurses Training College, Lawra'. The register does not state the qualification level."
+    },
+    {
+      "institution": "College of Community Health Nursing, Nkanchina/Kpandai",
+      "title": "Nurse Assistant Preventive",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('NAP') for 'College of Community Health Nursing, Nkanchina/Kpandai'. The register does not state the qualification level."
+    },
+    {
+      "institution": "St. Mary's College of Health Sciences, Baatsona",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'St. Mary's College of Health, Baatsona'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Holy Eucharist University College, Half Assini",
+      "title": "BSc Registered General Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc)') for 'Holy Eucharist University College, Half Assini'."
+    },
+    {
+      "institution": "Islamic University College, Ghana",
+      "title": "BSc Registered General Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc)') for 'Islamic University College, Cantoments Accra'."
+    },
+    {
+      "institution": "SDA College of Health, Barekese",
+      "title": "Registered General Nursing",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN') for 'SDA College of Health, Barekese'. The register does not state the qualification level."
+    },
+    {
+      "institution": "SDA College of Health, Barekese",
+      "title": "Registered Midwifery",
+      "level": "other",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee",
+        "level"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM') for 'SDA College of Health, Barekese'. The register does not state the qualification level."
+    },
+    {
+      "institution": "Greenfield University College, Sunyani",
+      "title": "BSc Registered General Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc)') for 'Greenfield University College, Sunyani'."
+    },
+    {
+      "institution": "Greenfield University College, Sunyani",
+      "title": "BSc Registered Midwifery",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM (BSc)') for 'Greenfield University College, Sunyani'."
+    },
+    {
+      "institution": "Greenfield University College, Sunyani",
+      "title": "BSc Registered Public Health Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RPHN (BSc)') for 'Greenfield University College, Sunyani'."
+    },
+    {
+      "institution": "CK Tedam University for Technology and Applied Sciences",
+      "title": "BSc Registered General Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc)') for 'CK Tedam University of Technology and Applied Science'."
+    },
+    {
+      "institution": "CK Tedam University for Technology and Applied Sciences",
+      "title": "BSc Registered Midwifery",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RM (BSc)') for 'CK Tedam University of Technology and Applied Science'."
+    },
+    {
+      "institution": "CK Tedam University for Technology and Applied Sciences",
+      "title": "BSc Paediatric Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('PAED (BSc)') for 'CK Tedam University of Technology and Applied Science'."
+    },
+    {
+      "institution": "Regentropfen College of Applied Science, Kanzoe-Bongo",
+      "title": "BSc Registered General Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RGN (BSc)') for 'Regentropfen College of Applied Science, Kanzoe-Bongo'."
+    },
+    {
+      "institution": "Regentropfen College of Applied Science, Kanzoe-Bongo",
+      "title": "BSc Registered Public Health Nursing",
+      "level": "bachelors",
+      "career_path": "Healthcare, Education & Social Services",
+      "source": "nmc-accredited-institutions",
+      "unverified_fields": [
+        "cutoff_point",
+        "tuition_fee"
+      ],
+      "notes": "Listed by the Nursing and Midwifery Council of Ghana as an accredited programme ('RPHN (BSc)') for 'Regentropfen College of Applied Science, Kanzoe-Bongo'."
+    }
+  ],
+  "institution_fixes": [
+    {
+      "name": "Tamale Nurses' Training College",
+      "set_type": "nursing_training_college",
+      "source": "nmc-accredited-institutions",
+      "notes": "Nursing or health training college filed as a College of Education."
+    },
+    {
+      "name": "Western Hills Nurses’ Training College",
+      "set_type": "nursing_training_college",
+      "source": "nmc-accredited-institutions",
+      "notes": "Nursing or health training college filed as a College of Education."
+    },
+    {
+      "name": "Fomena Community Health Training College",
+      "set_type": "nursing_training_college",
+      "source": "nmc-accredited-institutions",
+      "notes": "Nursing or health training college filed as a College of Education."
+    },
+    {
+      "name": "Sefwi Wiawso Health Assistant School",
+      "set_type": "nursing_training_college",
+      "source": "nmc-accredited-institutions",
+      "notes": "Nursing or health training college filed as a College of Education."
+    },
+    {
+      "name": "Premier Nurses Training College",
+      "set_type": "nursing_training_college",
+      "source": "nmc-accredited-institutions",
+      "notes": "Nursing or health training college filed as a College of Education."
+    },
+    {
+      "name": "Korle-Bu Nurses Training College",
+      "set_type": "nursing_training_college",
+      "source": "nmc-accredited-institutions",
+      "notes": "Nursing or health training college filed as a College of Education."
+    },
+    {
+      "name": "37 Military Hospital Nurses Training College",
+      "set_type": "nursing_training_college",
+      "source": "nmc-accredited-institutions",
+      "notes": "Nursing or health training college filed as a College of Education."
+    },
+    {
+      "name": "College of Integrated Healthcare",
+      "set_type": "nursing_training_college",
+      "source": "nmc-accredited-institutions",
+      "notes": "Nursing or health training college filed as a College of Education."
+    },
+    {
+      "name": "Holy Family Nurses Training College",
+      "set_type": "nursing_training_college",
+      "source": "nmc-accredited-institutions",
+      "notes": "Nursing or health training college filed as a College of Education."
+    },
+    {
+      "name": "Pantang Nurses Training College",
+      "set_type": "nursing_training_college",
+      "source": "nmc-accredited-institutions",
+      "notes": "Nursing or health training college filed as a College of Education."
+    },
+    {
+      "name": "Tepa Health Assistant Training",
+      "set_type": "nursing_training_college",
+      "source": "nmc-accredited-institutions",
+      "notes": "Nursing or health training college filed as a College of Education."
+    },
+    {
+      "name": "Nyaniba Health College",
+      "set_type": "nursing_training_college",
+      "source": "nmc-accredited-institutions",
+      "notes": "Nursing or health training college filed as a College of Education."
+    },
+    {
+      "name": "Sekondi Nurses' Training College",
+      "set_type": "nursing_training_college",
+      "source": "nmc-accredited-institutions",
+      "notes": "Nursing or health training college filed as a College of Education."
+    },
+    {
+      "name": "Koforidua Nurses and Midwives Training College",
+      "set_type": "nursing_training_college",
+      "source": "nmc-accredited-institutions",
+      "notes": "Nursing or health training college filed as a College of Education."
+    },
+    {
+      "name": "Navrongo Nurses Training College",
+      "set_type": "nursing_training_college",
+      "source": "nmc-accredited-institutions",
+      "notes": "Nursing or health training college filed as a College of Education."
+    },
+    {
+      "name": "Christian Healthcare Training School",
+      "set_type": "nursing_training_college",
+      "source": "nmc-accredited-institutions",
+      "notes": "Nursing or health training college filed as a College of Education."
+    },
+    {
+      "name": "Bawku Nurses' Training College",
+      "set_type": "nursing_training_college",
+      "source": "nmc-accredited-institutions",
+      "notes": "Nursing or health training college filed as a College of Education."
+    },
+    {
+      "name": "Kumasi Nurses' Training College",
+      "set_type": "nursing_training_college",
+      "source": "nmc-accredited-institutions",
+      "notes": "Nursing or health training college filed as a College of Education."
+    },
+    {
+      "name": "Navorongo community Heath Nurses Training College",
+      "set_type": "nursing_training_college",
+      "source": "nmc-accredited-institutions",
+      "notes": "Nursing or health training college filed as a College of Education."
+    },
+    {
+      "name": "Jirapa Nurses Training College",
+      "set_type": "nursing_training_college",
+      "source": "nmc-accredited-institutions",
+      "notes": "Nursing or health training college filed as a College of Education."
+    },
+    {
+      "name": "Sunyani Nurses' Training College",
+      "set_type": "nursing_training_college",
+      "source": "nmc-accredited-institutions",
+      "notes": "Nursing or health training college filed as a College of Education."
+    },
+    {
+      "name": "Nkawkaw Nurses Training College",
+      "set_type": "nursing_training_college",
+      "source": "nmc-accredited-institutions",
+      "notes": "Nursing or health training college filed as a College of Education."
+    },
+    {
+      "name": "Community Health Training College Winneba",
+      "set_type": "nursing_training_college",
+      "source": "nmc-accredited-institutions",
+      "notes": "Nursing or health training college filed as a College of Education."
+    },
+    {
+      "name": "My Play Room School",
+      "hide": true,
+      "source": "nmc-accredited-institutions",
+      "notes": "Not a tertiary institution; hidden from public lists (not deleted)."
+    },
+    {
+      "name": "Jomkionr",
+      "hide": true,
+      "source": "nmc-accredited-institutions",
+      "notes": "Not a tertiary institution; hidden from public lists (not deleted)."
+    },
+    {
+      "name": "Universal Development Learning College & affiliate",
+      "hide": true,
+      "source": "nmc-accredited-institutions",
+      "notes": "Not a tertiary institution; hidden from public lists (not deleted)."
     }
   ]
 }

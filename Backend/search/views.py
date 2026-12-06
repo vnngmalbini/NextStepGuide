@@ -82,4 +82,4 @@ class SearchView(APIView):
 
     def institution_results(self, query):
         from accounts.models import Institution
-        return [{'id': str(i.pk), 'type': 'Institution', 'title': i.name, 'subtitle': i.region or '', 'url': f'/institutions/{i.pk}'} for i in Institution.objects.filter(Q(name__icontains=query) | Q(location__icontains=query)).order_by('name')[:RESULT_LIMIT]]
+        return [{'id': str(i.pk), 'type': 'Institution', 'title': i.name, 'subtitle': i.region or '', 'url': f'/institutions/{i.pk}'} for i in Institution.objects.filter(is_listed=True).filter(Q(name__icontains=query) | Q(location__icontains=query)).order_by('name')[:RESULT_LIMIT]]

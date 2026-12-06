@@ -135,6 +135,9 @@ class Institution(models.Model):
     admissions_email = models.EmailField(blank=True, null=True)
     verified_at = models.DateField(blank=True, null=True)
     verification_source = models.CharField(max_length=255, blank=True, default='')
+    # False hides a record from every public list and search (e.g. entries that
+    # are not real institutions) without deleting it, so it can be restored.
+    is_listed = models.BooleanField(default=True, db_default=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     objects = InstitutionManager()
