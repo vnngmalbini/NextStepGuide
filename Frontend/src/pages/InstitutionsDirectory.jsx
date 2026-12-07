@@ -115,9 +115,22 @@ export default function InstitutionsDirectory() {
     <div className="min-h-screen bg-[#f6f8f3]/60 pb-20">
       {/* Hero Header */}
       <div className="bg-[#1a2614] text-white pt-12 pb-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none" />
-        
-        <div className="max-w-6xl mx-auto relative z-10 space-y-4 text-center sm:text-left">
+        {/* Balme Library, University of Ghana. Photo: Unsplash (Unsplash License). */}
+        <img
+          src="/images/institutions-hero-1280.webp"
+          srcSet="/images/institutions-hero-640.webp 640w, /images/institutions-hero-960.webp 960w, /images/institutions-hero-1280.webp 1280w"
+          sizes="100vw"
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          fetchPriority="high"
+          className="site-image absolute inset-0 h-full w-full !object-cover !object-[center_40%] pointer-events-none"
+        />
+        <div className="absolute inset-0 bg-[#1a2614]/60 sm:hidden pointer-events-none" />
+        <div className="absolute inset-0 hidden sm:block bg-gradient-to-r from-[#1a2614]/85 via-[#1a2614]/50 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-[#1a2614]/60 to-transparent pointer-events-none" />
+
+        <div className="max-w-6xl mx-auto relative z-10 space-y-4 text-center sm:text-left [text-shadow:0_1px_12px_rgba(0,0,0,0.45)]">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-[#b7f481] border border-white/10">
             <span className="material-symbols-outlined text-sm">school</span>
             <span>Ghana Education Directory</span>
