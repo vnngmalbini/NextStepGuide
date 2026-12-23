@@ -82,7 +82,7 @@ export default function YouthOverview() {
                         {formatSessionTime(session.scheduled_at)}
                       </p>
                       {session.counselor_name && (
-                        <p className="font-label-sm text-label-sm text-on-surface-variant mt-1">
+                        <p className="font-label-sm text-caption text-on-surface-variant mt-1">
                           With {session.counselor_name}
                         </p>
                       )}
@@ -97,7 +97,7 @@ export default function YouthOverview() {
             <ActivityFeed items={summary.activity} title="Recent Activity" />
             <div className="bg-primary text-on-primary p-md rounded-xl shadow-sm flex flex-col justify-between">
               <div>
-                <h3 className="font-headline-md text-headline-md mb-2">Career Discovery Quiz</h3>
+                <h3 className="font-headline-md text-headline-md mb-2">Find my career</h3>
                 <p className="font-body-md text-body-md text-on-primary/90">Not sure what path fits you? Take the quiz to get personalized scholarship and career recommendations.</p>
               </div>
               <Link to="/career-quiz" className="mt-6 inline-flex w-fit items-center rounded-xl bg-white px-5 py-3 text-sm font-semibold text-primary hover:bg-primary-container">Take the Quiz</Link>

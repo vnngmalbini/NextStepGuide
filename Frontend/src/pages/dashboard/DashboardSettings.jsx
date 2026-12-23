@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import Icon from '../../components/ui/Icon'
-import { useAuth } from '../../context/AuthContext'
 import { changePassword } from '../../services/profileService'
 
 const INPUT_CLASSES =
@@ -92,7 +91,7 @@ function ChangePasswordForm() {
         className={INPUT_CLASSES}
       />
       {message && (
-        <p className={`font-label-sm text-label-sm ${status === 'error' ? 'text-error' : 'text-primary'}`}>
+        <p className={`font-label-sm text-caption ${status === 'error' ? 'text-error' : 'text-primary'}`}>
           {message}
         </p>
       )}
@@ -129,10 +128,11 @@ function Toggle({ checked, onChange, label, description }) {
       <button
         type="button"
         role="switch"
+        aria-label={label}
         aria-checked={checked}
         onClick={onChange}
-        className={`w-12 h-7 rounded-full flex items-center px-1 transition-colors shrink-0 ${
-          checked ? 'bg-primary justify-end' : 'bg-outline-variant justify-start'
+        className={`relative w-12 h-7 rounded-full flex items-center px-1 transition-colors shrink-0 before:absolute before:-inset-2 before:content-[''] ${
+          checked ? 'bg-primary justify-end' : 'bg-outline justify-start'
         }`}
       >
         <span className="w-5 h-5 rounded-full bg-white shadow" />
@@ -142,7 +142,6 @@ function Toggle({ checked, onChange, label, description }) {
 }
 
 export default function DashboardSettings() {
-  const { user } = useAuth()
   const [emailNotifs, setEmailNotifs] = useState(true)
   const [smsNotifs, setSmsNotifs] = useState(false)
   const [language, setLanguage] = useState('English')

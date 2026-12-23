@@ -1,3 +1,12 @@
+/* Our own copy of the icon font, see components/ui/iconNames.js. */
+@font-face {
+  font-family: 'Material Symbols Outlined';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('/fonts/nsg-icons.woff2') format('woff2');
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -8,9 +17,9 @@ html {
 
 html,
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100vw;
-  background: #f7f9f5;
+  background: #fbfcf9;
   color: #1d2a1f;
 }
 
@@ -34,9 +43,8 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid #366800;
+  outline: 3px solid #366800;
   outline-offset: 2px;
-  border-radius: 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -139,6 +147,8 @@ textarea {
   }
 }
 
+/* In the base layer so size and show/hide classes on an icon can override it. */
+@layer base {
 .material-symbols-outlined {
   font-family: 'Material Symbols Outlined';
   font-weight: normal;
@@ -148,11 +158,18 @@ textarea {
   letter-spacing: normal;
   text-transform: none;
   display: inline-block;
+  /* Exactly one icon wide, so if the font can't load the name is cut off
+     instead of spilling over the button next to it. */
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  overflow: hidden;
   white-space: nowrap;
   word-wrap: normal;
   direction: ltr;
   -webkit-font-feature-settings: 'liga';
   -webkit-font-smoothing: antialiased;
+}
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -198,15 +215,29 @@ textarea {
 
 /* Shared overview hero: restrained brand color, clear hierarchy, fluid layout. */
 .overview-header {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 1.5rem;
   padding: clamp(1.5rem, 3vw, 2.5rem);
+  padding-top: 11rem;
   border: 1px solid #dce5d4;
-  border-radius: 1.5rem;
-  background: radial-gradient(ellipse at top right, #e3edda 0%, transparent 65%), #fafff6;
+  border-radius: 1.875rem;
+  background:
+    linear-gradient(to top, #fafff6 calc(100% - 11rem), rgba(250, 255, 246, 0) calc(100% - 6rem)),
+    url('/images/careers/mentor-laptop-640.webp') center top / 100% 13rem no-repeat #fafff6;
+  background-size: auto, cover;
+}
+@media (min-width: 768px) {
+  .overview-header {
+    padding-top: clamp(1.5rem, 3vw, 2.5rem);
+    min-height: 15rem;
+    background:
+      linear-gradient(to right, #fafff6 48%, rgba(250, 255, 246, 0.75) 64%, rgba(250, 255, 246, 0) 82%),
+      url('/images/careers/mentor-laptop-640.webp') right 40% / 52% auto no-repeat #fafff6;
+  }
 }
 
 /* Career discovery: photographs retain enough context to communicate each choice. */
@@ -215,19 +246,13 @@ textarea {
 .quiz-answer:hover { border-color: #75935d; box-shadow: 0 4px 14px #2036190d; }
 .quiz-answer-image { position: relative; display: flex; align-items: center; justify-content: center; height: 200px; padding: 10px; background: #f3f5f0; border-bottom: 1px solid #e5e9e0; }
 .quiz-answer-image img { display: block; width: 100%; height: 100%; max-height: 100%; object-fit: contain; object-position: center; border-radius: 6px; }
-.quiz-answer-letter { flex-shrink: 0; display: grid; place-items: center; width: 25px; height: 25px; border-radius: 7px; background: #ffffffed; color: #263b20; font-size: 11px; font-weight: 700; box-shadow: 0 1px 5px #00000015; }
+.quiz-answer-letter { flex-shrink: 0; display: grid; place-items: center; width: 25px; height: 25px; border-radius: 7px; background: #ffffffed; color: #263b20; font-size: 13px; font-weight: 700; box-shadow: 0 1px 5px #00000015; }
 .quiz-answer-check { order: 3; flex-shrink: 0; display: grid; place-items: center; width: 25px; height: 25px; border-radius: 50%; color: #456231; background: #fffffff2; }
-.quiz-answer-label { display: flex; align-items: center; gap: 8px; padding: 12px; min-height: 76px; font-size: 13px; font-weight: 500; line-height: 1.5; color: #253720; }
+.quiz-answer-label { display: flex; align-items: center; gap: 8px; padding: 12px; min-height: 76px; font-size: 15px; font-weight: 500; line-height: 1.5; color: #253720; }
 .quiz-answer-selected { border-color: #366800; box-shadow: 0 0 0 1px #366800; background: #f0f6e9; }
 .quiz-answer-selected .quiz-answer-check { color: white; background: #366800; }
 .quiz-answer-selected .quiz-answer-label { font-weight: 600; }
-@media (max-width: 479px) {
-  .quiz-answer-grid { grid-template-columns: 1fr; gap: 10px; }
-  .quiz-answer { display: block; }
-  .quiz-answer-image { width: 100%; height: 220px; border-bottom: 1px solid #e5e9e0; padding: 10px; }
-  .quiz-answer-letter { display: none; }
-  .quiz-answer-label { min-height: 0; padding: 12px; }
-}
+@media (max-width: 639px) { .quiz-answer-letter { display: none; } }
 @media (prefers-reduced-motion: reduce) { .quiz-answer { transition: none; } }
 
 @media (min-width: 1100px) {
@@ -237,7 +262,7 @@ textarea {
 /* Uploaded media: never crop to fill a frame. Frame dimensions reserve space
    while object-contain preserves each source image's complete composition. */
 .site-image { object-fit: contain; object-position: center; max-width: 100%; }
-.image-unavailable { display: flex; align-items: center; justify-content: center; min-height: 2.5rem; padding: .5rem; background: #eef2e9; color: #586450; font-size: .75rem; text-align: center; }
+.image-unavailable { display: flex; align-items: center; justify-content: center; min-height: 2.5rem; padding: .5rem; background: #eef2e9; color: #586450; font-size: .8125rem; text-align: center; }
 
 /* Grid tracks stretch to the tallest complete card, rather than truncating copy. */
 .card-grid { display: grid; grid-auto-rows: 1fr; align-items: stretch; gap: 1.25rem; }
@@ -250,7 +275,74 @@ textarea {
 .quiz-answer { display: flex; flex-direction: column; height: 100%; }
 .quiz-answer-image { width: 100%; flex: 0 0 200px; }
 .quiz-answer-label { width: 100%; flex: 1; overflow-wrap: anywhere; }
-@media (max-width: 639px) { .card-grid { grid-auto-rows: auto; gap: 1rem; } }
+@media (max-width: 639px) { .card-grid { gap: 1rem; } }
 
 .image-loading { background-color: #eef2e9; background-image: linear-gradient(100deg, transparent 30%, #ffffff80 50%, transparent 70%); background-size: 200% 100%; animation: skeleton-shimmer 1.4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .image-loading { animation: none; } }
+
+/* Quiz answers on phones: small photo beside the words, so a whole question fits
+   on one screen instead of five. */
+@media (max-width: 639px) {
+  .quiz-answer-grid { grid-template-columns: 1fr; grid-auto-rows: 1fr; gap: 10px; }
+  .quiz-answer { flex-direction: row; align-items: stretch; min-height: 92px; }
+  .quiz-answer-image { width: 104px; height: auto; flex: 0 0 104px; padding: 0; border-bottom: 0; }
+  .quiz-answer-image img { position: absolute; inset: 0; max-width: none; object-fit: cover; object-position: 50% 25%; border-radius: 0; }
+  .quiz-answer-label { min-height: 0; padding: 10px 12px; font-size: 16px; line-height: 1.35; }
+  .quiz-answer { position: relative; min-height: 84px; }
+  .quiz-answer-image { width: 92px; flex-basis: 92px; }
+  .quiz-answer-check { position: absolute; left: 6px; top: 6px; }
+}
+
+/* Text-size classes on an icon also change its line height, which pushes it below
+   the words beside it. Keep every icon centred in its own box. */
+.material-symbols-outlined { line-height: 1 !important; }
+
+/* iPhones zoom the whole page in when a field's text is under 16px. */
+@media (max-width: 767px) { input, select, textarea { font-size: 16px !important; } }
+
+/* ---------- Touch, press and field basics ----------
+   Applied to every button on the site so no page can fall below them. */
+@layer base {
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button:not([role='switch']) { min-height: 44px; }
+  button[aria-label]:not([role='switch']) { min-width: 44px; }
+  a[class*='inline-flex'], a[class*='flex'][class*='items-center'], summary { min-height: 44px; }
+  select, textarea,
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='hidden']):not([type='color']) { min-height: 44px; }
+  summary { cursor: pointer; }
+  button:disabled, [aria-disabled='true'] { cursor: not-allowed; }
+}
+button:not(:disabled):active,
+a[class*='rounded']:active { transform: scale(0.97); }
+
+/* Field outlines dark enough to see where to type (3:1). */
+input[class*='border']:not([class*='border-error']):not(:focus),
+select[class*='border']:not([class*='border-error']):not([class*='border-primary ']):not(:focus),
+textarea[class*='border']:not([class*='border-error']):not(:focus) { border-color: #868e7b; }
+
+/* ---------- Frosted glass ----------
+   Used only on top of photos and on the bars that float over content. The
+   plain background is what older phones show, so text stays readable there. */
+.glass, .glass-dark, .glass-bar { border: 1px solid rgba(255, 255, 255, 0.6); }
+.glass { background: rgba(255, 255, 255, 0.94); box-shadow: 0 16px 40px rgba(20, 35, 26, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.7); }
+.glass-dark { background: rgba(15, 27, 12, 0.82); border-color: rgba(255, 255, 255, 0.22); }
+.glass-bar { background: rgba(251, 252, 249, 0.96); }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { background: rgba(255, 255, 255, 0.74); -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%); }
+  .glass-dark { background: rgba(15, 27, 12, 0.5); -webkit-backdrop-filter: blur(20px) saturate(150%); backdrop-filter: blur(20px) saturate(150%); }
+  .glass-bar { background: rgba(251, 252, 249, 0.78); -webkit-backdrop-filter: blur(24px) saturate(170%); backdrop-filter: blur(24px) saturate(170%); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass, .glass-bar { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .glass-dark { background: #14231a; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* A row of choices that scrolls sideways on phones and wraps from tablets up. */
+.chip-row { display: flex; gap: 8px; overflow-x: auto; margin-inline: -16px; padding: 4px 16px; scrollbar-width: none; }
+.chip-row::-webkit-scrollbar { display: none; }
+.chip-row > * { flex-shrink: 0; }
+@media (min-width: 768px) { .chip-row { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding-inline: 0; } }
+
+.photo-zoom img { transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .photo-zoom:hover img { transform: scale(1.04); } }

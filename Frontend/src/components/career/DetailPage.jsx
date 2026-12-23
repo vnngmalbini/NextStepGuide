@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import Icon from '../ui/Icon'
-import CareerPhoto from './CareerPhoto'
 import BackButton from '../ui/BackButton'
 
 /**
@@ -10,10 +9,10 @@ import BackButton from '../ui/BackButton'
  */
 export function DetailContainer({ backTo, backLabel, children }) {
   return (
-    <div className="mx-auto max-w-7xl px-margin-mobile py-lg md:px-margin-desktop">
+    <div className="mx-auto max-w-7xl px-margin-mobile py-4 md:px-8 md:py-8">
       <BackButton
         to={backTo}
-        className="mb-6 inline-flex items-center gap-2 font-label-md text-label-md text-on-surface-variant hover:text-primary hover:underline"
+        className="mb-3 inline-flex items-center gap-2 text-left text-[15px] font-semibold text-on-surface-variant hover:text-primary hover:underline"
       >
         Back to {backLabel}
       </BackButton>
@@ -31,27 +30,20 @@ export function DetailStatus({ children }) {
 export function DetailBanner({ eyebrow, title, children, icon, photo }) {
   if (photo) {
     return (
-      <section className="mb-8 overflow-hidden rounded-3xl bg-on-primary-fixed-variant text-white">
-        <div className="grid items-center gap-6 p-6 sm:p-8 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] md:gap-8 lg:grid-cols-[minmax(0,1fr)_26rem] lg:p-10">
-          <div className="order-2 md:order-1">
-            {eyebrow && (
-              <p className="mb-2 font-label-sm text-label-sm uppercase tracking-widest text-inverse-primary">{eyebrow}</p>
-            )}
-            <h1 className="break-words font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg">
-              {title}
-            </h1>
-            {children && <div className="mt-3 text-body-lg text-white/85">{children}</div>}
-          </div>
-          <div className="order-1 flex items-center justify-center md:order-2">
-            <div className="w-full max-w-md overflow-hidden rounded-2xl bg-black/20 shadow-lg ring-1 ring-white/10">
-              <CareerPhoto
-                photo={photo}
-                sizes="(min-width: 1024px) 416px, (min-width: 768px) 352px, 100vw"
-                eager
-                className="aspect-[4/3] w-full"
-              />
-            </div>
-          </div>
+      <section className="relative isolate mb-8 flex min-h-[380px] flex-col justify-end overflow-hidden rounded-3xl bg-[#dfe6d8] p-3 pt-[190px] md:min-h-[400px] md:justify-center md:p-8 lg:p-10">
+        <img src={photo.src.replace('-640.webp', '-384.webp')} alt="" aria-hidden="true" className="absolute inset-0 -z-20 h-full w-full max-w-none scale-125 object-cover blur-2xl" />
+        <img
+          src={photo.src}
+          srcSet={photo.srcSet}
+          sizes="(min-width: 768px) 60vw, 100vw"
+          alt={photo.alt}
+          fetchPriority="high"
+          decoding="async"
+          className="absolute inset-0 -z-10 h-[320px] w-full max-w-none object-cover object-[50%_25%] [mask-image:linear-gradient(to_top,transparent,black_35%)] md:left-auto md:h-full md:w-[62%] md:[mask-image:linear-gradient(to_right,transparent,black_30%)]"
+        />
+        <div className="glass w-full rounded-[22px] p-5 md:max-w-[480px] md:p-8">
+          <h1 className="break-words font-headline-lg text-[clamp(28px,8vw,36px)] font-bold leading-[1.1] tracking-[-0.025em] text-[#14231a] md:text-[clamp(34px,3.6vw,46px)]">{title}</h1>
+          {children && <div className="mt-2.5 text-[16px] leading-[1.5] text-[#2f3b30] max-md:line-clamp-4 md:mt-4 md:text-[17px]">{children}</div>}
         </div>
       </section>
     )
@@ -61,7 +53,7 @@ export function DetailBanner({ eyebrow, title, children, icon, photo }) {
     <section className="relative mb-8 overflow-hidden rounded-3xl bg-on-primary-fixed-variant px-6 py-8 text-white sm:px-10 sm:py-10">
       <div className="relative z-10 max-w-3xl">
         {eyebrow && (
-          <p className="mb-2 font-label-sm text-label-sm uppercase tracking-widest text-inverse-primary">{eyebrow}</p>
+          <p className="mb-2 font-label-sm text-caption uppercase tracking-widest text-inverse-primary">{eyebrow}</p>
         )}
         <h1 className="break-words font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg">
           {title}
@@ -108,7 +100,7 @@ export function SideCard({ title, children }) {
   return (
     <div className="rounded-2xl border border-outline-variant/40 bg-surface-container-lowest p-5">
       {title && (
-        <p className="mb-3 font-label-sm text-label-sm uppercase tracking-wide text-on-surface-variant">{title}</p>
+        <p className="mb-3 font-label-sm text-caption uppercase tracking-wide text-on-surface-variant">{title}</p>
       )}
       {children}
     </div>
@@ -118,12 +110,12 @@ export function SideCard({ title, children }) {
 export function HelpCard() {
   return (
     <div className="rounded-2xl bg-primary/10 p-5">
-      <p className="mb-1 font-label-lg text-base font-semibold text-on-primary-fixed-variant">Want to talk it through?</p>
+      <p className="mb-1 font-label-lg text-base font-semibold text-on-primary-fixed-variant">Need help?</p>
       <p className="mb-3 text-body-md text-on-surface-variant">
-        Auntie NextStepGuide can help you weigh up careers, courses and next steps.
+        A real person can help you choose.
       </p>
       <Link to="/help" className="read-more-link -ml-3">
-        Go to the Help Centre <Icon name="arrow_forward" className="text-base" aria-hidden="true" />
+        Get help <Icon name="arrow_forward" className="text-base" aria-hidden="true" />
       </Link>
     </div>
   )

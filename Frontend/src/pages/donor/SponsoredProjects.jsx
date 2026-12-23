@@ -47,7 +47,7 @@ export default function SponsoredProjects() {
           </Link>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid auto-rows-fr grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {projects.map((item) => (
             <ContentCard
               key={item.id}
@@ -66,7 +66,7 @@ export default function SponsoredProjects() {
       <Modal open={!!selected} onClose={() => setSelected(null)} title={selected?.title}>
         {selected && (
           <div className="space-y-2">
-            <p className="font-label-sm text-label-sm text-on-surface-variant">
+            <p className="font-label-sm text-caption text-on-surface-variant">
               {[selected.region, selected.status].filter(Boolean).join(' · ')}
             </p>
             <p className="font-body-md text-body-md text-on-surface">{selected.description}</p>

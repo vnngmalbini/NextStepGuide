@@ -94,7 +94,7 @@ export default function DashboardLayout({ role, children }) {
           <BrandLogo size="sm" />
         </Link>
         <div className="px-sm mb-lg">
-          <span className="inline-flex items-center gap-1.5 bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full font-label-sm text-label-sm">
+          <span className="inline-flex items-center gap-1.5 bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full font-label-sm text-caption">
             <Icon name="dashboard" className="text-[16px]" />
             {label} Dashboard
           </span>
@@ -112,7 +112,7 @@ export default function DashboardLayout({ role, children }) {
             <BrandLogo size="sm" />
           </Link>
           <div className="flex items-center gap-2">
-            <span className="font-label-sm text-label-sm text-on-surface-variant hidden sm:inline">{label}</span>
+            <span className="font-label-sm text-caption text-on-surface-variant hidden sm:inline">{label}</span>
             <NotificationBell />
             <button
               className="p-2 rounded-full hover:bg-surface-container transition-colors"

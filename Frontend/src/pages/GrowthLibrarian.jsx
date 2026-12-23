@@ -1,3 +1,5 @@
+import PhotoHero from '../components/ui/PhotoHero'
+import { primaryButton, secondaryButton } from '../components/ui/buttonStyles'
 import ErrorState from '../components/ui/ErrorState'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -148,23 +150,11 @@ export default function GrowthLibrarian() {
 
   if (!authorized) {
     return (
-      <div className="flex items-center justify-center min-h-[50vh] px-margin-mobile">
-        <div className="max-w-sm w-full text-center bg-surface-container-lowest border border-outline-variant/20 rounded-xl p-md shadow-sm py-xl">
-          <div className="w-16 h-16 mx-auto bg-secondary-container text-on-secondary-container rounded-full flex items-center justify-center mb-4">
-            <Icon name="auto_stories" className="text-4xl" filled />
-          </div>
-          <h2 className="font-headline-sm text-headline-sm text-on-surface mb-2">AI Growth Librarian</h2>
-          <p className="text-body-md text-on-surface-variant mb-6">
-            Sign in with a youth account to get personalized book recommendations from your Growth Librarian.
-          </p>
-          <Link
-            to="/login"
-            className="h-12 px-8 rounded-full bg-primary text-on-primary font-label-md inline-flex items-center justify-center gap-2 shadow-lg active:scale-95 transition-all"
-          >
-            Sign In
-            <Icon name="arrow_forward" />
-          </Link>
-        </div>
+      <div className="mx-auto max-w-7xl px-margin-mobile py-4 md:px-8 md:py-8">
+        <PhotoHero photo="student-laptop" focus="45% 25%" title="Find the right book" text="Tell our AI helper what you like. It will suggest books for you.">
+          <Link to="/login" className={primaryButton}>Log in to start</Link>
+          <Link to="/books" className={secondaryButton}>See all books</Link>
+        </PhotoHero>
       </div>
     )
   }
@@ -183,7 +173,7 @@ export default function GrowthLibrarian() {
   return (
     <>
       <DashboardPageHeader
-        title="AI Growth Librarian"
+        title="Find a book"
         description="Tell me about your goals, career interests, or what you're working through, and I'll recommend books that actually fit where you are right now."
         action={
           <button
@@ -216,13 +206,13 @@ export default function GrowthLibrarian() {
                   </div>
                 )}
                 <span
-                  className={`font-label-sm text-label-sm ${
+                  className={`font-label-sm text-caption ${
                     message.role === 'assistant' ? 'text-on-surface font-bold' : 'text-on-surface-variant'
                   }`}
                 >
                   {message.role === 'assistant' ? 'Growth Librarian' : user?.fullName?.split(' ')[0] || 'You'}
                 </span>
-                <span className="font-label-sm text-label-sm text-on-surface-variant/60">{message.time}</span>
+                <span className="font-label-sm text-caption text-on-surface-variant/60">{message.time}</span>
               </div>
 
               {message.role === 'user' ? (

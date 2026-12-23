@@ -35,7 +35,7 @@ export default function ReflectionModal({ userBook, onClose, onSave }) {
       <div className="bg-surface-container-lowest rounded-2xl shadow-2xl max-w-lg w-full max-h-[85vh] overflow-y-auto border border-outline-variant/30">
         <div className="flex items-start justify-between gap-4 px-lg pt-lg pb-md sticky top-0 bg-surface-container-lowest border-b border-outline-variant/20">
           <div>
-            <p className="font-label-sm text-label-sm text-primary uppercase tracking-wide mb-1">
+            <p className="font-label-sm text-caption text-primary uppercase tracking-wide mb-1">
               AI Reading Coach
             </p>
             <h3 className="font-headline-sm text-headline-sm text-on-surface">

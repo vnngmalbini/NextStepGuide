@@ -3,6 +3,9 @@ import { useState } from 'react'
 import { useApiResource } from '../hooks/useApiResource'
 import { Link } from 'react-router-dom'
 import Icon from '../components/ui/Icon'
+import Pager from '../components/ui/Pager'
+import PhotoHero from '../components/ui/PhotoHero'
+import { primaryButton } from '../components/ui/buttonStyles'
 import NextStep from '../components/ui/NextStep'
 import CareerPhoto from '../components/career/CareerPhoto'
 import { careerPhoto } from '../data/careerImages'
@@ -14,58 +17,41 @@ export default function CareerFields() {
   const careers = data?.results ?? []
 
   return (
-    <div className="mx-auto max-w-7xl px-margin-mobile py-10 md:px-margin-desktop">
-      <p className="mb-3 font-label-sm text-label-sm uppercase tracking-[0.12em] text-primary">Explore careers</p>
-      <h1 className="font-display-lg text-[32px] font-bold leading-tight tracking-[-0.02em] text-[#14231a] md:text-[40px]">
-        Careers worth considering
-      </h1>
-      <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-on-surface-variant">
-        Explore individual careers, learn what the work involves, and follow each one to related courses and
-        institutions. These are starting points for exploration, not a decision about your future.
-      </p>
+    <div className="mx-auto max-w-7xl px-margin-mobile py-4 md:px-8 md:py-8">
+      <PhotoHero photo="lab-students" focus="30% 40%" title="See real jobs" text="Tap a picture to learn about the work.">
+        <Link to="/career-quiz" className={primaryButton}>Help me choose <Icon name="arrow_forward" className="text-[20px]" /></Link>
+      </PhotoHero>
 
       {loading && data && <p role="status" className="mt-6 text-sm text-on-surface-variant">Updating careers...</p>}
       {error && data && <ErrorNotice className="mt-6" message={error} onRetry={reload} />}
       {loading && !data ? (
-        <CardGridSkeleton count={6} variant="career" className="mt-10" />
+        <CardGridSkeleton count={6} variant="career" className="mt-8" />
       ) : error && !data ? (
-        <ErrorState className="mt-10" title="We couldn't load the careers" message={error} onRetry={reload} />
+        <ErrorState className="mt-8" title="We couldn't load the careers" message={error} onRetry={reload} />
       ) : careers.length === 0 ? (
-        <p className="mt-10 text-on-surface-variant">Careers will appear here once they are published.</p>
+        <p className="mt-8 text-on-surface-variant">Careers will appear here once they are published.</p>
       ) : (
-        <ul className="card-grid mt-10 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="card-grid mt-8 grid-cols-2 lg:grid-cols-3">
           {careers.map((career) => (
             <li key={career.id} className="min-w-0 h-full">
               <Link
                 to={`/careers/${career.id}`}
-                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-outline-variant/60 bg-white transition-colors hover:border-primary/40"
+                className="photo-zoom group flex h-full flex-col overflow-hidden rounded-3xl border border-outline-variant/50 bg-white shadow-[0_8px_24px_rgba(20,35,26,0.06)]"
               >
-                <CareerPhoto
-                  photo={careerPhoto(career.title)}
-                  sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
-                  aspect="4/3"
-                  className="bg-[#eef2e9]"
-                />
-                <div className="flex flex-1 flex-col p-5">
-                  <h2 className="min-h-[3.25rem] break-words text-[18px] font-semibold text-[#14231a] group-hover:text-primary">{career.title}</h2>
-                  {career.career_path?.title && (
-                    <p className="mt-1 text-xs font-semibold uppercase tracking-[0.08em] text-primary">
-                      {career.career_path.title}
-                    </p>
-                  )}
-                  {career.summary && (
-                    <p className="mt-2 text-sm leading-relaxed text-on-surface-variant">{career.summary}</p>
-                  )}
-                  {career.typical_earnings && (
-                    <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-[#2f5c00]">
-                      <Icon name="payments" className="text-[16px] text-primary" aria-hidden="true" />
-                      {career.typical_earnings}
-                    </p>
-                  )}
-                  <span className="mt-auto pt-5 inline-flex items-center gap-1 text-sm font-semibold text-primary">
-                    Explore this career
-                    <Icon name="arrow_forward" className="text-[16px]" aria-hidden="true" />
-                  </span>
+                <div className="overflow-hidden">
+                  <CareerPhoto
+                    photo={careerPhoto(career.title)}
+                    sizes="(min-width: 1024px) 360px, 50vw"
+                    aspect="4/3"
+                    cover
+                  />
+                </div>
+                <div className="flex flex-1 items-center gap-2 p-3.5 sm:p-5">
+                  <div className="min-w-0 flex-1">
+                    <h2 className="line-clamp-3 break-words text-[16px] font-bold leading-snug text-[#14231a] group-hover:text-primary sm:text-[19px]">{career.title}</h2>
+                    {career.summary && <p className="mt-1.5 hidden text-[16px] leading-relaxed text-on-surface-variant sm:line-clamp-2">{career.summary}</p>}
+                  </div>
+                  <Icon name="chevron_right" className="hidden text-[24px] text-primary sm:block" />
                 </div>
               </Link>
             </li>
@@ -73,20 +59,10 @@ export default function CareerFields() {
         </ul>
       )}
 
-      {data?.count > 18 && <nav aria-label="Career pages" className="mt-6 flex flex-wrap items-center justify-center gap-4">
-        <button disabled={loading || page === 1} onClick={() => setPage(n => n - 1)} className="rounded-xl border border-outline-variant px-4 py-2 disabled:opacity-40">Previous</button>
-        <span className="text-sm">Page {page} of {Math.ceil(data.count / 18)}</span>
-        <button disabled={loading || !data.next} onClick={() => setPage(n => n + 1)} className="rounded-xl bg-primary px-4 py-2 text-white disabled:opacity-40">Next</button>
-      </nav>}
+      <Pager label="Career pages" page={page} pages={Math.ceil((data?.count ?? 0) / 18)} hasNext={Boolean(data?.next)} loading={loading} onPage={(n) => { setPage(n); window.scrollTo(0, 0) }} />
 
       <div className="mt-12">
-        <NextStep
-          description="Not sure which field to open first? A short quiz can suggest areas that match your interests."
-          to="/career-quiz"
-          action="Discover your career"
-          secondaryTo="/institutions"
-          secondaryAction="Browse institutions"
-        />
+        <NextStep photo="step-discover" description="Not sure? Answer a few easy questions." to="/career-quiz" action="Start the quiz" secondaryTo="/institutions" secondaryAction="Find a school" />
       </div>
     </div>
   )

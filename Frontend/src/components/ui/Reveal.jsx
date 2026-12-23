@@ -29,7 +29,8 @@ export default function Reveal({ as: Tag = 'div', delay = 0, className = '', chi
           observer.disconnect()
         }
       },
-      { threshold: 0.15, rootMargin: '0px 0px -10% 0px' },
+      // Start just before it scrolls in, so a fast swipe never lands on a blank page.
+      { threshold: 0, rootMargin: '0px 0px 250px 0px' },
     )
     observer.observe(node)
     return () => observer.disconnect()

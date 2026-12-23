@@ -37,7 +37,7 @@ export default function AssistantMessage({ message, onNavigate }) {
               key={link.to}
               to={link.to}
               onClick={onNavigate}
-              className="inline-flex min-h-[36px] items-center gap-1 rounded-full border border-primary/30 bg-secondary-container/40 px-3 py-1.5 font-label-sm text-label-sm text-on-secondary-container hover:border-primary hover:bg-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+              className="inline-flex min-h-[36px] items-center gap-1 rounded-full border border-primary/30 bg-secondary-container/40 px-3 py-1.5 font-label-sm text-caption text-on-secondary-container hover:border-primary hover:bg-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
             >
               {link.label}
               <Icon name="arrow_forward" className="text-sm" aria-hidden="true" />

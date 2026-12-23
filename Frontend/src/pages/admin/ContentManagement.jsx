@@ -219,7 +219,7 @@ export default function ContentManagement() {
   const [deletingId, setDeletingId] = useState(null)
 
   useEffect(() => {
-    apiGet('/stories/')
+    apiGet('/stories/?view=cards')
       .then((data) => setStories(data.results ?? data))
       .catch(() => setLoadError('Could not load stories right now.'))
       .finally(() => setLoading(false))
@@ -235,6 +235,7 @@ export default function ContentManagement() {
   }
 
   const handleDelete = async (id) => {
+    if (!window.confirm('Delete this for good? You cannot undo it.')) return
     setDeletingId(id)
     try {
       await apiDelete(`/stories/${id}/`)
@@ -335,7 +336,7 @@ export default function ContentManagement() {
                     <td className="px-6 py-4 text-on-surface-variant">{story.career_path?.title || '-'}</td>
                     <td className="px-6 py-4">
                       <span
-                        className={`px-3 py-1 rounded-full font-label-sm text-label-sm ${
+                        className={`px-3 py-1 rounded-full font-label-sm text-caption ${
                           CONSENT_STYLES[story.consent_status] ?? 'bg-surface-container-highest text-on-surface-variant'
                         }`}
                       >

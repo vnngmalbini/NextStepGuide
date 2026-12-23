@@ -63,17 +63,17 @@ export default function UnifiedBookCard({ book, userBook, onAdd, onUpdate, onRem
       <div className="p-md pb-0 flex items-start justify-between gap-2">
         <div className="flex items-center gap-1.5 flex-wrap">
           {book.category_display && (
-            <span className="inline-block bg-secondary-container text-on-secondary-container px-2.5 py-1 rounded-full font-label-sm text-label-sm">
+            <span className="inline-block bg-secondary-container text-on-secondary-container px-2.5 py-1 rounded-full font-label-sm text-caption">
               {book.category_display}
             </span>
           )}
           {isFree ? (
-            <span className="inline-flex items-center gap-1 bg-tertiary-container text-on-tertiary-container px-2.5 py-1 rounded-full font-label-sm text-label-sm">
+            <span className="inline-flex items-center gap-1 bg-tertiary-container text-on-tertiary-container px-2.5 py-1 rounded-full font-label-sm text-caption">
               <Icon name="public" className="text-[13px]" />
               Free Full Text
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1 text-on-surface-variant/70 px-1 font-label-sm text-label-sm">
+            <span className="inline-flex items-center gap-1 text-on-surface-variant/70 px-1 font-label-sm text-caption">
               <Icon name="verified" className="text-[13px]" />
               Curated Pick
             </span>
@@ -112,7 +112,7 @@ export default function UnifiedBookCard({ book, userBook, onAdd, onUpdate, onRem
         <p className="font-label-md text-label-md text-on-surface-variant mt-0.5 mb-2">{book.author}</p>
 
         {!isFree && (
-          <div className="flex flex-wrap gap-x-3 gap-y-1 mb-2 font-label-sm text-label-sm text-on-surface-variant">
+          <div className="flex flex-wrap gap-x-3 gap-y-1 mb-2 font-label-sm text-caption text-on-surface-variant">
             <span className="inline-flex items-center gap-1">
               <Icon name="signal_cellular_alt" className="text-[14px]" /> {book.reading_level_display}
             </span>
@@ -132,7 +132,7 @@ export default function UnifiedBookCard({ book, userBook, onAdd, onUpdate, onRem
 
         {isFree && userBook?.total_pages > 0 && (
           <div className="mb-2">
-            <div className="flex items-center justify-between mb-1 font-label-sm text-label-sm text-on-surface-variant">
+            <div className="flex items-center justify-between mb-1 font-label-sm text-caption text-on-surface-variant">
               <span>
                 Page {userBook.current_page} of {userBook.total_pages}
               </span>
@@ -154,7 +154,7 @@ export default function UnifiedBookCard({ book, userBook, onAdd, onUpdate, onRem
             <StarRating value={userBook.rating || 0} readOnly size={16} />
             <button
               onClick={() => onMarkComplete(userBook)}
-              className="font-label-sm text-label-sm text-primary hover:underline"
+              className="font-label-sm text-caption text-primary hover:underline"
             >
               Edit reflection
             </button>
@@ -173,13 +173,13 @@ export default function UnifiedBookCard({ book, userBook, onAdd, onUpdate, onRem
               </button>
               <DownloadPdfButton
                 book={book}
-                className="flex-1 px-3 py-2.5 rounded-full flex items-center justify-center gap-1.5 border border-outline-variant text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container transition-colors disabled:opacity-60"
+                className="flex-1 px-3 py-2.5 rounded-full flex items-center justify-center gap-1.5 border border-outline-variant text-on-surface-variant font-label-sm text-caption hover:bg-surface-container transition-colors disabled:opacity-60"
               />
             </div>
           ) : userBook ? (
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-label-sm text-label-sm px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container">
+                <span className="font-label-sm text-caption px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container">
                   {STATUS_LABELS[userBook.status]}
                 </span>
                 {userBook.status === 'want_to_read' && (
@@ -208,7 +208,7 @@ export default function UnifiedBookCard({ book, userBook, onAdd, onUpdate, onRem
               </div>
               <DownloadPdfButton
                 book={book}
-                className="w-full px-3 py-2.5 rounded-full flex items-center justify-center gap-1.5 border border-outline-variant text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container transition-colors disabled:opacity-60"
+                className="w-full px-3 py-2.5 rounded-full flex items-center justify-center gap-1.5 border border-outline-variant text-on-surface-variant font-label-sm text-caption hover:bg-surface-container transition-colors disabled:opacity-60"
               />
             </div>
           ) : (
@@ -244,7 +244,7 @@ export default function UnifiedBookCard({ book, userBook, onAdd, onUpdate, onRem
               </div>
               <DownloadPdfButton
                 book={book}
-                className="w-full px-3 py-2.5 rounded-full flex items-center justify-center gap-1.5 border border-outline-variant text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container transition-colors disabled:opacity-60"
+                className="w-full px-3 py-2.5 rounded-full flex items-center justify-center gap-1.5 border border-outline-variant text-on-surface-variant font-label-sm text-caption hover:bg-surface-container transition-colors disabled:opacity-60"
               />
             </div>
           )}
@@ -252,7 +252,7 @@ export default function UnifiedBookCard({ book, userBook, onAdd, onUpdate, onRem
           {!isFree && (
             <button
               onClick={() => setShowReviews((v) => !v)}
-              className="w-full text-center font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center gap-1"
+              className="w-full text-center font-label-sm text-caption text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center gap-1"
             >
               <Icon name={showReviews ? 'expand_less' : 'expand_more'} className="text-[16px]" />
               {showReviews ? 'Hide reviews' : 'Reviews'}

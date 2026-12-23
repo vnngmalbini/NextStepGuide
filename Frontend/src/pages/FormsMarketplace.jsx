@@ -1,11 +1,16 @@
 import SafeImage from '../components/ui/SafeImage'
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from '../components/ui/Icon'
-import { apiGet } from '../services/apiClient'
+import { useApiResource } from '../hooks/useApiResource'
+import EmptyState from '../components/ui/EmptyState'
+import ErrorState from '../components/ui/ErrorState'
+import PhotoHero from '../components/ui/PhotoHero'
+import { primaryButton, secondaryButton } from '../components/ui/buttonStyles'
 import { CardGridSkeleton } from '../components/ui/Skeleton'
 
 const ALL = 'all'
+const PAGE_SIZE = 12
 
 // Mirrors accounts.Institution.Type; also sets the filter order.
 const TYPE_META = {
@@ -71,106 +76,40 @@ function FormCard({ form }) {
   const officialUrl = institution.application_url
 
   return (
-    <article className="flex h-full flex-col rounded-2xl border border-[#e3e5dc] bg-white p-4 transition-shadow duration-300 hover:shadow-[0_12px_32px_rgba(26,38,20,0.08)]">
-      <div className="flex items-start justify-between gap-3">
+    <article className="flex h-full flex-col rounded-3xl border border-outline-variant/50 bg-white p-5 shadow-[0_8px_24px_rgba(20,35,26,0.06)]">
+      <div className="flex items-start gap-4">
         <InstitutionLogo institution={institution} />
-        {institution.type && (
-          <span
-            className={`rounded-md px-2 py-0.5 text-[11px] font-medium ${TYPE_META[institution.type]?.chip ?? 'bg-[#efefea] text-[#3a4232]'}`}
-          >
-            {typeLabel(institution.type)}
-          </span>
-        )}
+        <div className="min-w-0 flex-1">
+          <h3 className="break-words font-headline-md text-[19px] font-bold leading-snug text-[#14231a]">
+            {institution.id ? <Link to={`/institutions/${institution.id}`} className="hover:text-primary">{institution.name}</Link> : institution.name}
+          </h3>
+          <p className="mt-1 text-[15px] text-on-surface-variant">{institution.region ? `${institution.region} Region` : form.title}</p>
+        </div>
       </div>
-
-      {institution.id ? (
-        <Link
-          to={`/institutions/${institution.id}`}
-          className="mt-4 font-headline-md text-[18px] font-semibold leading-snug text-[#1a2614] hover:text-primary transition-colors"
-        >
-          {institution.name}
-        </Link>
-      ) : (
-        <h3 className="mt-4 font-headline-md text-[18px] font-semibold leading-snug text-[#1a2614]">{institution.name}</h3>
-      )}
-      <p className="mt-1 flex items-center gap-1 text-sm text-on-surface-variant">
-        <Icon name="location_on" className="text-[15px]" />
-        {institution.region ? `${institution.region} Region` : form.title}
+      <p className="mb-5 mt-4 flex items-center gap-2.5 text-[16px] text-[#2f3b30]">
+        <Icon name="payments" className="text-[22px] text-primary" />
+        {hasPrice ? <span>Form costs <strong>GHS {Number(form.price_ghs).toFixed(0)}</strong></span> : 'Check the fee on the school’s website'}
       </p>
-
-      <div className="mt-4 flex-1 space-y-2">
+      <div className="mt-auto grid gap-2.5">
         {officialUrl ? (
-          <p className="flex items-center gap-1.5 rounded-lg bg-[#f4f5f0] px-3 py-2 text-xs font-medium text-primary">
-            <Icon name="verified_user" className="text-[15px]" />
-            Links to the official admissions portal
-          </p>
-        ) : (
-          <p className="flex items-center gap-1.5 rounded-lg bg-[#f4f5f0] px-3 py-2 text-xs text-on-surface-variant">
-            <Icon name="schedule" className="text-[15px]" />
-            Official portal link not yet verified
-          </p>
-        )}
-        {hasPrice && (
-          <p className="flex items-center justify-between px-1 text-sm">
-            <span className="text-on-surface-variant">Application fee</span>
-            <span className="font-semibold text-[#1a2614]">GHS {Number(form.price_ghs).toFixed(0)}</span>
-          </p>
-        )}
-        {!hasPrice && officialUrl && (
-          <p className="px-1 text-sm text-on-surface-variant">Check the official admissions page for the current application fee.</p>
-        )}
-      </div>
-
-      <div className="mt-5 space-y-2">
-        {institution.id && (
-          <Link
-            to={`/institutions/${institution.id}`}
-            className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-primary/20 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-[#eef5e6]"
-          >
-            <Icon name="school" className="text-[16px]" />
-            View School & Programs
-          </Link>
-        )}
-        {officialUrl && (
-          <a
-            href={officialUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-primary py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2d5700] active:scale-[0.99]"
-          >
-            Apply on official portal <Icon name="arrow_outward" className="text-[16px]" />
+          <a href={officialUrl} target="_blank" rel="noopener noreferrer" className={primaryButton} aria-label={`Apply to ${institution.name} on its own website`}>
+            Apply on school website <Icon name="open_in_new" className="text-[20px]" />
           </a>
+        ) : (
+          <p className="text-[15px] text-on-surface-variant">We have not confirmed this school’s website yet.</p>
         )}
-        <Link
-          to={`/sponsorship/eligibility?form=${form.id}`}
-          className="flex w-full items-center justify-center rounded-xl border border-[#d5d9cc] py-2.5 text-sm font-medium text-primary transition-colors hover:bg-[#f4f5f0]"
-        >
-          Request fee sponsorship
-        </Link>
+        <Link to={`/sponsorship/eligibility?form=${form.id}`} className={secondaryButton}>I need help to pay</Link>
       </div>
     </article>
   )
 }
 
-const HERO_POINTS = [
-  ['open_in_new', 'Official admissions portals'],
-  ['block', 'No third-party forms'],
-  ['volunteer_activism', 'Sponsorship on any listing'],
-]
-
 export default function FormsMarketplace() {
-  const [forms, setForms] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [loadError, setLoadError] = useState('')
+  const { data, loading, error: loadError, reload } = useApiResource('/application-forms/')
+  const forms = useMemo(() => data?.results ?? data ?? [], [data])
   const [activeType, setActiveType] = useState(ALL)
   const [search, setSearch] = useState('')
-
-  useEffect(() => {
-    apiGet('/application-forms/')
-      .then((data) => setForms(data.results ?? data))
-      .catch(() => setLoadError('Could not load application forms right now. Please try again later.'))
-      .finally(() => setLoading(false))
-  }, [])
+  const [visible, setVisible] = useState(PAGE_SIZE)
 
   const types = useMemo(() => {
     const present = new Set(forms.map((f) => f.institution?.type).filter(Boolean))
@@ -197,74 +136,38 @@ export default function FormsMarketplace() {
     }`
 
   return (
-    <div className="mx-auto max-w-7xl px-margin-mobile py-8 md:px-10 md:py-10">
-      {/* Hero */}
-      <section className="relative mb-8 overflow-hidden rounded-3xl bg-[#1a2614] px-6 py-8 text-white md:px-9 md:py-10">
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 120 200"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="8"
-          className="pointer-events-none absolute bottom-0 right-0 hidden h-[75%] text-[#22351a] lg:block"
-        >
-          <path d="M60 200V40c0-18 14-30 32-30h40" />
-          <path d="M60 120c0-18 14-30 32-30h40" />
-        </svg>
-        <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-          <div className="max-w-xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-white/85">
-              <Icon name="verified_user" className="text-[14px]" />
-              Institution application listings
-            </span>
-            <h1 className="mt-4 font-headline-lg text-[30px] font-bold leading-[1.1] tracking-[-0.02em] md:text-[38px]">
-              Apply directly to Ghana&apos;s top institutions.
-            </h1>
-            <p className="mt-4 text-[15px] leading-relaxed text-white/75">
-              Check each listing for the institution’s application link and fee information. Confirm the destination and current fee before paying. Sponsorship requests are subject to review and available funding.
-            </p>
-          </div>
-          <ul className="space-y-2 lg:w-[230px] lg:shrink-0">
-            {HERO_POINTS.map(([icon, text]) => (
-              <li key={text} className="flex items-center gap-2.5 rounded-lg border border-white/10 bg-white/[0.05] px-3 py-2.5 text-sm font-medium">
-                <Icon name={icon} className="text-[17px] text-white/80" />
-                {text}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+    <div className="mx-auto max-w-7xl px-margin-mobile py-4 md:px-8 md:py-8">
+      <PhotoHero photo="step-discover" focus="60% 50%" title="Get your school form" text="We send you to the school’s own website. Check the fee there before you pay." className="mb-8" />
 
       {/* Institutions */}
       <section>
         <div className="mb-4 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 className="font-headline-md text-[24px] font-semibold text-[#1a2614]">Institutions</h2>
-            <p className="mt-0.5 text-sm text-on-surface-variant">Real institutions, real official application links.</p>
-          </div>
+            <h2 className="font-headline-md text-[24px] font-semibold text-[#1a2614]">Choose a school</h2>
+                      </div>
           <div className="relative w-full sm:w-[260px]">
             <Icon name="search" className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[20px] text-outline" />
             <input
               type="search"
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search institutions"
-              aria-label="Search institutions"
-              className="w-full rounded-xl border border-[#dfe2d8] bg-white py-2.5 pl-11 pr-4 text-sm text-[#1a2614] placeholder:text-outline focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+              onChange={(e) => { setSearch(e.target.value); setVisible(PAGE_SIZE) }}
+              placeholder="Search schools"
+              aria-label="Search schools"
+              className="w-full rounded-xl border border-[#dfe2d8] bg-white py-3 pl-11 pr-4 text-[16px] text-[#1a2614] placeholder:text-outline focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
             />
           </div>
         </div>
 
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[#e3e5dc] pb-4">
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by institution type">
-            <button type="button" onClick={() => setActiveType(ALL)} aria-pressed={activeType === ALL} className={pillClass(activeType === ALL)}>
+          <div className="chip-row w-full" role="group" aria-label="Filter by institution type">
+            <button type="button" onClick={() => { setActiveType(ALL); setVisible(PAGE_SIZE) }} aria-pressed={activeType === ALL} className={pillClass(activeType === ALL)}>
               All types
             </button>
             {types.map((type) => (
               <button
                 key={type}
                 type="button"
-                onClick={() => setActiveType(type)}
+                onClick={() => { setActiveType(type); setVisible(PAGE_SIZE) }}
                 aria-pressed={activeType === type}
                 className={`${pillClass(activeType === type)} capitalize`}
               >
@@ -274,7 +177,7 @@ export default function FormsMarketplace() {
           </div>
           {!loading && !loadError && (
             <span className="text-sm text-on-surface-variant">
-              {filteredForms.length} {filteredForms.length === 1 ? 'institution' : 'institutions'}
+              {filteredForms.length} {filteredForms.length === 1 ? 'school' : 'schools'}
             </span>
           )}
         </div>
@@ -283,15 +186,18 @@ export default function FormsMarketplace() {
           {loading ? (
             <CardGridSkeleton count={6} className="col-span-full" />
           ) : loadError ? (
-            <p className="col-span-full py-8 text-center text-sm font-medium text-error">{loadError}</p>
+            <ErrorState className="col-span-full" title="We couldn't load the forms" message={loadError} onRetry={reload} />
           ) : filteredForms.length > 0 ? (
-            filteredForms.map((form) => <FormCard key={form.id} form={form} />)
+            filteredForms.slice(0, visible).map((form) => <FormCard key={form.id} form={form} />)
           ) : (
-            <p className="col-span-full py-8 text-center text-sm text-on-surface-variant">
-              {q ? 'No institutions match your search.' : 'No forms found in this category yet.'}
-            </p>
+            <EmptyState className="col-span-full" photo="student-laptop" title="No school found" text="Try another name or choose All types." />
           )}
         </div>
+        {!loading && !loadError && filteredForms.length > visible && (
+          <div className="mt-6 text-center">
+            <button type="button" onClick={() => setVisible((count) => count + PAGE_SIZE)} className={secondaryButton}>Show more schools</button>
+          </div>
+        )}
       </section>
     </div>
   )

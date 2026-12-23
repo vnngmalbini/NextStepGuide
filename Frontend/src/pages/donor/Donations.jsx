@@ -75,7 +75,7 @@ export default function Donations() {
                     </td>
                     <td className="px-6 py-4">
                       <span
-                        className={`px-3 py-1 rounded-full font-label-sm text-label-sm capitalize ${STATUS_STYLES[d.status] || STATUS_STYLES.pending}`}
+                        className={`px-3 py-1 rounded-full font-label-sm text-caption capitalize ${STATUS_STYLES[d.status] || STATUS_STYLES.pending}`}
                       >
                         {d.status}
                       </span>

@@ -1,3 +1,4 @@
+import PhotoHero from '../components/ui/PhotoHero'
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import Icon from '../components/ui/Icon'
@@ -179,16 +180,8 @@ export default function SponsorshipEligibility() {
         </ol>
       </nav>
 
-      <header className="mb-8 max-w-3xl">
-        <p className="mb-2 font-label-sm text-label-sm uppercase tracking-widest text-primary">Who can apply</p>
-        <h1 className="mb-3 font-headline-lg-mobile text-headline-lg-mobile text-on-surface md:font-headline-lg md:text-headline-lg">
-          Sponsorship is for brilliant students who need support
-        </h1>
-        <p className="text-body-lg text-on-surface-variant">
-          NextStepGuide sponsors cover application form fees for students with strong WASSCE results whose families cannot
-          afford the cost. Check the requirements below, then confirm you qualify before you apply.
-        </p>
-      </header>
+      <PhotoHero photo="student-laptop" focus="45% 25%" title="Can you get help?" text="For students with good WASSCE results whose family cannot pay for the form." className="mb-8" />
+
 
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-8">
         <div className="min-w-0">

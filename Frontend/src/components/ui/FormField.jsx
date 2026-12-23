@@ -48,7 +48,7 @@ export default function FormField({
         />
       )}
 
-      {error && <p className="font-label-sm text-label-sm text-error">{error}</p>}
+      {error && <p className="font-label-sm text-caption text-error">{error}</p>}
     </div>
   )
 }

@@ -149,7 +149,7 @@ export default function DashboardProfile() {
           <div>
             <p className="font-headline-md text-headline-md text-on-surface">{user?.fullName || 'Unnamed User'}</p>
             <p className="font-label-md text-label-md text-on-surface-variant">{meta?.label} Account</p>
-            {photoError && <p className="font-label-sm text-label-sm text-error mt-1">{photoError}</p>}
+            {photoError && <p className="font-label-sm text-caption text-error mt-1">{photoError}</p>}
           </div>
         </div>
 
@@ -194,7 +194,7 @@ export default function DashboardProfile() {
             <dl className="grid grid-cols-1 sm:grid-cols-2 gap-md">
               {fields.map((field) => (
                 <div key={field.key}>
-                  <dt className="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant mb-1">
+                  <dt className="font-label-sm text-caption uppercase tracking-wider text-on-surface-variant mb-1">
                     {field.label}
                   </dt>
                   <dd className="font-body-md text-body-md text-on-surface">{user?.[field.key] || '-'}</dd>

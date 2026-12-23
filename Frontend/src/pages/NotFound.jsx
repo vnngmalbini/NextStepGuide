@@ -1,32 +1,23 @@
-import { Link, useLocation } from 'react-router-dom'
+import { photoSources } from '../components/ui/PhotoHero'
+import { Link } from 'react-router-dom'
 import Icon from '../components/ui/Icon'
 
 // Popular destinations, so someone who followed an old or mistyped link
 // can carry on without hunting through the menu.
 const SUGGESTIONS = [
-  { label: 'Career Discovery quiz', to: '/career-quiz', icon: 'psychology' },
+  { label: 'Find my career', to: '/career-quiz', icon: 'psychology' },
   { label: 'Scholarships', to: '/scholarships', icon: 'emoji_events' },
-  { label: 'Educational Institutions', to: '/institutions', icon: 'school' },
-  { label: 'Help Centre', to: '/help', icon: 'support_agent' },
+  { label: 'Schools', to: '/institutions', icon: 'school' },
+  { label: 'Get help', to: '/help', icon: 'support_agent' },
 ]
 
 export default function NotFound() {
-  const { pathname } = useLocation()
-
   return (
     <section className="flex min-h-[60vh] items-center justify-center px-margin-mobile py-16 text-center">
       <div className="w-full max-w-lg">
-        <div className="mx-auto mb-md flex h-16 w-16 items-center justify-center rounded-full bg-primary-container">
-          <Icon name="explore_off" className="text-3xl text-on-primary-container" aria-hidden="true" />
-        </div>
-        <p className="font-label-md text-label-md uppercase tracking-widest text-on-surface-variant">Error 404</p>
-        <h1 className="mt-2 font-headline-lg-mobile text-headline-lg-mobile text-primary md:font-headline-lg md:text-headline-lg">
-          We couldn&apos;t find that page
-        </h1>
-        <p className="mt-3 font-body-md text-body-md text-on-surface-variant">
-          <span className="break-all font-semibold text-on-surface">{pathname}</span> doesn&apos;t exist or may have
-          moved. Try one of these instead, or search the site.
-        </p>
+        <img {...photoSources('step-next')} sizes="512px" alt="" className="h-52 w-full max-w-none rounded-3xl object-cover object-[50%_25%]" />
+        <h1 className="mt-6 text-[32px] font-bold leading-tight text-[#14231a] md:text-[40px]">This page is not here</h1>
+        <p className="mt-2 text-[17px] text-on-surface-variant">Don’t worry. Where do you want to go?</p>
 
         <ul className="mt-lg grid gap-2 text-left sm:grid-cols-2">
           {SUGGESTIONS.map((item) => (

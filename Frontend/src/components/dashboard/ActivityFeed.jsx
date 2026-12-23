@@ -14,7 +14,7 @@ export default function ActivityFeed({ items = [], title = 'Recent Activity' }) 
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                   <p className="font-label-md text-label-md text-on-surface break-words">{item.title}</p>
-                  <span className="font-label-sm text-label-sm text-on-surface-variant shrink-0">{item.time}</span>
+                  <span className="font-label-sm text-caption text-on-surface-variant shrink-0">{item.time}</span>
                 </div>
                 <p className="font-body-md text-body-md text-on-surface-variant mt-1 leading-6">{item.detail}</p>
               </div>

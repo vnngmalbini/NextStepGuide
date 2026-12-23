@@ -32,7 +32,7 @@ export default function ImpactReports() {
       ) : reports.length === 0 ? (
         <p className="text-on-surface-variant">No impact reports published yet. Check back soon.</p>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid auto-rows-fr grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {reports.map((item) => (
             <ContentCard
               key={item.id}
@@ -51,7 +51,7 @@ export default function ImpactReports() {
       <Modal open={!!selected} onClose={() => setSelected(null)} title={selected?.title}>
         {selected && (
           <div className="space-y-2">
-            <p className="font-label-sm text-label-sm text-on-surface-variant">
+            <p className="font-label-sm text-caption text-on-surface-variant">
               Published {new Date(selected.published_at).toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' })}
               {selected.project ? `: ${selected.project.title}` : ''}
             </p>

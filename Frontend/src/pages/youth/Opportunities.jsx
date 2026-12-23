@@ -29,7 +29,7 @@ export default function Opportunities() {
       ) : opportunities.length === 0 ? (
         <p className="text-on-surface-variant">No opportunities posted yet. Check back soon.</p>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid auto-rows-fr grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {opportunities.map((item) => (
             <ContentCard key={item.id} {...item} actionLabel="View Opportunity" />
           ))}

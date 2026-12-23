@@ -1,3 +1,5 @@
+import PhotoHero from '../components/ui/PhotoHero'
+import { primaryButton } from '../components/ui/buttonStyles'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import Icon from '../components/ui/Icon'
@@ -112,7 +114,7 @@ export default function Donate() {
             <div className="w-14 h-14 mx-auto bg-primary-container text-on-primary-container rounded-full flex items-center justify-center mb-5">
               <Icon name="check" className="text-2xl" filled />
             </div>
-            <p className="font-label-sm text-label-sm uppercase tracking-[0.12em] text-primary mb-2">Payment received</p>
+            <p className="font-label-sm text-caption uppercase tracking-[0.12em] text-primary mb-2">Payment received</p>
             <h2 className="font-headline-md text-headline-md text-on-surface mb-3">
               Your donation was submitted successfully.
             </h2>
@@ -146,20 +148,10 @@ export default function Donate() {
   }
 
   return (
-    <>
-      <div className="px-margin-mobile md:px-margin-desktop max-w-[1280px] mx-auto">
-        <section className="py-lg text-center md:text-left">
-          <h1 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-sm">
-            Support a Young Dream
-          </h1>
-          <p className="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
-            Your donation helps cover application fees, scholarships, and mentorship for young Ghanaians building
-            their future. Every cedi counts.
-          </p>
-        </section>
-
-        <div className="max-w-xl mx-auto mb-xl">
-          <div className="bg-surface-container-lowest rounded-xl shadow-[0px_-4px_20px_rgba(13,31,8,0.05)] p-md md:p-lg">
+    <div className="mx-auto max-w-7xl px-margin-mobile py-4 md:px-8 md:py-8">
+      <div className="grid gap-5 lg:grid-cols-2 lg:items-start">
+        <PhotoHero photo="pupils-laptop" focus="50% 30%" title="Help a student" text="Your gift helps pay for forms, school and mentors." stacked className="lg:min-h-[600px]" />
+          <div className="rounded-3xl border border-outline-variant/50 bg-white p-5 shadow-[0_8px_24px_rgba(20,35,26,0.06)] md:p-8">
             <form className="space-y-md" onSubmit={handleSubmit}>
               {status === 'failed' && (
                 <div className="p-md rounded-lg bg-error-container flex items-start gap-2">
@@ -177,51 +169,55 @@ export default function Donate() {
               )}
 
               <div className="space-y-xs">
-                <label className="font-label-lg text-label-lg text-on-surface-variant">Amount (GHS)</label>
-                <div className="flex flex-wrap gap-2">
+                <p className="text-[20px] font-bold text-[#14231a]">How much?</p>
+                <div className="grid grid-cols-2 gap-2.5 pb-1 sm:grid-cols-3">
                   {QUICK_AMOUNTS.map((value) => (
                     <button
                       key={value}
                       type="button"
                       onClick={() => handleQuickAmount(value)}
-                      className={`px-5 py-2 rounded-full font-label-md text-label-md border transition-all ${
+                      aria-pressed={!customAmount && amount === value}
+                      className={`pressable min-h-12 rounded-full border px-4 text-[18px] font-semibold ${
                         !customAmount && amount === value
                           ? 'bg-primary text-on-primary border-primary'
-                          : 'border-outline-variant text-on-surface-variant hover:bg-surface-container'
+                          : 'border-[#868e7b] bg-white text-[#14231a] hover:bg-surface-container'
                       }`}
                     >
                       GHS {value}
                     </button>
                   ))}
                 </div>
+                <label htmlFor="customAmount" className="block pt-2 text-[15px] font-medium text-[#14231a]">Another amount (GHS)</label>
                 <input
+                  id="customAmount"
+                  inputMode="decimal"
                   type="number"
                   min="1"
                   step="0.01"
-                  placeholder="Or enter a custom amount"
+                  placeholder="e.g. 75"
                   value={customAmount}
                   onChange={(e) => setCustomAmount(e.target.value)}
-                  className="w-full bg-surface-container-low border-none rounded-lg p-md focus:ring-2 focus:ring-secondary-fixed transition-all text-on-surface mt-2"
+                  className="w-full bg-white border border-outline rounded-xl px-4 py-3.5 focus:border-primary focus:ring-2 focus:ring-primary/25 outline-none transition-all text-on-surface mt-2"
                 />
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-md">
                 <div className="space-y-xs">
                   <label className="font-label-lg text-label-lg text-on-surface-variant" htmlFor="donorName">
-                    Name (optional)
+                    Your name (you can skip this)
                   </label>
                   <input
                     id="donorName"
                     type="text"
-                    placeholder="Jane Doe"
+                    placeholder="e.g. Ama Mensah"
                     value={donorName}
                     onChange={(e) => setDonorName(e.target.value)}
-                    className="w-full bg-surface-container-low border-none rounded-lg p-md focus:ring-2 focus:ring-secondary-fixed transition-all text-on-surface"
+                    className="w-full bg-white border border-outline rounded-xl px-4 py-3.5 focus:border-primary focus:ring-2 focus:ring-primary/25 outline-none transition-all text-on-surface"
                   />
                 </div>
                 <div className="space-y-xs">
                   <label className="font-label-lg text-label-lg text-on-surface-variant" htmlFor="donorEmail">
-                    Email
+                    Your email
                   </label>
                   <input
                     id="donorEmail"
@@ -230,7 +226,7 @@ export default function Donate() {
                     placeholder="you@example.com"
                     value={donorEmail}
                     onChange={(e) => setDonorEmail(e.target.value)}
-                    className="w-full bg-surface-container-low border-none rounded-lg p-md focus:ring-2 focus:ring-secondary-fixed transition-all text-on-surface"
+                    className="w-full bg-white border border-outline rounded-xl px-4 py-3.5 focus:border-primary focus:ring-2 focus:ring-primary/25 outline-none transition-all text-on-surface"
                   />
                 </div>
               </div>
@@ -238,27 +234,26 @@ export default function Donate() {
               <button
                 type="submit"
                 disabled={status === 'processing'}
-                className="w-full bg-secondary text-on-secondary font-label-lg py-md rounded-lg flex items-center justify-center gap-sm active:scale-95 transition-all disabled:opacity-70"
+                className={`${primaryButton} w-full !text-[18px]`}
               >
                 {status === 'processing' ? (
                   <>
                     <Icon name="progress_activity" className="animate-spin" />
-                    Processing...
+                    Please wait…
                   </>
                 ) : (
                   <>
-                    Donate GHS {selectedAmount ? Number(selectedAmount).toFixed(2) : '0.00'}
+                    Give GHS {selectedAmount ? Number(selectedAmount).toFixed(2) : '0.00'}
                     <Icon name="favorite" filled />
                   </>
                 )}
               </button>
-              <p className="text-xs text-on-surface-variant/70 text-center italic">
-                Payments are securely processed by Paystack. NextStepGuide never sees or stores your card details.
+              <p className="flex items-center justify-center gap-2 text-[15px] text-on-surface-variant">
+                <Icon name="lock" className="text-[20px]" />Paystack takes the payment. We never see your card.
               </p>
             </form>
           </div>
-        </div>
       </div>
-    </>
+    </div>
   )
 }

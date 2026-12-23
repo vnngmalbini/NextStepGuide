@@ -128,7 +128,7 @@ function Field({ id, label, hint, children, className = '' }) {
         {label}
       </label>
       {children}
-      {hint && <p className="text-label-sm text-on-surface-variant">{hint}</p>}
+      {hint && <p className="text-caption text-on-surface-variant">{hint}</p>}
     </div>
   )
 }
@@ -441,6 +441,7 @@ export default function AdminScholarships() {
   }
 
   const handleDelete = async (id) => {
+    if (!window.confirm('Delete this for good? You cannot undo it.')) return
     setBusyId(id)
     setActionError('')
     try {
@@ -582,18 +583,18 @@ export default function AdminScholarships() {
                         <p className="font-label-md text-label-md text-on-surface">{s.title}</p>
                         <div className="mt-1 flex flex-wrap gap-1">
                           {s.is_featured && (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">
-                              <Icon name="star" className="text-[12px]" filled /> Featured
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-caption">
+                              <Icon name="star" className="text-[13px]" filled /> Featured
                             </span>
                           )}
                           {s.needs_review && (
-                            <span title={s.review_note} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#fff1c2] text-[#4d3800] font-label-sm text-label-sm">
-                              <Icon name="flag" className="text-[12px]" /> Review
+                            <span title={s.review_note} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#fff1c2] text-[#4d3800] font-label-sm text-caption">
+                              <Icon name="flag" className="text-[13px]" /> Review
                             </span>
                           )}
                           {s.link_status && s.link_status !== 'ok' && (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">
-                              <Icon name="link_off" className="text-[12px]" /> Link {s.link_status}
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-caption">
+                              <Icon name="link_off" className="text-[13px]" /> Link {s.link_status}
                             </span>
                           )}
                         </div>
@@ -604,7 +605,7 @@ export default function AdminScholarships() {
                         {next ? (
                           <>
                             {formatShortDate(next.date)}
-                            <span className="block text-label-sm">{describeDaysRemaining(getDaysRemaining(s))}</span>
+                            <span className="block text-caption">{describeDaysRemaining(getDaysRemaining(s))}</span>
                           </>
                         ) : s.is_rolling ? (
                           'Rolling'
@@ -613,11 +614,11 @@ export default function AdminScholarships() {
                         )}
                       </td>
                       <td className="px-6 py-4">
-                        <span className={`inline-flex items-center gap-1 px-3 py-1 rounded-full font-label-sm text-label-sm ${meta.className}`}>
+                        <span className={`inline-flex items-center gap-1 px-3 py-1 rounded-full font-label-sm text-caption ${meta.className}`}>
                           <Icon name={meta.icon} className="text-[14px]" />
                           {meta.label}
                         </span>
-                        {s.status_override === 'closed' && <p className="mt-1 text-label-sm text-on-surface-variant">Closed early</p>}
+                        {s.status_override === 'closed' && <p className="mt-1 text-caption text-on-surface-variant">Closed early</p>}
                       </td>
                       <td className="px-6 py-4">
                         {s.verification_status === 'verified' && s.last_verified_at ? (

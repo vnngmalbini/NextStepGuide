@@ -155,7 +155,7 @@ export default function CounselorReports() {
               <p className="mt-1 text-sm text-on-surface-variant">Daily attendance rate across your assigned students</p>
             </div>
             {report.attendance_by_day.length > 0 && (
-              <div className="flex items-center gap-2 text-[10px] font-label-sm text-on-surface-variant">
+              <div className="flex items-center gap-2 text-[13px] font-label-sm text-on-surface-variant">
                 <span>Low</span>
                 <div className="flex gap-1">
                   {[0.2, 0.4, 0.6, 0.8, 1].map((opacity) => (
@@ -178,7 +178,7 @@ export default function CounselorReports() {
                       className="h-8 w-8 cursor-default rounded-md bg-primary transition-transform duration-200 hover:scale-110"
                       style={{ opacity: attendanceOpacity(day.rate) }}
                     />
-                    <span className="text-[10px] text-outline font-label-sm">{formatShortDate(day.date)}</span>
+                    <span className="text-[13px] text-outline font-label-sm">{formatShortDate(day.date)}</span>
                   </div>
                 ))}
               </div>

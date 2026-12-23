@@ -112,7 +112,7 @@ export default function AdminDonations() {
                     <td className="px-6 py-4 font-label-md text-label-md text-on-surface">
                       {d.donor_name || d.donor_email}
                       {d.donor_name && (
-                        <span className="block text-on-surface-variant text-label-sm">{d.donor_email}</span>
+                        <span className="block text-on-surface-variant text-caption">{d.donor_email}</span>
                       )}
                     </td>
                     <td className="px-6 py-4 text-on-surface-variant">{d.project?.title || 'General Donation'}</td>
@@ -123,7 +123,7 @@ export default function AdminDonations() {
                     </td>
                     <td className="px-6 py-4">
                       <span
-                        className={`px-3 py-1 rounded-full font-label-sm text-label-sm ${STATUS_STYLES[d.status] || STATUS_STYLES.pending}`}
+                        className={`px-3 py-1 rounded-full font-label-sm text-caption ${STATUS_STYLES[d.status] || STATUS_STYLES.pending}`}
                       >
                         {STATUS_LABELS[d.status] || d.status}
                       </span>

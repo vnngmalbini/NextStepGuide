@@ -2,6 +2,9 @@ import ErrorState, { ErrorNotice } from '../components/ui/ErrorState'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from '../components/ui/Icon'
+import EmptyState from '../components/ui/EmptyState'
+import PhotoHero from '../components/ui/PhotoHero'
+import { primaryButton, secondaryButton } from '../components/ui/buttonStyles'
 import NextStep from '../components/ui/NextStep'
 import DownloadPdfButton from '../components/library/DownloadPdfButton'
 import FreeBookReaderModal from '../components/library/FreeBookReaderModal'
@@ -17,10 +20,6 @@ function coverColor(title = '') {
   return COVER_COLORS[hash % COVER_COLORS.length]
 }
 
-function surname(author) {
-  return (author ?? '').trim().split(/\s+/).pop() || ''
-}
-
 function BookCover({ book }) {
   return (
     <div
@@ -29,138 +28,71 @@ function BookCover({ book }) {
       style={{ backgroundColor: coverColor(book.title) }}
     >
       <span className="absolute inset-y-0 left-1.5 w-px bg-white/25" />
-      <p className="line-clamp-4 font-serif text-[12px] font-bold leading-[1.15]">{book.title}</p>
-      <p className="truncate text-[8px] font-medium uppercase tracking-[0.08em] text-white/80">{surname(book.author)}</p>
+      <p className="line-clamp-4 font-serif text-[13px] font-bold leading-[1.15]">{book.title}</p>
     </div>
   )
 }
 
 function FreeBookCard({ book, onRead }) {
   return (
-    <article className="flex flex-col rounded-2xl border border-[#e3e5dc] bg-white p-5 shadow-sm transition-all duration-200 hover:border-primary/40 hover:shadow-md">
+    <article className="flex flex-col rounded-3xl border border-outline-variant/50 bg-white p-4 shadow-[0_8px_24px_rgba(20,35,26,0.06)] sm:p-5">
       <div className="flex flex-1 gap-4">
         <BookCover book={book} />
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-1.5">
-            {book.category_display && (
-              <span className="inline-block rounded-md bg-[#eef3e8] px-2 py-0.5 text-[11px] font-semibold text-[#285000]">
-                {book.category_display}
-              </span>
-            )}
-            <span className="inline-flex items-center gap-1 rounded-md bg-[#f1f4ee] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-on-surface-variant">
-              <Icon name="menu_book" className="text-[12px] text-primary" />
-              Full Book
-            </span>
-          </div>
-          <h3 className="mt-2 font-headline-sm text-[17px] font-bold leading-snug text-[#14231a]">{book.title}</h3>
-          <p className="mt-0.5 text-xs font-medium text-on-surface-variant">{book.author}</p>
-          {book.description && (
-            <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-[#3a4232]">{book.description}</p>
-          )}
+          <h3 className="break-words text-[18px] font-bold leading-snug text-[#14231a]">{book.title}</h3>
+          <p className="mt-1 text-[15px] text-on-surface-variant">{book.author}</p>
+          {book.category_display && <p className="mt-2 w-fit rounded-full bg-[#eef3e8] px-3 py-1 text-caption font-semibold text-[#285000]">{book.category_display}</p>}
         </div>
       </div>
-
-      <div className="mt-5 flex items-center gap-2 border-t border-[#f0f2eb] pt-4">
-        <button
-          type="button"
-          onClick={() => onRead(book)}
-          className="flex flex-[2] items-center justify-center gap-1.5 rounded-xl bg-primary py-2.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-on-primary-fixed-variant hover:shadow-md active:scale-[0.98]"
-        >
-          <Icon name="auto_stories" className="text-[16px]" />
-          Read Now
+      <div className="mt-4 flex items-center gap-2.5">
+        <button type="button" onClick={() => onRead(book)} aria-label={`Read ${book.title}`} className={`${primaryButton} flex-1`}>
+          <Icon name="auto_stories" className="text-[22px]" /> Read
         </button>
-        <DownloadPdfButton
-          book={book}
-          label="Download PDF"
-          icon="download"
-          className="flex flex-1 items-center justify-center gap-1 rounded-xl border border-outline-variant bg-white py-2.5 text-xs font-semibold text-[#14231a] transition-colors hover:bg-[#f1f4ee] disabled:opacity-60"
-        />
+        <DownloadPdfButton book={book} label="Save" icon="download" className={`${secondaryButton} flex-1`} />
       </div>
     </article>
   )
 }
 
 function CuratedBookCard({ book }) {
+  const lessons = Array.isArray(book.key_lessons) ? book.key_lessons : []
   return (
-    <article className="flex flex-col rounded-2xl border border-[#e3e5dc] bg-white p-5 shadow-sm transition-all duration-200 hover:border-primary/40 hover:shadow-md">
-      <div className="flex flex-1 gap-4">
+    <article className="flex flex-col rounded-3xl border border-outline-variant/50 bg-white p-4 shadow-[0_8px_24px_rgba(20,35,26,0.06)] sm:p-5">
+      <div className="flex gap-4">
         <BookCover book={book} />
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-1.5">
-            {book.category_display && (
-              <span className="inline-block rounded-md bg-[#eef5e6] px-2 py-0.5 text-[11px] font-semibold text-primary border border-primary/25">
-                {book.category_display}
-              </span>
-            )}
-            {book.reading_level_display && (
-              <span className="inline-block rounded-md bg-[#f1f4ee] px-2 py-0.5 text-[10px] font-semibold text-on-surface-variant">
-                {book.reading_level_display}
-              </span>
-            )}
-            {book.estimated_reading_time && (
-              <span className="inline-flex items-center gap-1 text-[11px] text-outline">
-                <Icon name="schedule" className="text-[12px]" />
-                {book.estimated_reading_time}
-              </span>
-            )}
-          </div>
-          <h3 className="mt-2 font-headline-sm text-[17px] font-bold leading-snug text-[#14231a]">{book.title}</h3>
-          <p className="mt-0.5 text-xs font-medium text-on-surface-variant">By {book.author}</p>
+          <h3 className="break-words text-[18px] font-bold leading-snug text-[#14231a]">{book.title}</h3>
+          <p className="mt-1 text-[15px] text-on-surface-variant">{book.author}</p>
+          {book.category_display && <p className="mt-2 w-fit rounded-full bg-[#eef3e8] px-3 py-1 text-caption font-semibold text-[#285000]">{book.category_display}</p>}
         </div>
       </div>
-
-      {book.why_recommended && (
-        <div className="mt-4 rounded-xl border border-[#e8ecdf] bg-[#f9faf6] p-3 text-xs leading-relaxed text-[#2b3a2f]">
-          <p className="font-bold text-primary mb-1 flex items-center gap-1">
-            <Icon name="recommend" className="text-[14px]" />
-            Why You Should Read It:
-          </p>
-          <p>{book.why_recommended}</p>
-        </div>
+      {(book.why_recommended || lessons.length > 0) && (
+        <details className="mt-2">
+          <summary className="inline-flex items-center text-[16px] font-semibold text-primary">Why read it?</summary>
+          <div className="space-y-2 pb-2 text-[16px] leading-relaxed text-on-surface-variant">
+            {book.why_recommended && <p>{book.why_recommended}</p>}
+            {lessons.length > 0 && (
+              <ul className="space-y-1.5">
+                {lessons.map((lesson) => <li key={lesson} className="flex gap-2"><Icon name="check" className="mt-0.5 text-[20px] text-primary" />{lesson}</li>)}
+              </ul>
+            )}
+            {book.who_should_read && <p>Best for: {book.who_should_read}</p>}
+          </div>
+        </details>
       )}
-
-      {Array.isArray(book.key_lessons) && book.key_lessons.length > 0 && (
-        <div className="mt-3">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-outline mb-1">Key Lessons:</p>
-          <ul className="space-y-1 text-xs text-on-surface-variant">
-            {book.key_lessons.map((lesson, idx) => (
-              <li key={idx} className="flex items-start gap-1.5">
-                <Icon name="check" className="text-[14px] text-primary shrink-0 mt-0.5" />
-                <span>{lesson}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      {book.who_should_read && (
-        <p className="mt-3 text-xs text-on-surface-variant italic">
-          <strong>Best for:</strong> {book.who_should_read}
-        </p>
-      )}
-
-      <div className="mt-5 flex items-center gap-2 border-t border-[#f0f2eb] pt-4">
-        <DownloadPdfButton
-          book={book}
-          label="Book Brief (PDF)"
-          icon="description"
-          className="flex flex-[2] items-center justify-center gap-1.5 rounded-xl bg-primary py-2.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-on-primary-fixed-variant hover:shadow-md disabled:opacity-60"
-        />
+      <div className="mt-auto flex items-center gap-2.5 pt-3">
         {book.external_link && (
-          <a
-            href={book.external_link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex flex-1 items-center justify-center gap-1 rounded-xl border border-outline-variant bg-white py-2.5 text-xs font-semibold text-[#14231a] transition-colors hover:bg-[#f1f4ee]"
-          >
-            <span>Read Book</span>
-            <Icon name="open_in_new" className="text-[14px] text-outline" />
+          <a href={book.external_link} target="_blank" rel="noopener noreferrer" aria-label={`Find ${book.title}`} className={`${primaryButton} flex-1`}>
+            Open <Icon name="open_in_new" className="text-[20px]" />
           </a>
         )}
+        <DownloadPdfButton book={book} label="Summary" icon="download" className={`${secondaryButton} flex-1`} />
       </div>
     </article>
   )
 }
+
+const FIRST_SHOWN = 9
 
 export default function BooksHub() {
   const [activeTab, setActiveTab] = useState('free') // 'free' | 'curated'
@@ -171,6 +103,7 @@ export default function BooksHub() {
   const active = activeTab === 'free' ? free : curated
   const loading = active.loading
   const loadError = active.error
+  const [shown, setShown] = useState(FIRST_SHOWN)
   const [search, setSearch] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('all')
   const [readerTarget, setReaderTarget] = useState(null)
@@ -192,6 +125,7 @@ export default function BooksHub() {
   const handleTabChange = (tab) => {
     setActiveTab(tab)
     setSelectedCategory('all')
+    setShown(FIRST_SHOWN)
   }
 
   // Filter books by query and category
@@ -210,90 +144,29 @@ export default function BooksHub() {
     })
   }, [currentList, selectedCategory, q])
 
-  return (
-    <div className="mx-auto max-w-7xl px-margin-mobile py-10 md:px-margin-desktop md:py-14">
-      {/* Header */}
-      <div className="max-w-3xl">
-        <p className="mb-3 font-label-sm text-label-sm uppercase tracking-[0.14em] text-primary">
-          Learn <span aria-hidden="true">•</span> Reading & Development
-        </p>
-        <h1 className="font-display-lg text-[32px] font-extrabold leading-[1.08] tracking-[-0.025em] text-[#14231a] md:text-[44px]">
-          Books & Recommendations
-        </h1>
-        <p className="mt-4 text-base leading-relaxed text-[#2b3a2f] md:text-lg">
-          Discover timeless books you can read in full for free right on the platform, alongside curated recommendations
-          of books worth reading to build strong habits, career direction, and personal growth.
-        </p>
-      </div>
+  const shownBooks = filteredBooks.slice(0, shown)
 
-      {/* AI Growth Librarian Callout */}
-      <div className="mt-8 flex flex-col gap-4 rounded-3xl border border-[#cfe2bd] bg-[#eef5e7] p-6 sm:flex-row sm:items-center sm:justify-between md:p-8">
-        <div className="flex items-start gap-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary text-white shadow-sm">
-            <Icon name="auto_stories" className="text-2xl" />
-          </div>
-          <div>
-            <h2 className="font-headline-sm text-lg font-bold text-[#14231a]">Want a personalized recommendation?</h2>
-            <p className="mt-1 text-sm leading-relaxed text-[#3a4232]">
-              Chat with our AI Growth Librarian to find the right book for your exact goals, study habits, or career interests.
-            </p>
-          </div>
-        </div>
-        <Link
-          to="/growth-librarian"
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-on-primary-fixed-variant hover:shadow-md"
-        >
-          Ask the AI Librarian
-          <Icon name="arrow_forward" className="text-base" />
-        </Link>
-      </div>
+  return (
+    <div className="mx-auto max-w-7xl px-margin-mobile py-4 md:px-8 md:py-8">
+      <PhotoHero photo="bookshop" focus="60% 15%" title="Read good books" text="Read here for free, or save to your phone.">
+        <Link to="/growth-librarian" className={secondaryButton}><Icon name="auto_stories" className="text-[22px] text-primary" />Help me pick a book</Link>
+      </PhotoHero>
 
       {/* Tab Switcher */}
-      <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-[#e3e5dc] pb-4">
-        <div className="flex items-center gap-2" role="tablist" aria-label="Book collections">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'free'}
-            onClick={() => handleTabChange('free')}
-            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition-all ${
-              activeTab === 'free'
-                ? 'bg-[#14231a] text-white shadow-sm'
-                : 'bg-white text-on-surface-variant hover:bg-[#f1f4ee]'
-            }`}
-          >
-            <Icon name="menu_book" className="text-[18px]" />
-            <span>Books to Read for Free</span>
-            <span
-              className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
-                activeTab === 'free' ? 'bg-white/20 text-white' : 'bg-[#e6ebe0] text-on-surface-variant'
-              }`}
+      <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex w-full gap-1 rounded-full bg-[#e6ebe0] p-1 sm:w-auto" role="tablist" aria-label="Book lists">
+          {[['free', 'Free to read', freeBooks.length], ['curated', 'We suggest', curatedBooks.length]].map(([key, label, count]) => (
+            <button
+              key={key}
+              type="button"
+              role="tab"
+              aria-selected={activeTab === key}
+              onClick={() => handleTabChange(key)}
+              className={`pressable min-h-11 min-w-0 flex-1 rounded-full max-sm:text-[14px] px-4 text-[16px] font-semibold sm:px-6 ${activeTab === key ? 'bg-white text-[#14231a] shadow-sm' : 'text-on-surface-variant hover:text-[#14231a]'}`}
             >
-              {freeBooks.length}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'curated'}
-            onClick={() => handleTabChange('curated')}
-            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition-all ${
-              activeTab === 'curated'
-                ? 'bg-[#14231a] text-white shadow-sm'
-                : 'bg-white text-on-surface-variant hover:bg-[#f1f4ee]'
-            }`}
-          >
-            <Icon name="recommend" className="text-[18px]" />
-            <span>Curated Recommendations</span>
-            <span
-              className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
-                activeTab === 'curated' ? 'bg-white/20 text-white' : 'bg-[#e6ebe0] text-on-surface-variant'
-              }`}
-            >
-              {curatedBooks.length}
-            </span>
-          </button>
+              {label}{count ? ` (${count})` : ''}
+            </button>
+          ))}
         </div>
 
         {/* Search Input */}
@@ -303,33 +176,35 @@ export default function BooksHub() {
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search by title or author…"
+            placeholder="Search books"
             aria-label="Search books"
-            className="w-full rounded-xl border border-outline-variant/60 bg-white py-2 pl-10 pr-4 text-xs font-medium text-[#14231a] placeholder:text-outline focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+            className="w-full rounded-xl border border-outline-variant/60 bg-white py-3 pl-10 pr-4 text-[16px] text-[#14231a] placeholder:text-outline focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
           />
         </div>
       </div>
 
       {/* Category Filter Pills */}
       {categories.length > 0 && (
-        <div className="mt-6 flex flex-wrap items-center gap-2" role="group" aria-label="Filter by category">
+        <div className="chip-row mt-5" role="group" aria-label="Filter by category">
           <button
             type="button"
             onClick={() => setSelectedCategory('all')}
-            className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+            aria-pressed={selectedCategory === 'all'}
+            className={`rounded-full px-4 py-2 text-[15px] font-semibold transition-colors ${
               selectedCategory === 'all'
                 ? 'bg-primary text-white'
                 : 'bg-white text-on-surface-variant border border-outline-variant/60 hover:border-primary/40'
             }`}
           >
-            All Categories
+            All
           </button>
           {categories.map(([val, label]) => (
             <button
               key={val}
               type="button"
               onClick={() => setSelectedCategory(val)}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+              aria-pressed={selectedCategory === val}
+              className={`rounded-full px-4 py-2 text-[15px] font-semibold transition-colors ${
                 selectedCategory === val
                   ? 'bg-primary text-white'
                   : 'bg-white text-on-surface-variant border border-outline-variant/60 hover:border-primary/40'
@@ -349,31 +224,24 @@ export default function BooksHub() {
       ) : loadError && currentList.length === 0 ? (
         <ErrorState className="mt-12" title="We couldn't load the books" message={loadError} onRetry={active.reload} />
       ) : filteredBooks.length === 0 ? (
-        <div className="mt-12 rounded-3xl border border-outline-variant/60 bg-white p-12 text-center">
-          <Icon name="search_off" className="text-4xl text-outline-variant mx-auto mb-2" />
-          <h3 className="text-base font-bold text-[#14231a]">No books found</h3>
-          <p className="mt-1 text-xs text-outline">Try adjusting your search terms or selecting All Categories.</p>
-          <button
-            type="button"
-            onClick={() => {
-              setSearch('')
-              setSelectedCategory('all')
-            }}
-            className="mt-4 inline-flex items-center gap-1 rounded-xl bg-[#f1f4ee] px-3.5 py-2 text-xs font-semibold text-on-surface-variant hover:bg-[#e6ebe0]"
-          >
-            <Icon name="restart_alt" className="text-sm" />
-            Reset Filters
-          </button>
-        </div>
+        <EmptyState className="mt-8" photo="step-discover" title="No book found" text="Try another word, or see all books.">
+          <button type="button" onClick={() => { setSearch(''); setSelectedCategory('all') }} className={secondaryButton}>See all books</button>
+        </EmptyState>
       ) : (
         <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {activeTab === 'free'
-            ? filteredBooks.map((book) => (
+            ? shownBooks.map((book) => (
                 <FreeBookCard key={book.id} book={book} onRead={setReaderTarget} />
               ))
-            : filteredBooks.map((book) => (
+            : shownBooks.map((book) => (
                 <CuratedBookCard key={book.id} book={book} />
               ))}
+        </div>
+      )}
+
+      {!loading && filteredBooks.length > shownBooks.length && (
+        <div className="mt-6 text-center">
+          <button type="button" onClick={() => setShown((n) => n + FIRST_SHOWN)} className={secondaryButton}>Show more books</button>
         </div>
       )}
 
@@ -384,14 +252,7 @@ export default function BooksHub() {
 
       {/* What To Do Next */}
       <div className="mt-16">
-        <NextStep
-          title="Your Next Step"
-          description="Learning is a key foundation for your future. Connect the lessons you're learning to actual career opportunities and educational pathways across Ghana."
-          to="/opportunities"
-          action="Explore Opportunities"
-          secondaryTo="/career-quiz"
-          secondaryAction="Discover Your Career"
-        />
+        <NextStep photo="students-robotics" description="Put what you learn to work." to="/opportunities" action="Internships and more" secondaryTo="/career-quiz" secondaryAction="Find my career" />
       </div>
     </div>
   )

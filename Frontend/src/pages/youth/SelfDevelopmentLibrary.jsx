@@ -1,3 +1,4 @@
+import { secondaryButton } from '../../components/ui/buttonStyles'
 import { useEffect, useMemo, useState } from 'react'
 import Icon from '../../components/ui/Icon'
 import DownloadPdfButton from '../../components/library/DownloadPdfButton'
@@ -28,8 +29,8 @@ function BookCover({ book }) {
       style={{ backgroundColor: coverColor(book.title) }}
     >
       <span className="absolute inset-y-0 left-1.5 w-px bg-white/25" />
-      <p className="line-clamp-4 font-serif text-[12px] font-bold leading-[1.15]">{book.title}</p>
-      <p className="truncate text-[8px] font-medium uppercase tracking-[0.08em] text-white/80">{surname(book.author)}</p>
+      <p className="line-clamp-4 font-serif text-[13px] font-bold leading-[1.15]">{book.title}</p>
+      <p className="truncate text-[13px] font-medium uppercase tracking-[0.08em] text-white/80">{surname(book.author)}</p>
     </div>
   )
 }
@@ -42,7 +43,7 @@ function FreeBookCard({ book, userBook, onRead }) {
         <BookCover book={book} />
         <div className="min-w-0 flex-1">
           {book.category_display && (
-            <span className="inline-block rounded-md bg-[#efefea] px-2 py-0.5 text-[11px] font-medium text-[#3a4232]">
+            <span className="inline-block rounded-md bg-[#efefea] px-2 py-0.5 text-[13px] font-medium text-[#3a4232]">
               {book.category_display}
             </span>
           )}
@@ -99,6 +100,7 @@ export default function SelfDevelopmentLibrary() {
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState('')
   const [categoryFilter, setCategoryFilter] = useState('all')
+  const [shown, setShown] = useState(9)
   const [search, setSearch] = useState('')
   const [readerTarget, setReaderTarget] = useState(null)
 
@@ -171,15 +173,21 @@ export default function SelfDevelopmentLibrary() {
         <p className="text-error">{loadError}</p>
       ) : (
         <>
-          <div className="mb-7 flex flex-wrap gap-2" role="group" aria-label="Filter by category">
-            <button type="button" onClick={() => setCategoryFilter('all')} aria-pressed={categoryFilter === 'all'} className={pillClass(categoryFilter === 'all')}>
+          <div className="chip-row mb-7" role="group" aria-label="Filter by category">
+            <button type="button" onClick={() => {
+                setCategoryFilter('all')
+                setShown(9)
+              }} aria-pressed={categoryFilter === 'all'} className={pillClass(categoryFilter === 'all')}>
               All categories
             </button>
             {categories.map(([value, label]) => (
               <button
                 key={value}
                 type="button"
-                onClick={() => setCategoryFilter(value)}
+                onClick={() => {
+                  setCategoryFilter(value)
+                  setShown(9)
+                }}
                 aria-pressed={categoryFilter === value}
                 className={pillClass(categoryFilter === value)}
               >
@@ -203,10 +211,15 @@ export default function SelfDevelopmentLibrary() {
               {q ? 'No books match your search.' : 'No books in this category yet.'}
             </p>
           ) : (
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-              {filteredBooks.map((book) => (
+            <div className="grid auto-rows-fr grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {filteredBooks.slice(0, shown).map((book) => (
                 <FreeBookCard key={book.id} book={book} userBook={myBooksByFreeBookId.get(book.id)} onRead={setReaderTarget} />
               ))}
+            </div>
+          )}
+          {filteredBooks.length > shown && (
+            <div className="mt-6 text-center">
+              <button type="button" onClick={() => setShown((n) => n + 9)} className={secondaryButton}>Show more books</button>
             </div>
           )}
         </>

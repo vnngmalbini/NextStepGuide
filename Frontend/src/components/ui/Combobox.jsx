@@ -213,13 +213,13 @@ export default function Combobox({
           )
         })}
         {filtered.length > MAX_VISIBLE && (
-          <li role="presentation" className="px-md py-2 text-label-sm text-on-surface-variant italic">
+          <li role="presentation" className="px-md py-2 text-caption text-on-surface-variant italic">
             Keep typing to narrow down {filtered.length} matches…
           </li>
         )}
       </ul>
       {isOpen && filtered.length === 0 && (
-        <div className="absolute z-20 mt-1 w-full rounded-lg border border-outline-variant bg-surface px-md py-2 text-label-sm text-on-surface-variant italic shadow-lg">
+        <div className="absolute z-20 mt-1 w-full rounded-lg border border-outline-variant bg-surface px-md py-2 text-caption text-on-surface-variant italic shadow-lg">
           No matches found.
         </div>
       )}
@@ -227,7 +227,7 @@ export default function Combobox({
         {statusText}
       </span>
       {error && (
-        <p id={errorId} className="font-label-sm text-label-sm text-error">
+        <p id={errorId} className="font-label-sm text-caption text-error">
           {error}
         </p>
       )}

@@ -4,7 +4,7 @@ import { getDashboardMetaForUser } from '../../config/dashboardNav'
 export const ASSISTANT_NAME = 'NextStepGuide Assistant'
 export const MAX_MESSAGE_LENGTH = 1000
 
-export const WELCOME_MESSAGE = `Hi! 👋 Welcome to NextStepGuide.\n\nI'm your ${ASSISTANT_NAME}, here to help you discover careers that suit you, explore the courses and schools that lead to them, find scholarships, and navigate the platform.\n\nWhat would you like help with today?`
+export const WELCOME_MESSAGE = `Hi! 👋 I can help you find a career, a school or a scholarship.\n\nTap a question, or type your own.`
 
 export const SUGGESTIONS = [
   'Help me discover a career that suits me.',

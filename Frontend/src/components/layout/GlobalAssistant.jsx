@@ -61,6 +61,25 @@ function useIsMobile() {
   return isMobile
 }
 
+// On phones the round button would sit on top of cards and prices, so it slides
+// away while the reader moves down the page and returns on any scroll up.
+function useScrollingDown(enabled) {
+  const [down, setDown] = useState(false)
+  useEffect(() => {
+    if (!enabled) return undefined
+    let last = window.scrollY
+    const onScroll = () => {
+      const y = window.scrollY
+      if (Math.abs(y - last) < 8) return
+      setDown(y > last && y > 80)
+      last = y
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => { window.removeEventListener('scroll', onScroll); setDown(false) }
+  }, [enabled])
+  return down
+}
+
 // On phones the on-screen keyboard shrinks the *visual* viewport without
 // resizing the layout viewport (notably iOS Safari), which would leave the
 // input hidden behind the keyboard. Pin the full-screen panel to it instead.
@@ -108,6 +127,7 @@ export default function GlobalAssistant() {
   const isMobile = useIsMobile()
   const userKey = user?.id ?? 'guest'
 
+  const tuckedAway = useScrollingDown(isMobile)
   const [open, setOpen] = useState(openAcrossPages)
   const [messages, setMessages] = useState(() => (authLoading ? [] : loadConversation(userKey)))
   const [input, setInput] = useState('')
@@ -286,7 +306,7 @@ export default function GlobalAssistant() {
           tabIndex={-1}
           onKeyDown={handlePanelKeyDown}
           style={panelStyle}
-          className="fixed inset-x-0 top-0 z-[80] flex h-[100dvh] flex-col overflow-hidden bg-surface-container-lowest outline-none sm:inset-x-auto sm:top-auto sm:right-6 sm:bottom-[9.25rem] sm:h-[min(40rem,calc(100dvh-11rem))] sm:w-[25rem] sm:rounded-2xl sm:border sm:border-outline-variant/70 sm:shadow-[0_18px_50px_rgba(31,45,34,0.2)] md:bottom-[5.75rem] md:h-[min(40rem,calc(100dvh-8rem))]"
+          className="fixed inset-x-0 top-0 z-[80] flex h-[100dvh] flex-col overflow-hidden bg-surface-container-lowest outline-none sm:inset-x-auto sm:top-auto sm:right-6 sm:bottom-[5.75rem] sm:h-[min(40rem,calc(100dvh-8rem))] sm:w-[25rem] sm:rounded-2xl sm:border sm:border-outline-variant/70 sm:shadow-[0_18px_50px_rgba(31,45,34,0.2)]"
         >
           <header className="flex shrink-0 items-center gap-3 bg-primary px-3 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] text-on-primary sm:px-4 sm:pt-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface text-primary">
@@ -296,7 +316,7 @@ export default function GlobalAssistant() {
               <h2 id="nextstepguide-assistant-title" className="font-label-md text-label-md font-bold">
                 {ASSISTANT_NAME}
               </h2>
-              <p className="truncate font-label-sm text-label-sm opacity-85">AI-powered guide</p>
+              <p className="truncate font-label-sm text-caption opacity-85">AI-powered guide</p>
             </div>
             <button
               type="button"
@@ -304,7 +324,7 @@ export default function GlobalAssistant() {
               disabled={isSending || messages.length === 0}
               aria-label="Refresh conversation"
               title="Refresh and start a new conversation"
-              className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-primary disabled:opacity-40"
+              className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-primary disabled:opacity-40"
             >
               <Icon name="refresh" aria-hidden="true" />
             </button>
@@ -313,7 +333,7 @@ export default function GlobalAssistant() {
               onClick={closeChat}
               aria-label="Close chat"
               title="Close"
-              className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-primary"
+              className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-primary"
             >
               <Icon name="close" aria-hidden="true" />
             </button>
@@ -339,7 +359,7 @@ export default function GlobalAssistant() {
                       type="button"
                       onClick={() => sendMessage(suggestion)}
                       disabled={isSending}
-                      className="min-h-[40px] rounded-full border border-outline-variant bg-surface-container-lowest px-3.5 py-2 text-left font-label-md text-label-md text-on-surface hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                      className="min-h-[44px] rounded-full border border-outline-variant bg-surface-container-lowest px-3.5 py-2 text-left font-label-md text-label-md text-on-surface hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
                     >
                       {suggestion}
                     </button>
@@ -358,7 +378,7 @@ export default function GlobalAssistant() {
                     <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary [animation-delay:150ms]" />
                     <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary [animation-delay:300ms]" />
                   </span>
-                  <span className="font-label-sm text-label-sm">{ASSISTANT_NAME} is typing…</span>
+                  <span className="font-label-sm text-caption">{ASSISTANT_NAME} is typing…</span>
                 </div>
               )}
             </div>
@@ -382,19 +402,19 @@ export default function GlobalAssistant() {
                 onChange={handleInputChange}
                 onKeyDown={handleInputKeyDown}
                 aria-describedby={showCounter ? 'nextstepguide-assistant-counter' : undefined}
-                placeholder="Ask me anything about NextStepGuide…"
+                placeholder="Type your question"
                 className="max-h-32 min-w-0 flex-1 resize-none bg-transparent px-2 py-2 text-base leading-6 text-on-surface outline-none focus-visible:outline-none placeholder:text-on-surface-variant/70 sm:font-body-sm sm:text-body-sm"
               />
               <button
                 type="submit"
                 disabled={isSending || !input.trim() || overLimit}
                 aria-label="Send message"
-                className="mb-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary text-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary text-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <Icon name="send" filled className="text-lg" aria-hidden="true" />
               </button>
             </form>
-            <div className="mt-1.5 flex items-center justify-between gap-2 px-1 font-label-sm text-label-sm text-on-surface-variant/80">
+            <div className="mt-1.5 flex items-center justify-between gap-2 px-1 font-label-sm text-caption text-on-surface-variant/80">
               <span>AI can make mistakes. Chats clear when you close this tab.</span>
               {showCounter && (
                 <span id="nextstepguide-assistant-counter" className={overLimit ? 'font-semibold text-error' : undefined}>
@@ -410,12 +430,12 @@ export default function GlobalAssistant() {
         <button
           ref={launcherRef}
           type="button"
-          aria-label={open ? `Close ${ASSISTANT_NAME}` : `Open ${ASSISTANT_NAME}`}
+          aria-label={open ? `Close ${ASSISTANT_NAME}` : `Ask a question (${ASSISTANT_NAME})`}
           aria-expanded={open}
           onClick={open ? closeChat : openChat}
-          className={`fixed bottom-20 right-4 z-[70] flex h-14 items-center justify-center rounded-full border-4 border-surface bg-primary text-on-primary shadow-xl transition-transform hover:scale-[1.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-95 sm:right-6 md:bottom-6 ${
+          className={`fixed bottom-4 right-3 z-[70] flex h-14 items-center justify-center rounded-full border-4 border-surface bg-primary text-on-primary shadow-xl transition duration-200 hover:scale-[1.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-95 sm:right-6 md:bottom-6 ${
             open ? 'w-14' : 'w-14 sm:w-auto sm:gap-2 sm:pl-1.5 sm:pr-4'
-          }`}
+          } ${tuckedAway && !open ? 'pointer-events-none translate-y-24 opacity-0 focus-visible:pointer-events-auto focus-visible:translate-y-0 focus-visible:opacity-100' : ''}`}
         >
           {open ? (
             <Icon name="close" className="text-2xl" aria-hidden="true" />
@@ -425,7 +445,7 @@ export default function GlobalAssistant() {
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface">
                 <BrandMark className="h-7 w-7" />
               </span>
-              <span className="hidden whitespace-nowrap font-label-md text-label-md font-bold sm:inline">{ASSISTANT_NAME}</span>
+              <span className="hidden whitespace-nowrap font-label-md text-label-md font-bold sm:inline">Ask a question</span>
             </>
           )}
         </button>

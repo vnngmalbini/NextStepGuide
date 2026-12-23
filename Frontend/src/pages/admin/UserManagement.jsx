@@ -110,7 +110,7 @@ export default function UserManagement() {
                     <td className="px-6 py-4 text-on-surface-variant">{ROLE_LABELS[u.role] ?? u.role}</td>
                     <td className="px-6 py-4">
                       <span
-                        className={`px-3 py-1 rounded-full font-label-sm text-label-sm ${
+                        className={`px-3 py-1 rounded-full font-label-sm text-caption ${
                           u.is_active
                             ? 'bg-secondary-container text-on-secondary-container'
                             : 'bg-error-container text-on-error-container'

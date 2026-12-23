@@ -185,6 +185,10 @@ class CourseViewSet(viewsets.ModelViewSet):
             queryset = Course.objects.select_related('institution').only(
                 'id', 'title', 'institution__name', 'level', 'duration', 'faculty',
                 'cutoff_point', 'cutoff_source_kind', 'career_opportunities',
+                # Every CourseDirectorySerializer field must be listed, or each
+                # card fetches the missing column with its own query.
+                'tuition_fee', 'tuition_academic_year', 'tuition_source_url',
+                'verification_status', 'unverified_fields', 'verification_notes', 'last_verified_at',
             ).prefetch_related('career_pathways__career').order_by('title', 'id')
         else:
             queryset = super().get_queryset()

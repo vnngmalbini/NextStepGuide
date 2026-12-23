@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import DashboardPageHeader from '../../components/dashboard/DashboardPageHeader'
 import Icon from '../../components/ui/Icon'
+import Pager from '../../components/ui/Pager'
 import Modal from '../../components/ui/Modal'
 import { apiGet, apiPost, apiDelete, ApiError } from '../../services/apiClient'
 import { TableSkeleton } from '../../components/ui/Skeleton'
@@ -15,8 +16,11 @@ const TYPE_LABELS = {
   university: 'University',
   technical_university: 'Technical University',
   college_of_education: 'College of Education',
+  nursing_training_college: 'Nursing Training College',
   tvet_centre: 'TVET Centre',
 }
+
+const PAGE_SIZE = 25
 
 function AddInstitutionModal({ onClose, onCreated }) {
   const [form, setForm] = useState({ name: '', type: 'school', region: '' })
@@ -132,6 +136,7 @@ export default function InstitutionManagement() {
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState('')
   const [search, setSearch] = useState('')
+  const [page, setPage] = useState(1)
   const [showAddModal, setShowAddModal] = useState(false)
   const [deletingId, setDeletingId] = useState(null)
 
@@ -148,6 +153,7 @@ export default function InstitutionManagement() {
   }
 
   const handleDelete = async (id) => {
+    if (!window.confirm('Delete this for good? You cannot undo it.')) return
     setDeletingId(id)
     try {
       await apiDelete(`/institutions/${id}/`)
@@ -168,6 +174,10 @@ export default function InstitutionManagement() {
       (i.region ?? '').toLowerCase().includes(query)
     )
   })
+
+  const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
+  const current = Math.min(page, pages)
+  const shown = filtered.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE)
 
   return (
     <>
@@ -191,7 +201,11 @@ export default function InstitutionManagement() {
             <Icon name="search" className="absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-xl" />
             <input
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              aria-label="Search institutions"
+              onChange={(e) => {
+                setSearch(e.target.value)
+                setPage(1)
+              }}
               placeholder="Search institutions by name, type, or region..."
               className="w-full pl-10 pr-4 py-2 bg-surface border border-outline-variant rounded-full text-sm focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
             />
@@ -228,7 +242,7 @@ export default function InstitutionManagement() {
                   </td>
                 </tr>
               ) : (
-                filtered.map((inst) => (
+                shown.map((inst) => (
                   <tr key={inst.id} className="hover:bg-surface-container transition-colors">
                     <td className="px-6 py-4 font-label-md text-label-md text-on-surface">{inst.name}</td>
                     <td className="px-6 py-4 text-on-surface-variant">{TYPE_LABELS[inst.type] ?? inst.type}</td>
@@ -237,6 +251,7 @@ export default function InstitutionManagement() {
                       <button
                         onClick={() => handleDelete(inst.id)}
                         disabled={deletingId === inst.id}
+                        aria-label={`Delete ${inst.name}`}
                         className="inline-flex items-center gap-1 px-3 py-2 rounded-full text-error bg-error-container/40 font-label-md text-label-md hover:opacity-70 transition-opacity disabled:opacity-50"
                       >
                         {deletingId === inst.id ? 'Deleting…' : 'Delete'}
@@ -250,6 +265,17 @@ export default function InstitutionManagement() {
           </table>
         </div>
       </div>
+
+      <Pager
+        page={current}
+        pages={pages}
+        hasNext={current < pages}
+        label="Institution pages"
+        onPage={(next) => {
+          setPage(next)
+          window.scrollTo({ top: 0 })
+        }}
+      />
 
       {showAddModal && (
         <AddInstitutionModal onClose={() => setShowAddModal(false)} onCreated={handleCreated} />

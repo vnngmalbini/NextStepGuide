@@ -1,21 +1,19 @@
-import SafeImage from '../components/ui/SafeImage'
+import AuthPhoto from '../components/auth/AuthPhoto'
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import Icon from '../components/ui/Icon'
 import {
   AuthAlert,
-  AuthLogo,
   inputClass,
   PasswordInput,
   primaryButtonClass,
   textLinkClass,
 } from '../components/auth/AuthUi'
-import { imagekitUrl } from '../utils/imagekit'
 
 const ROLES = [
   { key: 'youth', label: 'Young person', icon: 'person', hint: 'Find scholarships, careers and mentors.' },
   { key: 'donor', label: 'Sponsor', icon: 'volunteer_activism', hint: 'Fund application forms and support students.' },
-  { key: 'counselor', label: 'Counselor', icon: 'chat', hint: 'Guide and track your assigned students.' },
+  { key: 'counselor', label: 'Counsellor', icon: 'chat', hint: 'Guide and track your assigned students.' },
 ]
 
 // Mirrors the backend's AUTH_PASSWORD_VALIDATORS (config/settings.py).
@@ -72,53 +70,16 @@ export default function SignUp() {
   const selectedRole = ROLES.find((r) => r.key === role)
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#f5f5f0] text-[#1a2614] md:flex-row">
-      {/* Brand panel */}
-      <aside className="relative overflow-hidden border-b border-[#e3e5dc] bg-[#f5f5f0] px-6 py-4 md:w-1/2 md:border-0 md:bg-[#15210f] md:px-10 md:py-10 md:text-white">
-        <svg
-          viewBox="0 0 400 520"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="16"
-          className="pointer-events-none absolute bottom-0 right-0 hidden h-[34%] text-[#22351a] md:block"
-          aria-hidden="true"
-        >
-          <path d="M190 520V150" />
-          <path d="M190 260C190 140 120 60 10 55c0 120 70 200 180 205Z" />
-          <path d="M190 210c0-110 80-190 210-200" />
-          <path d="M190 210c90 0 170-50 210-120" />
-        </svg>
-
-        <AuthLogo />
-
-        <div className="relative mt-7 hidden max-w-[460px] md:block">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-white/85">
-            <Icon name="verified_user" className="text-[15px]" />
-            Secure registration
-          </span>
-          <h2 className="mt-5 font-headline-lg text-[40px] font-bold leading-[1.05] tracking-[-0.03em] lg:text-[48px]">
-            Where ambition meets direction.
-          </h2>
-          <p className="mt-5 text-[16px] leading-relaxed text-white/75">
-            Create your account to get started and unlock a world of professional growth and organic connections.
-          </p>
-          <SafeImage
-            className="mt-8 aspect-[4/3] w-full rounded-2xl object-contain shadow-[0_24px_48px_rgba(0,0,0,0.35)]"
-            alt="A group of smiling young people sitting together outdoors."
-            loading="lazy"
-            decoding="async"
-            src={imagekitUrl('site/signup-1584365098838-50ccef838f4a.jpg', 'w-1000,q-80')}
-          />
-        </div>
-      </aside>
+    <div className="flex min-h-screen flex-col bg-surface text-[#1a2614] md:flex-row">
+      <AuthPhoto photo="students-robotics" focus="45% 30%" title="Join us. It is free." text="Save your results and get help from real people." />
 
       {/* Form panel */}
       <main className="flex flex-1 items-center justify-center px-6 py-12 md:px-10">
         <div className="w-full max-w-[400px]">
           <h1 className="font-headline-lg text-[30px] font-bold leading-tight tracking-[-0.02em] md:text-[32px]">
-            Join the community
+            Create your account
           </h1>
-          <p className="mt-1.5 text-[15px] text-[#4a5142]">Step 1 of 2: your account. Next, a few profile details.</p>
+          <p className="mt-1.5 text-[15px] text-[#4a5142]">Step 1 of 2</p>
 
           <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
             {errorMessage && (

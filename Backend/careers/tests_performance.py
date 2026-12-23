@@ -62,6 +62,13 @@ class CareerCataloguePerformanceTests(TestCase):
         self.assertLess(len(summary.content), len(detail_page.content))
         self.assertEqual(client.get(f"/api/courses/{item['id']}/").status_code, 200)
 
+    def test_programme_directory_does_not_query_per_course(self):
+        with CaptureQueriesContext(connection) as queries:
+            response = APIClient().get('/api/courses/?view=directory&summary=1')
+        self.assertEqual(len(response.data['results']), 3)
+        # Count, courses, career links and careers, however many courses there are.
+        self.assertLessEqual(len(queries), 4)
+
     def test_quiz_keeps_matching_records_and_uses_fewer_queries(self):
         client = APIClient()
         with CaptureQueriesContext(connection) as original:

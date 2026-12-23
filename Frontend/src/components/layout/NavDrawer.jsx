@@ -20,9 +20,9 @@ export default function NavDrawer({ open, onClose }) {
             label: 'My Journey',
             children: [
               { label: 'Dashboard', to: dashboard.basePath, icon: 'dashboard' },
-              { label: 'Career Discovery', to: '/career-quiz', icon: 'psychology' },
-              { label: 'Learning Resources', to: '/learning', icon: 'menu_book' },
-              { label: 'Learning Opportunities', to: '/opportunities', icon: 'explore' },
+              { label: 'Find my career', to: '/career-quiz', icon: 'psychology' },
+              { label: 'Free lessons', to: '/learning', icon: 'menu_book' },
+              { label: 'Internships and more', to: '/opportunities', icon: 'explore' },
             ],
           },
         ]
@@ -73,7 +73,7 @@ export default function NavDrawer({ open, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="pressable rounded-full p-2 text-on-surface-variant hover:bg-surface-container"
+            className="pressable flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container"
             aria-label="Close menu"
           >
             <Icon name="close" />
@@ -91,8 +91,8 @@ export default function NavDrawer({ open, onClose }) {
                     aria-current={active ? 'page' : undefined}
                     className={
                       active
-                        ? 'pressable flex items-center gap-3 rounded-xl bg-primary-container px-sm py-3 font-label-lg text-label-lg text-on-primary-container'
-                        : 'pressable flex items-center gap-3 rounded-xl px-sm py-3 font-label-lg text-label-lg text-on-surface hover:bg-surface-container'
+                        ? 'pressable flex items-center gap-3 rounded-xl bg-primary-container px-sm py-3 text-[17px] font-semibold text-on-primary-container'
+                        : 'pressable flex items-center gap-3 rounded-xl px-sm py-3 text-[17px] font-semibold text-on-surface hover:bg-surface-container'
                     }
                   >
                     <Icon name={section.icon || 'home'} filled={active} />
@@ -103,8 +103,8 @@ export default function NavDrawer({ open, onClose }) {
             }
 
             return (
-              <div key={section.label} className="mb-lg">
-                <p className="mb-sm px-sm font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant/60">
+              <div key={section.label} className="mb-6">
+                <p className="mb-sm px-sm font-label-sm text-caption uppercase tracking-widest text-on-surface-variant">
                   {section.label}
                 </p>
                 <div className="flex flex-col gap-1">
@@ -117,8 +117,8 @@ export default function NavDrawer({ open, onClose }) {
                         aria-current={active ? 'page' : undefined}
                         className={
                           active
-                            ? 'pressable flex items-center gap-3 rounded-xl bg-primary-container px-sm py-3 font-label-lg text-label-lg text-on-primary-container'
-                            : 'pressable flex items-center gap-3 rounded-xl px-sm py-3 font-label-lg text-label-lg text-on-surface hover:bg-surface-container'
+                            ? 'pressable flex items-center gap-3 rounded-xl bg-primary-container px-sm py-3 text-[17px] font-semibold text-on-primary-container'
+                            : 'pressable flex items-center gap-3 rounded-xl px-sm py-3 text-[17px] font-semibold text-on-surface hover:bg-surface-container'
                         }
                       >
                         <Icon name={link.icon} filled={active} />
@@ -137,23 +137,23 @@ export default function NavDrawer({ open, onClose }) {
             <button
               type="button"
               onClick={handleLogout}
-              className="pressable w-full rounded-xl border border-outline-variant py-3 text-center font-label-md text-label-md text-[#14231a] hover:bg-surface-container"
+              className="pressable w-full rounded-full border border-outline-variant py-3 text-center text-[16px] font-semibold text-[#14231a] hover:bg-surface-container"
             >
-              Log Out
+              Log out
             </button>
           ) : (
             <>
               <Link
                 to="/signup"
-                className="pressable w-full rounded-xl bg-primary py-3 text-center font-label-md text-label-md text-on-primary shadow-sm hover:shadow-md"
+                className="pressable w-full rounded-full bg-primary py-3 text-center text-[16px] font-semibold text-on-primary shadow-sm hover:shadow-md"
               >
-                Sign Up
+                Create account
               </Link>
               <Link
                 to="/login"
-                className="pressable w-full rounded-xl border border-outline-variant py-3 text-center font-label-md text-label-md text-[#14231a] hover:bg-surface-container"
+                className="pressable w-full rounded-full border border-outline-variant py-3 text-center text-[16px] font-semibold text-[#14231a] hover:bg-surface-container"
               >
-                Log In
+                Log in
               </Link>
             </>
           )}

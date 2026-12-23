@@ -36,7 +36,7 @@ export default defineConfig({
         description:
           'Discover careers that suit you, and the courses, scholarships and mentors to get there.',
         theme_color: '#366800',
-        background_color: '#fff8f6',
+        background_color: '#fbfcf9',
         display: 'standalone',
         display_override: ['standalone', 'minimal-ui'],
         orientation: 'portrait-primary',
@@ -58,7 +58,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: [
-          'index.html', 'manifest.webmanifest', 'favicon.*', 'pwa-*.png', 'maskable-icon-*.png',
+          'index.html', 'manifest.webmanifest', 'fonts/*.woff2', 'favicon.*', 'pwa-*.png', 'maskable-icon-*.png',
           'assets/{index,react,jsx-runtime,preload-helper,apiClient}-*.js',
           'assets/index-*.css',
         ],

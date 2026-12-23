@@ -83,7 +83,7 @@ export default function SideNav({ children }) {
             {sections.map((section) => (
               <div key={section.label} className="mb-lg">
                 {!collapsed && (
-                  <p className="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant/60 mb-sm px-sm">
+                  <p className="font-label-sm text-caption uppercase tracking-widest text-on-surface-variant/60 mb-sm px-sm">
                     {section.label}
                   </p>
                 )}

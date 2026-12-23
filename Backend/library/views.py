@@ -155,7 +155,8 @@ class FreeBookViewSet(viewsets.ReadOnlyModelViewSet):
     download, unlike the curated Book catalog above.
     """
 
-    queryset = FreeBook.objects.all()
+    # cached_text holds the whole book; the list never sends it, so don't load it.
+    queryset = FreeBook.objects.defer('cached_text')
     serializer_class = FreeBookSerializer
     permission_classes = [permissions.AllowAny]
     filterset_fields = ['category']
@@ -256,7 +257,7 @@ class UserBookViewSet(viewsets.ModelViewSet):
         youth_profile = getattr(self.request.user, 'youth_profile', None)
         if youth_profile is None:
             return UserBook.objects.none()
-        return UserBook.objects.filter(youth=youth_profile).select_related('book', 'free_book')
+        return UserBook.objects.filter(youth=youth_profile).select_related('book', 'free_book').defer('free_book__cached_text')
 
     def _youth_profile(self):
         youth_profile = getattr(self.request.user, 'youth_profile', None)

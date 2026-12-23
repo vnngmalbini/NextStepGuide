@@ -1,12 +1,14 @@
 import uuid
 
 from django.conf import settings
+from django.db.models import Count, Prefetch
 from django.utils import timezone
 from rest_framework import permissions, viewsets
 from rest_framework.decorators import action
 from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.response import Response
 
+from accounts.models import Institution
 from common.permissions import IsAdmin, IsAdminOrReadOnly, IsOwnerDonorOrAdmin, IsOwnerYouthOrAdmin
 
 from .models import ApplicationForm, FormOrder, Payment, Sponsorship
@@ -24,7 +26,10 @@ ORDER_RELATED = ('payment', 'sponsorship__donor', 'sponsorship__order__form__ins
 
 
 class ApplicationFormViewSet(viewsets.ModelViewSet):
-    queryset = ApplicationForm.objects.select_related('institution').order_by('title')
+    # The course count comes with the institutions, not as one query per form.
+    queryset = ApplicationForm.objects.prefetch_related(
+        Prefetch('institution', queryset=Institution.objects.annotate(courses_count=Count('courses'))),
+    ).order_by('title')
     serializer_class = ApplicationFormSerializer
     permission_classes = [IsAdminOrReadOnly]
     filterset_fields = ['institution']

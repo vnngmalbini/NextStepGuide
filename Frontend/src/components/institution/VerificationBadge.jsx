@@ -27,7 +27,7 @@ export default function VerificationBadge({ course, className = '' }) {
   const year = course.verification_status === 'verified' ? course.cutoff_point_year : ''
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold ${status.className} ${className}`}
+      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[13px] font-semibold ${status.className} ${className}`}
       title={course.verification_notes || undefined}
     >
       <Icon name={status.icon} filled className="text-[14px]" aria-hidden="true" />

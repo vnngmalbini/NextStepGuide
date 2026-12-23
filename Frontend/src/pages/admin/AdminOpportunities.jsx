@@ -216,6 +216,7 @@ export default function AdminOpportunities() {
   }
 
   const handleDelete = async (id) => {
+    if (!window.confirm('Delete this for good? You cannot undo it.')) return
     setDeletingId(id)
     try {
       await apiDelete(`/opportunities/${id}/`)

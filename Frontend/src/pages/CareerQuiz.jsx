@@ -14,7 +14,6 @@ import {
   JHS_QUESTIONS,
   PRIMARY_GUIDANCE,
   PRIMARY_QUESTIONS,
-  RIASEC_TYPES,
   SHS_TERTIARY_QUESTIONS,
   SHS_TERTIARY_RESULTS,
   TOP_SHS_INSTITUTIONS,
@@ -44,6 +43,9 @@ function readStoredQuiz(track, storageKey, questions) {
   }
   return null
 }
+
+// Everyday words for the six interest types used to work out a result.
+const PLAIN_PROFILE = { R: 'Hands-on', I: 'Curious', A: 'Creative', S: 'Caring', E: 'A leader', C: 'Organised' }
 
 function QuizOption({ option, index, selected, onSelect }) {
   const image = photo(option.image)
@@ -121,17 +123,19 @@ function CareerQuizSession({ user, track, storageKey }) {
   // Beginners lose their place if the page stays scrolled down after
   // tapping Next on mobile, so bring the next question into view every step.
   useEffect(() => {
-    if (started) {
+    if (step >= total) {
+      window.scrollTo(0, 0)
+    } else if (started) {
       questionRef.current?.focus({ preventScroll: true })
       cardRef.current?.scrollIntoView({ block: 'start' })
     }
-  }, [step, started])
+  }, [step, started, total])
 
   const topTrait = useMemo(() => computeTopTrait(answers, QUESTIONS), [answers, QUESTIONS])
   const riasecProfile = useMemo(() => computeRiasecProfile(answers, QUESTIONS), [answers, QUESTIONS])
   const profileLabels = riasecProfile.rankedTypes
     .slice(0, 3)
-    .map((type) => RIASEC_TYPES[type].title)
+    .map((type) => PLAIN_PROFILE[type])
     .join(' · ')
 
   const resultCopy =
@@ -237,174 +241,36 @@ function CareerQuizSession({ user, track, storageKey }) {
       <div className="mx-auto max-w-7xl px-margin-mobile py-6 md:px-10 md:py-8">
         {isComplete && saveStatus && <p role="status" className="p-3">{saveStatus}</p>}
         {isComplete && saveError && <p role="alert" className="p-3 text-error">Could not save your result: {saveError} <button className="underline" onClick={()=>setSaveRetry(n=>n+1)}>Retry saving</button></p>}
-        {!isComplete && started && (
-          <section className="py-md text-center">
-            <h2 className="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-background mb-3">Career Discovery Quiz</h2>
-            <p className="text-body-lg text-on-surface-variant max-w-lg mx-auto">
-              Where Ambition Meets Direction. Find the path that matches your unique strengths and local
-              community needs.
-            </p>
-          </section>
-        )}
-
         {!isComplete ? (
-          <>
-          {!started ? (
-          <div className="-mx-4 overflow-hidden bg-[#faf8f1] md:-mx-10">
-            <section className="mx-auto grid max-w-7xl items-start gap-8 px-margin-mobile py-8 grid-cols-1 md:px-10 md:py-10 xl:gap-10">
+          <div className="mx-auto max-w-4xl">
+            <div className="mb-5 flex items-start justify-between gap-4">
               <div>
-                <span className="mb-6 inline-flex items-center gap-2 rounded-full bg-[#e8f1df] px-3.5 py-2 text-xs font-bold uppercase tracking-[0.12em] text-[#285000]">
-                  <Icon name="explore" className="text-[18px]" filled />
-                  Career discovery quiz
-                </span>
-                <h1 className="max-w-xl font-headline-lg-mobile text-4xl font-extrabold leading-[1.06] tracking-[-0.03em] text-[#14231a] sm:text-5xl">
-                  Find a direction that fits you.
-                </h1>
-                <p className="mt-5 max-w-lg text-lg leading-relaxed text-[#5b625a]">
-                  Answer a few quick questions to discover interest areas, careers, courses, and schools worth exploring.
+                <h1 className="font-headline-lg text-[clamp(28px,8vw,40px)] font-bold leading-[1.1] tracking-[-0.025em] text-[#14231a]">Find my career</h1>
+                <p className="mt-1.5 text-[16px] text-[#3f4a40] md:text-[18px]">
+                  {started ? 'There is no wrong answer.' : `${total} easy questions. About 5 minutes.`}
                 </p>
-                <div className="mt-6 flex flex-wrap gap-2.5 text-sm font-semibold text-[#465245]">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-2 shadow-sm">
-                    <Icon name="timer" className="text-[17px] text-primary" aria-hidden="true" /> 5–7 minutes
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-2 shadow-sm">
-                    <Icon name="quiz" className="text-[17px] text-primary" aria-hidden="true" /> {total} questions
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-2 shadow-sm">
-                    <Icon name="lock" className="text-[17px] text-primary" aria-hidden="true" /> Private
-                  </span>
-                </div>
-                <div className="mt-8 flex flex-wrap items-center gap-4">
-                  <button
-                    onClick={() => setStarted(true)}
-                    className="inline-flex h-12 items-center justify-center gap-3 rounded-xl bg-primary px-7 text-base font-semibold text-on-primary shadow-lg shadow-primary/20 transition-all hover:-translate-y-0.5 hover:shadow-xl active:scale-95 motion-reduce:transform-none motion-reduce:transition-none"
-                  >
-                    Start exploring
-                    <Icon name="arrow_forward" className="text-xl" />
-                  </button>
-                  <a href="#quiz-how-it-works" className="font-semibold text-primary underline-offset-4 hover:underline">
-                    How it works
-                  </a>
-                </div>
               </div>
-
-              <div className="relative mx-auto w-full min-w-0">
-
-                <div className="relative rounded-3xl border border-[#e9e4d8] bg-white p-6 shadow-[0_12px_40px_rgba(31,45,34,0.07)] sm:p-7">
-                  <div className="mb-4 flex items-center justify-between gap-4 text-xs font-bold uppercase tracking-wide text-[#687067]">
-                    <span>Question {step + 1} of {total}</span>
-                    <span className="text-primary">{current.category}</span>
-                  </div>
-                  <div className="mb-5 h-1.5 overflow-hidden rounded-full bg-[#eeeae0]">
-                    <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${progress}%` }} />
-                  </div>
-                  <h3 className="max-w-lg font-headline-md text-2xl font-bold leading-tight text-[#14231a] sm:text-3xl">
-                    {current.question}
-                  </h3>
-                  {current.hint && (
-                    <p className="mt-4 flex items-start gap-2 text-sm leading-relaxed text-[#5b625a]">
-                      <Icon name="lightbulb" className="mt-0.5 text-[18px] text-primary" aria-hidden="true" />
-                      {current.hint}
-                    </p>
-                  )}
-                  <p className="mt-3 text-sm text-on-surface-variant">Choose the answer that feels most like you.</p>
-                  <div className="quiz-answer-grid mt-5" role="group" aria-label={current.question}>
-                    {current.options.map((option, index) => <QuizOption key={option.title} option={option} index={index} selected={answers[step] === index} onSelect={() => selectOption(index)} />)}
-                  </div>
-                  <button
-                    type="button"
-                    onClick={continueFromIntro}
-                    disabled={!hasAnswered}
-                    className="mt-7 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 font-semibold text-white transition-colors hover:bg-on-primary-container disabled:cursor-not-allowed disabled:opacity-40 motion-reduce:transition-none"
-                  >
-                    {step === total - 1 ? 'See results' : 'Continue'}
-                    <Icon name="arrow_forward" className="text-xl" />
-                  </button>
-                </div>
-              </div>
-            </section>
-
-            <section id="quiz-how-it-works" className="bg-white px-margin-mobile py-16 md:px-10 md:py-24">
-              <div className="mx-auto max-w-7xl">
-                <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-                  <h2 className="font-headline-lg-mobile text-4xl font-bold tracking-tight text-[#14231a] sm:text-5xl">How it works</h2>
-                  <p className="max-w-md text-lg leading-relaxed text-[#5b625a]">
-                    Honest answers give the most useful results. Go with your first instinct.
-                  </p>
-                </div>
-                <div className="grid gap-5 md:grid-cols-3">
-                  {[
-                    ['1', 'Answer honestly', 'Choose what feels most like you.'],
-                    ['2', 'See your interests', 'Get a simple profile to guide your search.'],
-                    ['3', 'Explore your options', 'Browse related careers, courses, and schools.'],
-                  ].map(([number, title, description]) => (
-                    <article key={number} className="rounded-3xl border border-[#e9e4d8] bg-[#faf8f1] p-8">
-                      <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-lg font-bold text-white">{number}</span>
-                      <h3 className="font-headline-md text-xl font-bold text-[#14231a]">{title}</h3>
-                      <p className="mt-3 text-base leading-relaxed text-[#5b625a]">{description}</p>
-                    </article>
-                  ))}
-                </div>
-              </div>
-            </section>
-
-            <section className="px-margin-mobile py-10 md:px-10 md:py-16">
-              <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 rounded-3xl bg-[#102319] px-7 py-10 text-white sm:px-12 md:flex-row md:items-center">
-                <div>
-                  <h2 className="font-headline-md text-3xl font-bold sm:text-4xl">Ready to get started?</h2>
-                  <p className="mt-3 text-base text-white/75">A few answers can point you in the right direction.</p>
-                </div>
+              {started && (
                 <button
-                  onClick={() => setStarted(true)}
-                  className="inline-flex h-14 shrink-0 items-center gap-3 rounded-xl bg-[#f1bd3e] px-7 text-lg font-bold text-[#14231a] transition-transform hover:-translate-y-0.5 active:scale-95"
+                  type="button"
+                  onClick={() => {
+                    if (window.confirm('Start over and clear your quiz answers?')) retake()
+                  }}
+                  className="pressable inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-[#868e7b] bg-white px-4 text-[15px] font-semibold text-[#14231a]"
                 >
-                  Start exploring
-                  <Icon name="arrow_forward" className="text-xl" />
+                  <Icon name="refresh" className="text-[20px]" aria-hidden="true" />
+                  Start over
                 </button>
-              </div>
-            </section>
-          </div>
-          ) : (
-          <div className="-mx-4 -mt-8 overflow-hidden bg-[#faf8f1] md:-mx-10 md:-mt-10">
-            <section className="mx-auto grid max-w-7xl items-start gap-6 px-margin-mobile py-8 grid-cols-1 md:px-10 md:py-10 xl:gap-10">
-              <div className="max-w-3xl">
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div>
-                    <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#e8f1df] px-4 py-2 text-sm font-semibold uppercase tracking-wide text-[#285000]">
-                      <Icon name="explore" className="text-[18px]" filled />
-                      Career discovery quiz
-                    </span>
-                    <h2 className="max-w-xl text-3xl font-bold leading-tight tracking-[-0.02em] text-[#14231a] sm:text-4xl">
-                      There are no right or wrong answers.
-                    </h2>
-                    <p className="mt-4 max-w-xl text-lg leading-relaxed text-[#5b625a]">
-                      Answer honestly and follow your first instinct. You can go back to change an answer at any time.
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (window.confirm('Start over and clear your quiz answers?')) retake()
-                    }}
-                    className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#d5d9cc] bg-white px-4 py-2 text-sm font-semibold text-[#1a2614] hover:bg-[#f4f5f0]"
-                  >
-                    <Icon name="refresh" className="text-[17px]" aria-hidden="true" />
-                    Start over
-                  </button>
-                </div>
-              </div>
-
+              )}
+            </div>
               <div className="relative mx-auto w-full min-w-0">
 
-                <div ref={cardRef} className="relative scroll-mt-6 rounded-3xl border border-[#e9e4d8] bg-white p-6 shadow-[0_12px_40px_rgba(31,45,34,0.07)] sm:p-7">
-                  <div className="mb-4 flex items-center justify-between gap-4 text-sm font-bold uppercase tracking-wide text-[#687067]">
-                    <span>Question {step + 1} of {total}</span>
-                    <span className="text-primary">{current.category}</span>
-                  </div>
+                <div ref={cardRef} className="relative scroll-mt-20 rounded-3xl border border-[#e9e4d8] bg-white p-4 shadow-[0_12px_40px_rgba(31,45,34,0.07)] sm:p-7">
+                  <p className="mb-2 text-[15px] font-semibold text-[#4c564c]">Question {step + 1} of {total}</p>
                   <div className="mb-5 h-1.5 overflow-hidden rounded-full bg-[#eeeae0]" role="progressbar" aria-label="Quiz progress" aria-valuenow={progress}>
                     <div className="h-full rounded-full bg-primary transition-all motion-reduce:transition-none" style={{ width: `${progress}%` }} />
                   </div>
-                  <h3 id="quiz-question" ref={questionRef} tabIndex={-1} className="max-w-lg font-headline-md text-2xl font-bold leading-tight text-[#14231a] sm:text-3xl">
+                  <h3 id="quiz-question" ref={questionRef} tabIndex={-1} className="max-w-lg font-headline-md text-[22px] font-bold leading-tight text-[#14231a] !outline-none sm:text-3xl">
                     {current.question}
                   </h3>
                   {current.hint && (
@@ -413,42 +279,34 @@ function CareerQuizSession({ user, track, storageKey }) {
                       {current.hint}
                     </p>
                   )}
-                  <p className="mt-3 text-sm text-on-surface-variant">Choose one answer to continue.</p>
-                  <div className="quiz-answer-grid mt-5" role="group" aria-labelledby="quiz-question">
+                  <p className="mt-1.5 text-[15px] text-on-surface-variant">Tap the one most like you.</p>
+                  <div className="quiz-answer-grid mt-4" role="group" aria-labelledby="quiz-question">
                     {current.options.map((option, index) => <QuizOption key={option.title} option={option} index={index} selected={answers[step] === index} onSelect={() => selectOption(index)} />)}
                   </div>
 
-                  <div className="mt-8 flex justify-between items-center gap-4">
+                  <div className="mt-5 flex items-center justify-between gap-3">
                     <button
                       onClick={goPrev}
                       disabled={step === 0}
-                      className="flex-1 h-14 px-2 rounded-full border-2 border-primary text-primary font-label-lg text-base sm:text-lg font-semibold flex items-center justify-center gap-1 sm:gap-2 hover:bg-primary/5 transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent"
+                      className="flex-1 h-12 px-2 rounded-full border border-primary text-primary font-label-lg text-base sm:text-lg font-semibold flex items-center justify-center gap-1 sm:gap-2 hover:bg-primary/5 transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent"
                     >
                       <Icon name="arrow_back" className="text-xl sm:text-2xl" />
                       <span className="sm:hidden">Back</span>
                       <span className="hidden sm:inline">Previous</span>
                     </button>
                     <button
-                      onClick={goNext}
+                      onClick={started ? goNext : continueFromIntro}
                       disabled={!hasAnswered}
-                      className="flex-1 h-14 px-2 rounded-full bg-primary text-on-primary font-label-lg text-base sm:text-lg font-semibold flex items-center justify-center gap-1 sm:gap-2 shadow-lg active:scale-95 transition-all disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100"
+                      className="flex-1 h-12 px-2 rounded-full bg-primary text-on-primary font-label-lg text-base sm:text-lg font-semibold flex items-center justify-center gap-1 sm:gap-2 shadow-lg active:scale-95 transition-all disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100"
                     >
                       <span className="sm:hidden">{step === total - 1 ? 'Results' : 'Next'}</span>
                       <span className="hidden sm:inline">{step === total - 1 ? 'See Results' : 'Next Question'}</span>
                       <Icon name="arrow_forward" className="text-xl sm:text-2xl" />
                     </button>
                   </div>
-                  {!hasAnswered && (
-                    <p className="text-center text-label-md font-label-md text-on-surface-variant mt-4">
-                      Choose an option to continue
-                    </p>
-                  )}
                 </div>
               </div>
-            </section>
           </div>
-          )}
-          </>
         ) : (
           <div className="space-y-5">
             {/* Result summary - the quiz's own explanation of why these paths fit. */}
@@ -471,46 +329,46 @@ function CareerQuizSession({ user, track, storageKey }) {
               </svg>
               <div className="relative">
                 <div className="flex flex-wrap items-start justify-between gap-4">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-white/85">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[14px] font-semibold text-white/85">
                     <Icon name={resultCopy.icon || 'explore'} className="text-[15px]" aria-hidden="true" />
-                    Career areas to explore
+                    You answered every question
                   </span>
                   <button
                     type="button"
                     onClick={retake}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-white/25 bg-[#1a2614]/60 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    className="inline-flex items-center min-h-11 gap-1.5 rounded-full border border-white/25 bg-[#1a2614]/60 px-4 text-[15px] font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
                     <Icon name="refresh" className="text-[17px]" aria-hidden="true" />
-                    Retake quiz
+                    Start again
                   </button>
                 </div>
                 <h1
                   id="quiz-result-title"
                   className="mt-5 max-w-3xl break-words font-headline-lg text-[28px] font-bold leading-[1.1] tracking-[-0.02em] md:text-[36px]"
                 >
-                  Your Next Chapter Starts Here.
+                  Your results
                 </h1>
                 <p className="mt-3 max-w-2xl text-[15px] font-semibold text-white">{resultCopy.title}</p>
                 <p className="mt-1 max-w-2xl text-[15px] leading-relaxed text-white/75">{resultCopy.desc}</p>
                 <div className="mt-4 max-w-2xl rounded-xl border border-white/15 bg-white/5 p-3.5">
                   <p className="text-sm font-semibold text-white">
-                    Your interest profile: {profileLabels}
+                    You are: {profileLabels}
                   </p>
                 </div>
                 <div className="mt-6 flex flex-wrap gap-2.5">
                   {track !== 'PRIMARY' && (
                     <Link
                       to="/scholarships"
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-[#1a2614] transition-colors hover:bg-[#eef4e6]"
+                      className="inline-flex min-h-12 grow items-center justify-center gap-1.5 rounded-full bg-white px-5 text-[16px] sm:grow-0 font-semibold text-[#1a2614] transition-colors hover:bg-[#eef4e6]"
                     >
-                      Find matching scholarships <Icon name="arrow_forward" className="text-[17px]" aria-hidden="true" />
+                      Find money <Icon name="arrow_forward" className="text-[17px]" aria-hidden="true" />
                     </Link>
                   )}
                   <Link
                     to="/ai-chat"
-                    className="inline-flex items-center rounded-xl bg-[#2d5a0e] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#244a0b]"
+                    className="inline-flex min-h-12 grow items-center justify-center rounded-full bg-[#2d5a0e] px-5 text-[16px] sm:grow-0 font-semibold text-white transition-colors hover:bg-[#244a0b]"
                   >
-                    Talk it through with the AI Counsellor
+                    Talk to a counsellor
                   </Link>
                 </div>
               </div>
@@ -518,7 +376,7 @@ function CareerQuizSession({ user, track, storageKey }) {
 
             <details className="rounded-xl border border-[#e3e5dc] bg-white text-left">
               <summary className="cursor-pointer px-4 py-3.5 text-sm font-semibold text-[#1a2614]">
-                How these results are calculated
+                How we worked this out
               </summary>
               <div className="border-t border-[#e3e5dc] px-4 py-3.5 text-sm leading-relaxed text-on-surface-variant">
                 <p>
@@ -600,7 +458,7 @@ function CareerQuizSession({ user, track, storageKey }) {
               <div className="grid items-start gap-6 text-left lg:grid-cols-[15rem_minmax(0,1fr)]">
                 <section aria-labelledby="suggested-fields-title">
                   <div className="mb-4 border-b border-[#e3e5dc] pb-4">
-                    <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-primary">Your results</p>
+                    <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-primary">Your results</p>
                     <h2 id="suggested-fields-title" className="mt-1 font-headline-md text-[20px] font-semibold text-[#1a2614]">
                       Explore fields
                     </h2>
@@ -624,7 +482,7 @@ function CareerQuizSession({ user, track, storageKey }) {
                             }`}
                           >
                             <span
-                            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[11px] font-semibold ${
+                            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[13px] font-semibold ${
                               active ? 'bg-[#cfe6b4] text-[#1a2614]' : 'bg-[#f1f4ee] text-on-surface-variant'
                             }`}
                             >
@@ -658,7 +516,7 @@ function CareerQuizSession({ user, track, storageKey }) {
                   <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-5">
                     <div className="min-w-0">
                       {selectedPathId === careerPaths[0]?.id && (
-                        <span className="mb-2 inline-block rounded-md bg-[#e3f0d6] px-2 py-0.5 text-[11px] font-semibold text-[#285000]">
+                        <span className="mb-2 inline-block rounded-md bg-[#e3f0d6] px-2 py-0.5 text-[13px] font-semibold text-[#285000]">
                           Top match
                         </span>
                       )}
@@ -687,11 +545,6 @@ function CareerQuizSession({ user, track, storageKey }) {
                     expandable
                     fieldLink={`/career-fields/${selectedPath.id}`}
                     sections={QUIZ_SECTIONS}
-                    matchContext={{
-                      interestTitle: RIASEC_TYPES[riasecProfile.rankedTypes[0]]?.title,
-                      interestDescription: RIASEC_TYPES[riasecProfile.rankedTypes[0]]?.description,
-                      fieldTitle: selectedPath.title,
-                    }}
                   />
                   <p className="mt-5 border-t border-[#eeefe8] pt-4 text-sm leading-relaxed text-on-surface-variant">
                     These fields match the kinds of activities you chose most often in the quiz. They are ideas to
@@ -717,7 +570,7 @@ function CareerQuizSession({ user, track, storageKey }) {
                 <p className="mb-5 text-body-md text-on-surface-variant">
                   {recError
                     ? 'Please check your connection and try again. Your quiz result above is saved on this page.'
-                    : "We're still adding careers for this result. In the meantime, the AI Career Counsellor can talk through options with you."}
+                    : "We're still adding careers for this result. In the meantime, a counsellor can talk through options with you."}
                 </p>
                 {recError ? (
                   <button
@@ -730,7 +583,7 @@ function CareerQuizSession({ user, track, storageKey }) {
                   </button>
                 ) : (
                   <Link to="/ai-chat" className="read-more-link">
-                    Talk to the AI Career Counsellor <Icon name="arrow_forward" className="text-base" aria-hidden="true" />
+                    Talk to a counsellor <Icon name="arrow_forward" className="text-base" aria-hidden="true" />
                   </Link>
                 )}
               </section>

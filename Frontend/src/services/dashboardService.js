@@ -59,7 +59,7 @@ async function fetchYouthSummary() {
 
   const quickActions = [
     { label: 'Take Career Quiz', to: '/career-quiz', icon: 'psychology' },
-    { label: 'Chat with AI Counsellor', to: '/ai-chat', icon: 'smart_toy' },
+    { label: 'Talk to a counsellor', to: '/ai-chat', icon: 'smart_toy' },
     { label: 'Browse Scholarships', to: '/scholarships', icon: 'school' },
   ]
 

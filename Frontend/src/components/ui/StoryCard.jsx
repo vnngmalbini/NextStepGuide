@@ -92,7 +92,7 @@ export default function StoryCard({ story, featured = false }) {
               fallback={<Icon name="auto_stories" className="text-primary text-[96px] opacity-40" />}
             />
             <div className="absolute top-4 left-4">
-              <span className="bg-primary px-3 py-1 text-white rounded-full text-[10px] font-bold uppercase tracking-wider">
+              <span className="bg-primary px-3 py-1 text-white rounded-full text-[13px] font-bold uppercase tracking-wider">
                 Featured
               </span>
             </div>
@@ -137,7 +137,7 @@ export default function StoryCard({ story, featured = false }) {
             />
           </div>
           {story.region && (
-            <span className="bg-surface-container text-on-secondary-container px-3 py-1 rounded-full text-label-sm font-label-sm">
+            <span className="bg-surface-container text-on-secondary-container px-3 py-1 rounded-full text-caption font-label-sm">
               {story.region}
             </span>
           )}

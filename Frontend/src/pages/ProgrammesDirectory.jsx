@@ -2,12 +2,20 @@ import ErrorState, { ErrorNotice } from '../components/ui/ErrorState'
 import { useSearchParams, Link } from 'react-router-dom'
 import { useApiResource } from '../hooks/useApiResource'
 import { CardGridSkeleton } from '../components/ui/Skeleton'
-import CareerRoleLinks from '../components/career/CareerRoleLinks'
+import Icon from '../components/ui/Icon'
+import EmptyState from '../components/ui/EmptyState'
+import Pager from '../components/ui/Pager'
+import PhotoHero, { photoSources } from '../components/ui/PhotoHero'
+import { primaryButton, secondaryButton } from '../components/ui/buttonStyles'
+import { subjectPhoto } from '../data/subjectPhotos'
 
 const LEVELS = {
   bachelors: "Bachelor’s", masters: "Master’s", doctorate: 'Doctoral', hnd: 'HND',
   diploma: 'Diploma', certificate: 'Certificate', foundation: 'Foundation / Access', secondary: 'Secondary', other: 'Other',
 }
+
+
+const fieldClass = 'mt-1.5 w-full rounded-xl border border-outline bg-white px-4 py-3 text-[16px] text-[#14231a]'
 
 export default function ProgrammesDirectory() {
   const [params, setParams] = useSearchParams()
@@ -16,6 +24,7 @@ export default function ProgrammesDirectory() {
   query.set('summary', '1')
   const { data, loading, error, reload } = useApiResource(`/courses/?${query}`, { keepPreviousData: true })
   const page = Math.max(1, Number(params.get('page')) || 1)
+  const filtered = ['level', 'mode', 'qualification', 'campus'].some((key) => params.get(key))
   function submit(event) {
     event.preventDefault()
     const values = new URLSearchParams()
@@ -24,39 +33,67 @@ export default function ProgrammesDirectory() {
   }
   function move(step) { const next = new URLSearchParams(params); next.set('page', String(page + step)); setParams(next) }
   return (
-    <div className="mx-auto max-w-6xl space-y-6 px-5 py-10">
-      <h1 className="text-3xl font-bold text-[#14231a]">Programme directory</h1>
-      <p className="text-sm text-on-surface-variant">Explore listed qualifications and study options. Missing details are marked “Not published”; confirm current requirements with the institution.</p>
-      <form onSubmit={submit} className="grid gap-3 rounded-2xl border bg-white p-4 sm:grid-cols-2 lg:grid-cols-3">
-        <input aria-label="Search programmes or institution" name="search" defaultValue={params.get('search') || ''} placeholder="Programme or institution" className="rounded-lg border p-2" />
-        <select aria-label="Qualification level" name="level" defaultValue={params.get('level') || ''} className="rounded-lg border p-2">
-          <option value="">All levels</option>{[['bachelors', 'Bachelor’s'], ['masters', 'Master’s'], ['doctorate', 'Doctoral'], ['hnd', 'HND'], ['diploma', 'Diploma'], ['certificate', 'Certificate'], ['foundation', 'Foundation / Access'], ['secondary', 'Secondary'], ['other', 'Other']].map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-        </select>
-        <input aria-label="Qualification" name="qualification" defaultValue={params.get('qualification') || ''} placeholder="Qualification, e.g. BSc" className="rounded-lg border p-2" />
-        <input aria-label="Campus" name="campus" defaultValue={params.get('campus') || ''} placeholder="Campus" className="rounded-lg border p-2" />
-        <select aria-label="Study mode" name="mode" defaultValue={params.get('mode') || ''} className="rounded-lg border p-2"><option value="">All study modes</option>{['full-time', 'part-time', 'morning', 'evening', 'weekend', 'distance', 'online', 'sandwich'].map((mode) => <option key={mode}>{mode}</option>)}</select>
-        <button className="pressable rounded-lg bg-primary px-4 py-2 font-semibold text-white hover:bg-[#2f5c00]">Search & filter</button>
-      </form>
-      <p role="status" className="text-sm">{data ? `${data.count} listed programmes` : ''} {loading && (data ? 'Updating…' : 'Loading programmes…')}</p>
-      {error && (data ? <ErrorNotice message={error} onRetry={reload} /> : <ErrorState title="We couldn't load the programmes" message={error} onRetry={reload} />)}
+    <div className="mx-auto max-w-7xl px-margin-mobile py-4 md:px-8 md:py-8">
+      <PhotoHero photo="step-institutions" focus="55% 40%" title="Find a course" text="Type a course or school name.">
+        <form onSubmit={submit} className="w-full">
+          <div className="flex gap-2">
+            <label className="min-w-0 flex-1">
+              <span className="sr-only">Course or school name</span>
+              <input type="search" name="search" defaultValue={params.get('search') || ''} key={params.get('search') || ''} placeholder="e.g. Nursing" className="w-full rounded-full border border-outline bg-white px-5 py-3 text-[16px]" />
+            </label>
+            <button aria-label="Search" className={`${primaryButton} max-sm:!w-12 max-sm:!px-0`}><Icon name="search" className="text-[24px]" /><span className="hidden sm:inline">Search</span></button>
+          </div>
+          <details className="mt-3" open={filtered || undefined}>
+            <summary className="inline-flex items-center gap-2 text-[16px] font-semibold text-primary"><Icon name="tune" className="text-[20px]" />More choices</summary>
+            <div className="mt-1 grid gap-3 sm:grid-cols-2">
+              <label className="text-[15px] font-medium">Level
+                <select name="level" defaultValue={params.get('level') || ''} className={fieldClass}>
+                  <option value="">All levels</option>
+                  {Object.entries(LEVELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                </select>
+              </label>
+              <label className="text-[15px] font-medium">How you study
+                <select name="mode" defaultValue={params.get('mode') || ''} className={fieldClass}>
+                  <option value="">Any way</option>
+                  {['full-time', 'part-time', 'morning', 'evening', 'weekend', 'distance', 'online', 'sandwich'].map((mode) => <option key={mode} value={mode}>{mode[0].toUpperCase() + mode.slice(1)}</option>)}
+                </select>
+              </label>
+              <label className="text-[15px] font-medium">Certificate
+                <input name="qualification" defaultValue={params.get('qualification') || ''} placeholder="e.g. BSc" className={fieldClass} />
+              </label>
+              <label className="text-[15px] font-medium">Campus
+                <input name="campus" defaultValue={params.get('campus') || ''} placeholder="e.g. Tamale" className={fieldClass} />
+              </label>
+            </div>
+          </details>
+        </form>
+      </PhotoHero>
+
+      <p role="status" className="mt-6 text-[16px] text-on-surface-variant">{data ? `${data.count} courses` : ''} {loading && (data ? 'Updating…' : 'Loading courses…')}</p>
+      {error && (data ? <ErrorNotice className="mt-4" message={error} onRetry={reload} /> : <ErrorState className="mt-4" title="We couldn't load the courses" message={error} onRetry={reload} />)}
       {loading && !data ? <CardGridSkeleton count={6} /> : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {(data?.results ?? []).map(course => (
-            <article key={course.id} className="flex min-w-0 flex-col gap-2 rounded-2xl border border-outline-variant/60 bg-white p-5">
-              <h2 className="break-words text-lg font-bold text-[#14231a]">{course.title}</h2>
-              <Link to={`/institutions/${course.institution_id}`} className="break-words text-sm text-primary underline">{course.institution_name}</Link>
-              <p className="text-sm text-on-surface-variant">{[LEVELS[course.level], course.duration, course.faculty].filter(Boolean).join(' · ')}</p>
-              {course.cutoff_point && <p className="text-sm text-on-surface-variant">Reported cut-off {course.cutoff_point}</p>}
-              <CareerRoleLinks
-                careers={course.careers ?? []}
-              />
-              <Link to={`/courses/${course.id}`} className="mt-auto flex min-h-11 items-center self-start text-sm font-semibold text-primary underline">View programme details</Link>
-            </article>
+        <div className="mt-4 grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {(data?.results ?? []).map((course) => (
+            <Link key={course.id} to={`/courses/${course.id}`} className="photo-zoom group flex min-w-0 overflow-hidden rounded-3xl border border-outline-variant/50 bg-white shadow-[0_8px_24px_rgba(20,35,26,0.06)] sm:flex-col sm:!items-stretch">
+              <span className="block w-24 shrink-0 self-stretch overflow-hidden bg-[#dfe6d8] sm:h-40 sm:w-full">
+                <img {...photoSources(subjectPhoto(course.title))} sizes="(min-width: 640px) 33vw, 96px" alt="" loading="lazy" decoding="async" className="h-full w-full max-w-none object-cover object-[50%_30%]" />
+              </span>
+              <span className="flex min-w-0 flex-1 flex-col gap-1 p-3.5 sm:p-5">
+                <span className="line-clamp-4 break-words text-[16px] font-bold leading-snug text-[#14231a] group-hover:text-primary sm:text-[19px]">{course.title}</span>
+                <span className="line-clamp-2 break-words text-[15px] text-on-surface-variant">{course.institution_name}</span>
+                <span className="text-[15px] text-on-surface-variant">{[LEVELS[course.level], course.duration].filter(Boolean).join(' · ')}</span>
+                {course.cutoff_point && <span className="mt-1 w-fit rounded-full bg-[#fbf1dc] px-3 py-1 text-caption font-semibold text-[#5c3c00]">Reported cut-off {course.cutoff_point}</span>}
+              </span>
+            </Link>
           ))}
         </div>
       )}
-      {!loading && !error && !data?.count && <p>No programmes match your filters.</p>}
-      <nav aria-label="Programme pages" className="flex items-center justify-center gap-4"><button disabled={loading || page <= 1} onClick={() => move(-1)} className="rounded-lg border px-4 py-2 disabled:opacity-40">Previous</button><span>Page {page}</span><button disabled={loading || !data?.next} onClick={() => move(1)} className="rounded-lg border px-4 py-2 disabled:opacity-40">Next</button></nav>
+      {!loading && !error && !data?.count && (
+        <EmptyState className="mt-4" title="No course found" text="Try a shorter word, or clear your choices.">
+          <button type="button" onClick={() => setParams({})} className={secondaryButton}>Clear and see all</button>
+        </EmptyState>
+      )}
+      <Pager label="Course pages" page={page} hasNext={Boolean(data?.next)} loading={loading} onPage={(n) => { move(n - page); window.scrollTo(0, 0) }} />
     </div>
   )
 }

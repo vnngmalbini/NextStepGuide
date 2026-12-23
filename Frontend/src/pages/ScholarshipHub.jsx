@@ -1,3 +1,6 @@
+import EmptyState from '../components/ui/EmptyState'
+import PhotoHero, { photoSources } from '../components/ui/PhotoHero'
+import { primaryButton, secondaryButton } from '../components/ui/buttonStyles'
 import ErrorState, { ErrorNotice } from '../components/ui/ErrorState'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
@@ -64,8 +67,8 @@ function deadlineStrip(s, status) {
     if (days === 0) return ['Closes today', date]
     return [`${days} ${days === 1 ? 'day' : 'days'} left`, date]
   }
-  if (s.is_rolling) return ['Rolling deadline', 'No fixed date']
-  return ['Deadline not published', '']
+  if (s.is_rolling) return ['Open all year', '']
+  return ['Ask for the date', '']
 }
 
 function FilterSelect({ id, label, allLabel, options, value, onChange }) {
@@ -73,7 +76,7 @@ function FilterSelect({ id, label, allLabel, options, value, onChange }) {
   const isActive = value !== ALL
   return (
     <div className="space-y-1.5">
-      <label htmlFor={id} className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-on-surface-variant">
+      <label htmlFor={id} className="block text-[15px] font-medium text-[#14231a]">
         {label}
       </label>
       <div className="relative">
@@ -134,15 +137,6 @@ function SectionHeading({ title, dot = false, right, children }) {
   )
 }
 
-function InfoTile({ label, value }) {
-  return (
-    <div className="rounded-lg bg-[#f4f5f0] px-3 py-2.5">
-      <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-on-surface-variant">{label}</p>
-      <p className="mt-0.5 text-sm font-semibold text-[#1a2614]">{value}</p>
-    </div>
-  )
-}
-
 function ScholarshipCard({ s }) {
   const status = getStatus(s)
   const closed = status === STATUS.CLOSED
@@ -150,105 +144,56 @@ function ScholarshipCard({ s }) {
   const [stripLeft, stripRight] = deadlineStrip(s, status)
   const levels = (s.study_levels ?? []).map((l) => STUDY_LEVEL_LABELS[l]).filter(Boolean)
   const shownLevels = levels.length ? levels.slice(0, 2) : [s.education_level].filter(Boolean)
-  const eligibilitySummary = s.eligibility?.length ? s.eligibility.join(' ') : s.eligibility_criteria || s.description
 
   return (
-    <article
-      className={`flex flex-col overflow-hidden rounded-2xl border border-[#e3e5dc] bg-white shadow-[0_1px_2px_rgba(26,38,20,0.04)] transition-shadow duration-300 hover:shadow-[0_12px_32px_rgba(26,38,20,0.08)] ${
-        closed ? 'opacity-70' : ''
-      }`}
-    >
-      <div className={`flex items-center justify-between gap-3 px-5 py-3 text-[13px] ${STRIP_STYLES[status]}`}>
-        <span className="flex items-center gap-1.5 font-semibold">
-          <Icon name={closed ? 'lock' : 'schedule'} className="text-[16px]" />
+    <article className={`photo-zoom flex h-full flex-col overflow-hidden rounded-3xl border border-outline-variant/50 bg-white shadow-[0_8px_24px_rgba(20,35,26,0.06)] ${closed ? 'grayscale-[0.6]' : ''}`}>
+      <div className="relative h-40 overflow-hidden bg-[#dfe6d8]">
+        <img {...photoSources(cardPhoto(s))} sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw" alt="" loading="lazy" decoding="async" className="h-full w-full max-w-none object-cover object-[50%_30%]" />
+        <span className={`absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[15px] font-semibold shadow-sm ${STRIP_STYLES[status]}`}>
+          <Icon name={closed ? 'lock' : 'schedule'} className="text-[18px]" />
           {stripLeft}
         </span>
-        {stripRight && <span className="text-[#1a2614]/80">{stripRight}</span>}
+        {s.is_featured && !closed && <span className="glass absolute right-3 top-3 rounded-full px-3 py-1 text-caption font-semibold text-[#14231a]">Featured</span>}
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <div className="mb-3 flex flex-wrap items-center gap-1.5">
-          {shownLevels.map((level) => (
-            <span key={level} className="rounded-md bg-primary px-2 py-0.5 text-xs font-semibold text-white">
-              {level}
-            </span>
-          ))}
-          {next?.label && (
-            <span className="rounded-md bg-[#efefea] px-2 py-0.5 text-xs font-medium text-on-surface-variant">{next.label}</span>
-          )}
-          {s.is_featured && !closed && (
-            <span className="inline-flex items-center gap-1 rounded-md bg-[#e3f0d6] px-2 py-0.5 text-xs font-semibold text-[#285000]">
-              <Icon name="star" className="text-[13px]" filled />
-              Featured
-            </span>
-          )}
-        </div>
-
-        <h3 className="font-headline-md text-[20px] font-semibold leading-snug text-[#1a2614]">
-          <Link to={`/scholarships/${s.id}`} className="hover:text-primary">
-            {s.title}
-          </Link>
+        <h3 className="break-words font-headline-md text-[20px] font-bold leading-snug text-[#14231a]">
+          <Link to={`/scholarships/${s.id}`} className="hover:text-primary">{s.title}</Link>
         </h3>
-        {s.provider && <p className="mt-1 text-sm text-on-surface-variant">{s.provider}</p>}
-        <p className="mt-2 text-xs text-on-surface-variant">{s.verification_status === 'verified' && s.source_url && s.last_verified_at ? `Source review recorded: ${formatShortDate(s.last_verified_at)}` : 'Source review pending — confirm with provider'}</p>
+        {s.provider && <p className="mt-1 text-[15px] text-on-surface-variant">{s.provider}</p>}
 
-        <div className="mt-4 grid grid-cols-2 gap-2">
-          <InfoTile label="Funding" value={FUNDING_LABELS[s.funding_type] ?? 'Not specified'} />
-          <InfoTile label="Study in" value={DESTINATION_LABELS[s.destination] ?? 'Various'} />
-        </div>
+        <ul className="mb-5 mt-4 space-y-2 text-[16px] text-[#2f3b30]">
+          {shownLevels.length > 0 && <li className="flex items-center gap-2.5"><Icon name="school" className="text-[22px] text-primary" />{shownLevels.join(', ')}</li>}
+          {FUNDING_LABELS[s.funding_type] && !/not specified/i.test(FUNDING_LABELS[s.funding_type]) && <li className="flex items-center gap-2.5"><Icon name="payments" className="text-[22px] text-primary" />{FUNDING_LABELS[s.funding_type]}</li>}
+          <li className="flex items-center gap-2.5"><Icon name="location_on" className="text-[22px] text-primary" />{DESTINATION_LABELS[s.destination] ?? 'Various places'}</li>
+          {stripRight && <li className="flex items-center gap-2.5"><Icon name="event" className="text-[22px] text-primary" />{next?.label ? `${next.label}: ` : ''}{stripRight}</li>}
+        </ul>
 
-        <div className="mt-4 flex-1">
-          {eligibilitySummary && (
-            <>
-              <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-on-surface-variant">Eligibility</p>
-              <p className="mt-1 line-clamp-3 text-sm leading-relaxed text-[#3a4232]">{eligibilitySummary}</p>
-            </>
-          )}
-          {s.career_path?.title && (
-            <p className="mt-3 flex items-center gap-1.5 text-xs text-on-surface-variant">
-              <Icon name="work" className="text-[15px]" /> Related career: {s.career_path.title}
-            </p>
-          )}
-        </div>
-
-        <p className="mt-5 flex items-center gap-1.5 text-sm font-semibold text-[#1a2614]">
-          <Icon name="event" className="text-[17px] text-primary" />
-          {next
-            ? `Deadline: ${formatShortDate(next.date)}`
-            : s.is_rolling
-              ? 'Rolling deadline'
-              : 'Deadline not published'}
-        </p>
-
-        <div className="mt-4 flex gap-2.5">
-          <Link
-            to={`/scholarships/${s.id}`}
-            className="flex flex-1 items-center justify-center rounded-xl border border-[#d5d9cc] px-3 py-2.5 text-sm font-medium text-[#1a2614] transition-colors hover:bg-[#f4f5f0]"
-          >
-            View details
-          </Link>
-          {closed ? (
-            <span className="flex flex-[1.4] cursor-not-allowed items-center justify-center rounded-xl bg-[#efefea] px-3 py-2.5 text-sm font-semibold text-on-surface-variant">
-              Closed
-            </span>
-          ) : s.application_url ? (
-            <a
-              href={s.application_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex flex-[1.4] items-center justify-center gap-1.5 rounded-xl bg-primary px-3 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#2d5700] active:scale-[0.98]"
-            >
-              Apply now <Icon name="arrow_outward" className="text-[16px]" />
+        <div className="mt-auto flex flex-wrap gap-2.5">
+          {!closed && s.application_url && (
+            <a href={s.application_url} target="_blank" rel="noopener noreferrer" aria-label={`Apply for ${s.title}`} className={`${primaryButton} flex-1`}>
+              Apply <Icon name="open_in_new" className="text-[20px]" />
             </a>
-          ) : (
-            <span className="flex flex-[1.4] items-center justify-center rounded-xl bg-[#efefea] px-3 py-2.5 text-sm font-medium text-on-surface-variant">
-              No link yet
-            </span>
           )}
+          <Link to={`/scholarships/${s.id}`} aria-label={`See more about ${s.title}`} className={`${secondaryButton} flex-1`}>See more</Link>
         </div>
+        <p className="mt-3 text-caption text-on-surface-variant">
+          {s.verification_status === 'verified' && s.source_url && s.last_verified_at ? `Checked ${formatShortDate(s.last_verified_at)}` : 'Ask the provider to confirm.'}
+        </p>
       </div>
     </article>
   )
+}
+
+// Pictures of students at each stage, varied so a list isn't one repeated photo.
+const LEVEL_PHOTOS = {
+  young: ['step-discover', 'students-robotics', 'pupils-laptop'],
+  older: ['step-institutions', 'lab-students', 'computer-class', 'women-laptop', 'student-laptop', 'step-scholarships'],
+}
+function cardPhoto(s) {
+  const groups = levelGroupsOf(s)
+  const list = groups.length && groups.every((group) => /jhs|shs/i.test(group)) ? LEVEL_PHOTOS.young : LEVEL_PHOTOS.older
+  return list[[...(s.title ?? '')].reduce((n, c) => n + c.charCodeAt(0), 0) % list.length]
 }
 
 /** One sub-section per level group (JHS, SHS, Tertiary). Groups with no
@@ -348,8 +293,9 @@ export default function ScholarshipHub() {
     .filter((s) => getStatus(s) === STATUS.CLOSED)
     .sort((a, b) => (getNextDeadline(b)?.date ?? 0) - (getNextDeadline(a)?.date ?? 0))
   const closingSoon = active.filter((s) => getStatus(s) === STATUS.CLOSING_SOON)
+  // Already shown at the top, so not repeated in the list below.
+  const laterOnes = active.filter((s) => getStatus(s) !== STATUS.CLOSING_SOON)
   const featured = active.filter((s) => s.is_featured)
-  const recentlyAdded = [...active].sort((a, b) => new Date(b.created_at) - new Date(a.created_at)).slice(0, 3)
   const profile = { levels: getProfileLevels(user?.educationLevel), fields: [] }
   const profileMatches = active.filter((s) => mayMatchProfile(s, profile))
 
@@ -365,19 +311,8 @@ export default function ScholarshipHub() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-margin-mobile py-8 md:px-10 md:py-10">
-      {/* Header */}
-      <header className="mb-7 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-        <div className="max-w-2xl">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-primary">Scholarships</p>
-          <h1 className="font-headline-lg text-[32px] font-bold leading-[1.1] tracking-[-0.02em] text-[#1a2614] md:text-[40px]">
-            Funding that moves you forward
-          </h1>
-          <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-on-surface-variant">
-            Explore scholarship listings and their source and review details. Confirm availability, deadlines, and eligibility on the provider’s website before applying.
-          </p>
-        </div>
-      </header>
+    <div className="mx-auto max-w-7xl px-margin-mobile py-4 md:px-8 md:py-8">
+      <PhotoHero photo="step-scholarships" focus="70% 25%" title="Find money for school" text="Always check the date on the provider’s website before you apply." className="mb-6" />
 
       {/* Level tabs + more filters */}
       <div className="mb-10">
@@ -387,15 +322,15 @@ export default function ScholarshipHub() {
         <div className="relative w-full lg:order-2 lg:w-[320px] lg:shrink-0">
           <Icon name="search" className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[20px] text-outline" />
           <input
-            className="w-full rounded-full border border-[#dfe2d8] bg-white py-3 pl-11 pr-4 text-sm text-[#1a2614] placeholder:text-outline focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
-            placeholder="Search by name, country or field"
+            className="w-full rounded-full border border-[#dfe2d8] bg-white py-3 pl-11 pr-4 text-[16px] text-[#1a2614] placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+            placeholder="Search scholarships"
             aria-label="Search scholarships"
             type="search"
             value={searchInput}
             onChange={(e) => setDraft({ source: search, value: e.target.value })}
           />
         </div>
-        <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] lg:order-1 [&::-webkit-scrollbar]:hidden" role="group" aria-label="Filter by study level">
+        <div className="chip-row lg:order-1" role="group" aria-label="Filter by study level">
           <Pill active={level === ALL} onClick={() => setLevel(ALL)}>
             All
           </Pill>
@@ -443,7 +378,7 @@ export default function ScholarshipHub() {
           )}
           {!filtering && closingSoon.length > 0 && (
             <section className="mb-14">
-              <SectionHeading dot title="Closing soon" right={`${closingSoon.length} closing within ${CLOSING_SOON_DAYS} days`} />
+              <SectionHeading dot title="Closing soon" right={`Next ${CLOSING_SOON_DAYS} days`} />
               <CardGrid items={closingSoon} />
             </section>
           )}
@@ -457,9 +392,9 @@ export default function ScholarshipHub() {
 
           {!filtering && profile.levels.length > 0 && (
             <section className="mb-14">
-              <SectionHeading title="May match your profile" right={`${profileMatches.length} matches`}>
+              <SectionHeading title="For your level" right={`${profileMatches.length} matches`}>
                 <p className="mt-2 max-w-2xl text-sm text-on-surface-variant">
-                  Based on your education level. Please review the official eligibility requirements before applying.
+                  Check that you qualify before you apply.
                 </p>
               </SectionHeading>
               {profileMatches.length ? (
@@ -473,11 +408,11 @@ export default function ScholarshipHub() {
           )}
 
           {filtering && <section className="mb-14" aria-label="Filtered scholarships">
-            <SectionHeading title="Matching scholarships" right={`${matches.length} results`}><p className="mt-2 text-sm text-on-surface-variant">Results match your selected filters. Closed listings are marked so you can plan for future application rounds.</p></SectionHeading>
-            {matches.length ? <CardGrid items={matches} /> : <div className="rounded-xl bg-surface-container-low p-8 text-center"><p>No scholarships match these filters.</p><button type="button" onClick={clearFilters} className="mt-3 font-semibold text-primary underline">Clear filters</button></div>}
+            <SectionHeading title="What we found" right={`${matches.length} results`}><p className="mt-2 text-sm text-on-surface-variant">Closed ones often open again next year.</p></SectionHeading>
+            {matches.length ? <CardGrid items={matches} /> : <EmptyState photo="step-discover" title="Nothing found" text="Try fewer choices or another word."><button type="button" onClick={clearFilters} className={secondaryButton}>Clear and see all</button></EmptyState>}
           </section>}
-          {!filtering && <section className="mb-14">
-            <SectionHeading title={filtering ? 'Results' : 'All open scholarships'} right={`${active.length} open`} />
+          {!filtering && (laterOnes.length > 0 || active.length === 0) && <section className="mb-14">
+            <SectionHeading title={closingSoon.length ? 'More scholarships' : 'All open scholarships'} right={`${laterOnes.length} open`} />
             {active.length === 0 ? (
               <p className="py-12 text-center text-sm text-on-surface-variant">
                 {filtering
@@ -486,19 +421,12 @@ export default function ScholarshipHub() {
               </p>
             ) : (
               <GroupedCards
-                items={active}
-                groups={shownGroups}
+                items={laterOnes}
+                groups={shownGroups.filter((g) => laterOnes.some((s) => levelGroupsOf(s).includes(g.key)))}
                 emptyText={(label) => `No open ${label} scholarships right now.`}
               />
             )}
           </section>}
-
-          {!filtering && active.length > 3 && (
-            <section className="mb-14">
-              <SectionHeading title="Recently added" />
-              <CardGrid items={recentlyAdded} />
-            </section>
-          )}
 
           {!filtering && closed.length > 0 && (
             <section className="mb-14">
@@ -516,7 +444,7 @@ export default function ScholarshipHub() {
                 }
               >
                 <p className="mt-2 text-sm text-on-surface-variant">
-                  Deadlines that have passed. Many scholarships open again each year, so use these to plan ahead.
+                  Many open again next year.
                 </p>
               </SectionHeading>
               {showClosed && (

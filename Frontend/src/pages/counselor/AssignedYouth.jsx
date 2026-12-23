@@ -21,14 +21,14 @@ const RISK_STYLES = {
 function RiskBadge({ risk }) {
   if (!risk) {
     return (
-      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-label-sm text-label-sm bg-surface-container-highest text-on-surface-variant">
+      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-label-sm text-caption bg-surface-container-highest text-on-surface-variant">
         Not yet assessed
       </span>
     )
   }
   const style = RISK_STYLES[risk] || RISK_STYLES.Moderate
   return (
-    <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-label-sm text-label-sm ${style.badge}`}>
+    <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-label-sm text-caption ${style.badge}`}>
       <span className={`w-2 h-2 rounded-full ${style.dot}`} />
       {style.label}
     </span>
@@ -74,11 +74,11 @@ export default function AssignedYouth() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-xl">
         <div>
           <nav className="flex items-center gap-2 text-on-surface-variant mb-2">
-            <span className="font-label-sm text-label-sm">Classroom</span>
+            <span className="font-label-sm text-caption">Classroom</span>
             <Icon name="chevron_right" className="text-sm" />
-            <span className="font-label-sm text-label-sm text-primary font-bold">Assigned Youth</span>
+            <span className="font-label-sm text-caption text-primary font-bold">Assigned Youth</span>
           </nav>
-          <h2 className="font-headline-lg text-headline-lg text-on-surface mb-2">Assigned Youth</h2>
+          <h1 className="font-headline-lg text-headline-lg text-on-surface mb-2">Assigned Youth</h1>
           <p className="font-body-md text-body-md text-on-surface-variant max-w-2xl">
             Monitor academic performance, attendance, and risk factors for the youth assigned to you.
           </p>
@@ -194,7 +194,7 @@ export default function AssignedYouth() {
         </div>
         {filteredStudents.length > 0 && (
           <div className="px-6 py-4 flex items-center justify-between border-t border-outline-variant bg-surface-container-low">
-            <span className="font-label-sm text-label-sm text-on-surface-variant">
+            <span className="font-label-sm text-caption text-on-surface-variant">
               Showing {filteredStudents.length} of {roster.length} students
             </span>
           </div>

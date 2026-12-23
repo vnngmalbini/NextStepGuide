@@ -1,244 +1,69 @@
+import { Link } from 'react-router-dom'
 import Icon from '../components/ui/Icon'
-import { imagekitUrl } from '../utils/imagekit'
+import PhotoHero from '../components/ui/PhotoHero'
+import PhotoCard from '../components/ui/PhotoCard'
+import { primaryButton, secondaryButton } from '../components/ui/buttonStyles'
 
-const PILLARS = [
-  {
-    icon: 'psychology',
-    title: 'Empowerment',
-    description:
-      'We help young people discover their strengths, find the careers that suit them and take charge of their own futures.',
-    variant: 'light',
-  },
-  {
-    icon: 'groups',
-    title: 'Community Growth',
-    description:
-      'Individual success is the engine for collective prosperity. When one young person grows, their entire community rises with them.',
-    variant: 'dark',
-  },
-  {
-    icon: 'verified',
-    title: 'Integrity & Trust',
-    description:
-      'We aim to make guidance traceable to its sources, identify missing or outdated information, and distinguish educational guidance from official decisions.',
-    variant: 'light',
-  },
+const VALUES = [
+  { photo: 'step-discover', title: 'We help you see your strengths' },
+  { photo: 'agric-team', title: 'When you grow, your community grows' },
+  { photo: 'step-next', title: 'We show where facts come from' },
 ]
 
-const JOURNEY_STEPS = [
-  {
-    number: '01',
-    title: 'Discover',
-    description: 'Take our Career Discovery Quiz to find paths that match your strengths and local needs.',
-  },
-  {
-    number: '02',
-    title: 'Explore',
-    description: 'See the courses and schools that lead to each career, and ask the AI Career Counsellor or a mentor for advice.',
-  },
-  {
-    number: '03',
-    title: 'Get there',
-    description:
-      'Find scholarships and application forms for the path you have chosen, and learn from the career stories of others.',
-  },
+const CONTACT = [
+  { icon: 'call', label: '053 502 2447', href: 'tel:+233535022447' },
+  { icon: 'mail', label: 'deravee2602@gmail.com', href: 'mailto:deravee2602@gmail.com' },
 ]
 
-function PillarCard({ icon, title, description, variant }) {
-  const isDark = variant === 'dark'
-
+function Statement({ icon, title, short, full }) {
   return (
-    <div
-      className={
-        isDark
-          ? 'bg-primary-container p-lg rounded-xl shadow-lg flex flex-col gap-md text-white transition-transform duration-300 hover:-translate-y-2'
-          : 'bg-surface-container-lowest p-lg rounded-xl shadow-[0px_4px_20px_rgba(13,31,8,0.05)] flex flex-col gap-md transition-transform duration-300 hover:-translate-y-2'
-      }
-    >
-      <div
-        className={
-          isDark
-            ? 'w-12 h-12 bg-secondary rounded-full flex items-center justify-center'
-            : 'w-12 h-12 bg-secondary-container rounded-full flex items-center justify-center'
-        }
-      >
-        <Icon name={icon} className={isDark ? 'text-secondary-fixed' : 'text-secondary'} />
-      </div>
-      <h3 className={isDark ? 'font-headline-sm text-headline-sm' : 'font-headline-sm text-headline-sm text-primary'}>
-        {title}
-      </h3>
-      <p className={isDark ? 'font-body-md text-on-primary-container' : 'font-body-md text-on-surface-variant'}>
-        {description}
-      </p>
+    <div className="rounded-3xl border border-outline-variant/50 bg-white p-6 md:p-8">
+      <Icon name={icon} className="text-[32px] text-primary" />
+      <h2 className="mt-3 text-[24px] font-bold text-[#14231a]">{title}</h2>
+      <p className="mt-2 text-[18px] leading-relaxed text-[#2f3b30]">{short}</p>
+      <details className="mt-2">
+        <summary className="inline-flex items-center text-[16px] font-semibold text-primary">Read more</summary>
+        <p className="mt-1 text-[16px] leading-relaxed text-on-surface-variant">{full}</p>
+      </details>
     </div>
   )
 }
 
 export default function About() {
   return (
-    <>
-      {/* Hero Section */}
-      <section className="relative w-full h-[618px] flex items-center justify-center overflow-hidden">
-        <div
-          className="absolute inset-0 z-0 bg-contain bg-no-repeat bg-center bg-surface-container-low"
-          style={{
-            backgroundImage:
-              `url(${imagekitUrl('site/about-hero-1747889268735-31192c2a6df4.jpg', 'w-1600,q-80')})`,
-          }}
+    <div className="mx-auto max-w-7xl px-margin-mobile py-4 md:px-8 md:py-8">
+      <PhotoHero photo="teacher-outdoor" focus="35% 70%" title="Every young person can find a way" text="We help young people in Ghana find a career, a school and support.">
+        <Link to="/how-it-works" className={primaryButton}>See how it works <Icon name="arrow_forward" className="text-[20px]" /></Link>
+      </PhotoHero>
+
+      <div className="mt-8 grid auto-rows-fr gap-4 md:grid-cols-3 md:gap-5">
+        {VALUES.map((value) => <PhotoCard key={value.title} {...value} />)}
+      </div>
+
+      <div className="mt-8 grid auto-rows-fr gap-4 md:grid-cols-2 md:gap-5">
+        <Statement
+          icon="flag"
+          title="Our mission"
+          short="Turn information into opportunity."
+          full="To transform information into opportunity by equipping young people with the knowledge, guidance, resources, and connections they need to discover their potential, access education and career opportunities, secure scholarships, and find hope because no dream should die simply because the right opportunity was out of reach."
         />
-        <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/90 via-black/70 to-black/60" />
-        <div className="relative z-20 text-center px-margin-mobile max-w-4xl">
-          <h1 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-white mb-md drop-shadow-lg">
-            NextStepGuide - Where Ambition Meets Direction
-          </h1>
-          <p className="font-body-lg text-white/90 mb-lg max-w-2xl mx-auto drop-shadow-md">
-            Helping young people in rural Ghana discover careers that suit them, and find the courses, schools,
-            scholarships and mentors to get there.
-          </p>
-          <div className="flex flex-wrap justify-center gap-md">
-            <a
-              href="#our-story"
-              className="bg-secondary-fixed text-on-secondary-fixed font-bold px-lg py-md rounded-lg shadow-lg hover:scale-105 transition-transform inline-block"
-            >
-              Explore Our Story
-            </a>
-          </div>
-        </div>
-      </section>
+        <Statement
+          icon="visibility"
+          title="Our vision"
+          short="A future where every young person can build a good life."
+          full="To create a future where every young person, regardless of their background, location, or circumstances, can discover their potential, access the opportunities they need, and confidently build a meaningful future."
+        />
+      </div>
 
-      {/* Our Story / Movement Section */}
-      <section id="our-story" className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop py-xl">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-lg items-center">
-          <div className="order-2 md:order-1">
-            <span className="text-secondary font-label-lg uppercase tracking-wider mb-base block">Our Heritage</span>
-            <h2 className="font-headline-md text-headline-md text-primary mb-md">
-              More Than a Platform; It's a Movement
-            </h2>
-            <p className="font-body-lg text-on-surface-variant mb-md leading-relaxed">
-              NextStepGuide is more than a platform; it's a movement. Too many young people choose a course or a
-              career without knowing what suits them or what options exist. We help them discover their careers and
-              plan the steps to reach them.
-            </p>
-            <p className="font-body-lg text-on-surface-variant mb-lg leading-relaxed">
-              We believe every young person belongs here and that growth lifts the entire community. Our roots are
-              deep in the soil of Ghana, and our branches reach for a future where opportunity is not determined by
-              geography.
-            </p>
-          </div>
-          <div className="order-1 md:order-2">
-            <div className="relative rounded-xl overflow-hidden shadow-xl aspect-square">
-              <div
-                className="w-full h-full bg-contain bg-no-repeat bg-center bg-surface-container-low"
-                style={{
-                  backgroundImage:
-                    `url(${imagekitUrl('site/about-1-1655720348590-c739c860beed.jpg', 'w-1200,q-80')})`,
-                }}
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Mission & Vision Section */}
-      <section className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop pb-xl">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-lg">
-          <div className="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_4px_20px_rgba(13,31,8,0.05)] flex flex-col gap-md">
-            <div className="w-12 h-12 bg-secondary-container rounded-full flex items-center justify-center">
-              <Icon name="flag" className="text-secondary" />
-            </div>
-            <h3 className="font-headline-sm text-headline-sm text-primary">Mission</h3>
-            <p className="font-body-lg text-on-surface-variant leading-relaxed">
-              To transform information into opportunity by equipping young people with the knowledge, guidance,
-              resources, and connections they need to discover their potential, access education and career
-              opportunities, secure scholarships, and find hope because no dream should die simply because the right
-              opportunity was out of reach.
-            </p>
-          </div>
-          <div className="bg-primary-container p-lg rounded-xl shadow-lg flex flex-col gap-md text-white">
-            <div className="w-12 h-12 bg-secondary rounded-full flex items-center justify-center">
-              <Icon name="visibility" className="text-secondary-fixed" />
-            </div>
-            <h3 className="font-headline-sm text-headline-sm">Vision</h3>
-            <p className="font-body-lg text-on-primary-container leading-relaxed">
-              To create a future where every young person, regardless of their background, location, or
-              circumstances, can discover their potential, access the opportunities they need, and confidently build
-              a meaningful future.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Mission & Values - Bento Grid */}
-      <section className="bg-surface-container-low py-xl">
-        <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
-          <div className="text-center mb-lg">
-            <h2 className="font-headline-md text-headline-md text-primary">The NextStepGuide Framework</h2>
-            <p className="text-on-surface-variant font-body-md max-w-xl mx-auto">
-              Our career guidance is anchored in three core pillars.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-md">
-            {PILLARS.map((pillar) => (
-              <PillarCard key={pillar.title} {...pillar} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Journey Section */}
-      <section className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop py-xl">
-        <div className="text-center mb-lg">
-          <h2 className="font-headline-md text-headline-md text-primary">Your Career Discovery Journey</h2>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-lg">
-          {JOURNEY_STEPS.map((step) => (
-            <div key={step.number} className="text-center px-md">
-              <div className="font-headline-lg text-secondary-container opacity-50 mb-base">{step.number}</div>
-              <h4 className="font-headline-sm text-headline-sm mb-base">{step.title}</h4>
-              <p className="text-on-surface-variant">{step.description}</p>
-            </div>
+      <section className="mt-8 rounded-3xl bg-[#f1f4ee] p-6 md:p-8">
+        <h2 className="text-[24px] font-bold text-[#14231a]">Talk to us</h2>
+        <p className="mt-1 text-[16px] text-on-surface-variant">We are in Kumasi, Ghana.</p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          {CONTACT.map((item) => (
+            <a key={item.href} href={item.href} className={`${secondaryButton} max-w-full break-all`}><Icon name={item.icon} className="text-[22px] text-primary" />{item.label}</a>
           ))}
         </div>
       </section>
-
-      {/* Contact Section */}
-      <section className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop mb-xl">
-        <div className="bg-surface-container-lowest rounded-2xl shadow-xl overflow-hidden flex flex-col md:flex-row">
-          <div className="p-lg md:p-xl md:w-1/2">
-            <h2 className="font-headline-md text-headline-md mb-md">Reach Out to the Team</h2>
-            <p className="text-on-surface-variant mb-lg">
-              Have questions about career paths, courses or scholarships? We're here to help you find your direction.
-            </p>
-            <div className="space-y-md">
-              <div className="flex items-center gap-md">
-                <Icon name="mail" className="text-secondary" />
-                <span className="font-body-md">deravee2602@gmail.com</span>
-              </div>
-              <div className="flex items-center gap-md">
-                <Icon name="call" className="text-secondary" />
-                <span className="font-body-md">053 502 2447</span>
-              </div>
-              <div className="flex items-center gap-md">
-                <Icon name="location_on" className="text-secondary" />
-                <span className="font-body-md">Kumasi, Ghana</span>
-              </div>
-            </div>
-          </div>
-          <div className="md:w-1/2 h-64 md:h-auto relative">
-            <div
-              className="w-full h-full bg-contain bg-no-repeat bg-center bg-surface-container-low"
-              style={{
-                backgroundImage:
-                  `url(${imagekitUrl('site/about-2-1573164574511-73c773193279.jpg', 'w-1200,q-80')})`,
-              }}
-            />
-            <div className="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm p-base rounded-lg shadow-md flex items-center gap-base">
-              <div className="w-3 h-3 bg-secondary rounded-full animate-pulse" />
-              <span className="text-label-sm font-bold">24/7 Live Chat Available</span>
-            </div>
-          </div>
-        </div>
-      </section>
-    </>
+    </div>
   )
 }

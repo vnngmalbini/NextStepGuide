@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { primaryButton } from '../components/ui/buttonStyles'
 import Icon from '../components/ui/Icon'
 import { submitPartnershipApplication } from '../services/partnerService'
 import BackButton from '../components/ui/BackButton'
@@ -32,7 +33,7 @@ const FIELD_MAP = {
 }
 
 const inputClass =
-  'w-full bg-surface-container-low border-none rounded-lg p-md focus:ring-2 focus:ring-secondary-fixed transition-all text-on-surface'
+  'w-full bg-white border border-outline rounded-xl px-4 py-3.5 focus:border-primary focus:ring-2 focus:ring-primary/25 outline-none transition-all text-on-surface'
 const labelClass = 'font-label-lg text-label-lg text-on-surface-variant'
 
 function fieldErrorsFrom(error) {
@@ -47,7 +48,7 @@ function fieldErrorsFrom(error) {
 
 function FieldError({ message }) {
   if (!message) return null
-  return <p className="font-label-sm text-label-sm text-error">{message}</p>
+  return <p className="font-label-sm text-caption text-error">{message}</p>
 }
 
 export default function BecomePartner() {
@@ -116,7 +117,7 @@ export default function BecomePartner() {
 
   return (
     <div className="mx-auto max-w-[880px] px-margin-mobile md:px-margin-desktop">
-      <section className="py-lg">
+      <section className="py-5">
         <BackButton
           to="/partners"
           className="mb-sm inline-flex items-center gap-1 font-label-md text-label-md text-on-surface-variant hover:text-primary"
@@ -127,13 +128,12 @@ export default function BecomePartner() {
           Become a partner
         </h1>
         <p className="max-w-2xl font-body-lg text-body-lg text-on-surface-variant">
-          Tell us a little about yourself and we&apos;ll get in touch to talk about how you can support young people
-          through NextStepGuide.
+          Tell us about you. We will call or email you.
         </p>
       </section>
 
       <form
-        className="mb-xl space-y-md rounded-xl bg-surface-container-lowest p-md shadow-[0px_-4px_20px_rgba(13,31,8,0.05)] md:p-lg"
+        className="mb-xl space-y-md rounded-3xl border border-outline-variant/50 bg-white p-5 shadow-[0px_-4px_20px_rgba(13,31,8,0.05)] md:p-lg"
         onSubmit={handleSubmit}
       >
         <fieldset className="space-y-xs">
@@ -144,8 +144,8 @@ export default function BecomePartner() {
               return (
                 <label
                   key={type.value}
-                  className={`flex cursor-pointer items-center gap-sm rounded-lg border-2 p-md transition-all focus-within:ring-2 focus-within:ring-secondary-fixed ${
-                    selected ? 'border-secondary bg-secondary-container/60' : 'border-transparent bg-surface-container-low'
+                  className={`flex cursor-pointer items-center gap-sm rounded-2xl border-2 px-4 py-3 transition-all focus-within:ring-2 focus-within:ring-secondary-fixed ${
+                    selected ? 'border-primary bg-[#eef5e6]' : 'border-transparent bg-surface-container-low'
                   }`}
                 >
                   <input
@@ -159,7 +159,7 @@ export default function BecomePartner() {
                   <Icon name={type.icon} className={selected ? 'text-secondary' : 'text-on-surface-variant'} />
                   <span>
                     <span className="block font-label-lg text-label-lg text-on-surface">{type.label}</span>
-                    <span className="block font-label-sm text-label-sm text-on-surface-variant">{type.hint}</span>
+                    <span className="block font-label-sm text-caption text-on-surface-variant">{type.hint}</span>
                   </span>
                 </label>
               )
@@ -289,7 +289,7 @@ export default function BecomePartner() {
         <button
           type="submit"
           disabled={status === 'sending'}
-          className="flex w-full items-center justify-center gap-sm rounded-lg bg-secondary px-lg py-md font-label-lg text-on-secondary transition-all hover:opacity-90 active:scale-95 disabled:opacity-70 md:w-auto"
+          className={`${primaryButton} w-full md:w-auto`}
         >
           {status === 'sending' ? (
             <>

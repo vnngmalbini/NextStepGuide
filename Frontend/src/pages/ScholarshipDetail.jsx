@@ -1,6 +1,8 @@
 import ErrorState from '../components/ui/ErrorState'
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
+import PhotoHero from '../components/ui/PhotoHero'
+import { primaryButton, secondaryButton } from '../components/ui/buttonStyles'
 import Icon from '../components/ui/Icon'
 import BackButton from '../components/ui/BackButton'
 import { DetailSkeleton } from '../components/ui/Skeleton'
@@ -16,7 +18,6 @@ import {
   getStatus,
   parseDate,
   STATUS,
-  STATUS_META,
   STUDY_LEVEL_LABELS,
 } from '../utils/scholarships'
 
@@ -25,7 +26,7 @@ const NOT_PUBLISHED = 'Not currently published. Check the official website.'
 // Same card surface as the Scholarship Hub's scholarship cards.
 function Block({ icon, title, children }) {
   return (
-    <section className="rounded-2xl border border-outline-variant/30 bg-white p-6">
+    <section className="rounded-3xl border border-outline-variant/50 bg-white p-5 md:p-6">
       <h2 className="mb-4 flex items-center gap-2 font-headline-md text-headline-md text-on-background">
         <Icon name={icon} className="text-primary text-[24px]" />
         {title}
@@ -97,7 +98,7 @@ export default function ScholarshipDetail() {
   const backLink = (
     <BackButton
       to="/scholarships"
-      className="mb-6 inline-flex items-center gap-2 font-label-md text-label-md text-primary hover:underline"
+      className="mb-3 inline-flex items-center gap-2 text-left text-[15px] font-semibold text-on-surface-variant hover:text-primary"
     >
       All scholarships
     </BackButton>
@@ -105,7 +106,7 @@ export default function ScholarshipDetail() {
 
   if (loading || loadError || !scholarship) {
     return (
-      <div className="max-w-5xl mx-auto px-margin-mobile md:px-margin-desktop py-8 md:py-12">
+      <div className="mx-auto max-w-7xl px-margin-mobile py-4 md:px-8 md:py-8">
         {backLink}
         {loading ? (
           <DetailSkeleton className="py-8" />
@@ -122,7 +123,6 @@ export default function ScholarshipDetail() {
 
   const s = scholarship
   const status = getStatus(s)
-  const meta = STATUS_META[status]
   const closed = status === STATUS.CLOSED
   const next = getNextDeadline(s)
   const days = getDaysRemaining(s)
@@ -130,120 +130,60 @@ export default function ScholarshipDetail() {
   const fields = (s.fields_of_study ?? []).map((f) => FIELD_LABELS[f]).filter(Boolean)
   const timeline = buildTimeline(s)
 
+  const funding = FUNDING_LABELS[s.funding_type]
   const facts = [
-    {
-      icon: 'event',
-      label: next?.label ? `Deadline (${next.label})` : 'Deadline',
-      value: next ? formatDate(next.date) : s.is_rolling ? 'Rolling, no fixed deadline' : 'Not currently published',
-      extra: next ? describeDaysRemaining(days) : '',
-    },
-    { icon: 'event_available', label: 'Opening date', value: s.opening_date ? formatDate(s.opening_date) : 'Not published' },
-    { icon: 'school', label: 'Study level', value: levels.join(', ') || 'See official website' },
-    {
-      icon: 'public',
-      label: 'Study destination',
-      value: [DESTINATION_LABELS[s.destination], s.destination_detail].filter(Boolean).join(' · ') || 'See official website',
-    },
-    { icon: 'payments', label: 'Funding', value: FUNDING_LABELS[s.funding_type] ?? 'Not specified' },
-    { icon: 'badge', label: 'Eligible nationality', value: s.eligible_nationality || 'See eligibility below' },
-    { icon: 'category', label: 'Fields', value: fields.join(', ') || 'See official website' },
-    { icon: 'flag', label: 'Provider country', value: s.provider_country || 'Not listed' },
-  ]
+    { icon: 'payments', label: 'What it pays', value: /not specified/i.test(funding ?? '') ? '' : funding },
+    { icon: 'school', label: 'For', value: levels.join(', ') },
+    { icon: 'public', label: 'Where you study', value: [DESTINATION_LABELS[s.destination], s.destination_detail].filter(Boolean).join(' · ') },
+    { icon: 'badge', label: 'Who can apply', value: s.eligible_nationality },
+    { icon: 'category', label: 'Subjects', value: fields.join(', ') },
+    { icon: 'event', label: next?.label ? `Closes (${next.label})` : 'Closes', value: next ? formatDate(next.date) : '' },
+    { icon: 'event_available', label: 'Opened', value: s.opening_date ? formatDate(s.opening_date) : '' },
+  ].filter((fact) => fact.value)
 
   return (
-    <div className="max-w-5xl mx-auto px-margin-mobile md:px-margin-desktop py-8 md:py-12">
+    <div className="mx-auto max-w-7xl px-margin-mobile py-4 md:px-8 md:py-8">
       {backLink}
 
-      {/* Header - same treatment as the Scholarship Hub hero */}
-      <section className="mb-10 overflow-hidden rounded-[1.75rem] bg-primary px-6 py-8 text-on-primary shadow-[0_20px_50px_rgba(31,45,34,0.14)] md:px-10 md:py-10">
-        <div className="mb-4 flex flex-wrap items-center gap-2">
-          {levels.slice(0, 3).map((level) => (
-            <span key={level} className="inline-block bg-tertiary-container text-on-tertiary-container px-3 py-1 rounded-full font-label-sm text-label-sm">
-              {level}
-            </span>
-          ))}
-          <span className={`inline-flex items-center gap-1 px-3 py-1 rounded-full font-label-sm text-label-sm ${meta.className}`}>
-            <Icon name={meta.icon} className="text-[14px]" />
-            {meta.label}
-          </span>
-        </div>
-        <h1 className="max-w-3xl font-headline-lg-mobile text-headline-lg-mobile leading-tight md:font-headline-lg md:text-headline-lg">
-          {s.title}
-        </h1>
-        {s.provider && <p className="mt-2 text-body-lg text-on-primary/85">{s.provider}</p>}
-        <p className="mt-4 flex items-center gap-2 font-label-md text-label-md text-on-primary/85">
-          <Icon name="event" className="text-[18px]" />
-          {next
-            ? `Deadline: ${formatDate(next.date)}${!closed && describeDaysRemaining(days) ? ` (${describeDaysRemaining(days)})` : ''}`
-            : s.is_rolling
-              ? 'Rolling, no fixed deadline'
-              : 'Deadline not currently published'}
+      <PhotoHero photo="step-scholarships" focus="50% 25%" title={s.title} text={s.provider} className="mb-5">
+        <p className={`inline-flex w-full items-center gap-2 text-[16px] font-semibold ${closed ? 'text-error' : 'text-[#14231a]'}`}>
+          <Icon name="event" className="text-[22px] text-primary" />
+          {closed ? 'Closed' : next
+            ? `${formatDate(next.date)}${describeDaysRemaining(days) ? ` · ${describeDaysRemaining(days)}` : ''}`
+            : s.is_rolling ? 'Open all year' : 'Ask for the closing date'}
         </p>
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-          {!closed && s.application_url && (
-            <a
-              href={s.application_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 bg-tertiary-fixed text-on-tertiary-fixed px-8 py-4 rounded-xl font-bold hover:opacity-90 active:scale-95 transition-all"
-            >
-              Apply Now
-              <Icon name="open_in_new" className="text-[18px]" />
-            </a>
-          )}
-          {s.official_website && (
-            <a
-              href={s.official_website}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/50 px-8 py-4 font-label-md text-label-md hover:bg-white/10"
-            >
-              Official Scholarship Website
-              <Icon name="open_in_new" className="text-[18px]" />
-            </a>
-          )}
-        </div>
-        {closed && (
-          <p className="mt-4 rounded-xl bg-white/10 px-4 py-3 font-label-md text-label-md">
-            This deadline has passed, so applications are closed. Check the official website to see if another round is
-            planned.
-          </p>
+        {!closed && s.application_url && (
+          <a href={s.application_url} target="_blank" rel="noopener noreferrer" className={primaryButton}>Apply <Icon name="open_in_new" className="text-[20px]" /></a>
         )}
-      </section>
+        {s.official_website && (
+          <a href={s.official_website} target="_blank" rel="noopener noreferrer" className={secondaryButton}>Website <Icon name="language" className="text-[20px] text-primary" /></a>
+        )}
+      </PhotoHero>
+      {closed && <p className="mb-5 rounded-2xl bg-[#fbf1dc] px-5 py-4 text-[16px] text-[#5c3c00]">This one is closed. Check the website to see if it opens again.</p>}
 
-      <p className="mb-6 rounded-xl border border-outline-variant/60 bg-[#f6f8f3] p-4 text-sm text-on-surface-variant">
-        {s.verification_status === 'verified' && s.source_url && s.last_verified_at
-          ? `Source review recorded: ${formatDate(s.last_verified_at)}. Confirm the current cycle and deadline with the provider.`
-          : 'A complete source and review date are not recorded for this listing. Confirm all details with the provider before applying.'}
-      </p>
-      {/* Key facts */}
-      <div className="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
+      {/* Key facts: only the ones we know */}
+      <dl className="mb-6 rounded-3xl border border-outline-variant/50 bg-white px-5 py-2 shadow-[0_8px_24px_rgba(20,35,26,0.06)] sm:grid sm:grid-cols-2 sm:gap-x-8">
         {facts.map((fact) => (
-          <div key={fact.label} className="flex items-start gap-3 rounded-2xl border border-outline-variant/30 bg-white p-5">
-            <Icon name={fact.icon} className="text-primary text-[20px] mt-0.5" />
-            <div>
-              <p className="font-label-sm text-label-sm uppercase tracking-[0.1em] text-primary">{fact.label}</p>
-              <p className="mt-1 text-label-md text-on-surface">{fact.value}</p>
-              {fact.extra && (
-                <p
-                  className={`mt-1 font-label-md text-label-md ${
-                    closed ? 'text-error' : status === STATUS.CLOSING_SOON ? 'text-[#7a4f00]' : 'text-primary'
-                  }`}
-                >
-                  {fact.extra}
-                </p>
-              )}
+          <div key={fact.label} className="flex items-start gap-3 border-b border-outline-variant/40 py-3 last:border-b-0">
+            <Icon name={fact.icon} className="mt-0.5 text-[22px] text-primary" />
+            <div className="min-w-0">
+              <dt className="text-[14px] text-on-surface-variant">{fact.label}</dt>
+              <dd className="break-words text-[16px] font-semibold text-[#14231a]">{fact.value}</dd>
             </div>
           </div>
         ))}
-      </div>
+      </dl>
+      <p className="mb-6 text-[15px] text-on-surface-variant">
+        {s.verification_status === 'verified' && s.source_url && s.last_verified_at ? `Checked ${formatDate(s.last_verified_at)}. ` : ''}
+        Always confirm on the provider’s website before you apply.
+      </p>
 
       <div className="space-y-6">
-        <Block icon="description" title="Overview">
+        <Block icon="description" title="About">
           <p className="text-body-md text-on-surface">{s.description || NOT_PUBLISHED}</p>
         </Block>
 
-        <Block icon="how_to_reg" title="Who Can Apply?">
+        <Block icon="how_to_reg" title="Who can apply">
           {s.eligibility?.length ? (
             <IconList items={s.eligibility} icon="verified" />
           ) : s.eligibility_criteria ? (
@@ -256,7 +196,7 @@ export default function ScholarshipDetail() {
           </p>
         </Block>
 
-        <Block icon="payments" title="What It Covers">
+        <Block icon="payments" title="What it pays for">
           {s.benefits?.length ? (
             <IconList items={s.benefits} icon="add_circle" />
           ) : (
@@ -268,7 +208,7 @@ export default function ScholarshipDetail() {
           )}
         </Block>
 
-        <Block icon="event" title="Important Dates">
+        <Block icon="event" title="Dates">
           {timeline.length ? (
             <ul className="space-y-3">
               {timeline.map((entry) => (
@@ -289,7 +229,7 @@ export default function ScholarshipDetail() {
           )}
         </Block>
 
-        <Block icon="format_list_numbered" title="Application Process">
+        <Block icon="format_list_numbered" title="How to apply">
           {s.application_steps?.length ? (
             <ol className="space-y-3">
               {s.application_steps.map((step, i) => (
@@ -306,10 +246,10 @@ export default function ScholarshipDetail() {
           )}
         </Block>
 
-        <Block icon="link" title="Official Links">
+        <Block icon="link" title="Links">
           <ul className="space-y-4">
             <li>
-              <p className="font-label-sm text-label-sm uppercase tracking-[0.1em] text-primary">Official Scholarship Website</p>
+              <p className="font-label-sm text-caption uppercase tracking-[0.1em] text-primary">Official Scholarship Website</p>
               {s.official_website ? (
                 <a href={s.official_website} target="_blank" rel="noopener noreferrer" className="break-all text-body-md text-primary hover:underline">
                   {s.official_website}
@@ -319,7 +259,7 @@ export default function ScholarshipDetail() {
               )}
             </li>
             <li>
-              <p className="font-label-sm text-label-sm uppercase tracking-[0.1em] text-primary">Official Application Portal</p>
+              <p className="font-label-sm text-caption uppercase tracking-[0.1em] text-primary">Official Application Portal</p>
               {s.application_url ? (
                 <a href={s.application_url} target="_blank" rel="noopener noreferrer" className="break-all text-body-md text-primary hover:underline">
                   {s.application_url}
@@ -330,7 +270,7 @@ export default function ScholarshipDetail() {
             </li>
             {s.source_url && (
               <li>
-                <p className="font-label-sm text-label-sm uppercase tracking-[0.1em] text-primary">
+                <p className="font-label-sm text-caption uppercase tracking-[0.1em] text-primary">
                   Source{s.source_name ? ` · ${s.source_name}` : ''}
                 </p>
                 <a href={s.source_url} target="_blank" rel="noopener noreferrer" className="break-all text-body-md text-primary hover:underline">

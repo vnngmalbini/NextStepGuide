@@ -183,6 +183,7 @@ export default function AdminLearningResources() {
   }
 
   const handleDelete = async (id) => {
+    if (!window.confirm('Delete this for good? You cannot undo it.')) return
     setDeletingId(id)
     try {
       await apiDelete(`/learning-resources/${id}/`)

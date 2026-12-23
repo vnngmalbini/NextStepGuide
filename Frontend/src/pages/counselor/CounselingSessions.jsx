@@ -145,7 +145,7 @@ export default function CounselingSessions() {
                       <select
                         value={s.status}
                         onChange={(e) => handleStatusChange(s.id, e.target.value)}
-                        className={`px-3 py-1 rounded-full font-label-sm text-label-sm border-none outline-none cursor-pointer ${STATUS_STYLES[s.status]}`}
+                        className={`px-3 py-1 rounded-full font-label-sm text-caption border-none outline-none cursor-pointer ${STATUS_STYLES[s.status]}`}
                       >
                         {SESSION_STATUSES.map((opt) => (
                           <option key={opt.value} value={opt.value}>
@@ -243,7 +243,7 @@ export default function CounselingSessions() {
                 </button>
               </div>
               {youthList.length === 0 && (
-                <p className="text-on-surface-variant font-label-sm text-label-sm">
+                <p className="text-on-surface-variant font-label-sm text-caption">
                   No young people are registered on the platform yet.
                 </p>
               )}

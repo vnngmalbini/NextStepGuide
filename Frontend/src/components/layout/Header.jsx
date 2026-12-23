@@ -8,7 +8,7 @@ import { getDashboardMetaForUser } from '../../config/dashboardNav'
 import { PUBLIC_NAV, pathIsActive } from '../../config/publicNav'
 
 const linkClass = (active) =>
-  `pressable rounded-lg px-2 py-2 text-[14px] xl:px-3 xl:text-[15px] ${
+  `pressable inline-flex min-h-11 items-center rounded-full px-3 py-2 text-[15px] xl:px-3 xl:text-[15px] ${
     active
       ? 'bg-[#eef2e9] font-semibold text-[#14231a]'
       : 'font-medium text-on-surface-variant hover:bg-[#f1f4ee] hover:text-[#14231a]'
@@ -94,7 +94,7 @@ function NavDropdown({ link, active }) {
             : 'invisible -translate-y-1 scale-95 opacity-0 duration-150 ease-emphasized'
         }`}
       >
-        <div className="flex flex-col gap-0.5 rounded-2xl border border-outline-variant/30 bg-surface-container-lowest p-2 shadow-2xl dark:bg-surface-container">
+        <div className="flex flex-col gap-0.5 rounded-2xl border border-outline-variant/50 bg-white p-2 shadow-2xl">
           {link.children.map((child) => {
             const childActive = pathIsActive(location.pathname, child.to)
             return (
@@ -130,7 +130,7 @@ export default function Header() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 z-50 h-16 w-full border-b border-outline-variant/30 bg-white/90 pt-safe backdrop-blur-md">
+      <header className="fixed top-0 left-0 z-50 h-16 w-full glass-bar !border-x-0 !border-t-0 !border-b-outline-variant/40 pt-safe">
         <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-margin-mobile md:px-margin-desktop">
           <div className="flex min-w-0 items-center gap-2">
             <Link to="/" className="flex min-w-0 items-center" aria-label="NextStepGuide home">
@@ -154,10 +154,10 @@ export default function Header() {
             )}
           </nav>
           <div className="flex shrink-0 items-center gap-2">
-            <Link to="/search" aria-label="Search" className={`${outlineBtn} h-10 w-10`}>
+            <Link to="/search" aria-label="Search" className={`${outlineBtn} h-11 w-11`}>
               <Icon name="search" className="text-[20px]" />
             </Link>
-            <Link to="/donate" className={`${outlineBtn} hidden h-10 px-4 sm:inline-flex lg:hidden xl:inline-flex`}>
+            <Link to="/donate" className={`${outlineBtn} hidden h-11 px-4 sm:inline-flex lg:hidden xl:inline-flex`}>
               Donate
             </Link>
             {dashboard ? (
@@ -183,7 +183,7 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
-              className={`${outlineBtn} h-10 w-10 lg:hidden`}
+              className={`${outlineBtn} h-11 w-11 lg:hidden`}
               aria-label="Open menu"
               aria-haspopup="dialog"
               aria-expanded={menuOpen}

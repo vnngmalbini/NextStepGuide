@@ -70,14 +70,11 @@ export default function CareerDetail() {
               </DetailSection>
             )}
 
-            <DetailSection icon="menu_book" title="Verified programme pathways">
+            <DetailSection icon="menu_book" title="Courses for this job">
               {career.courses.length === 0 ? (
                 <p className="text-body-md text-on-surface-variant">
-                  We&apos;re still linking courses to this career. Check back soon, or explore the{' '}
-                  <Link to={fieldLink} className="text-primary hover:underline">
-                    field&apos;s full course list
-                  </Link>
-                  .
+                  We are still adding these.{' '}
+                  <Link to={fieldLink} className="font-semibold text-primary underline">See courses like it</Link>
                 </p>
               ) : (
                 <ul className={LINK_LIST}>
@@ -102,12 +99,11 @@ export default function CareerDetail() {
 
           <div className="mt-12">
             <NextStep
-              title="Your Next Step"
-              description={`Interested in pursuing a career as a ${career.title}? Explore the educational institutions offering relevant programs, or search for scholarships to fund your education.`}
+              description="Find a school for this job, or money to pay for it."
               to="/institutions"
-              action="Explore Educational Institutions"
+              action="Find a school"
               secondaryTo="/scholarships"
-              secondaryAction="Find Scholarships"
+              secondaryAction="Find money"
             />
           </div>
         </>

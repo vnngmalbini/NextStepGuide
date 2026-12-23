@@ -85,7 +85,7 @@ export default function FreeBookReaderModal({ book, onClose }) {
       <div className="bg-surface-container-lowest rounded-2xl shadow-2xl w-full h-full flex flex-col border border-outline-variant/30">
         <div className="flex items-start justify-between gap-4 px-lg pt-lg pb-md border-b border-outline-variant/20 shrink-0">
           <div>
-            <p className="font-label-sm text-label-sm text-tertiary uppercase tracking-wide mb-1 flex items-center gap-1.5">
+            <p className="font-label-sm text-caption text-tertiary uppercase tracking-wide mb-1 flex items-center gap-1.5">
               <Icon name="public" className="text-[14px]" />
               Free &amp; Public Domain
               {progressPercent !== null && (
@@ -98,7 +98,7 @@ export default function FreeBookReaderModal({ book, onClose }) {
           <div className="flex items-center gap-2 shrink-0">
             <DownloadPdfButton
               book={book}
-              className="px-3 py-2 rounded-full flex items-center gap-1.5 border border-outline-variant text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container transition-colors disabled:opacity-60"
+              className="px-3 py-2 rounded-full flex items-center gap-1.5 border border-outline-variant text-on-surface-variant font-label-sm text-caption hover:bg-surface-container transition-colors disabled:opacity-60"
             />
             <button
               onClick={handleClose}

@@ -168,7 +168,7 @@ export default function PurchaseForm() {
                 </div>
                 <div>
                   <h2 className="font-headline-sm text-headline-sm text-on-surface">MTN Mobile Money</h2>
-                  <p className="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+                  <p className="font-label-sm text-caption text-on-surface-variant uppercase tracking-wider">
                     Primary Payment Gateway (simulated)
                   </p>
                 </div>
@@ -202,7 +202,7 @@ export default function PurchaseForm() {
                       <Icon name="smartphone" className="text-outline" />
                     </div>
                   </div>
-                  <p className="text-[11px] text-on-surface-variant/60 font-medium">
+                  <p className="text-[13px] text-on-surface-variant/60 font-medium">
                     Please ensure this phone is nearby to approve the prompt.
                   </p>
                 </div>
@@ -238,7 +238,7 @@ export default function PurchaseForm() {
               <div className="mt-xl flex flex-col items-center gap-sm">
                 <div className="flex items-center gap-xs bg-surface-container px-md py-xs rounded-full border border-outline-variant/30">
                   <Icon name="verified_user" className="text-secondary text-sm" filled />
-                  <span className="font-label-sm text-label-sm text-on-surface-variant">
+                  <span className="font-label-sm text-caption text-on-surface-variant">
                     Secured by <span className="font-bold text-secondary">NextStepGuide</span> Pay
                   </span>
                 </div>

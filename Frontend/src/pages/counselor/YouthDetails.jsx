@@ -232,9 +232,9 @@ export default function YouthDetails() {
             </div>
             <div>
               <div className="flex items-center gap-2 mb-1 flex-wrap">
-                <h2 className="font-headline-lg text-headline-lg text-primary">{youth.full_name}</h2>
+                <h1 className="font-headline-lg text-headline-lg text-primary">{youth.full_name}</h1>
                 {youth.education_level && (
-                  <span className="bg-secondary-fixed text-on-secondary-fixed px-3 py-0.5 rounded-full font-label-sm text-label-sm">
+                  <span className="bg-secondary-fixed text-on-secondary-fixed px-3 py-0.5 rounded-full font-label-sm text-caption">
                     {EDUCATION_LEVEL_LABELS[youth.education_level] || youth.education_level}
                   </span>
                 )}
@@ -249,13 +249,13 @@ export default function YouthDetails() {
                 {youth.institution_name && (
                   <div className="flex items-center gap-1 text-on-surface-variant">
                     <Icon name="school" className="text-[18px]" />
-                    <span className="text-label-sm font-label-sm">{youth.institution_name}</span>
+                    <span className="text-caption font-label-sm">{youth.institution_name}</span>
                   </div>
                 )}
                 {(youth.region || youth.district) && (
                   <div className="flex items-center gap-1 text-on-surface-variant">
                     <Icon name="location_on" className="text-[18px]" />
-                    <span className="text-label-sm font-label-sm">
+                    <span className="text-caption font-label-sm">
                       {[youth.district, youth.region].filter(Boolean).join(', ')}
                     </span>
                   </div>
@@ -264,7 +264,7 @@ export default function YouthDetails() {
             </div>
           </div>
           <div className="w-full md:w-64 shrink-0 text-right">
-            <p className="font-label-sm text-label-sm mb-1 text-on-surface-variant">Attendance (30d)</p>
+            <p className="font-label-sm text-caption mb-1 text-on-surface-variant">Attendance (30d)</p>
             <p className="font-headline-lg text-headline-lg text-on-surface">
               {youth.attendance_rate_30d !== null ? `${youth.attendance_rate_30d}%` : '-'}
             </p>
@@ -299,7 +299,7 @@ export default function YouthDetails() {
           </button>
         </div>
         {!hasAssessments && (
-          <p className="font-label-sm text-label-sm text-on-surface-variant mt-3">
+          <p className="font-label-sm text-caption text-on-surface-variant mt-3">
             Log a risk assessment first to unlock intervention logging.
           </p>
         )}
@@ -313,7 +313,7 @@ export default function YouthDetails() {
               Risk Indicators
             </h3>
             {allIndicators.length > 0 && (
-              <span className="text-label-sm font-label-sm bg-error-container text-on-error-container px-2 py-1 rounded">
+              <span className="text-caption font-label-sm bg-error-container text-on-error-container px-2 py-1 rounded">
                 {allIndicators.length}
               </span>
             )}
@@ -328,7 +328,7 @@ export default function YouthDetails() {
                     <span className="font-label-md text-label-md text-error">
                       {RISK_INDICATOR_LABELS[ind.category] || ind.category}
                     </span>
-                    <span className="font-label-sm text-label-sm text-on-surface-variant shrink-0">
+                    <span className="font-label-sm text-caption text-on-surface-variant shrink-0">
                       {formatDate(ind.assessed_at)}
                     </span>
                   </div>
@@ -360,7 +360,7 @@ export default function YouthDetails() {
                     <h4 className="font-label-md text-label-md text-primary capitalize">
                       {entry.status.replace('_', ' ')}
                     </h4>
-                    <p className="font-label-sm text-label-sm text-on-surface-variant mb-2">
+                    <p className="font-label-sm text-caption text-on-surface-variant mb-2">
                       {formatDate(entry.assessed_at)}
                     </p>
                     <div className="bg-surface-container-low p-3 rounded-lg border border-outline-variant/40">
@@ -389,7 +389,7 @@ export default function YouthDetails() {
                 >
                   <span className="font-body-md text-body-md text-on-surface">{formatDate(rec.date)}</span>
                   <span
-                    className={`px-3 py-1 rounded-full font-label-sm text-label-sm ${
+                    className={`px-3 py-1 rounded-full font-label-sm text-caption ${
                       rec.present
                         ? 'bg-secondary-container text-on-secondary-container'
                         : 'bg-error-container text-on-error-container'
@@ -456,7 +456,7 @@ export default function YouthDetails() {
               <button
                 type="button"
                 onClick={addIndicatorRow}
-                className="text-primary font-label-sm text-label-sm flex items-center gap-1"
+                className="text-primary font-label-sm text-caption flex items-center gap-1"
               >
                 <Icon name="add" className="text-[16px]" />
                 Add indicator

@@ -126,7 +126,7 @@ export default function NotificationBell() {
       >
         <Icon name="notifications" />
         {unreadCount > 0 && (
-          <span className="absolute top-0.5 right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-error text-on-error text-[10px] leading-4 font-bold text-center">
+          <span className="absolute top-0.5 right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-error text-on-error text-[13px] leading-4 font-bold text-center">
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         )}
@@ -143,7 +143,7 @@ export default function NotificationBell() {
             {unreadCount > 0 && (
               <button
                 onClick={handleMarkAllRead}
-                className="font-label-sm text-label-sm text-primary hover:underline"
+                className="font-label-sm text-caption text-primary hover:underline"
               >
                 Mark all read
               </button>
@@ -172,7 +172,7 @@ export default function NotificationBell() {
                             {n.message}
                           </p>
                         )}
-                        <p className="font-label-sm text-label-sm text-on-surface-variant mt-1">
+                        <p className="font-label-sm text-caption text-on-surface-variant mt-1">
                           {timeAgo(n.created_at)}
                         </p>
                       </div>

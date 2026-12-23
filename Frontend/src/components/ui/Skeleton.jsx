@@ -22,13 +22,13 @@ function SkeletonFrame({ children, className = '', label = 'Loading content' }) 
 export function CardGridSkeleton({ count = 6, variant = 'default', className = '' }) {
   return (
     <SkeletonFrame
-      className={`grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 ${className}`}
+      className={`grid grid-cols-1 gap-5 max-sm:[&>*:nth-child(n+5)]:hidden sm:grid-cols-2 lg:grid-cols-3 ${className}`}
       label="Loading cards"
     >
       {Array.from({ length: count }, (_, index) => (
         <div
           key={index}
-          className={`min-h-[270px] overflow-hidden rounded-2xl border border-outline-variant/40 bg-white shadow-sm dark:bg-surface-container ${
+          className={`min-h-[200px] overflow-hidden sm:min-h-[270px] rounded-2xl border border-outline-variant/40 bg-white shadow-sm dark:bg-surface-container ${
             variant === 'career' ? 'p-0' : 'p-5'
           }`}
         >

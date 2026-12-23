@@ -1,3 +1,6 @@
+import PhotoHero from '../components/ui/PhotoHero'
+import { primaryButton, secondaryButton } from '../components/ui/buttonStyles'
+import Icon from '../components/ui/Icon'
 import ErrorState from '../components/ui/ErrorState'
 import InstitutionLogo from '../components/institution/InstitutionLogo'
 import { useEffect, useMemo, useState } from 'react'
@@ -151,131 +154,56 @@ export default function InstitutionDetail() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f6f8f3]/60 pb-20">
-      {/* Breadcrumb Header */}
-      <div className="border-b border-outline-variant/60 bg-white/80 backdrop-blur-sm sticky top-0 z-10">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
-          <BackButton
-            to={directoryUrl}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-on-surface-variant hover:text-[#14231a] transition-colors"
-          >
-            <span>All Institutions</span>
-          </BackButton>
+    <div className="min-h-screen bg-[#f6f8f3]/60 pb-6">
+      <div className="mx-auto max-w-7xl space-y-6 px-margin-mobile pt-4 md:px-8 md:pt-6">
+        <BackButton to={directoryUrl} className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-on-surface-variant hover:text-[#14231a]">
+          <span>All schools</span>
+        </BackButton>
 
-          <span className="inline-flex items-center gap-1 text-xs font-medium text-outline">
-            <span className="material-symbols-outlined text-sm text-primary">verified</span>
-            <span>NextStepGuide Education Directory</span>
-          </span>
-        </div>
-      </div>
+        {/* The photo shows students in general, not this school, so it has no caption claiming otherwise. */}
+        <PhotoHero
+          photo="step-institutions"
+          focus="60% 30%"
+          title={institution.name}
+          text={[formatType(institution.type), institution.location || institution.region].filter(Boolean).join(' · ')}
+          className="!mt-2"
+        >
+          {institution.application_url && (
+            <a href={institution.application_url} target="_blank" rel="noopener noreferrer" className={primaryButton}>
+              Apply <Icon name="open_in_new" className="text-[20px]" />
+            </a>
+          )}
+          {institution.website_url && (
+            <a href={institution.website_url} target="_blank" rel="noopener noreferrer" className={secondaryButton}>
+              Website <Icon name="language" className="text-[20px] text-primary" />
+            </a>
+          )}
+        </PhotoHero>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-8">
-        {/* School Hero Card */}
-        <div className="bg-white rounded-3xl border border-outline-variant/60 shadow-sm overflow-hidden p-6 sm:p-8">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
-            {/* Logo */}
-            <InstitutionLogo src={institution.logo_url} large />
-
-            {/* School Info */}
-            <div className="flex-1 min-w-0">
-              <div className="flex flex-wrap items-center gap-2 mb-2">
-                <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#eef5e6] text-primary border border-primary/25 capitalize">
-                  {formatType(institution.type)}
-                </span>
-                {institution.region && (
-                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium bg-[#f1f4ee] text-on-surface-variant">
-                    <span className="material-symbols-outlined text-[13px]">location_on</span>
-                    {institution.region} Region
-                  </span>
-                )}
-                {institution.verification_source && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#fbf1dc] text-[#5c3c00] border border-[#ecd9ad]/60">
-                    <span className="material-symbols-outlined text-[14px]">verified</span>
-                    Source listed
-                  </span>
-                )}
-              </div>
-
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#14231a] tracking-tight leading-tight">
-                {institution.name}
-              </h1>
-
-              {institution.location && (
-                <p className="text-sm text-on-surface-variant mt-1 flex items-center gap-1">
-                  <span className="material-symbols-outlined text-base text-outline">place</span>
-                  <span>{institution.location}</span>
-                </p>
+        {(institution.admissions_phone || institution.admissions_email || institution.verification_source || institution.description) && <div className="flex items-center gap-4 rounded-3xl border border-outline-variant/50 bg-white p-5 shadow-[0_8px_24px_rgba(20,35,26,0.06)] sm:gap-5 sm:p-6">
+          <InstitutionLogo src={institution.logo_url} large />
+          <div className="min-w-0 flex-1">
+            <ul className="flex flex-col flex-wrap gap-x-6 text-[16px] font-semibold sm:flex-row">
+              {institution.admissions_phone && (
+                <li><a href={`tel:${institution.admissions_phone}`} className="flex items-center gap-2 text-primary"><Icon name="call" className="text-[22px]" />{institution.admissions_phone}</a></li>
               )}
-            </div>
-
-            {/* Action Buttons */}
-            <div className="flex flex-row sm:flex-col items-center sm:items-stretch gap-2.5 w-full sm:w-auto mt-2 sm:mt-0 shrink-0">
-              {institution.application_url && (
-                <a
-                  href={institution.application_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary text-white text-xs font-bold shadow-sm hover:shadow transition-all"
-                >
-                  <span>Apply Online</span>
-                  <span className="material-symbols-outlined text-sm">open_in_new</span>
-                </a>
+              {institution.admissions_email && (
+                <li className="min-w-0"><a href={`mailto:${institution.admissions_email}`} className="flex items-center gap-2 break-all text-primary"><Icon name="mail" className="text-[22px]" />{institution.admissions_email}</a></li>
               )}
-              {institution.website_url && (
-                <a
-                  href={institution.website_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-outline-variant/60 text-on-surface-variant hover:bg-[#f6f8f3] text-xs font-semibold transition-colors"
-                >
-                  <span>Official Website</span>
-                  <span className="material-symbols-outlined text-sm">language</span>
-                </a>
+              {institution.verification_source && (
+                <li className="flex min-h-11 items-center gap-2 text-on-surface-variant"><Icon name="verified" className="text-[22px] text-primary" />Source listed</li>
               )}
-            </div>
+            </ul>
+            {institution.description && (
+              <details className="group">
+                <summary className="flex w-fit list-none items-center gap-1 text-[16px] font-semibold text-[#14231a]">
+                  About this school <Icon name="expand_more" className="text-[22px] text-primary transition-transform group-open:rotate-180" />
+                </summary>
+                <p className="max-w-3xl pb-2 text-[16px] leading-relaxed text-on-surface-variant">{institution.description}</p>
+              </details>
+            )}
           </div>
-
-          {/* Description & Contact Details */}
-          <div className="mt-6 pt-6 border-t border-outline-variant/60 grid gap-6 lg:grid-cols-3">
-            <div className="lg:col-span-2 space-y-3">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-outline">
-                About the Institution
-              </h2>
-              <p className="text-sm text-on-surface-variant leading-relaxed">
-                {institution.description ||
-                  `Institution profile details have not yet been published. Consult the institution for current information.`}
-              </p>
-            </div>
-
-            {/* Contact Box */}
-            <div className="bg-[#f6f8f3]/80 rounded-2xl p-4 border border-outline-variant/60 space-y-2.5 text-xs">
-              <h3 className="font-bold text-[#14231a] flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-sm text-primary">contact_phone</span>
-                Admissions & Inquiries
-              </h3>
-              {institution.admissions_phone ? (
-                <p className="flex items-center gap-2 text-on-surface-variant">
-                  <span className="material-symbols-outlined text-outline text-sm">call</span>
-                  <a href={`tel:${institution.admissions_phone}`} className="hover:text-primary font-medium">
-                    {institution.admissions_phone}
-                  </a>
-                </p>
-              ) : null}
-              {institution.admissions_email ? (
-                <p className="flex items-center gap-2 text-on-surface-variant truncate">
-                  <span className="material-symbols-outlined text-outline text-sm">mail</span>
-                  <a href={`mailto:${institution.admissions_email}`} className="hover:text-primary font-medium truncate">
-                    {institution.admissions_email}
-                  </a>
-                </p>
-              ) : null}
-              <div className="pt-2 border-t border-outline-variant/60 flex items-center justify-between text-outline">
-                <span>Available Programs:</span>
-                <span className="font-bold text-[#14231a]">{(institution.shs_programme_count ?? 0) + (institution.courses_count ?? 0)}</span>
-              </div>
-            </div>
-          </div>
-        </div>
+        </div>}
 
         {isSchool && (
           <section id="institution-programmes" aria-labelledby="shs-programmes-heading" className="scroll-mt-24 rounded-2xl border border-outline-variant/60 bg-white p-5 sm:p-7">
@@ -312,20 +240,17 @@ export default function InstitutionDetail() {
                   menu_book
                 </span>
                 <h2 className="text-2xl font-extrabold text-[#14231a] tracking-tight">
-                  Programmes offered
+                  Courses
                 </h2>
               </div>
-              <p className="text-sm text-on-surface-variant mt-1">
-                Browse listed programs and admission guidance. Confirm current requirements with the institution.
-              </p>
             </div>
 
-            <span className="text-xs font-semibold text-outline bg-white px-3 py-1.5 rounded-xl border border-outline-variant/60 self-start sm:self-auto">
-              Showing {filteredCourses.length} of {courses.length} {courses.length === 1 ? 'program' : 'programs'}
-            </span>
+            {courses.length > 0 && <span className="text-[14px] font-semibold text-on-surface-variant bg-white px-3 py-1.5 rounded-xl border border-outline-variant/60 self-start sm:self-auto">
+              {filteredCourses.length} of {courses.length}
+            </span>}
           </div>
 
-          <p className="text-xs leading-relaxed text-outline">Independent admission guidance; confirm current requirements with the institution. <Link to="/information-standards" className="underline">Sources & information standards</Link></p>
+          <p className="text-[15px] leading-relaxed text-on-surface-variant">Always check with the school before you apply. <Link to="/information-standards" className="underline">Where our facts come from</Link></p>
           {admissionGuide && (
             <section aria-labelledby="institution-admission-guide" className="overflow-hidden rounded-2xl border border-primary/25 bg-white shadow-sm">
               <div className="flex flex-col gap-5 p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between">
@@ -360,7 +285,7 @@ export default function InstitutionDetail() {
           {coursesError && <div role="alert" className="rounded-xl bg-error-container p-4">{coursesError} <button onClick={reloadCourses} className="underline">Retry programs</button></div>}
           {error && <p role="alert">{error} <button onClick={reload}>Retry institution</button></p>}
           {/* Search and Filters Bar */}
-          <div className="bg-white p-4 rounded-2xl border border-outline-variant/60 shadow-sm flex flex-col md:flex-row gap-3">
+          {courses.length > 5 && <div className="bg-white p-4 rounded-2xl border border-outline-variant/60 shadow-sm flex flex-col md:flex-row gap-3">
             {/* Search Input */}
             <div className="relative flex-1">
               <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-lg">
@@ -368,7 +293,7 @@ export default function InstitutionDetail() {
               </span>
               <input
                 type="text"
-                placeholder="Search programs by name, faculty, or keyword..."
+                placeholder="Search courses"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="w-full pl-10 pr-4 py-2 text-sm bg-[#f6f8f3] border border-outline-variant/60 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
@@ -413,7 +338,7 @@ export default function InstitutionDetail() {
                 </select>
               </div>
             )}
-          </div>
+          </div>}
         </div>
 
         {/* Program Cards Grid / List */}
@@ -458,12 +383,11 @@ export default function InstitutionDetail() {
 
         <div className="mt-12">
           <NextStep
-            title="Ready to take the next step?"
-            description={`Explore scholarships to support your education at ${institution.name}, or talk with our AI Career Counsellor to discuss which course matches your goals.`}
+            description="Find money for school, or ask us a question."
             to="/scholarships"
-            action="Find Scholarships"
+            action="Find money"
             secondaryTo="/ai-chat"
-            secondaryAction="Talk to AI Counsellor"
+            secondaryAction="Ask a question"
           />
         </div>
       </div>

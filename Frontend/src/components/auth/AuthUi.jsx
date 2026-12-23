@@ -4,10 +4,10 @@ import Icon from '../ui/Icon'
 import BrandLogo from '../ui/BrandLogo'
 
 export const inputClass =
-  'w-full rounded-xl border border-[#d5d9cc] bg-white px-4 py-3.5 text-[15px] text-[#1a2614] placeholder:text-[#8a907f] transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20'
+  'w-full rounded-xl border border-outline bg-white px-4 py-3.5 text-[16px] text-[#1a2614] placeholder:text-[#666d5c] transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20'
 
 export const primaryButtonClass =
-  'flex w-full items-center justify-center gap-2 rounded-xl bg-[#2d5a0e] py-3.5 text-[15px] font-semibold text-white pressable hover:bg-[#244a0b] disabled:opacity-70 disabled:active:scale-100'
+  'flex w-full items-center justify-center gap-2 min-h-12 rounded-full bg-primary py-3.5 text-[16px] font-semibold text-white pressable hover:bg-[#244a0b] disabled:opacity-70 disabled:active:scale-100'
 
 export const textLinkClass = 'font-semibold text-[#2d5a0e] hover:underline underline-offset-4'
 
@@ -30,8 +30,8 @@ export function AuthLogo() {
       <span className="md:hidden">
         <BrandLogo size="lg" />
       </span>
-      <span className="hidden md:block">
-        <BrandLogo size="lg" onDark />
+      <span className="glass hidden rounded-2xl px-4 py-2 md:block">
+        <BrandLogo size="lg" />
       </span>
     </Link>
   )
@@ -55,7 +55,7 @@ export function PasswordInput({ id, show, onToggle, className = '', ...props }) 
         type="button"
         onClick={onToggle}
         aria-label={show ? 'Hide password' : 'Show password'}
-        className="absolute right-3 top-1/2 flex -translate-y-1/2 p-1 text-[#5b6252] hover:text-[#1a2614]"
+        className="absolute right-1 top-1/2 flex -translate-y-1/2 items-center justify-center text-[#5b6252] hover:text-[#1a2614]"
       >
         <Icon name={show ? 'visibility_off' : 'visibility'} className="text-[20px]" />
       </button>

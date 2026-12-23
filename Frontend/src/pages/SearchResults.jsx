@@ -1,6 +1,7 @@
 import ErrorState, { ErrorNotice } from '../components/ui/ErrorState'
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { secondaryButton } from '../components/ui/buttonStyles'
 import Icon from '../components/ui/Icon'
 import { search } from '../services/searchService'
 import { ListSkeleton } from '../components/ui/Skeleton'
@@ -73,10 +74,10 @@ export default function SearchResults() {
     <>
       <div className="px-margin-mobile md:px-margin-desktop max-w-[900px] mx-auto py-lg">
         <h1 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-sm">
-          Search NextStepGuide
+          Search
         </h1>
         <p className="font-body-md text-body-md text-on-surface-variant mb-md">
-          Find scholarships, career paths, stories, forms, mentors, and learning resources.
+          Type a job, school or scholarship.
         </p>
 
         <form onSubmit={handleSubmit} className="relative mb-xl">
@@ -88,7 +89,7 @@ export default function SearchResults() {
             autoFocus
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Search anything on NextStepGuide..."
+            placeholder="e.g. Nursing"
             className="w-full bg-surface-container-low border-none rounded-full pl-12 pr-4 py-4 focus:ring-2 focus:ring-secondary-fixed transition-all text-on-surface"
           />
         </form>
@@ -96,7 +97,11 @@ export default function SearchResults() {
         {loading && hasResults && <p role="status" className="mb-4 text-sm text-on-surface-variant">Updating search results...</p>}
         {loadError && hasResults && <ErrorNotice className="mb-4" message={loadError} onRetry={() => setRetryKey(n => n + 1)} />}
         {!query.trim() ? (
-          <p className="text-on-surface-variant text-center py-xl">Type something above to start searching.</p>
+          <div className="flex flex-wrap gap-2.5">
+            {[['Schools', '/institutions'], ['Courses', '/programmes'], ['Jobs', '/career-fields'], ['Scholarships', '/scholarships']].map(([label, to]) => (
+              <Link key={to} to={to} className={secondaryButton}>{label}</Link>
+            ))}
+          </div>
         ) : loading && !hasResults ? (
           <ListSkeleton className="py-xl" />
         ) : loadError && !hasResults ? (
@@ -125,7 +130,7 @@ export default function SearchResults() {
                       >
                         <p className="font-label-lg text-label-lg text-on-surface">{item.title}</p>
                         {item.subtitle && (
-                          <p className="text-label-sm text-on-surface-variant">{item.subtitle}</p>
+                          <p className="text-caption text-on-surface-variant">{item.subtitle}</p>
                         )}
                       </Link>
                     ))}

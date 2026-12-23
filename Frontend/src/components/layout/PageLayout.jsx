@@ -2,7 +2,6 @@ import Header from './Header'
 import Footer from './Footer'
 import DashboardLayout from './DashboardLayout'
 import GlobalAssistant from './GlobalAssistant'
-import MobileBottomNav from './MobileBottomNav'
 import { useAuth } from '../../context/AuthContext'
 
 /**
@@ -53,12 +52,11 @@ export default function PageLayout({
         Skip to content
       </a>
       <Header />
-      <main id="main-content" className={`pt-16 pb-20 md:pb-0 ${mainClassName}`}>
+      <main id="main-content" className={`pt-16 pb-10 md:pb-0 ${mainClassName}`}>
         {children}
       </main>
       <GlobalAssistant />
       {showFooter && <Footer />}
-      <MobileBottomNav />
     </>
   )
 }

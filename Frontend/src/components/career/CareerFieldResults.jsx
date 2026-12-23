@@ -1,9 +1,11 @@
+import { photoSources } from '../ui/PhotoHero'
+import { subjectPhoto } from '../../data/subjectPhotos'
 import SafeImage from '../ui/SafeImage'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from '../ui/Icon'
 import CareerPhoto from './CareerPhoto'
-import CareerRoleLinks from './CareerRoleLinks'
+import { secondaryButton } from '../ui/buttonStyles'
 import { careerPhoto } from '../../data/careerImages'
 
 /**
@@ -36,9 +38,9 @@ const FOCUS_RING =
 function SectionHeader({ id, title, count, noun }) {
   return (
     <div className="mb-3 flex items-baseline justify-between gap-3">
-      <h4 id={id} className="text-[15px] font-semibold text-[#1a2614]">
+      <h2 id={id} className="text-[24px] font-bold text-[#14231a]">
         {title}
-      </h4>
+      </h2>
       {Number.isFinite(count) && (
         <span className="shrink-0 text-sm text-on-surface-variant">
           {count} {count === 1 ? noun : `${noun}s`}
@@ -71,195 +73,79 @@ const INSTITUTION_TYPE_LABELS = {
   school: 'Senior High School',
 }
 
-function CareerCard({ career, matchContext }) {
+function CareerCard({ career }) {
   return (
     <li className="min-w-0">
-      <article className="flex h-full flex-col overflow-hidden rounded-xl border border-[#e3e5dc] bg-white transition-colors hover:border-primary/40">
-        <CareerPhoto
-          photo={careerPhoto(career.title)}
-          sizes="(min-width: 640px) 360px, 100vw"
-          className="bg-[#eef2e9]"
-        />
-        <div className="flex flex-1 flex-col p-4">
-          <h5 className="min-h-[3rem] min-w-0 break-words font-headline-sm text-[17px] font-bold text-[#14231a]">{career.title}</h5>
-          {career.summary && (
-            <p className="mt-2 text-sm leading-relaxed text-on-surface-variant">{career.summary}</p>
-          )}
-
-          {career.typical_earnings && (
-            <div className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-primary/25 bg-[#eef5e6]/80 px-2.5 py-1 text-xs font-semibold text-[#2f5c00]">
-              <Icon name="payments" className="text-[16px] text-primary" aria-hidden="true" />
-              <span>Unverified earnings estimate: {career.typical_earnings}</span>
-            </div>
-          )}
-
-          {matchContext?.interestTitle && (
-            <div className="mt-3 flex items-center gap-1.5">
-              <span className="inline-block h-2 w-2 rounded-full bg-primary" />
-              <span className="text-xs font-semibold uppercase tracking-wider text-primary">
-                Aligned with {matchContext.interestTitle}
-              </span>
-            </div>
-          )}
-
-          <div className="mt-auto pt-4">
-            <Link
-              to={`/careers/${career.id}`}
-              className={`inline-flex min-h-10 w-fit items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-on-primary shadow-sm transition-all hover:shadow-md ${FOCUS_RING}`}
-            >
-              Explore Career
-              <Icon name="arrow_forward" className="text-[16px]" aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-      </article>
+      <Link to={`/careers/${career.id}`} className={`photo-zoom group flex h-full flex-col overflow-hidden rounded-3xl border border-outline-variant/50 bg-white shadow-[0_8px_24px_rgba(20,35,26,0.06)] ${FOCUS_RING}`}>
+        <span className="block overflow-hidden"><CareerPhoto photo={careerPhoto(career.title)} sizes="(min-width: 1024px) 360px, 50vw" cover /></span>
+        <span className="block flex-1 p-3.5 sm:p-5">
+          <span className="block break-words text-[16px] font-bold leading-snug text-[#14231a] group-hover:text-primary sm:text-[19px]">{career.title}</span>
+          {career.summary && <span className="mt-1.5 hidden text-[16px] leading-relaxed text-on-surface-variant sm:line-clamp-2">{career.summary}</span>}
+        </span>
+      </Link>
     </li>
   )
 }
 
-function CourseCard({ course }) {
-  const level = COURSE_LEVELS[course.level]
-  const schoolPath = course.institution?.id ? `/institutions/${course.institution.id}` : `/courses/${course.id}`
-
+function RowCard({ to, icon, logo, photo, title, lines }) {
   return (
     <li className="min-w-0">
-      <article className="flex h-full flex-col rounded-2xl border border-[#e3e5dc] bg-white p-5 shadow-sm transition-all hover:border-primary/40 hover:shadow-md">
-        <div className="flex items-start justify-between gap-3">
-          <h5 className="min-w-0 break-words font-headline-sm text-[16px] font-bold leading-snug text-[#14231a]">{course.title}</h5>
-          {level && (
-            <span className="shrink-0 rounded-md bg-[#f1f4ee] px-2 py-0.5 text-[11px] font-semibold text-on-surface-variant">
-              {level}
-            </span>
-          )}
-        </div>
-
-        {course.institution?.name && (
-          <p className="mt-1.5 text-sm text-on-surface-variant">
-            {course.institution.id ? (
-              <Link to={`/institutions/${course.institution.id}`} className="font-medium text-primary hover:underline">
-                {course.institution.name}
-              </Link>
-            ) : (
-              <span>{course.institution.name}</span>
-            )}
-            {course.institution.region ? ` · ${course.institution.region}` : ''}
-          </p>
-        )}
-
-        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-          {course.duration && (
-            <span className="inline-flex items-center gap-1 text-xs text-on-surface-variant">
-              <Icon name="schedule" className="text-[14px]" aria-hidden="true" />
-              {course.duration}
-            </span>
-          )}
-          {course.faculty && (
-            <span className="inline-flex items-center gap-1 text-xs text-on-surface-variant">
-              <Icon name="domain" className="text-[14px]" aria-hidden="true" />
-              {course.faculty}
-            </span>
-          )}
-        </div>
-
-        {course.cutoff_point ? (
-          <div className="mt-3 flex items-center gap-1.5 rounded-lg border border-[#ecd9ad]/80 bg-[#fbf1dc] px-2.5 py-2 text-xs font-bold text-[#5c3c00]">
-            <Icon name="info" className="text-[15px] text-[#7a4f00]" aria-hidden="true" />
-            <span>Reported cut-off: Aggregate {course.cutoff_point}</span>
-            {course.cutoff_point_year && (
-              <span className="font-normal text-[#5c3c00]/80">({course.cutoff_point_year})</span>
-            )}
-          </div>
+      <Link to={to} className={`group flex h-full items-center gap-3.5 rounded-3xl border border-outline-variant/50 bg-white p-3.5 shadow-[0_8px_24px_rgba(20,35,26,0.06)] hover:border-primary/40 sm:p-5 ${FOCUS_RING}`}>
+        {photo ? (
+          <img {...photoSources(photo)} sizes="72px" alt="" loading="lazy" decoding="async" className="h-[72px] w-[72px] max-w-none shrink-0 rounded-2xl object-cover object-[50%_30%]" />
+        ) : logo ? (
+          <SafeImage src={logo} alt="" className="h-14 w-14 shrink-0 rounded-2xl border border-outline-variant/60 bg-white object-contain p-1" />
         ) : (
-          <div className="mt-3 flex items-center gap-1.5 rounded-lg border border-outline-variant/60 bg-[#f6f8f3] px-2.5 py-2 text-xs font-medium text-on-surface-variant">
-            <Icon name="info" className="text-[15px] text-outline" aria-hidden="true" />
-            <span>Cut-off: Check admissions office</span>
-          </div>
+          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-secondary-container text-primary"><Icon name={icon} className="text-[28px]" /></span>
         )}
-
-        <CareerRoleLinks
-          careers={course.careers ?? []}
-        />
-
-        <div className="mt-auto flex flex-wrap gap-2 pt-3">
-          <Link
-            to={schoolPath}
-            className={`inline-flex min-h-9 items-center rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-on-primary transition-colors hover:bg-primary-container ${FOCUS_RING}`}
-          >
-            Find schools
-          </Link>
-          <Link
-            to={`/courses/${course.id}`}
-            className={`inline-flex min-h-9 items-center rounded-lg border border-outline-variant bg-white px-3 py-1.5 text-xs font-semibold text-[#14231a] hover:bg-[#f1f4ee] transition-colors ${FOCUS_RING}`}
-          >
-            View programme
-          </Link>
-        </div>
-      </article>
+        <span className="min-w-0 flex-1">
+          <span className="line-clamp-4 break-words text-[16px] font-bold sm:text-[17px] leading-snug text-[#14231a] group-hover:text-primary">{title}</span>
+          {lines.filter(Boolean).map((line) => <span key={line} className="mt-1 line-clamp-2 break-words text-[15px] text-on-surface-variant">{line}</span>)}
+        </span>
+        <Icon name="chevron_right" className="text-[24px] text-primary" />
+      </Link>
     </li>
   )
 }
 
-function InstitutionCard({ inst, relatedCourse }) {
-  const typeLabel = INSTITUTION_TYPE_LABELS[inst.type] || (inst.type ? inst.type.replace(/_/g, ' ') : 'Institution')
+const CourseCard = ({ course }) => (
+  <RowCard
+    to={`/courses/${course.id}`}
+    photo={subjectPhoto(course.title)}
+    title={course.title}
+    lines={[
+      course.institution?.name,
+      [COURSE_LEVELS[course.level], course.duration].filter(Boolean).join(' · '),
+      course.cutoff_point ? `Reported cut-off ${course.cutoff_point}${course.cutoff_point_year ? ` (${course.cutoff_point_year})` : ''}` : '',
+    ]}
+  />
+)
 
+const InstitutionCard = ({ inst }) => (
+  <RowCard
+    to={`/institutions/${inst.id}`}
+    icon="school"
+    logo={inst.logo_url}
+    title={inst.name}
+    lines={[INSTITUTION_TYPE_LABELS[inst.type], inst.region || inst.location]}
+  />
+)
+
+const FIRST_SHOWN = 6
+
+/** Shows the first few, then more on tap, so long lists don't bury the next section. */
+function ShortList({ items, all, className, render, noun }) {
+  const [shown, setShown] = useState(FIRST_SHOWN)
+  const visible = all ? items : items.slice(0, shown)
   return (
-    <li className="min-w-0">
-      <article className="flex h-full flex-col rounded-xl border border-[#e3e5dc] bg-white p-4 transition-colors hover:border-primary/40">
-        <div className="flex items-start gap-3">
-          {inst.logo_url ? (
-            <SafeImage
-              src={inst.logo_url}
-              alt=""
-              className="h-11 w-11 shrink-0 rounded-xl border border-outline-variant/60 bg-white object-contain p-1 shadow-xs"
-            />
-          ) : (
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-secondary-container text-primary">
-              <Icon name="school" className="text-[22px]" aria-hidden="true" />
-            </div>
-          )}
-          <div className="min-w-0 flex-1">
-            <h5 className="break-words font-headline-sm text-[16px] font-bold text-[#14231a] leading-snug">{inst.name}</h5>
-            <div className="mt-1 flex flex-wrap items-center gap-1.5">
-              <span className="rounded-md bg-[#f1f4ee] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">
-                {typeLabel}
-              </span>
-              <span className="text-xs text-on-surface-variant">
-                {[inst.location, inst.region].filter(Boolean).join(' · ') || 'Ghana'}
-              </span>
-            </div>
-          </div>
+    <>
+      <ul className={className}>{visible.map(render)}</ul>
+      {visible.length < items.length && (
+        <div className="mt-4 text-center">
+          <button type="button" onClick={() => setShown((n) => n + 12)} className={secondaryButton}>Show more {noun}</button>
         </div>
-
-        {relatedCourse && (
-          <div className="mt-3 rounded-xl border border-[#e8ecdf] bg-[#f9faf7] p-3">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Offered Programme</p>
-            <p className="mt-0.5 text-xs font-semibold text-[#1a2614]">{relatedCourse.title}</p>
-          </div>
-        )}
-
-        {inst.website_url && (
-          <a
-            href={inst.website_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
-          >
-            <span>Official website</span>
-            <Icon name="open_in_new" className="text-[14px]" aria-hidden="true" />
-          </a>
-        )}
-
-        <div className="mt-auto pt-4">
-          <Link
-            to={`/institutions/${inst.id}`}
-            className={`inline-flex min-h-10 w-fit items-center gap-1.5 rounded-xl bg-primary px-3.5 py-2 text-xs font-semibold text-on-primary shadow-sm hover:shadow-md transition-all ${FOCUS_RING}`}
-          >
-            View School & Programs
-            <Icon name="arrow_forward" className="text-[15px]" aria-hidden="true" />
-          </Link>
-        </div>
-      </article>
-    </li>
+      )}
+    </>
   )
 }
 
@@ -271,7 +157,6 @@ export default function CareerFieldResults({
   fieldLink,
   sections = ALL_SECTIONS,
   expandable = false,
-  matchContext,
 }) {
   const [showAllCareers, setShowAllCareers] = useState(false)
   const take = (items) => (limit ? items.slice(0, limit) : items)
@@ -282,22 +167,15 @@ export default function CareerFieldResults({
   const institutions = take(careerPath.institutions ?? [])
   const careerTotal = careerPath.career_count ?? careerPath.careers?.length
   const courseTotal = careerPath.course_count ?? careerPath.courses?.length
-  const context = matchContext
-    ? { ...matchContext, fieldTitle: matchContext.fieldTitle || careerPath.title }
-    : null
-
-  const courseForInstitution = (inst) =>
-    allCourses.find((course) => course.institution?.id === inst.id) || allCourses[0] || null
-
   return (
-    <div className="space-y-6 text-left">
+    <div className="space-y-10 text-left">
       {careerPath.qualification_required && (
         <div className="flex items-center gap-3.5 rounded-xl bg-[#f4f5f0] px-4 py-3.5">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#e3f0d6]">
             <Icon name="school" className="text-[18px] text-primary" aria-hidden="true" />
           </span>
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-on-surface-variant">Typically requires</p>
+            <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-on-surface-variant">Typically requires</p>
             <p className="mt-0.5 text-[15px] text-[#1a2614]">{careerPath.qualification_required}</p>
           </div>
         </div>
@@ -305,18 +183,12 @@ export default function CareerFieldResults({
 
       {sections.includes('careers') && (
         <section aria-labelledby="field-careers">
-          <SectionHeader id="field-careers" title="Your recommended careers" count={careerTotal} noun="career" />
-          <p className="mb-3 text-sm text-on-surface-variant">
-            These are suggestions for exploration, not a fixed decision about your future.
-          </p>
+          <SectionHeader id="field-careers" title="Jobs you could do" count={careerTotal} noun="career" />
+          <p className="mb-3 text-[16px] text-on-surface-variant">These are ideas, not a final choice.</p>
           {careers.length === 0 ? (
             <EmptyNote>We&apos;re still curating specific careers for this field. Check back soon.</EmptyNote>
           ) : (
-            <ul className={CARD_GRID}>
-              {careers.map((career) => (
-                <CareerCard key={career.id} career={career} matchContext={context} />
-              ))}
-            </ul>
+            <ShortList noun="careers" all={Boolean(limit)} items={careers} className="card-grid grid-cols-2 lg:grid-cols-3" render={(career) => <CareerCard key={career.id} career={career} />} />
           )}
           {limit && expandable ? (
             allCareers.length > limit && (
@@ -340,17 +212,13 @@ export default function CareerFieldResults({
 
       {sections.includes('courses') && (
         <section aria-labelledby="field-courses">
-          <SectionHeader id="field-courses" title="Courses you should consider" count={courseTotal} noun="programme" />
+          <SectionHeader id="field-courses" title="What to study" count={courseTotal} noun="course" />
           {courses.length === 0 ? (
             <EmptyNote>We&apos;re still curating courses for this field. Check back soon.</EmptyNote>
           ) : (
-            <ul className={CARD_GRID}>
-              {courses.map((course) => (
-                <CourseCard key={course.id} course={course} />
-              ))}
-            </ul>
+            <ShortList noun="courses" all={Boolean(limit)} items={courses} className={CARD_GRID} render={(course) => <CourseCard key={course.id} course={course} />} />
           )}
-          {limit && <SeeAllLink to={fieldLink} shown={courses.length} total={courseTotal} noun="programme" />}
+          {limit && <SeeAllLink to={fieldLink} shown={courses.length} total={courseTotal} noun="course" />}
         </section>
       )}
 
@@ -358,28 +226,22 @@ export default function CareerFieldResults({
         <section aria-labelledby="field-institutions">
           <SectionHeader
             id="field-institutions"
-            title="Schools where you can pursue your goals"
+            title="Where to study"
             count={careerPath.institutions?.length}
-            noun="institution"
+            noun="school"
           />
-          <p className="mb-3 text-sm text-on-surface-variant">
-            These are institutions in our directory that are linked to this field. This is not a ranking.
-          </p>
+          <p className="mb-3 text-[16px] text-on-surface-variant">In no special order.</p>
           {institutions.length === 0 ? (
             <EmptyNote>We&apos;re still curating institutions for this field. Check back soon.</EmptyNote>
           ) : (
-            <ul className={CARD_GRID}>
-              {institutions.map((inst) => (
-                <InstitutionCard key={inst.id} inst={inst} relatedCourse={courseForInstitution(inst)} />
-              ))}
-            </ul>
+            <ShortList noun="schools" all={Boolean(limit)} items={institutions} className={CARD_GRID} render={(inst) => <InstitutionCard key={inst.id} inst={inst} />} />
           )}
           {limit && (
             <SeeAllLink
               to={fieldLink}
               shown={institutions.length}
               total={careerPath.institutions?.length}
-              noun="institution"
+              noun="school"
             />
           )}
         </section>

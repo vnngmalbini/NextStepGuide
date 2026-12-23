@@ -17,6 +17,7 @@ export default function CareerPhoto({
   eager = false,
   decorative = false,
   aspect = '4/3',
+  cover = false,
 }) {
   const [failedSrc, setFailedSrc] = useState(null)
   const [loadedSrc, setLoadedSrc] = useState(null)
@@ -37,7 +38,7 @@ export default function CareerPhoto({
           decoding="async"
           onLoad={() => setLoadedSrc(photo.src)}
           onError={() => setFailedSrc(photo.src)}
-          className="media-frame-image"
+          className={cover ? 'absolute inset-0 h-full w-full max-w-none object-cover object-[50%_25%]' : 'media-frame-image'}
         />
       ) : (
         <div className="media-frame-placeholder" aria-hidden="true">

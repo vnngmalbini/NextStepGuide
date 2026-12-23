@@ -17,6 +17,8 @@ import { DetailSkeleton } from '../components/ui/Skeleton'
 import AdmissionSource from '../components/institution/AdmissionSource'
 import VerificationBadge from '../components/institution/VerificationBadge'
 import ProgrammeOfferings from '../components/institution/ProgrammeOfferings'
+import { photoSources } from '../components/ui/PhotoHero'
+import { subjectPhoto } from '../data/subjectPhotos'
 
 const LEVEL_LABELS = {
   certificate: 'Certificate',
@@ -60,12 +62,11 @@ export default function CourseDetail() {
           <DetailBanner
             eyebrow={[course.career_path.title, LEVEL_LABELS[course.level] || course.level].filter(Boolean).join(' · ')}
             title={course.title}
-            icon="school"
+            photo={{ ...photoSources(subjectPhoto(course.title)), alt: '' }}
           >
-            <p className="flex items-center gap-2">
-              <Icon name="account_balance" className="text-xl text-inverse-primary" aria-hidden="true" />
+            <p>
               {course.institution.id ? (
-                <Link to={`/institutions/${course.institution.id}`} className="hover:underline font-semibold">
+                <Link to={`/institutions/${course.institution.id}`} className="font-semibold text-primary hover:underline">
                   {course.institution.name}
                 </Link>
               ) : (
@@ -80,22 +81,6 @@ export default function CourseDetail() {
               <>
                 <SideCard title="Course facts">
                   <div className="space-y-4">
-                    <div className="flex items-start gap-3">
-                      <Icon name="account_balance" className="mt-0.5 text-xl text-primary" aria-hidden="true" />
-                      <div className="min-w-0">
-                        <p className="text-label-md text-on-surface-variant">Institution</p>
-                        {course.institution.id ? (
-                          <Link
-                            to={`/institutions/${course.institution.id}`}
-                            className="break-words font-label-lg text-base text-primary hover:underline font-semibold"
-                          >
-                            {course.institution.name}
-                          </Link>
-                        ) : (
-                          <p className="break-words font-label-lg text-base text-on-surface">{course.institution.name}</p>
-                        )}
-                      </div>
-                    </div>
                     {course.faculty && <Fact icon="domain" label="Faculty / College" value={course.faculty} />}
                     {course.institution.region && (
                       <Fact icon="location_on" label="Region" value={course.institution.region} />
@@ -125,7 +110,7 @@ export default function CourseDetail() {
                       className="mt-5 flex h-11 items-center justify-center gap-2 rounded-full border border-primary/40 bg-[#eef5e6]/50 px-5 font-label-lg text-label-lg text-primary hover:bg-secondary-container/70 transition-colors"
                     >
                       <Icon name="school" className="text-lg" aria-hidden="true" />
-                      View All Programs at School
+                      See this school
                     </Link>
                   )}
                   {course.institution.application_url && (
@@ -135,7 +120,7 @@ export default function CourseDetail() {
                       rel="noreferrer"
                       className="mt-3 flex h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 font-label-lg text-label-lg text-on-primary transition-colors hover:bg-on-primary-fixed-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                     >
-                      Official Admissions Portal
+                      Apply
                       <Icon name="open_in_new" className="text-lg" aria-hidden="true" />
                     </a>
                   )}
@@ -209,17 +194,16 @@ export default function CourseDetail() {
               </DetailSection>
             )}
 
-            <CareerRoleLinks careers={course.careers} headingAs="h2" />
+            {course.careers?.some((career) => career.source_url) && <CareerRoleLinks careers={course.careers} headingAs="h2" />}
           </DetailColumns>
 
           <div className="mt-12">
             <NextStep
-              title="Your Next Step"
-              description={`Ready to pursue ${course.title}? Check admission requirements and explore all programs at ${course.institution.name}, or search for scholarships you may be eligible for.`}
+              description="See the school, or find money to pay for it."
               to={course.institution.id ? `/institutions/${course.institution.id}` : '/institutions'}
-              action={course.institution.name ? `View ${course.institution.name}` : 'Explore Schools'}
+              action="See the school"
               secondaryTo="/scholarships"
-              secondaryAction="Find Scholarships"
+              secondaryAction="Find money"
             />
           </div>
         </>

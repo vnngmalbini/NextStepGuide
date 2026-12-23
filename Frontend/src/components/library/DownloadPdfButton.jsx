@@ -48,7 +48,7 @@ export default function DownloadPdfButton({ book, className, label = 'Download P
       type="button"
       onClick={handleClick}
       disabled={busy}
-      aria-label={failed ? 'PDF download failed, try again' : 'Download PDF'}
+      aria-label={failed ? `Try again: ${book.title} PDF` : `${label}: ${book.title} (PDF)`}
       title={failed ? 'PDF download failed. Try again' : 'Download PDF'}
       className={className}
     >

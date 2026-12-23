@@ -1,3 +1,6 @@
+import EmptyState from '../components/ui/EmptyState'
+import Pager from '../components/ui/Pager'
+import { secondaryButton } from '../components/ui/buttonStyles'
 import ErrorState, { ErrorNotice } from '../components/ui/ErrorState'
 import InstitutionLogo from '../components/institution/InstitutionLogo'
 import { useEffect, useState } from 'react'
@@ -6,12 +9,12 @@ import { useApiResource } from '../hooks/useApiResource'
 import { CardGridSkeleton } from '../components/ui/Skeleton'
 
 const INSTITUTION_TYPES = [
-  { key: 'all', label: 'All Institutions', icon: 'domain' },
+  { key: 'all', label: 'All', icon: 'domain' },
   { key: 'university', label: 'Universities', icon: 'account_balance' },
   { key: 'technical_university', label: 'Technical Universities', icon: 'precision_manufacturing' },
-  { key: 'college_of_education', label: 'Colleges of Education', icon: 'history_edu' },
-  { key: 'nursing_training_college', label: 'Nursing Training Colleges', icon: 'medical_services' },
-  { key: 'tvet_centre', label: 'TVET Centres', icon: 'construction' },
+  { key: 'college_of_education', label: 'Teacher Training', icon: 'history_edu' },
+  { key: 'nursing_training_college', label: 'Nursing', icon: 'medical_services' },
+  { key: 'tvet_centre', label: 'Skills Training', icon: 'construction' },
   { key: 'school', label: 'Senior High Schools', icon: 'school' },
 ]
 
@@ -131,23 +134,18 @@ export default function InstitutionsDirectory() {
         <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-[#1a2614]/60 to-transparent pointer-events-none" />
 
         <div className="max-w-6xl mx-auto relative z-10 space-y-4 text-center sm:text-left [text-shadow:0_1px_12px_rgba(0,0,0,0.45)]">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-[#b7f481] border border-white/10">
-            <span className="material-symbols-outlined text-sm">school</span>
-            <span>Ghana Education Directory</span>
-          </div>
-
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
-            Educational Institutions & Cut-Off Points
+          <h1 className="text-[40px] sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.03em] leading-[1.05]">
+            Find your school
           </h1>
 
-          <p className="text-base text-outline-variant max-w-2xl leading-relaxed">
-            Find senior high schools, universities and colleges across Ghana. See the programmes they offer and check published admission requirements.
+          <p className="text-[18px] text-white max-w-2xl leading-relaxed">
+            Schools and colleges all over Ghana.
           </p>
 
           {/* Search bar inside hero */}
           <form onSubmit={handleSearchSubmit} className="pt-2 max-w-2xl flex items-center gap-2">
             <div className="relative flex-1">
-              <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-lg">
+              <span className="max-sm:!hidden material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-lg">
                 search
               </span>
               <input
@@ -163,8 +161,8 @@ export default function InstitutionsDirectory() {
                     setSearchParams(next, { replace: true })
                   }
                 }}
-                placeholder="Search institution name or town (e.g. Legon, KNUST, Cape Coast)..."
-                className="w-full pl-10 pr-4 py-3 rounded-xl bg-white text-[#14231a] text-sm focus:outline-none focus:ring-2 focus:ring-primary shadow-sm"
+                placeholder="School name or town" aria-label="School name or town"
+                className="w-full pl-5 sm:pl-10 pr-12 py-3 rounded-full bg-white text-[#14231a] text-[16px] focus:outline-none focus:ring-2 focus:ring-primary shadow-sm"
               />
               {searchTerm && (
                 <button
@@ -176,7 +174,7 @@ export default function InstitutionsDirectory() {
                     next.delete('page')
                     setSearchParams(next, { replace: true })
                   }}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface-variant"
+                  aria-label="Clear search" className="absolute right-0.5 top-1/2 flex -translate-y-1/2 items-center justify-center text-on-surface-variant"
                 >
                   <span className="material-symbols-outlined text-sm">close</span>
                 </button>
@@ -184,9 +182,11 @@ export default function InstitutionsDirectory() {
             </div>
             <button
               type="submit"
-              className="pressable px-5 py-3 rounded-xl bg-primary hover:bg-[#2f5c00] text-white font-bold text-sm shadow shrink-0"
+              aria-label="Search"
+              className="pressable flex min-h-12 items-center justify-center gap-2 px-6 py-3 max-sm:w-12 max-sm:px-0 rounded-full bg-primary hover:bg-[#2f5c00] text-white font-semibold text-[16px] shadow shrink-0"
             >
-              Search
+              <span className="material-symbols-outlined text-[24px]" aria-hidden="true">search</span>
+              <span className="hidden sm:inline">Search</span>
             </button>
           </form>
         </div>
@@ -195,7 +195,7 @@ export default function InstitutionsDirectory() {
       {/* Main Content Area */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-20 space-y-6">
         {/* Type Filter Pills & Region Filter */}
-        <div className="bg-white p-4 rounded-2xl border border-outline-variant/60 shadow-sm flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-4 overflow-hidden">
+        <div className="glass p-4 rounded-3xl flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-4 overflow-hidden">
           {/* Scrollable Type Pills */}
           <div className="-mr-4 flex items-center gap-1.5 overflow-x-auto pb-1 pr-8 [mask-image:linear-gradient(to_right,black_calc(100%-3rem),transparent)] [scrollbar-width:none] md:mr-0 md:flex-wrap md:overflow-visible md:pb-0 md:pr-0 md:[mask-image:none] [&::-webkit-scrollbar]:hidden">
             {INSTITUTION_TYPES.map((t) => {
@@ -206,10 +206,10 @@ export default function InstitutionsDirectory() {
                   type="button"
                   onClick={() => handleTypeChange(t.key)}
                   aria-pressed={active}
-                  className={`pressable inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap ${
+                  className={`pressable inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[15px] font-semibold whitespace-nowrap shrink-0 ${
                     active
                       ? 'bg-primary text-on-primary shadow-sm'
-                      : 'bg-[#f1f4ee] hover:bg-[#e6ebe0] text-on-surface-variant'
+                      : 'bg-white hover:bg-[#e6ebe0] text-[#14231a]'
                   }`}
                 >
                   <span className="material-symbols-outlined text-[15px]">{t.icon}</span>
@@ -221,11 +221,12 @@ export default function InstitutionsDirectory() {
 
           {/* Region Dropdown */}
           <div className="shrink-0 flex items-center gap-2">
-            <span className="text-xs font-semibold text-outline hidden sm:inline">Region:</span>
+            <label htmlFor="school-region" className="text-[15px] font-medium text-[#14231a]">Region</label>
             <select
+              id="school-region"
               value={activeRegion}
               onChange={(e) => handleRegionChange(e.target.value)}
-              className="px-3 py-2 text-xs font-semibold bg-[#f1f4ee] border border-outline-variant/60 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 text-on-surface-variant"
+              className="flex-1 px-4 py-2 text-[16px] bg-white border border-outline-variant/60 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 text-on-surface-variant"
             >
               {REGIONS.map((r) => (
                 <option key={r} value={r}>
@@ -237,9 +238,9 @@ export default function InstitutionsDirectory() {
         </div>
 
         {/* Status Count Bar (hidden while the list failed to load) */}
-        <div className={`flex items-center justify-between text-xs text-outline px-1 ${error && institutions.length === 0 ? 'hidden' : ''}`}>
+        <div className={`flex items-center justify-between text-[15px] text-on-surface-variant px-1 ${error && institutions.length === 0 ? 'hidden' : ''}`}>
           <span role="status">
-            Showing <strong className="text-[#14231a]">{institutions.length}</strong> of {data?.count ?? institutions.length} institutions
+            {loading && !data ? 'Loading schools…' : <><strong className="text-[#14231a]">{data?.count ?? institutions.length}</strong> schools</>}
             {activeType !== 'all' && ` in ${INSTITUTION_TYPES.find(t => t.key === activeType)?.label}`}
             {activeRegion !== 'All Regions' && ` (${activeRegion} Region)`}
           </span>
@@ -255,30 +256,15 @@ export default function InstitutionsDirectory() {
         </div>
 
         {/* Institutions Grid */}
-        {loading && data && <p role="status" className="mb-3 text-sm text-on-surface-variant">Updating institutions...</p>}
+        {loading && data && <p role="status" className="mb-3 text-sm text-on-surface-variant">Loading…</p>}
         {loading && !data ? (
           <CardGridSkeleton count={6} variant="institution" className="gap-4" />
         ) : error && institutions.length === 0 ? (
           <ErrorState title="We couldn't load the institutions" message={error} onRetry={reload} />
         ) : institutions.length === 0 ? (
-          <div className="bg-white rounded-3xl border border-outline-variant/60 p-12 text-center space-y-3">
-            <span className="material-symbols-outlined text-outline-variant text-5xl">
-              school
-            </span>
-            <h3 className="text-lg font-bold text-[#14231a]">
-              No educational institutions found
-            </h3>
-            <p className="text-sm text-outline max-w-sm mx-auto">
-              We couldn't find any schools matching your search or filters. Try adjusting your parameters.
-            </p>
-            <button
-              type="button"
-              onClick={handleClearFilters}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#f1f4ee] hover:bg-[#e6ebe0] text-on-surface-variant text-xs font-semibold"
-            >
-              Reset Filters
-            </button>
-          </div>
+          <EmptyState photo="step-discover" title="No school found" text="Try another name, or see all schools.">
+            <button type="button" onClick={handleClearFilters} className={secondaryButton}>See all schools</button>
+          </EmptyState>
         ) : (
           <>
           {error && (
@@ -291,102 +277,25 @@ export default function InstitutionsDirectory() {
                   <h2 id={`institution-category-${group.key}`} className="text-lg font-bold text-[#14231a]">
                     {group.label}
                   </h2>
-                  <span className="text-xs font-semibold text-outline">{group.institutions.length} on this page</span>
-                </div>
-                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                                  </div>
+                <div className="grid auto-rows-fr gap-5 sm:grid-cols-2 lg:grid-cols-3">
                   {group.institutions.map((inst) => (
-                    <div
+                    <Link
                       key={inst.id}
-                      className="bg-white rounded-2xl border border-outline-variant/60 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between overflow-hidden group"
+                      to={`/institutions/${inst.id}`}
+                      state={{ directorySearch: location.search, hasCourses: inst.courses_count > 0, school: inst.type === 'school' }}
+                      className="group flex items-center gap-4 rounded-3xl border border-outline-variant/50 bg-white p-4 shadow-[0_8px_24px_rgba(20,35,26,0.06)] hover:border-primary/40 sm:p-5"
                     >
-                      <div className="p-5">
-                        {/* Top Bar: Logo & Type */}
-                        <div className="flex items-start gap-3.5 mb-3.5">
-                          <InstitutionLogo src={inst.logo_url} />
-
-                          <div className="flex-1 min-w-0">
-                            <div className="flex flex-wrap items-center gap-1.5 mb-1">
-                              <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#eef5e6] text-primary border border-primary/25">
-                                {formatType(inst.type)}
-                              </span>
-                              {inst.region && (
-                                <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-medium bg-[#f1f4ee] text-on-surface-variant">
-                                  {inst.region}
-                                </span>
-                              )}
-                            </div>
-
-                            <h3 className="break-words font-bold text-[#14231a] group-hover:text-primary transition-colors text-base leading-snug">
-                              {inst.name}
-                            </h3>
-                          </div>
-                        </div>
-
-                        {/* Location & Program Count */}
-                        <div className="space-y-1 text-xs text-outline mb-3">
-                          {inst.location && (
-                            <p className="flex items-center gap-1.5 text-on-surface-variant truncate">
-                              <span className="material-symbols-outlined text-sm text-outline shrink-0">place</span>
-                              <span className="truncate">{inst.location}</span>
-                            </p>
-                          )}
-                          <div className="flex items-center gap-2 pt-1">
-                            <span className="inline-flex items-center gap-1 font-semibold text-primary bg-[#eef5e6] px-2 py-0.5 rounded-md text-[11px]">
-                              <span className="material-symbols-outlined text-[13px]">menu_book</span>
-                              {inst.programme_count
-                                ? `${inst.programme_count} listed ${inst.programme_count === 1 ? 'programme' : 'programmes'}`
-                                : 'Programme information unavailable'}
-                            </span>
-                            {inst.verification_source && (
-                              <span className="inline-flex items-center gap-1 text-[11px] text-[#7a4f00] bg-[#fbf1dc] px-2 py-0.5 rounded-md font-medium">
-                                <span className="material-symbols-outlined text-[13px]">verified</span>
-                                Source listed
-                              </span>
-                            )}
-                          </div>
-                          {inst.programme_count > 0 && (
-                            <p className="text-xs text-on-surface-variant">{inst.source_backed_programme_count} with recorded sources</p>
-                          )}
-                        </div>
-
-                        {inst.programme_preview?.length > 0 && (
-                          <ul aria-label="Selected programmes" className="mb-3 list-disc space-y-1 break-words pl-4 text-sm text-on-surface-variant">
-                            {inst.programme_preview.map(title => <li key={title}>{title}</li>)}
-                          </ul>
-                        )}
-
-                        {/* Description snippet */}
-                        {inst.description && (
-                          <p className="text-xs text-on-surface-variant line-clamp-2 leading-relaxed">
-                            {inst.description}
-                          </p>
-                        )}
-                      </div>
-
-                      {/* Footer Actions */}
-                      <div className="border-t border-outline-variant/60 bg-[#f6f8f3]/70 p-3 px-5 flex items-center justify-between gap-2">
-                        <Link
-                          to={`/institutions/${inst.id}#institution-programmes`}
-                          state={{ directorySearch: location.search, hasCourses: inst.courses_count > 0, school: inst.type === 'school' }}
-                          className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-primary hover:bg-[#2f5c00] text-white text-xs font-bold shadow-sm pressable"
-                        >
-                          <span>View all programmes</span>
-                          <span className="material-symbols-outlined text-sm">arrow_forward</span>
-                        </Link>
-
-                        {inst.application_url && (
-                          <a
-                            href={inst.application_url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="p-2 rounded-xl bg-white border border-outline-variant/60 text-on-surface-variant hover:text-primary hover:bg-[#f6f8f3] transition-colors shrink-0"
-                            title="Direct Application Link"
-                          >
-                            <span className="material-symbols-outlined text-sm">open_in_new</span>
-                          </a>
-                        )}
-                      </div>
-                    </div>
+                      <InstitutionLogo src={inst.logo_url} />
+                      <span className="min-w-0 flex-1">
+                        <span className="line-clamp-3 break-words text-[16px] sm:text-[18px] font-bold leading-snug text-[#14231a] group-hover:text-primary">{inst.name}</span>
+                        <span className="mt-1 block text-[15px] text-on-surface-variant">{inst.region || inst.location || formatType(inst.type)}</span>
+                        <span className={`mt-1 block text-[15px] ${inst.programme_count ? 'font-semibold text-primary' : 'text-on-surface-variant'}`}>
+                          {inst.programme_count ? `${inst.programme_count} ${inst.programme_count === 1 ? 'course' : 'courses'}` : 'No courses listed yet'}
+                        </span>
+                      </span>
+                      <span className="material-symbols-outlined text-primary" aria-hidden="true">chevron_right</span>
+                    </Link>
                   ))}
                 </div>
               </section>
@@ -394,14 +303,15 @@ export default function InstitutionsDirectory() {
           </div>
           </>
         )}
-        <nav aria-label="Institution pages" className="flex flex-wrap items-center justify-center gap-4 py-6">
-          {Math.ceil((data?.count ?? institutions.length) / 24) > 1 && (<>
-          <button type="button" disabled={loading || page <= 1} onClick={() => { const next = new URLSearchParams(searchParams); next.set('page', String(page - 1)); setSearchParams(next) }} className="rounded-xl border px-4 py-2 disabled:opacity-40">Previous</button>
-          <span className="text-sm">Page {page} of {Math.max(1, Math.ceil((data?.count ?? institutions.length) / 24))}</span>
-          <button type="button" disabled={loading || !data?.next} onClick={() => { const next = new URLSearchParams(searchParams); next.set('page', String(page + 1)); setSearchParams(next) }} className="rounded-xl border px-4 py-2 disabled:opacity-40">Next</button>
-          </>)}
-          <Link to="/programmes" className="text-sm font-semibold text-primary underline">Browse all programmes</Link>
-        </nav>
+        <Pager
+          label="School pages"
+          page={page}
+          pages={Math.ceil((data?.count ?? institutions.length) / 24)}
+          hasNext={Boolean(data?.next)}
+          loading={loading}
+          onPage={(n) => { const next = new URLSearchParams(searchParams); next.set('page', String(n)); setSearchParams(next); window.scrollTo(0, 0) }}
+        />
+        <div className="pb-8 text-center"><Link to="/programmes" className={secondaryButton}>See all courses</Link></div>
       </div>
     </div>
   )

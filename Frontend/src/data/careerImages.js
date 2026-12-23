@@ -288,7 +288,7 @@ const SOURCE_REPLACEMENTS = {
   "dentist": "dentist-navy",
   "lawyers-group": "lawyer-jackson",
   "basic-school-teacher": "teacher",
-  "architect-cad": "architect",
+  "architect-cad": "architectural-technologist",
   "building-construction-technician": "construction",
   "chemist-laboratory-analyst": "scientist-lab",
   "lab-microscope": "scientist-lab",
@@ -298,12 +298,23 @@ const SOURCE_REPLACEMENTS = {
   "man-computer": "economist-susan-athey",
   "medical-doctor": "radiographer",
   "mobile-app-developer": "software-engineer",
-  "physio-child": "physio-adult",
+  "physio-child": "nurse-child",
   "public-relations": "marketing-officer",
   "registered-nurse": "nurse-care",
   "tailor": "fashion-designer",
   "woman-drone": "students-robotics",
-  "coders-team": "computer-class"
+  "coders-team": "computer-class",
+  // These files still carry a stock-library watermark, so a licensed photo stands in.
+  "architect": "architectural-technologist",
+  "civil-engineer": "quantity-surveyor",
+  "chemical-engineer-process": "chem-students",
+  "data-scientist-analytics": "data-analyst",
+  "eye-test": "optician-glasses",
+  "geological-engineer-field": "mine-engineers",
+  "logistics-supply-chain": "warehouse",
+  "physio-adult": "nurse-child",
+  "urban-planner": "development-planner",
+  "vet-team": "ranger-field"
 }
 
 /** { src, srcSet, alt, credit } for a photo slug, or null. */

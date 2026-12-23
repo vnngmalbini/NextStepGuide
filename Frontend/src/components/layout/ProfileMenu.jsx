@@ -118,14 +118,14 @@ export default function ProfileMenu({
           />
         ) : (
           <div
-            className={`${variant === 'sidebar' ? 'w-10 h-10' : 'w-8 h-8 text-label-sm'} rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-label-md shrink-0`}
+            className={`${variant === 'sidebar' ? 'w-10 h-10' : 'w-8 h-8 text-caption'} rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-label-md shrink-0`}
           >
             {initialsFor(displayName)}
           </div>
         )}
         <div className={`min-w-0 ${variant === 'sidebar' ? 'flex-1' : 'hidden sm:block'}`}>
           <p className="font-label-md text-label-md text-on-surface truncate">{displayName}</p>
-          <p className="font-label-sm text-label-sm text-on-surface-variant">{roleLabel}</p>
+          <p className="font-label-sm text-caption text-on-surface-variant">{roleLabel}</p>
         </div>
       </button>
 

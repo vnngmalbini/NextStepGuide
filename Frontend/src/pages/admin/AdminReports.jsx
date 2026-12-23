@@ -53,7 +53,7 @@ function SignupChart({ months }) {
 
   return (
     <div className="flex gap-3">
-      <div className="flex h-56 flex-col justify-between pb-6 text-right text-[11px] text-on-surface-variant" aria-hidden="true">
+      <div className="flex h-56 flex-col justify-between pb-6 text-right text-[13px] text-on-surface-variant" aria-hidden="true">
         {ticks.map((t) => (
           <span key={t} className="-translate-y-1/2 leading-none first:translate-y-0 last:translate-y-0">
             {t}

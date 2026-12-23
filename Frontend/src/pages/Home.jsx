@@ -4,6 +4,8 @@ import PageLayout from '../components/layout/PageLayout'
 import Icon from '../components/ui/Icon'
 import SafeImage from '../components/ui/SafeImage'
 import Reveal from '../components/ui/Reveal'
+import PhotoHero, { photoSources } from '../components/ui/PhotoHero'
+import { primaryButton } from '../components/ui/buttonStyles'
 import { imagekitUrl } from '../utils/imagekit'
 import { getPartners } from '../services/partnerService'
 
@@ -22,92 +24,46 @@ const IMPACT_STATS = [
   { value: '', label: 'Mentors & partners' },
 ]
 
-// The three main services, each opened by the question a first-time visitor
-// is most likely to have, so this one section also answers "where do I start?".
-// There is no stand-alone schools/courses index: /forms lists the verified
-// institutions (with their official admission links), and courses are shown
-// per career field after the quiz.
+// The four places a first-time visitor is most likely to want, as photo cards.
 const SERVICES = [
-  {
-    icon: 'explore',
-    tone: 'green',
-    question: "I don't know which career to choose.",
-    title: 'Discover Your Career',
-    description: 'Explore careers that align with your interests, strengths, and aspirations.',
-    cta: 'Take the Career Quiz',
-    to: '/career-quiz',
-  },
-  {
-    icon: 'school',
-    tone: 'teal',
-    question: 'I want to know which school or course to choose.',
-    title: 'Explore Schools & Courses',
-    description:
-      'Discover educational institutions, available courses, admission requirements, and possible pathways to your future career.',
-    cta: 'Explore Education Options',
-    to: '/institutions',
-  },
-  {
-    icon: 'emoji_events',
-    tone: 'amber',
-    question: 'I need financial support for my education.',
-    title: 'Find Scholarships',
-    description: 'Explore scholarship opportunities, eligibility requirements, application deadlines, and funding information.',
-    cta: 'Browse Scholarships',
-    to: '/scholarships',
-  },
-  {
-    icon: 'menu_book',
-    tone: 'blue',
-    question: 'I want to keep learning while I decide.',
-    title: 'Explore Learning Opportunities',
-    description: 'Find study materials, book recommendations, and listed internships or programmes you can pursue at your own pace.',
-    cta: 'Browse Learning Resources',
-    to: '/learning',
-  },
+  { photo: 'students-robotics', focus: '45% 30%', title: 'Find my career', text: 'Answer easy questions.', to: '/career-quiz' },
+  { photo: 'step-institutions', focus: '60% 40%', title: 'Find a school', text: 'See schools and courses.', to: '/institutions' },
+  { photo: 'step-scholarships', focus: '68% 30%', title: 'Get money for school', text: 'See open scholarships.', to: '/scholarships' },
+  { photo: 'women-laptop', focus: '60% 35%', title: 'Learn for free', text: 'Lessons and books.', to: '/learning' },
 ]
-
-// Soft, distinct tints so the four paths are easy to tell apart at a glance.
-// Each accent passes WCAG AA contrast (4.5:1+) on its own background.
-const SERVICE_TONES = {
-  green: { card: 'bg-[#eef5e6]', accent: 'text-[#2f5c00]', ring: 'hover:ring-[#2f5c00]/25' },
-  teal: { card: 'bg-[#e6f2ef]', accent: 'text-[#0d5e51]', ring: 'hover:ring-[#0d5e51]/25' },
-  amber: { card: 'bg-[#fbf1dc]', accent: 'text-[#7a4f00]', ring: 'hover:ring-[#7a4f00]/25' },
-  blue: { card: 'bg-[#e8eff8]', accent: 'text-[#25507f]', ring: 'hover:ring-[#25507f]/25' },
-}
 
 const JOURNEY = [
   {
-    title: 'Discover your interests and strengths',
-    description: 'Answer a short set of questions about how you like to work, learn, and spend your energy.',
+    title: 'Tell us what you like',
+    description: 'Answer easy questions.',
     image: 'step-discover',
     imageAlt: 'A boy concentrating as he writes his answers on a sheet of paper.',
     focus: '!object-[47%_50%]',
   },
   {
-    title: 'Explore suitable careers',
-    description: 'See career suggestions based on your answers, then open any that you want to understand better.',
+    title: 'See jobs that fit you',
+    description: 'Tap a job to learn more.',
     image: 'step-careers',
     imageAlt: 'A young scientist at work in a laboratory, one of many careers to explore.',
     focus: '!object-[50%_30%]',
   },
   {
-    title: 'Find courses and institutions',
-    description: 'Connect each career to programmes and schools that actually offer them.',
-    image: 'step-institutions',
-    imageAlt: 'University students listening to a lecture in a lecture hall.',
-    focus: '!object-[50%_45%]',
+    title: 'Find a school',
+    description: 'See who teaches it.',
+    image: 'lab-students',
+    imageAlt: 'Students working together in a school laboratory.',
+    focus: '!object-[45%_40%]',
   },
   {
-    title: 'Discover scholarships and learning opportunities',
-    description: 'Look at funding, books, and listed programmes that may support the path you are considering.',
-    image: 'step-scholarships',
-    imageAlt: 'A smiling graduate in cap and gown holding her certificate.',
-    focus: '!object-[68%_40%]',
+    title: 'Find money to study',
+    description: 'Look for a scholarship.',
+    image: 'student-laptop',
+    imageAlt: 'A student working on a laptop.',
+    focus: '!object-[45%_30%]',
   },
   {
-    title: 'Take the next step toward your goals',
-    description: 'Compare options, talk them through, and return whenever you are ready to continue.',
+    title: 'Talk to someone',
+    description: 'Ask a counsellor.',
     image: 'step-next',
     imageAlt: 'A mentor talking through options with a young man across a desk.',
     focus: '!object-[35%_40%]',
@@ -115,13 +71,13 @@ const JOURNEY = [
 ]
 
 const btnBase =
-  'inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-6 py-3.5 font-label-md text-label-md pressable'
+  'inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-3 text-[16px] font-semibold pressable'
 
 const h2Class = 'font-display-lg text-[28px] font-bold leading-[1.15] tracking-[-0.02em] text-[#14231a] md:text-[36px]'
 
 function Eyebrow({ children, className = '' }) {
   return (
-    <p className={`mb-3 font-label-sm text-label-sm uppercase tracking-[0.12em] text-primary ${className}`}>
+    <p className={`mb-3 font-label-sm text-caption uppercase tracking-[0.12em] text-primary ${className}`}>
       {children}
     </p>
   )
@@ -129,8 +85,7 @@ function Eyebrow({ children, className = '' }) {
 
 /**
  * The five "How it works" steps as photo cards: each picture shows what the
- * step is about, and a dark gradient from the bottom keeps the white text
- * readable.
+ * step is about, with the words on a frosted glass label.
  *
  * Below md (phones) the cards are a swipeable carousel. Each card snaps into
  * place and the next one peeks in from the edge so it's clear there's more;
@@ -175,7 +130,7 @@ function JourneySteps() {
           <li
             key={step.title}
             aria-label={`Step ${i + 1} of ${JOURNEY.length}`}
-            className={`group relative isolate flex min-h-[340px] w-[84%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-[#14231a] p-6 shadow-[0_10px_30px_rgba(20,35,26,0.12)] transition-[transform,opacity] duration-300 ease-out-soft max-md:origin-left ${
+            className={`group relative isolate flex min-h-[300px] w-[84%] shrink-0 snap-start flex-col overflow-hidden rounded-3xl bg-[#dfe6d8] p-3 shadow-[0_10px_30px_rgba(20,35,26,0.12)] transition-[transform,opacity] duration-300 ease-out-soft max-md:origin-left ${
               active === i ? 'max-md:scale-100 max-md:opacity-100' : 'max-md:scale-[0.95] max-md:opacity-75'
             } sm:w-[62%] md:w-auto md:min-h-[340px] lg:col-span-2 xl:col-span-1 xl:min-h-[400px] ${
               i === 3 ? 'lg:col-start-2 xl:col-start-auto' : ''
@@ -190,27 +145,22 @@ function JourneySteps() {
               width="640"
               height="427"
               sizes="(min-width: 1280px) 20vw, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 85vw"
-              srcSet={`/images/careers/${step.image}-384.webp 384w, /images/careers/${step.image}-640.webp 640w, /images/careers/${step.image}-960.webp 960w`}
-              src={`/images/careers/${step.image}-640.webp`}
+              {...photoSources(step.image)}
             />
-            <div
-              className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0f1b0c] from-[8%] via-[#0f1b0c]/70 via-[45%] to-[#0f1b0c]/5"
-              aria-hidden="true"
-            />
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-[15px] font-semibold text-on-primary shadow-md ring-2 ring-white/80">
+            <span className="m-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-[18px] font-semibold text-on-primary shadow-md ring-2 ring-white/80">
               {i + 1}
             </span>
-            <div className="mt-auto pt-10">
-              <h3 className="mb-1.5 font-headline-sm text-[18px] font-bold leading-snug text-white">{step.title}</h3>
-              <p className="text-[15px] leading-6 text-white/85">{step.description}</p>
+            <div className="glass mt-auto flex min-h-[84px] flex-col justify-center rounded-[18px] px-4 py-3">
+              <h3 className="font-headline-sm text-[18px] font-bold leading-snug text-[#14231a]">{step.title}</h3>
+              <p className="mt-0.5 text-[15px] leading-snug text-[#2f3b30]">{step.description}</p>
             </div>
           </li>
         ))}
       </ol>
 
-      {/* Step dots, phones only. Each is a 24px-wide target even though the
+      {/* Step dots, phones only. Each is a 44px target even though the
           visible dot is small. */}
-      <div className="mt-4 flex items-center justify-center gap-1 md:hidden">
+      <div className="mt-2 flex items-center justify-center md:hidden">
         {JOURNEY.map((step, i) => (
           <button
             key={step.title}
@@ -218,7 +168,7 @@ function JourneySteps() {
             onClick={() => goTo(i)}
             aria-label={`Go to step ${i + 1}: ${step.title}`}
             aria-current={active === i ? 'step' : undefined}
-            className="pressable flex h-6 w-6 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+            className="pressable flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
           >
             <span
               className={`block h-2 rounded-full transition-all duration-300 motion-reduce:transition-none ${
@@ -285,12 +235,12 @@ export default function Home() {
           />
           {/* Tint over the photo: even on small screens; on large screens a
               fade from the solid panel colour on the photo's left edge. */}
-          <div className="absolute inset-0 bg-[#0f1b0c]/75 md:bg-transparent md:bg-gradient-to-r md:from-[#0f1b0c]/90 md:via-[#0f1b0c]/65 md:to-[#0f1b0c]/30 lg:from-[#14231a] lg:via-[#14231a]/35 lg:to-[#14231a]/5" />
+          <div className="absolute inset-0 max-md:bg-gradient-to-b max-md:from-[#0f1b0c]/50 max-md:to-[#0f1b0c]/80 md:bg-gradient-to-r md:from-[#0f1b0c]/90 md:via-[#0f1b0c]/65 md:to-[#0f1b0c]/30 lg:from-[#14231a] lg:via-[#14231a]/35 lg:to-[#14231a]/5" />
         </div>
 
         <div className="mx-auto w-full max-w-7xl">
           <div className="max-w-2xl lg:max-w-[560px] xl:max-w-[600px]">
-            <p className="mb-3 font-label-sm text-[11px] font-semibold uppercase tracking-[0.08em] text-[#b7f481] sm:mb-5 sm:text-label-sm sm:tracking-[0.14em]">
+            <p className="mb-3 font-label-sm text-[12px] font-semibold uppercase tracking-[0.01em] text-[#b7f481] sm:mb-5 sm:text-[13px] sm:tracking-[0.12em]">
               Career guidance <span aria-hidden="true">•</span> Education <span aria-hidden="true">•</span> Opportunities
             </p>
             {/* Scales with the screen so it stays on two lines on phones. */}
@@ -298,20 +248,15 @@ export default function Home() {
               <span className="whitespace-nowrap">Where Ambition</span> <span className="block whitespace-nowrap text-[#9cd769]">Meets Direction.</span>
             </h1>
             <p className="mt-4 max-w-lg font-body-lg text-[16px] leading-relaxed text-white/90 sm:mt-6 sm:text-[18px]">
-              Find careers that fit your interests, then explore schools, programmes and scholarships in Ghana.
-            </p>
-            {/* Repeats the paragraph above, so phones show just one. */}
-            <p className="mt-3 hidden max-w-lg font-body-md text-body-md text-white/75 sm:block">
-              Helping young people across northern Ghana access the guidance and educational opportunities they need
-              to shape their futures.
+              Find a career, a school and money to study.
             </p>
             {/* Phones: the quiz is the one main action, full width; the two
                 secondary actions sit side by side underneath, lighter and
                 shorter, so the stack reads as "do this, or one of these". */}
             <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:flex sm:flex-row sm:flex-wrap">
               <Link to="/career-quiz" className={`${btnBase} col-span-2 bg-primary text-on-primary shadow-md hover:shadow-lg`}>
-                Take the career quiz
-                <Icon name="arrow_forward" className="text-[18px]" />
+                Find my career
+                <Icon name="arrow_forward" className="text-[24px]" />
               </Link>
               {[
                 { to: '/institutions', label: 'Find a school', short: 'Schools', icon: 'school' },
@@ -321,9 +266,9 @@ export default function Home() {
                   key={link.to}
                   to={link.to}
                   aria-label={link.label}
-                  className={`${btnBase} gap-1.5 border border-white/30 bg-white/10 text-white backdrop-blur-md hover:border-white/60 hover:bg-white/20 max-sm:min-h-11 max-sm:px-3 max-sm:py-2.5`}
+                  className={`${btnBase} gap-1.5 border border-white/50 bg-white/20 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-xl backdrop-saturate-150 hover:border-white/80 hover:bg-white/30 max-sm:min-h-12 max-sm:px-2 max-sm:text-[15px]`}
                 >
-                  <Icon name={link.icon} className="text-[18px] text-[#b7f481] sm:hidden" aria-hidden="true" />
+                  <Icon name={link.icon} className="text-[24px] text-[#b7f481]" aria-hidden="true" />
                   <span className="sm:hidden">{link.short}</span>
                   <span className="hidden sm:inline">{link.label}</span>
                 </Link>
@@ -333,7 +278,7 @@ export default function Home() {
               to="/learning"
               className="pressable mt-4 inline-flex items-center gap-1.5 font-label-md text-label-md text-white/85 underline-offset-4 hover:text-white hover:underline sm:mt-5"
             >
-              Or explore learning resources
+              Or learn for free
               <Icon name="arrow_forward" className="text-[16px]" aria-hidden="true" />
             </Link>
           </div>
@@ -354,7 +299,7 @@ export default function Home() {
                 <p className="font-display-lg text-[28px] font-bold leading-tight text-[#14231a] md:text-[32px]">
                   {stat.value}
                 </p>
-                <p className="mt-1 font-label-sm text-label-sm text-on-surface-variant">{stat.label}</p>
+                <p className="mt-1 font-label-sm text-caption text-on-surface-variant">{stat.label}</p>
               </div>
             ))}
           </Reveal>
@@ -367,99 +312,61 @@ export default function Home() {
           <div className="mb-6 max-w-2xl md:mb-10">
             <Eyebrow>Not sure where to start?</Eyebrow>
             <h2 id="services-title" className={h2Class}>
-              Everything You Need for Your Next Step
+              What do you want to do?
             </h2>
-            <p className="mt-3 text-[16px] leading-relaxed text-on-surface-variant md:font-body-lg md:text-body-lg">
-              Explore your possibilities, discover educational pathways, and find opportunities to help you move
-              forward.
-            </p>
           </div>
-          {/* Phones: each path is a compact tappable row (icon, title, the
-              student's question, arrow) so all four fit in about one screen
-              instead of a long scroll. From md up: the full card with
-              description and button. */}
-          <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-5">
-            {SERVICES.map((service) => {
-              const tone = SERVICE_TONES[service.tone]
-              return (
-                <li key={service.title}>
-                  {/* The whole card is the link. On hover it lifts slightly
-                      and its button and arrow respond, showing it's one target. */}
-                  <Link
-                    to={service.to}
-                    className={`group relative isolate flex h-full items-center gap-4 overflow-hidden rounded-2xl p-4 ring-1 ring-black/[0.04] transition-[transform,box-shadow] duration-300 ease-out-soft active:scale-[0.98] md:flex-col md:items-stretch md:gap-0 md:rounded-3xl md:p-8 md:hover:-translate-y-1 md:hover:shadow-[0_18px_40px_rgba(20,35,26,0.10)] md:hover:ring-2 motion-reduce:md:hover:translate-y-0 ${tone.card} ${tone.ring}`}
-                  >
-                    {/* Large faded icon in the corner (md+): gives each card its
-                        own character without competing with the text. */}
-                    <Icon
-                      name={service.icon}
-                      aria-hidden="true"
-                      className={`pointer-events-none absolute -bottom-6 -right-4 -z-10 hidden text-[180px] leading-none opacity-[0.07] transition-transform duration-500 ease-out-soft group-hover:-rotate-6 group-hover:scale-105 md:block ${tone.accent}`}
-                    />
-
-                    <div className="flex shrink-0 items-start gap-3 md:mb-5">
-                      <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white shadow-sm ${tone.accent}`}>
-                        <Icon name={service.icon} className="text-[24px]" aria-hidden="true" />
-                      </span>
-                      {/* The student's own question as a speech bubble (md+). */}
-                      <p className="relative mt-1 hidden rounded-2xl rounded-tl-md bg-white/80 px-3.5 py-2 text-[14px] font-medium italic leading-snug text-[#3d4a3f] shadow-sm md:block">
-                        &ldquo;{service.question}&rdquo;
-                      </p>
-                    </div>
-
-                    <div className="min-w-0 flex-1 md:flex md:flex-col">
-                      <h3 className="font-headline-sm text-[17px] font-bold leading-tight tracking-[-0.01em] text-[#14231a] md:mb-2 md:text-[24px]">
-                        {service.title}
-                      </h3>
-                      {/* On phones the question doubles as the short description. */}
-                      <p className="mt-1 text-[13.5px] italic leading-snug text-[#4a554c] md:hidden">&ldquo;{service.question}&rdquo;</p>
-                      <p className="mb-7 hidden max-w-md flex-1 text-[15px] leading-6 text-[#4a554c] md:block">{service.description}</p>
-                      <span
-                        className={`hidden w-fit items-center gap-2 rounded-full bg-white px-4 py-2.5 font-label-md text-label-md shadow-sm transition-shadow duration-300 group-hover:shadow-md md:inline-flex ${tone.accent}`}
-                      >
-                        {service.cta}
-                        <Icon
-                          name="arrow_forward"
-                          className="text-[18px] transition-transform duration-300 ease-spring group-hover:translate-x-1"
-                          aria-hidden="true"
-                        />
-                      </span>
-                    </div>
-
-                    <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/80 md:hidden ${tone.accent}`} aria-hidden="true">
-                      <Icon name="chevron_right" className="text-[22px]" />
+          <ul className="grid auto-rows-fr grid-cols-2 gap-3 md:gap-5 xl:grid-cols-4">
+            {SERVICES.map((service) => (
+              <li key={service.to}>
+                <Link
+                  to={service.to}
+                  className="photo-zoom pressable group relative isolate flex h-full min-h-[230px] flex-col justify-end overflow-hidden rounded-3xl bg-[#dfe6d8] p-2 shadow-[0_10px_30px_rgba(20,35,26,0.12)] md:min-h-[320px] md:p-3 xl:min-h-[380px]"
+                >
+                  <img
+                    {...photoSources(service.photo)}
+                    sizes="(min-width: 1280px) 25vw, 50vw"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    style={{ objectPosition: service.focus }}
+                    className="absolute inset-0 -z-10 h-full w-full max-w-none object-cover"
+                  />
+                  <span className="glass flex h-[72px] items-center gap-2 rounded-[18px] px-3 md:h-[84px] md:px-4">
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-headline-sm text-[clamp(15px,4.6vw,18px)] font-bold leading-tight text-[#14231a] md:text-[20px]">{service.title}</span>
+                      <span className="mt-0.5 hidden text-[15px] leading-snug text-[#2f3b30] md:block">{service.text}</span>
                     </span>
-                  </Link>
-                </li>
-              )
-            })}
+                    <Icon name="arrow_forward" className="hidden text-[22px] text-primary min-[380px]:block" />
+                  </span>
+                </Link>
+              </li>
+            ))}
           </ul>
-          <p className="mt-6 text-[15px] text-on-surface-variant">
-            Want to talk your options through?{' '}
+          <p className="mt-5 text-[16px] text-on-surface-variant">
+            Need to talk?{' '}
             <Link to="/ai-chat" className="font-semibold text-primary underline-offset-4 hover:underline">
-              Ask the AI Career Counsellor
+              Talk to a counsellor
             </Link>
           </p>
         </Reveal>
       </section>
 
       {/* How it works */}
-      <section className="bg-[#f1f4ee] px-margin-mobile py-16 md:px-margin-desktop md:py-20" aria-labelledby="journey-title">
+      <section className="bg-[#f1f4ee] px-margin-mobile py-12 md:px-margin-desktop md:py-20" aria-labelledby="journey-title">
         <Reveal className="mx-auto max-w-7xl">
-          <div className="mx-auto mb-10 max-w-2xl text-center">
+          <div className="mx-auto mb-6 max-w-2xl text-center md:mb-10">
             <Eyebrow>How it works</Eyebrow>
             <h2 id="journey-title" className={h2Class}>
-              Your Next Step Starts Here
+              Five easy steps
             </h2>
           </div>
           <JourneySteps />
-          <p className="mx-auto mt-8 max-w-2xl text-center text-[14px] leading-6 text-on-surface-variant">
-            Career suggestions are a starting point for your own research and conversations with teachers, family and
-            mentors. They are not a guarantee of admission or employment.
+          <p className="mx-auto mt-8 max-w-2xl text-center text-[15px] leading-6 text-on-surface-variant">
+            These are ideas, not a promise of admission or a job.
           </p>
           <div className="mt-6 flex justify-center">
             <Link to="/career-quiz" className={`${btnBase} w-full bg-primary text-on-primary shadow-md hover:shadow-lg sm:w-auto`}>
-              Discover Your Career
+              Start now
               <Icon name="arrow_forward" className="text-[18px]" />
             </Link>
           </div>
@@ -467,8 +374,8 @@ export default function Home() {
       </section>
 
       {/* Student story */}
-      <section className="px-margin-mobile py-16 md:px-margin-desktop md:py-20">
-        <Reveal className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-14">
+      <section className="px-margin-mobile py-12 md:px-margin-desktop md:py-16">
+        <Reveal className="mx-auto grid max-w-5xl grid-cols-1 items-center gap-6 rounded-3xl border border-outline-variant/50 bg-white p-4 shadow-[0_8px_24px_rgba(20,35,26,0.06)] md:grid-cols-[2fr_3fr] md:gap-10 md:p-6">
           <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-3xl bg-secondary-container">
             <SafeImage
               className="h-full w-full object-contain p-3"
@@ -481,23 +388,19 @@ export default function Home() {
           </div>
           <div>
             <Eyebrow>Student stories</Eyebrow>
-            <Icon name="format_quote" filled className="mb-3 text-[44px] text-primary-fixed-dim" />
-            <blockquote className="font-headline-md text-[22px] font-medium leading-[1.35] text-[#14231a] md:text-[26px]">
+            <blockquote className="font-headline-md text-[20px] font-medium leading-[1.35] text-[#14231a] md:text-[24px]">
               I didn't have much experience, but I really wanted to learn. I kept at it, even when it was hard, and
               now I work in tech.
             </blockquote>
-            <div className="mt-6 flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-secondary-container font-label-md text-label-md text-primary">
-                VN
-              </span>
+            <div className="mt-4 flex items-center gap-3">
               <div>
                 <p className="font-label-md text-label-md text-[#14231a]">Veronica Nakol Ngmalbini</p>
-                <p className="font-label-sm text-label-sm text-on-surface-variant">Technology & Computing Careers</p>
+                <p className="font-label-sm text-caption text-on-surface-variant">Technology & Computing Careers</p>
               </div>
             </div>
             <Link
               to="/stories"
-              className="mt-6 inline-flex items-center gap-1.5 font-label-md text-label-md text-primary hover:underline"
+              className="mt-3 inline-flex items-center gap-1.5 text-[16px] font-semibold text-primary hover:underline"
             >
               More stories
               <Icon name="arrow_forward" className="text-[16px]" />
@@ -510,7 +413,7 @@ export default function Home() {
       {logoPartners.length > 0 && (
         <section className="px-margin-mobile pb-16 md:px-margin-desktop">
           <Reveal className="mx-auto max-w-7xl">
-            <p className="mb-5 text-center font-label-sm text-label-sm uppercase tracking-[0.12em] text-on-surface-variant">
+            <p className="mb-5 text-center font-label-sm text-caption uppercase tracking-[0.12em] text-on-surface-variant">
               Supported by
             </p>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
@@ -529,24 +432,12 @@ export default function Home() {
 
       {/* Donate CTA */}
       <section className="px-margin-mobile pb-16 md:px-6 md:pb-20">
-        <Reveal className="mx-auto flex max-w-[1400px] flex-col items-start justify-between gap-8 rounded-3xl bg-[#14301f] px-6 py-10 md:flex-row md:items-center md:px-margin-desktop md:py-16">
-          <div className="max-w-md">
-            <h2 className="font-display-lg text-[28px] font-extrabold leading-[1.1] tracking-[-0.02em] text-white md:text-[34px]">
-              Help a student discover their career.
-            </h2>
-            <p className="mt-3 font-body-md text-body-md text-white/75">
-              Your donation pays for career guidance workshops, scholarships and internet access for students in
-              rural communities across Ghana.
-            </p>
-          </div>
-          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row md:mr-auto md:ml-12">
-            <Link to="/donate" className={`${btnBase} bg-[#f2b84b] text-[#14231a] hover:bg-[#f5c665]`}>
-              Donate now
+        <Reveal className="mx-auto max-w-7xl">
+          <PhotoHero photo="pupils-laptop" focus="50% 30%" inPage title="Help a student" text="Your gift pays for workshops, scholarships and internet." className="md:!min-h-[360px]">
+            <Link to="/donate" className={primaryButton}>
+              Give now <Icon name="favorite" className="text-[20px]" />
             </Link>
-            <Link to="/partners/apply" className={`${btnBase} border border-white/30 text-white hover:bg-white/10`}>
-              Become a partner
-            </Link>
-          </div>
+          </PhotoHero>
         </Reveal>
       </section>
     </PageLayout>

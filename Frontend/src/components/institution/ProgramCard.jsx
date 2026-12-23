@@ -67,7 +67,7 @@ export default function ProgramCard({ course }) {
           {/* Cut-off Point Badge */}
           <div className="flex flex-col items-end">
             <div className="bg-gradient-to-br from-[#e0a526]/10 via-[#e0a526]/5 to-transparent border border-[#ecd9ad]/80 px-3 py-1.5 rounded-xl text-right">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#7a4f00] block">
+              <span className="text-[13px] font-bold uppercase tracking-wider text-[#7a4f00] block">
                 Reported cut-off
               </span>
               <span className="text-lg font-black text-[#5c3c00] leading-none">
@@ -75,7 +75,7 @@ export default function ProgramCard({ course }) {
               </span>
             </div>
             {course.cutoff_point_year && (
-              <span className="text-[10px] text-outline mt-1 font-medium">
+              <span className="text-[13px] text-outline mt-1 font-medium">
                 {course.cutoff_point_year}
               </span>
             )}

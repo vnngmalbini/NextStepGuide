@@ -138,7 +138,7 @@ export default function CounselorOverview() {
     <>
       <header className="overview-header mb-8">
         <div>
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-primary">Counselor overview</p>
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-primary">Counsellor overview</p>
           <p className="text-sm text-on-surface-variant">{todayLabel}</p>
           <h1 className="mt-1 font-headline-lg text-[32px] font-bold leading-tight tracking-[-0.02em] text-[#1a2614] md:text-[36px]">
             Akwaaba, {firstName}
@@ -243,7 +243,7 @@ export default function CounselorOverview() {
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[560px] text-sm">
-                  <thead className="bg-[#f4f5f0] text-[11px] font-semibold uppercase tracking-[0.06em] text-on-surface-variant">
+                  <thead className="bg-[#f4f5f0] text-[13px] font-semibold uppercase tracking-[0.06em] text-on-surface-variant">
                     <tr>
                       <th scope="col" className="px-5 py-3 text-left">Level</th>
                       <th scope="col" className="px-4 py-3 text-right">Assessed</th>
@@ -260,7 +260,7 @@ export default function CounselorOverview() {
                           <th scope="row" className="px-5 py-3.5 text-left font-semibold">
                             {levelLabel(level)}
                             {review && (
-                              <span className="ml-2 rounded-md bg-[#fdf3e1] px-1.5 py-0.5 text-[11px] font-semibold text-[#9c3412]">
+                              <span className="ml-2 rounded-md bg-[#fdf3e1] px-1.5 py-0.5 text-[13px] font-semibold text-[#9c3412]">
                                 Review
                               </span>
                             )}

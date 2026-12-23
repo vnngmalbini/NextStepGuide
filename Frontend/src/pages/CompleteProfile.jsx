@@ -11,7 +11,7 @@ import DonorProfileForm from '../components/profile/DonorProfileForm'
 
 const ROLE_META = {
   youth: { label: 'Young Person', Form: YouthProfileForm },
-  counselor: { label: 'Counselor', Form: CounselorProfileForm },
+  counselor: { label: 'Counsellor', Form: CounselorProfileForm },
   donor: { label: 'Donor', Form: DonorProfileForm },
 }
 

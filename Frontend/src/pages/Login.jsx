@@ -1,3 +1,4 @@
+import AuthPhoto from '../components/auth/AuthPhoto'
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import Icon from '../components/ui/Icon'
@@ -7,18 +8,11 @@ import { ApiError } from '../services/apiClient'
 import { requestPasswordReset } from '../services/authService'
 import {
   AuthAlert as Alert,
-  AuthLogo,
   inputClass,
   PasswordInput,
   primaryButtonClass,
   textLinkClass,
 } from '../components/auth/AuthUi'
-
-const HIGHLIGHTS = [
-  { icon: 'school', title: 'Scholarship listings', text: 'Explore funding options and check provider requirements' },
-  { icon: 'explore', title: 'Career discovery', text: 'Take the quiz and chat with the AI Career Counsellor' },
-  { icon: 'group', title: 'Mentorship & growth', text: 'Mentors, a reading tracker and a self-development library' },
-]
 
 export default function Login() {
   const navigate = useNavigate()
@@ -78,7 +72,7 @@ export default function Login() {
   }
 
   const headings = {
-    login: { title: 'Welcome back', subtitle: 'Continue your journey to growth.' },
+    login: { title: 'Welcome back', subtitle: 'Log in to continue.' },
     forgot: {
       title: 'Reset password',
       subtitle: "Enter the phone number or email linked to your account and we'll send you a link to reset it.",
@@ -87,53 +81,8 @@ export default function Login() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#f5f5f0] text-[#1a2614] md:flex-row">
-      {/* Brand panel */}
-      <aside className="relative flex flex-col justify-between overflow-hidden border-b border-[#e3e5dc] bg-[#f5f5f0] px-6 py-4 md:w-1/2 md:border-0 md:bg-[#15210f] md:px-14 md:py-14 md:text-white">
-        <svg
-          viewBox="0 0 400 520"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="16"
-          className="pointer-events-none absolute bottom-0 right-0 hidden h-[26%] text-[#22351a] md:block"
-          aria-hidden="true"
-        >
-          <path d="M190 520V150" />
-          <path d="M190 260C190 140 120 60 10 55c0 120 70 200 180 205Z" />
-          <path d="M190 210c0-110 80-190 210-200" />
-          <path d="M190 210c90 0 170-50 210-120" />
-        </svg>
-
-        <AuthLogo />
-
-        <div className="relative my-10 hidden max-w-[485px] md:block">
-          <h2 className="font-headline-lg text-[44px] font-bold leading-[1.05] tracking-[-0.03em] lg:text-[52px]">
-            Nurture your
-            <br />
-            ambition.
-          </h2>
-          <p className="mt-5 text-[17px] leading-relaxed text-white/75">
-            Join a community built on reliability and organic professional development.
-          </p>
-          <ul className="mt-9 space-y-2.5">
-            {HIGHLIGHTS.map(({ icon, title, text }) => (
-              <li key={title} className="flex items-center gap-3.5 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3.5">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#2d5a0e]">
-                  <Icon name={icon} className="text-[18px] text-white" />
-                </span>
-                <div>
-                  <p className="text-[15px] font-semibold">{title}</p>
-                  <p className="text-[13px] text-white/70">{text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <p className="relative hidden text-xs font-medium uppercase tracking-[0.12em] text-[#8fa77a] md:block">
-          Where ambition meets direction
-        </p>
-      </aside>
+    <div className="flex min-h-screen flex-col bg-surface text-[#1a2614] md:flex-row">
+      <AuthPhoto photo="women-laptop" focus="60% 35%" title="Your future starts here." text="Find a career, a school and support." />
 
       {/* Form panel */}
       <main className="flex flex-1 items-center justify-center px-6 py-12 md:px-10">
@@ -200,7 +149,7 @@ export default function Login() {
                       </>
                     ) : (
                       <>
-                        Log in to NextStepGuide <Icon name="arrow_forward" className="text-[18px]" />
+                        Log in <Icon name="arrow_forward" className="text-[18px]" />
                       </>
                     )}
                   </button>
@@ -208,9 +157,9 @@ export default function Login() {
               </form>
 
               <div className="mt-7 border-t border-[#e3e5dc] pt-7 text-center text-[15px] text-[#4a5142]">
-                Don&apos;t have an account?{' '}
+                New here?{' '}
                 <Link to="/signup" className={textLinkClass}>
-                  Sign up
+                  Create account
                 </Link>
               </div>
             </>

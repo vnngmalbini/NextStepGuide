@@ -63,7 +63,7 @@ export default function ManagementTable({ columns, rows, searchPlaceholder = 'Se
                   <td key={col.key} className="px-6 py-4">
                     {col.key === 'status' ? (
                       <span
-                        className={`px-3 py-1 rounded-full font-label-sm text-label-sm ${
+                        className={`px-3 py-1 rounded-full font-label-sm text-caption ${
                           STATUS_STYLES[row.status] ?? 'bg-surface-container-highest text-on-surface-variant'
                         }`}
                       >
