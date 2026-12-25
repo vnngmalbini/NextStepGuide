@@ -316,7 +316,7 @@ export default function DropoutRiskAssessment() {
   const reset = () => { setResult(null); setLevel(''); setValues({}); setStep(0); setError('') }
 
   return <>
-    <DashboardPageHeader title="Dropout Risk Assessment" description="Use level-specific early-warning indicators to plan timely student support." />
+    <DashboardPageHeader title="Students at risk" description="Find out early if a student may leave school." />
     {result ? <RiskResult result={result} onReset={reset} /> : <form onSubmit={submit} className="space-y-6">
       <div className="flex items-center gap-2 text-sm font-bold text-on-surface-variant"><span className="rounded-full bg-primary px-3 py-1 text-on-primary">Step {step + 1} of 4</span><span>{step === 0 ? 'Choose educational level' : 'Complete the student profile'}</span></div>
       {error && <p className="rounded-lg bg-error-container p-3 text-error">{error}</p>}

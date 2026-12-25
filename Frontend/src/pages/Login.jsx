@@ -1,18 +1,11 @@
-import AuthPhoto from '../components/auth/AuthPhoto'
+import AuthShell from '../components/auth/AuthShell'
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import Icon from '../components/ui/Icon'
 import { useAuth } from '../context/AuthContext'
 import { getDashboardMetaForUser } from '../config/dashboardNav'
 import { ApiError } from '../services/apiClient'
 import { requestPasswordReset } from '../services/authService'
-import {
-  AuthAlert as Alert,
-  inputClass,
-  PasswordInput,
-  primaryButtonClass,
-  textLinkClass,
-} from '../components/auth/AuthUi'
+import { AuthAlert, AuthField, primaryButtonClass, secondaryLinkClass, SubmitLabel, textLinkClass } from '../components/auth/AuthUi'
 
 export default function Login() {
   const navigate = useNavigate()
@@ -54,6 +47,7 @@ export default function Login() {
   // that stays on the form so the user knows to retry.
   async function handleResetSubmit(e) {
     e.preventDefault()
+    setErrorMessage('')
     setResetStatus('submitting')
     try {
       await requestPasswordReset(resetIdentifier)
@@ -73,155 +67,77 @@ export default function Login() {
 
   const headings = {
     login: { title: 'Welcome back', subtitle: 'Log in to continue.' },
-    forgot: {
-      title: 'Reset password',
-      subtitle: "Enter the phone number or email linked to your account and we'll send you a link to reset it.",
-    },
-    sent: { title: 'Check your inbox', subtitle: "We've sent password reset instructions to your account." },
+    forgot: { title: 'Forgot your password?', subtitle: 'Type your email or phone number. We will send you a link to make a new one.' },
+    sent: { title: 'Check your messages' },
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-surface text-[#1a2614] md:flex-row">
-      <AuthPhoto photo="women-laptop" focus="60% 35%" title="Your future starts here." text="Find a career, a school and support." />
+    <AuthShell
+      photo="students-uniform"
+      focus="60% 30%"
+      caption="Your next step starts here."
+      title={headings[mode].title}
+      subtitle={headings[mode].subtitle}
+      onBack={mode === 'login' ? undefined : backToLogin}
+    >
+      {mode === 'login' && (
+        <>
+          <form className="space-y-5" onSubmit={handleSubmit}>
+            {errorMessage && <AuthAlert tone="error" icon="error">{errorMessage}</AuthAlert>}
+            {successMessage && <AuthAlert icon="check_circle">{successMessage}</AuthAlert>}
+            <AuthField id="identifier" label="Email" type="email" inputMode="email" autoComplete="email" placeholder="you@example.com" value={identifier} onChange={(e) => setIdentifier(e.target.value)} required />
+            <AuthField
+              id="password"
+              label="Password"
+              type="password"
+              show={showPassword}
+              onToggle={() => setShowPassword((v) => !v)}
+              autoComplete="current-password"
+              placeholder="Your password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
+            <button type="submit" disabled={submitting} className={primaryButtonClass}>
+              <SubmitLabel busy={submitting} busyLabel="Logging in…">Log in</SubmitLabel>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setErrorMessage('')
+                setResetIdentifier(identifier)
+                setMode('forgot')
+              }}
+              className={`mx-auto flex min-h-11 items-center px-3 text-[16px] ${textLinkClass}`}
+            >
+              Forgot password?
+            </button>
+          </form>
+          <div className="mt-4 border-t border-[#e3e5dc] pt-6">
+            <p className="mb-3 text-center text-[16px] text-[#4a5142]">New here? It is free.</p>
+            <Link to="/signup" className={secondaryLinkClass}>Create an account</Link>
+          </div>
+        </>
+      )}
 
-      {/* Form panel */}
-      <main className="flex flex-1 items-center justify-center px-6 py-12 md:px-10">
-        <div className="w-full max-w-[405px]">
-          <h1 className="font-headline-lg text-[32px] font-bold leading-tight tracking-[-0.02em] md:text-[34px]">
-            {headings[mode].title}
-          </h1>
-          <p className="mt-2 text-[15px] text-[#4a5142]">{headings[mode].subtitle}</p>
+      {mode === 'forgot' && (
+        <form className="space-y-5" onSubmit={handleResetSubmit}>
+          {errorMessage && <AuthAlert tone="error" icon="error">{errorMessage}</AuthAlert>}
+          <AuthField id="reset-identifier" label="Email or phone number" type="text" autoComplete="username" placeholder="you@example.com" value={resetIdentifier} onChange={(e) => setResetIdentifier(e.target.value)} required />
+          <button type="submit" disabled={resetStatus === 'submitting'} className={primaryButtonClass}>
+            <SubmitLabel busy={resetStatus === 'submitting'} busyLabel="Sending…">Send me a link</SubmitLabel>
+          </button>
+        </form>
+      )}
 
-          {mode === 'login' && (
-            <>
-              <form className="mt-7 space-y-5" onSubmit={handleSubmit}>
-                {errorMessage && <Alert tone="error" icon="error">{errorMessage}</Alert>}
-                {successMessage && <Alert icon="mark_email_read">{successMessage}</Alert>}
-
-                <div className="space-y-2">
-                  <label className="block text-sm font-medium" htmlFor="identifier">
-                    Email
-                  </label>
-                  <input
-                    id="identifier"
-                    type="email"
-                    autoComplete="email"
-                    placeholder="you@example.com"
-                    value={identifier}
-                    onChange={(e) => setIdentifier(e.target.value)}
-                    className={inputClass}
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <label className="block text-sm font-medium" htmlFor="password">
-                      Password
-                    </label>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setErrorMessage('')
-                        setMode('forgot')
-                      }}
-                      className={`text-sm ${textLinkClass}`}
-                    >
-                      Forgot password?
-                    </button>
-                  </div>
-                  <PasswordInput
-                    id="password"
-                    show={showPassword}
-                    onToggle={() => setShowPassword((v) => !v)}
-                    autoComplete="current-password"
-                    placeholder="Enter your password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                  />
-                </div>
-
-                <div className="pt-2">
-                  <button type="submit" disabled={submitting} className={primaryButtonClass}>
-                    {submitting ? (
-                      <>
-                        <Icon name="progress_activity" className="animate-spin text-[18px]" />
-                        Logging in…
-                      </>
-                    ) : (
-                      <>
-                        Log in <Icon name="arrow_forward" className="text-[18px]" />
-                      </>
-                    )}
-                  </button>
-                </div>
-              </form>
-
-              <div className="mt-7 border-t border-[#e3e5dc] pt-7 text-center text-[15px] text-[#4a5142]">
-                New here?{' '}
-                <Link to="/signup" className={textLinkClass}>
-                  Create account
-                </Link>
-              </div>
-            </>
-          )}
-
-          {mode === 'forgot' && (
-            <form className="mt-7 space-y-5" onSubmit={handleResetSubmit}>
-              {errorMessage && <Alert tone="error" icon="error">{errorMessage}</Alert>}
-              <div className="space-y-2">
-                <label className="block text-sm font-medium" htmlFor="reset-identifier">
-                  Phone number or email
-                </label>
-                <input
-                  id="reset-identifier"
-                  type="text"
-                  placeholder="Enter your email or phone"
-                  value={resetIdentifier}
-                  onChange={(e) => setResetIdentifier(e.target.value)}
-                  required
-                  className={inputClass}
-                />
-              </div>
-
-              <div className="pt-2">
-                <button type="submit" disabled={resetStatus === 'submitting'} className={primaryButtonClass}>
-                  {resetStatus === 'submitting' ? (
-                    <>
-                      <Icon name="progress_activity" className="animate-spin text-[18px]" />
-                      Sending link…
-                    </>
-                  ) : (
-                    'Send reset link'
-                  )}
-                </button>
-              </div>
-
-              <div className="border-t border-[#e3e5dc] pt-6 text-center">
-                <button type="button" onClick={backToLogin} className={`text-[15px] ${textLinkClass}`}>
-                  Back to login
-                </button>
-              </div>
-            </form>
-          )}
-
-          {mode === 'sent' && (
-            <div className="mt-7 space-y-6">
-              <div className="flex items-start gap-3 rounded-xl border border-[#cfe2bd] bg-[#e8f2de] px-4 py-4 text-sm text-[#285000]">
-                <Icon name="mark_email_read" className="text-[22px]" />
-                <p>
-                  If an account exists for <span className="font-semibold">{resetIdentifier}</span>, you&apos;ll receive
-                  instructions to reset your password shortly.
-                </p>
-              </div>
-              <div className="border-t border-[#e3e5dc] pt-6 text-center">
-                <button type="button" onClick={backToLogin} className={`text-[15px] ${textLinkClass}`}>
-                  Back to login
-                </button>
-              </div>
-            </div>
-          )}
+      {mode === 'sent' && (
+        <div className="space-y-5">
+          <AuthAlert icon="mark_email_read">
+            If <span className="font-semibold">{resetIdentifier}</span> has an account, a link is on its way. It can take a few minutes. Check your spam folder too.
+          </AuthAlert>
+          <button type="button" onClick={backToLogin} className={primaryButtonClass}>Back to log in</button>
         </div>
-      </main>
-    </div>
+      )}
+    </AuthShell>
   )
 }

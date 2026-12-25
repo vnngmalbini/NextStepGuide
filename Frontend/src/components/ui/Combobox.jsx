@@ -148,8 +148,8 @@ export default function Combobox({
       : `${filtered.length} ${filtered.length === 1 ? 'match' : 'matches'}. Use the up and down arrow keys to choose.`
 
   return (
-    <div className="space-y-xs relative" ref={containerRef}>
-      <label className="block font-label-lg text-label-lg text-on-surface" htmlFor={inputId}>
+    <div className="relative space-y-2" ref={containerRef}>
+      <label className="block text-[15px] font-semibold text-[#14231a]" htmlFor={inputId}>
         {label} {required && <span className="text-error" aria-hidden="true">*</span>}
       </label>
       <input
@@ -176,10 +176,10 @@ export default function Combobox({
           // Typing invalidates the previous confirmed selection until they pick again.
           if (value) onChange({ target: { value: '' } })
         }}
-        className={`w-full px-md py-sm rounded-lg border bg-surface focus:outline-none focus:ring-2 transition-all font-body-md text-body-md ${
+        className={`w-full min-h-12 rounded-xl border bg-white px-4 py-3 text-[16px] text-[#14231a] placeholder:text-[#666d5c] transition-colors focus:outline-none focus:ring-2 disabled:bg-[#f0f2ec] ${
           error
-            ? 'border-error focus:ring-error/20 focus:border-error'
-            : 'border-outline-variant focus:ring-secondary-container focus:border-secondary'
+            ? 'border-error focus:border-error focus:ring-error/20'
+            : 'border-outline focus:border-primary focus:ring-primary/20'
         }`}
       />
       <ul
@@ -188,7 +188,7 @@ export default function Combobox({
         role="listbox"
         aria-label={label}
         hidden={!isOpen || filtered.length === 0}
-        className="absolute z-20 mt-1 w-full max-h-60 overflow-y-auto rounded-lg border border-outline-variant bg-surface shadow-lg"
+        className="absolute z-20 mt-1 w-full max-h-60 overflow-y-auto rounded-2xl border border-outline-variant bg-white p-1.5 shadow-lg"
       >
         {visible.map((opt, index) => {
           const isSelected = opt.value === value
@@ -204,7 +204,7 @@ export default function Combobox({
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => selectOption(opt)}
               onMouseEnter={() => setActiveIndex(index)}
-              className={`cursor-pointer px-md py-2 text-body-md ${isActive ? 'bg-secondary-container/50' : ''} ${
+              className={`cursor-pointer rounded-xl px-3 py-3 text-[16px] leading-snug ${isActive ? 'bg-secondary-container/50' : ''} ${
                 isSelected ? 'font-semibold' : ''
               }`}
             >
@@ -227,7 +227,7 @@ export default function Combobox({
         {statusText}
       </span>
       {error && (
-        <p id={errorId} className="font-label-sm text-caption text-error">
+        <p id={errorId} className="text-[15px] font-medium text-error">
           {error}
         </p>
       )}

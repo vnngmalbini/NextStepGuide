@@ -7,7 +7,7 @@ import EmptyState from '../components/ui/EmptyState'
 import Pager from '../components/ui/Pager'
 import PhotoHero, { photoSources } from '../components/ui/PhotoHero'
 import { primaryButton, secondaryButton } from '../components/ui/buttonStyles'
-import { subjectPhoto } from '../data/subjectPhotos'
+import { subjectPhotos } from '../data/subjectPhotos'
 
 const LEVELS = {
   bachelors: "Bachelor’s", masters: "Master’s", doctorate: 'Doctoral', hnd: 'HND',
@@ -23,6 +23,8 @@ export default function ProgrammesDirectory() {
   query.set('view', 'directory')
   query.set('summary', '1')
   const { data, loading, error, reload } = useApiResource(`/courses/?${query}`, { keepPreviousData: true })
+  const courses = data?.results ?? []
+  const photos = subjectPhotos(courses.map((course) => course.title))
   const page = Math.max(1, Number(params.get('page')) || 1)
   const filtered = ['level', 'mode', 'qualification', 'campus'].some((key) => params.get(key))
   function submit(event) {
@@ -73,10 +75,10 @@ export default function ProgrammesDirectory() {
       {error && (data ? <ErrorNotice className="mt-4" message={error} onRetry={reload} /> : <ErrorState className="mt-4" title="We couldn't load the courses" message={error} onRetry={reload} />)}
       {loading && !data ? <CardGridSkeleton count={6} /> : (
         <div className="mt-4 grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {(data?.results ?? []).map((course) => (
+          {courses.map((course, index) => (
             <Link key={course.id} to={`/courses/${course.id}`} className="photo-zoom group flex min-w-0 overflow-hidden rounded-3xl border border-outline-variant/50 bg-white shadow-[0_8px_24px_rgba(20,35,26,0.06)] sm:flex-col sm:!items-stretch">
               <span className="block w-24 shrink-0 self-stretch overflow-hidden bg-[#dfe6d8] sm:h-40 sm:w-full">
-                <img {...photoSources(subjectPhoto(course.title))} sizes="(min-width: 640px) 33vw, 96px" alt="" loading="lazy" decoding="async" className="h-full w-full max-w-none object-cover object-[50%_30%]" />
+                <img {...photoSources(photos[index])} sizes="(min-width: 640px) 33vw, 96px" alt="" loading="lazy" decoding="async" className="h-full w-full max-w-none object-cover object-[50%_30%]" />
               </span>
               <span className="flex min-w-0 flex-1 flex-col gap-1 p-3.5 sm:p-5">
                 <span className="line-clamp-4 break-words text-[16px] font-bold leading-snug text-[#14231a] group-hover:text-primary sm:text-[19px]">{course.title}</span>

@@ -1,5 +1,7 @@
 import SafeImage from '../../components/ui/SafeImage'
 import { useEffect, useState } from 'react'
+import DashboardPageHeader from '../../components/dashboard/DashboardPageHeader'
+import { primaryButton } from '../../components/ui/buttonStyles'
 import Icon from '../../components/ui/Icon'
 import { useAuth } from '../../context/AuthContext'
 import { getDashboardMetaForUser } from '../../config/dashboardNav'
@@ -11,24 +13,30 @@ import DonorProfileForm from '../../components/profile/DonorProfileForm'
 
 const ROLE_FIELDS = {
   youth: [
-    { key: 'fullName', label: 'Full Name' },
-    { key: 'dateOfBirth', label: 'Date of Birth' },
+    { key: 'fullName', label: 'Name' },
+    { key: 'dateOfBirth', label: 'Birthday' },
     { key: 'region', label: 'Region' },
     { key: 'district', label: 'District' },
-    { key: 'educationLevel', label: 'Education Level' },
-    { key: 'institution', label: 'Institution' },
+    { key: 'educationLevel', label: 'School level' },
+    { key: 'institution', label: 'School' },
     { key: 'gender', label: 'Gender' },
   ],
   counselor: [
-    { key: 'fullName', label: 'Full Name' },
-    { key: 'institution', label: 'Institution' },
-    { key: 'roleTitle', label: 'Role Title' },
+    { key: 'fullName', label: 'Name' },
+    { key: 'institution', label: 'School' },
+    { key: 'roleTitle', label: 'Your job' },
   ],
   donor: [
-    { key: 'fullName', label: 'Full Name' },
-    { key: 'organization', label: 'Organization' },
-    { key: 'donorType', label: 'Donor Type' },
+    { key: 'fullName', label: 'Name' },
+    { key: 'organization', label: 'Organisation' },
+    { key: 'donorType', label: 'Who is giving' },
   ],
+}
+
+// Stored codes, in words.
+const SHOW = {
+  primary: 'Primary', jhs: 'JHS', shs: 'SHS', shs_graduate: 'Finished SHS', tertiary: 'University or college',
+  male: 'Male', female: 'Female', individual: 'One person', corporate: 'Company', ngo: 'Charity', foundation: 'Foundation',
 }
 
 const ROLE_FORM = {
@@ -107,12 +115,10 @@ export default function DashboardProfile() {
 
   return (
     <>
-      <h1 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-lg">
-        Profile
-      </h1>
+      <DashboardPageHeader title="Profile" description="Your details. You can change them any time." />
 
-      <div className="bg-surface-container-lowest rounded-xl border border-outline-variant/40 shadow-sm p-md md:p-lg max-w-2xl">
-        <div className="flex items-center gap-4 mb-lg pb-lg border-b border-outline-variant/30">
+      <div className="max-w-3xl rounded-3xl border border-outline-variant/50 bg-white p-5 shadow-[0_8px_24px_rgba(20,35,26,0.05)] sm:p-8">
+        <div className="mb-7 flex items-center gap-6 pb-7 border-b border-outline-variant/30">
           <div className="relative shrink-0">
             {user?.profile_picture ? (
               <SafeImage
@@ -120,35 +126,36 @@ export default function DashboardProfile() {
                 alt=""
                 loading="lazy"
                 decoding="async"
-                className="w-16 h-16 rounded-lg bg-surface-container-low object-contain"
+                className="h-20 w-20 rounded-lg bg-surface-container-low object-contain"
               />
             ) : (
-              <div className="w-16 h-16 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-headline-md text-headline-md">
+              <div className="h-20 w-20 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-headline-md text-headline-md">
                 {initialsFor(user?.fullName)}
               </div>
             )}
             <label
               htmlFor="profile-picture-input"
-              title="Change profile picture"
-              className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center cursor-pointer shadow"
+              title="Change photo"
+              className="absolute -bottom-3 -right-3 h-11 w-11 rounded-full border-[3px] border-white bg-primary text-on-primary flex items-center justify-center cursor-pointer shadow"
             >
               <Icon
                 name={uploadingPhoto ? 'progress_activity' : 'photo_camera'}
-                className={`text-[14px] ${uploadingPhoto ? 'animate-spin' : ''}`}
+                className={`text-[20px] ${uploadingPhoto ? 'animate-spin' : ''}`}
               />
             </label>
             <input
               id="profile-picture-input"
+              aria-label="Change photo"
               type="file"
               accept="image/*"
-              className="hidden"
+              className="sr-only"
               onChange={handlePhotoChange}
               disabled={uploadingPhoto}
             />
           </div>
           <div>
-            <p className="font-headline-md text-headline-md text-on-surface">{user?.fullName || 'Unnamed User'}</p>
-            <p className="font-label-md text-label-md text-on-surface-variant">{meta?.label} Account</p>
+            <p className="font-headline-md text-headline-md text-on-surface">{user?.fullName || 'No name yet'}</p>
+            <p className="font-label-md text-label-md text-on-surface-variant">{meta?.label}</p>
             {photoError && <p className="font-label-sm text-caption text-error mt-1">{photoError}</p>}
           </div>
         </div>
@@ -165,7 +172,7 @@ export default function DashboardProfile() {
               onSubmit={handleSave}
               submitting={saving}
               institutions={institutions}
-              submitLabel="Save Changes"
+              submitLabel="Save"
               defaultValues={{
                 dateOfBirth: user?.dateOfBirth || '',
                 region: user?.region || '',
@@ -191,13 +198,13 @@ export default function DashboardProfile() {
           </>
         ) : (
           <>
-            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <dl className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               {fields.map((field) => (
                 <div key={field.key}>
-                  <dt className="font-label-sm text-caption uppercase tracking-wider text-on-surface-variant mb-1">
+                  <dt className="mb-0.5 text-[15px] text-[#4a5142]">
                     {field.label}
                   </dt>
-                  <dd className="font-body-md text-body-md text-on-surface">{user?.[field.key] || '-'}</dd>
+                  <dd className="text-[17px] font-semibold text-[#14231a]">{SHOW[user?.[field.key]] || user?.[field.key] || <span className="font-normal text-[#4a5142]">Not added yet</span>}</dd>
                 </div>
               ))}
             </dl>
@@ -206,10 +213,10 @@ export default function DashboardProfile() {
               type="button"
               onClick={() => setEditing(true)}
               disabled={!Form}
-              className="mt-lg inline-flex items-center gap-2 border-2 border-primary text-primary font-label-md text-label-md px-6 py-3 rounded-full hover:bg-primary/5 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+              className={`${primaryButton} mt-8 max-sm:w-full`}
             >
               <Icon name="edit" />
-              Edit Profile
+              Change my details
             </button>
           </>
         )}

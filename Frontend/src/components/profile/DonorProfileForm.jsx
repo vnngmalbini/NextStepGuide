@@ -15,7 +15,10 @@ export default function DonorProfileForm({ onSubmit, submitting, defaultValues, 
   const [values, setValues] = useState({ organization: '', donorType: '', ...defaultValues })
   const [errors, setErrors] = useState({})
 
-  const handleChange = (field) => (e) => setValues((prev) => ({ ...prev, [field]: e.target.value }))
+  const handleChange = (field) => (e) => {
+    setErrors((prev) => ({ ...prev, [field]: undefined }))
+    setValues((prev) => ({ ...prev, [field]: e.target.value }))
+  }
 
   function handleSubmit(e) {
     e.preventDefault()
@@ -25,19 +28,19 @@ export default function DonorProfileForm({ onSubmit, submitting, defaultValues, 
   }
 
   return (
-    <form className="space-y-md" onSubmit={handleSubmit} noValidate>
+    <form className="space-y-5" onSubmit={handleSubmit} noValidate>
       <FormField
         id="organization"
-        label="Organization"
+        label="Organisation"
         required
         value={values.organization}
         onChange={handleChange('organization')}
         error={errors.organization}
-        placeholder="Organization name (or 'Individual')"
+        placeholder="Organisation name, or Individual"
       />
       <FormField
         id="donorType"
-        label="Donor Type"
+        label="Who is giving?"
         type="select"
         required
         value={values.donorType}

@@ -20,7 +20,10 @@ export default function CounselorProfileForm({
   const [errors, setErrors] = useState({})
   const [creatingInstitution, setCreatingInstitution] = useState(false)
 
-  const handleChange = (field) => (e) => setValues((prev) => ({ ...prev, [field]: e.target.value }))
+  const handleChange = (field) => (e) => {
+    setErrors((prev) => ({ ...prev, [field]: undefined }))
+    setValues((prev) => ({ ...prev, [field]: e.target.value }))
+  }
 
   async function handleSubmit(e) {
     e.preventDefault()
@@ -58,10 +61,10 @@ export default function CounselorProfileForm({
   }
 
   return (
-    <form className="space-y-md" onSubmit={handleSubmit} noValidate>
+    <form className="space-y-5" onSubmit={handleSubmit} noValidate>
       <Combobox
         id="institution"
-        label="Institution"
+        label="Your school or organisation"
         required
         value={values.institution}
         onChange={handleChange('institution')}
@@ -70,13 +73,13 @@ export default function CounselorProfileForm({
           ...institutions.map((inst) => ({ value: inst.id, label: inst.name })),
           { value: OTHER_INSTITUTION, label: 'Other (not listed, type your own)' },
         ]}
-        placeholder="Type to search institutions..."
+        placeholder="Type a school name"
       />
 
       {values.institution === OTHER_INSTITUTION && (
         <FormField
           id="customInstitutionName"
-          label="Your Institution's Name"
+          label="Name of your school"
           required
           value={values.customInstitutionName}
           onChange={handleChange('customInstitutionName')}
@@ -87,12 +90,12 @@ export default function CounselorProfileForm({
 
       <FormField
         id="roleTitle"
-        label="Role Title"
+        label="Your job title"
         required
         value={values.roleTitle}
         onChange={handleChange('roleTitle')}
         error={errors.roleTitle}
-        placeholder="e.g. School Counselor, Career Coach"
+        placeholder="e.g. School Counsellor, Career Coach"
       />
 
       <SubmitButton submitting={submitting || creatingInstitution}>{submitLabel}</SubmitButton>

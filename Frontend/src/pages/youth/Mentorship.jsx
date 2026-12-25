@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import EmptyState from '../../components/ui/EmptyState'
+import ErrorState from '../../components/ui/ErrorState'
 import DashboardPageHeader from '../../components/dashboard/DashboardPageHeader'
 import ContentCard from '../../components/dashboard/ContentCard'
 import { apiGet } from '../../services/apiClient'
@@ -19,15 +21,15 @@ export default function Mentorship() {
   return (
     <>
       <DashboardPageHeader
-        title="Mentorship"
-        description="Connect with mentors matched to your interests and career goals."
+        title="Mentors"
+        description="People who have done it and want to help you."
       />
       {loading ? (
         <ResourceGridSkeleton />
       ) : loadError ? (
-        <p className="text-error">{loadError}</p>
+        <ErrorState message={loadError} />
       ) : mentors.length === 0 ? (
-        <p className="text-on-surface-variant">No mentors available yet. Check back soon.</p>
+        <EmptyState photo="step-next" title="No mentors yet" text="Please look again soon." />
       ) : (
         <div className="grid auto-rows-fr grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {mentors.map((mentor) => (

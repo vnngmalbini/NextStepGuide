@@ -121,12 +121,14 @@ export default function NotificationBell() {
       <button
         ref={buttonRef}
         onClick={() => setOpen((v) => !v)}
-        aria-label="Notifications"
-        className="relative p-2 rounded-full text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors"
+        type="button"
+        aria-label={unreadCount ? `Notifications, ${unreadCount} new` : 'Notifications'}
+        aria-expanded={open}
+        className="relative flex h-12 w-12 items-center justify-center rounded-full text-primary transition-colors hover:bg-[#eef3e6]"
       >
         <Icon name="notifications" />
         {unreadCount > 0 && (
-          <span className="absolute top-0.5 right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-error text-on-error text-[13px] leading-4 font-bold text-center">
+          <span className="absolute right-1 top-1 h-5 min-w-5 px-1 rounded-full bg-error text-on-error text-[13px] font-bold leading-5 text-center">
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         )}
@@ -136,7 +138,7 @@ export default function NotificationBell() {
         <div
           ref={panelRef}
           style={{ position: 'fixed', top: panelPos.top, left: panelPos.left, width: PANEL_WIDTH }}
-          className="max-h-96 overflow-y-auto bg-surface-container-lowest rounded-xl shadow-2xl border border-outline-variant/30 z-50"
+          className="z-50 max-h-[70vh] animate-scale-in overflow-y-auto rounded-[22px] border border-[#e3e5dc] bg-white shadow-2xl"
         >
           <div className="flex items-center justify-between px-4 py-3 border-b border-outline-variant/30">
             <span className="font-label-lg text-label-lg text-on-surface">Notifications</span>
@@ -151,7 +153,7 @@ export default function NotificationBell() {
           </div>
           {notifications.length === 0 ? (
             <p className="px-4 py-8 text-center font-body-md text-body-md text-on-surface-variant">
-              You're all caught up.
+              Nothing new.
             </p>
           ) : (
             <ul className="divide-y divide-outline-variant/20">

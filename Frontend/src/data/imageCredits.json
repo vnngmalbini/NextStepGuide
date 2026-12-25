@@ -1,4 +1,18 @@
 {
+  "accountant": {
+    "title": "User-provided image",
+    "creator": "Provided by the user",
+    "license": "Used with permission",
+    "license_url": "",
+    "source": ""
+  },
+  "actuary": {
+    "title": "User-provided image",
+    "creator": "Provided by the user",
+    "license": "Used with permission",
+    "license_url": "",
+    "source": ""
+  },
   "agric-team": {
     "title": "File:Female farmer with organizers.jpg",
     "creator": "Ishaku Ajeje",
@@ -13,7 +27,28 @@
     "license_url": "",
     "source": ""
   },
+  "agricultural-extension-officer": {
+    "title": "User-provided image",
+    "creator": "Provided by the user",
+    "license": "Used with permission",
+    "license_url": "",
+    "source": ""
+  },
   "aircraft-tech": {
+    "title": "User-provided image",
+    "creator": "Provided by the user",
+    "license": "Used with permission",
+    "license_url": "",
+    "source": ""
+  },
+  "app-sketch": {
+    "title": "Photo on Pexels",
+    "creator": "picjumbo.com",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/196644/"
+  },
+  "architect": {
     "title": "User-provided image",
     "creator": "Provided by the user",
     "license": "Used with permission",
@@ -27,12 +62,12 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Architect_in_work.jpg"
   },
-  "architect": {
-    "title": "User-provided image",
-    "creator": "Provided by the user",
-    "license": "Used with permission",
-    "license_url": "",
-    "source": ""
+  "architect-model": {
+    "title": "Photo on Pexels",
+    "creator": "Tima Miroshnichenko",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/6615044/"
   },
   "architectural-technologist": {
     "title": "User-provided image",
@@ -41,12 +76,12 @@
     "license_url": "",
     "source": ""
   },
-  "urban-planner": {
-    "title": "User-provided image",
-    "creator": "Provided by the user",
-    "license": "Used with permission",
-    "license_url": "",
-    "source": ""
+  "archive-reader": {
+    "title": "Photo on Pexels",
+    "creator": "Yan Krukau",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/7695420/"
   },
   "artist-canvas": {
     "title": "User-provided image",
@@ -55,6 +90,48 @@
     "license_url": "",
     "source": ""
   },
+  "banker-calculator": {
+    "title": "Photo on Pexels",
+    "creator": "RDNE Stock project",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/7821710/"
+  },
+  "basic-school-teacher": {
+    "title": "User-provided image",
+    "creator": "User-provided",
+    "license": "Provided for use in this website",
+    "license_url": "",
+    "source": ""
+  },
+  "bike-repair": {
+    "title": "Photo on Pexels",
+    "creator": "Speak Media Uganda",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/34185192/"
+  },
+  "biomedical-engineer": {
+    "title": "User-provided image",
+    "creator": "Provided by the user",
+    "license": "Used with permission",
+    "license_url": "",
+    "source": ""
+  },
+  "blocks": {
+    "title": "Photo on Pexels",
+    "creator": "Ksenia Chernaya",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/7301144/"
+  },
+  "blocks-dad": {
+    "title": "Photo on Pexels",
+    "creator": "Ksenia Chernaya",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/7301173/"
+  },
   "bookshop": {
     "title": "File:ASC Leiden - van de Bruinhorst Collection - Somaliland 2019 - 4354 - Three young men in the \"University bookshop\" in Hargeisa, Somaliland.jpg",
     "creator": "Gerard van de Bruinhorst",
@@ -62,12 +139,61 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:ASC_Leiden_-_van_de_Bruinhorst_Collection_-_Somaliland_2019_-_4354_-_Three_young_men_in_the_%22University_bookshop%22_in_Hargeisa,_Somaliland.jpg"
   },
-  "editor-publishing": {
+  "building-construction-technician": {
     "title": "User-provided image",
     "creator": "Provided by the user",
     "license": "Used with permission",
     "license_url": "",
     "source": ""
+  },
+  "calendar-plan": {
+    "title": "Photo on Pexels",
+    "creator": "Ahmed",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/19915772/"
+  },
+  "car-engine": {
+    "title": "Photo on Pexels",
+    "creator": "Sergey Meshkov",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/8478259/"
+  },
+  "carpenter": {
+    "title": "Photo on Pexels",
+    "creator": "Tima Miroshnichenko",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/6790066/"
+  },
+  "cattle-field": {
+    "title": "Photo on Pexels",
+    "creator": "Aminu Fahd",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/38235231/"
+  },
+  "cattle-herder": {
+    "title": "Photo on Pexels",
+    "creator": "ardarh",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/33654811/"
+  },
+  "chart-board": {
+    "title": "Photo on Pexels",
+    "creator": "Mikhail Nilov",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/9301843/"
+  },
+  "chef": {
+    "title": "Photo on Pexels",
+    "creator": "Kampus Production",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/8629129/"
   },
   "chem-students": {
     "title": "File:Young and Upcoming Scientist 02.jpg",
@@ -76,6 +202,83 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Young_and_Upcoming_Scientist_02.jpg"
   },
+  "chemical-engineer-process": {
+    "title": "User-provided image",
+    "creator": "Provided by the user",
+    "license": "Used with permission",
+    "license_url": "",
+    "source": ""
+  },
+  "chemist-flask": {
+    "title": "Photo on Pexels",
+    "creator": "Gustavo Fring",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/8770733/"
+  },
+  "chemist-laboratory-analyst": {
+    "title": "User-provided image",
+    "creator": "Provided by the user",
+    "license": "Used with permission",
+    "license_url": "",
+    "source": ""
+  },
+  "chess": {
+    "title": "Photo on Pexels",
+    "creator": "cottonbro studio",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/8443469/"
+  },
+  "chess-friends": {
+    "title": "Photo on Pexels",
+    "creator": "Tima Miroshnichenko",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/6598747/"
+  },
+  "city-model": {
+    "title": "Photo on Pexels",
+    "creator": "Thirdman",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/5583620/"
+  },
+  "civil-engineer": {
+    "title": "User-provided image",
+    "creator": "Provided by the user",
+    "license": "Used with permission",
+    "license_url": "",
+    "source": ""
+  },
+  "civil-smile": {
+    "title": "Photo on Pexels",
+    "creator": "Kindel Media",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/8487766/"
+  },
+  "class-alphabet": {
+    "title": "Photo on Pexels",
+    "creator": "Mikhail Nilov",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/8923258/"
+  },
+  "cloth-seller": {
+    "title": "Photo on Pexels",
+    "creator": "Iwaria",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/8655018/"
+  },
+  "clothes-stylist": {
+    "title": "Photo on Pexels",
+    "creator": "Mikhail Nilov",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/6969905/"
+  },
   "coders-team": {
     "title": "File:Opening up DFIDs trade data in downtown Lagos (8102032716).jpg",
     "creator": "DFID - UK Department for International Development",
@@ -83,10 +286,31 @@
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Opening_up_DFIDs_trade_data_in_downtown_Lagos_(8102032716).jpg"
   },
+  "coins-jar": {
+    "title": "Photo on Pexels",
+    "creator": "cottonbro studio",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/7118214/"
+  },
+  "colour-pencils": {
+    "title": "Photo on Pexels",
+    "creator": "Anastasia Shuraeva",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/6964737/"
+  },
   "community-meeting": {
     "title": "User-provided image",
     "creator": "Provided by the user",
     "license": "Used with permission",
+    "license_url": "",
+    "source": ""
+  },
+  "community-social-worker": {
+    "title": "User-provided image",
+    "creator": "User-provided",
+    "license": "Provided for use in this website",
     "license_url": "",
     "source": ""
   },
@@ -104,26 +328,12 @@
     "license_url": "https://creativecommons.org/licenses/by/2.0/",
     "source": "https://www.flickr.com/photos/34728058@N08/9355907201"
   },
-  "building-construction-technician": {
-    "title": "User-provided image",
-    "creator": "Provided by the user",
-    "license": "Used with permission",
-    "license_url": "",
-    "source": ""
-  },
   "construction-concrete": {
     "title": "File:Construction workers in Lagos,Nigeria 01.jpg",
     "creator": "OLUWATOBILOBA",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Construction_workers_in_Lagos,Nigeria_01.jpg"
-  },
-  "construction-manager": {
-    "title": "User-provided image",
-    "creator": "Provided by the user",
-    "license": "Used with permission",
-    "license_url": "",
-    "source": ""
   },
   "construction-formwork": {
     "title": "File:Bridge Construction workers.jpg",
@@ -132,12 +342,90 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Bridge_Construction_workers.jpg"
   },
+  "construction-manager": {
+    "title": "User-provided image",
+    "creator": "Provided by the user",
+    "license": "Used with permission",
+    "license_url": "",
+    "source": ""
+  },
+  "cook-stall": {
+    "title": "Photo on Pexels",
+    "creator": "Tochukwu Ekeh",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/33618534/"
+  },
+  "counselling-talk": {
+    "title": "Photo on Pexels",
+    "creator": "RDNE Stock project",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/9064712/"
+  },
+  "cybersecurity-analyst": {
+    "title": "User-provided image",
+    "creator": "User-provided",
+    "license": "Provided for use in this website",
+    "license_url": "",
+    "source": ""
+  },
+  "dancers": {
+    "title": "Photo on Pexels",
+    "creator": "Tosin Ayano",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/27291194/"
+  },
+  "data-analyst": {
+    "title": "User-provided image",
+    "creator": "User-provided",
+    "license": "Provided for use in this website",
+    "license_url": "",
+    "source": ""
+  },
+  "data-present": {
+    "title": "Photo on Pexels",
+    "creator": "Edmond Dantès",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/8555677/"
+  },
+  "data-scientist-analytics": {
+    "title": "User-provided image",
+    "creator": "Provided by the user",
+    "license": "Used with permission",
+    "license_url": "",
+    "source": ""
+  },
   "dentist": {
     "title": "User-provided image",
     "creator": "Provided by the user",
     "license": "Used with permission",
     "license_url": "",
     "source": ""
+  },
+  "dentist-chair": {
+    "title": "Photo on Pexels",
+    "creator": "Gustavo Fring",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/5622253/"
+  },
+  "dentist-navy": {
+    "title": "A Navy dentist exames a patient at sea.jpg",
+    "creator": "MC3 Leonard Adams Jr. / U.S. Navy",
+    "license": "Public domain (U.S. government work)",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:A_Navy_dentist_exames_a_patient_at_sea.jpg",
+    "changes": "Resized to WebP without cropping."
+  },
+  "desk-computer": {
+    "title": "Photo on Pexels",
+    "creator": "RDNE Stock project",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/8124368/"
   },
   "dev-desktop": {
     "title": "File:African software developer at work, Nigeria.jpg",
@@ -146,6 +434,20 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:African_software_developer_at_work,_Nigeria.jpg"
   },
+  "development-planner": {
+    "title": "User-provided image",
+    "creator": "Provided by the user",
+    "license": "Used with permission",
+    "license_url": "",
+    "source": ""
+  },
+  "doctor-consult": {
+    "title": "Photo on Pexels",
+    "creator": "cottonbro studio",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/7579823/"
+  },
   "doctor-exam": {
     "title": "File:School nurse checks student's health.jpg",
     "creator": "Nduati.githae",
@@ -153,12 +455,69 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:School_nurse_checks_student%27s_health.jpg"
   },
+  "doctor-notes": {
+    "title": "Photo on Pexels",
+    "creator": "Ivan S",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/4989132/"
+  },
+  "doctor-ward": {
+    "title": "Photo on Pexels",
+    "creator": "RDNE Stock project",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/6129040/"
+  },
+  "doctors-xray": {
+    "title": "Photo on Pexels",
+    "creator": "Gustavo Fring",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/8770713/"
+  },
+  "donations": {
+    "title": "Photo on Pexels",
+    "creator": "Gustavo Fring",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/7156163/"
+  },
+  "draw-together": {
+    "title": "Photo on Pexels",
+    "creator": "Andrea Piacquadio",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/4831655/"
+  },
+  "drill-wood": {
+    "title": "Photo on Pexels",
+    "creator": "Tima Miroshnichenko",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/6790937/"
+  },
   "drummers": {
     "title": "MEDFLAG 11, Ghana, July 2011",
     "creator": "US Army Africa",
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0/",
     "source": "https://www.flickr.com/photos/36281822@N08/5954266196"
+  },
+  "economist-susan-athey": {
+    "title": "Economist Susan Athey 2020 01.jpg",
+    "creator": "Cmichel67",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Economist_Susan_Athey_2020_01.jpg",
+    "changes": "Resized to WebP without cropping."
+  },
+  "editor-publishing": {
+    "title": "User-provided image",
+    "creator": "Provided by the user",
+    "license": "Used with permission",
+    "license_url": "",
+    "source": ""
   },
   "electrical-engineer": {
     "title": "User-provided image",
@@ -188,7 +547,14 @@
     "license_url": "https://creativecommons.org/licenses/by/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Telecommunication_engineering_student_field_trip_to_NCA.jpg"
   },
-  "civil-engineer": {
+  "entrepreneur": {
+    "title": "User-provided image",
+    "creator": "Provided by the user",
+    "license": "Used with permission",
+    "license_url": "",
+    "source": ""
+  },
+  "estate-surveyor": {
     "title": "User-provided image",
     "creator": "Provided by the user",
     "license": "Used with permission",
@@ -208,6 +574,20 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:ABL_Workers.jpg"
+  },
+  "family-cook": {
+    "title": "Photo on Pexels",
+    "creator": "August de Richelieu",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/4262002/"
+  },
+  "family-tablet": {
+    "title": "Photo on Pexels",
+    "creator": "Kampus Production",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/8036003/"
   },
   "farmer": {
     "title": "Smallholder Farmer. Feed the Future",
@@ -237,12 +617,40 @@
     "license_url": "",
     "source": ""
   },
+  "finance-officer": {
+    "title": "User-provided image",
+    "creator": "Provided by the user",
+    "license": "Used with permission",
+    "license_url": "",
+    "source": ""
+  },
   "fish-farmer": {
     "title": "User-provided image",
     "creator": "Provided by the user",
     "license": "Used with permission",
     "license_url": "",
     "source": ""
+  },
+  "fishermen-nets": {
+    "title": "Photo on Pexels",
+    "creator": "Emmanuel Oppong",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/36386085/"
+  },
+  "fishing-boat": {
+    "title": "Photo on Pexels",
+    "creator": "Safari Consoler",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/18856685/"
+  },
+  "flipchart-lead": {
+    "title": "Photo on Pexels",
+    "creator": "Vitaly Gariev",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/39205091/"
   },
   "food-processing": {
     "title": "User-provided image",
@@ -251,12 +659,103 @@
     "license_url": "",
     "source": ""
   },
+  "football": {
+    "title": "Photo on Pexels",
+    "creator": "Thato Moiketsi",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/32422417/"
+  },
+  "friends-laugh": {
+    "title": "Photo on Pexels",
+    "creator": "Kindel Media",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/7148409/"
+  },
+  "friends-phone": {
+    "title": "Photo on Pexels",
+    "creator": "Liliana Drew",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/8555301/"
+  },
+  "geological-engineer-field": {
+    "title": "User-provided image",
+    "creator": "Provided by the user",
+    "license": "Used with permission",
+    "license_url": "",
+    "source": ""
+  },
+  "girl-dance": {
+    "title": "Photo on Pexels",
+    "creator": "RDNE Stock project",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/8034622/"
+  },
+  "girl-drawing": {
+    "title": "Photo on Pexels",
+    "creator": "Kamaji Ogino",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/5093599/"
+  },
+  "girl-garden": {
+    "title": "Photo on Pexels",
+    "creator": "Antoni Shkraba",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/7342634/"
+  },
   "graphics-designer": {
     "title": "User-provided image",
     "creator": "Provided by the user",
     "license": "Used with permission",
     "license_url": "",
     "source": ""
+  },
+  "greenhouse-check": {
+    "title": "Photo on Pexels",
+    "creator": "Muhammad Zubair",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/36937772/"
+  },
+  "greenhouse-man": {
+    "title": "Photo on Pexels",
+    "creator": "Ali Shujac Nor",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/29091325/"
+  },
+  "guidance-counsellor": {
+    "title": "User-provided image",
+    "creator": "User-provided",
+    "license": "Provided for use in this website",
+    "license_url": "",
+    "source": ""
+  },
+  "guitar": {
+    "title": "Photo on Pexels",
+    "creator": "Gustavo Fring",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/7447154/"
+  },
+  "handshake": {
+    "title": "Photo on Pexels",
+    "creator": "Pavel Danilyuk",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/8152733/"
+  },
+  "harvest-woman": {
+    "title": "Photo on Pexels",
+    "creator": "Christian Scott",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/40079184/"
   },
   "heritage-guide": {
     "title": "File:Dzifa Gomashie and Anthony Foxx delegation at Cape Coast Castle.jpg",
@@ -272,6 +771,13 @@
     "license_url": "",
     "source": ""
   },
+  "hospitality-manager": {
+    "title": "User-provided image",
+    "creator": "Provided by the user",
+    "license": "Used with permission",
+    "license_url": "",
+    "source": ""
+  },
   "hotel-reception": {
     "title": "File:Female Hotel Receptionist.jpg",
     "creator": "Appreciating Beauty Photography",
@@ -279,10 +785,38 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Female_Hotel_Receptionist.jpg"
   },
-  "hospitality-manager": {
+  "house-keys": {
+    "title": "Photo on Pexels",
+    "creator": "Kindel Media",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/7578983/"
+  },
+  "human-resources": {
     "title": "User-provided image",
     "creator": "Provided by the user",
     "license": "Used with permission",
+    "license_url": "",
+    "source": ""
+  },
+  "ideas-board": {
+    "title": "Photo on Pexels",
+    "creator": "Mikhail Nilov",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/9301742/"
+  },
+  "interpreter": {
+    "title": "User-provided image",
+    "creator": "Provided by the user",
+    "license": "Used with permission",
+    "license_url": "",
+    "source": ""
+  },
+  "it-support-specialist": {
+    "title": "User-provided image",
+    "creator": "User-provided",
+    "license": "Provided for use in this website",
     "license_url": "",
     "source": ""
   },
@@ -293,12 +827,54 @@
     "license_url": "",
     "source": ""
   },
+  "kid-science": {
+    "title": "Photo on Pexels",
+    "creator": "RDNE Stock project",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/7606119/"
+  },
+  "kids-hands-up": {
+    "title": "Photo on Pexels",
+    "creator": "Constantin Amani",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/39523812/"
+  },
+  "kids-outside": {
+    "title": "Photo on Pexels",
+    "creator": "Edris Ibraheem",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/32134427/"
+  },
+  "kids-seesaw": {
+    "title": "Photo on Pexels",
+    "creator": "Hashtag Melvin",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/36041977/"
+  },
+  "kids-uniform": {
+    "title": "Photo on Pexels",
+    "creator": "Elvis Mkera",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/14909652/"
+  },
   "lab-microscope": {
     "title": "User-provided image",
     "creator": "Provided by the user",
     "license": "Used with permission",
     "license_url": "",
     "source": ""
+  },
+  "lab-pair": {
+    "title": "Photo on Pexels",
+    "creator": "Gustavo Fring",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/8770732/"
   },
   "lab-students": {
     "title": "File:Students in Science Laboratory in GBHS.jpg",
@@ -314,7 +890,85 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Scientist_are_at_the_Biomedical_Research_Laboratory_Center_04.jpg"
   },
+  "land-surveyor": {
+    "title": "User-provided image",
+    "creator": "Provided by the user",
+    "license": "Used with permission",
+    "license_url": "",
+    "source": ""
+  },
+  "law-books": {
+    "title": "Photo on Pexels",
+    "creator": "RDNE Stock project",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/7841829/"
+  },
+  "lawyer-desk": {
+    "title": "Photo on Pexels",
+    "creator": "Katrin Bolovtsova",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/6077964/"
+  },
+  "lawyer-jackson": {
+    "title": "Ketanji Brown Jackson (robe photo).jpg",
+    "creator": "H2rty",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Ketanji_Brown_Jackson_(robe_photo).jpg",
+    "changes": "Resized to WebP without cropping."
+  },
   "lawyers-group": {
+    "title": "User-provided image",
+    "creator": "Provided by the user",
+    "license": "Used with permission",
+    "license_url": "",
+    "source": ""
+  },
+  "ledger-check": {
+    "title": "Photo on Pexels",
+    "creator": "RDNE Stock project",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/7821914/"
+  },
+  "library-desk": {
+    "title": "Photo on Pexels",
+    "creator": "Tima Miroshnichenko",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/6549593/"
+  },
+  "library-laptop": {
+    "title": "Photo on Pexels",
+    "creator": "Andrea Piacquadio",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/3966555/"
+  },
+  "library-read": {
+    "title": "Photo on Pexels",
+    "creator": "Yan Krukau",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/8199678/"
+  },
+  "library-study": {
+    "title": "Photo on Pexels",
+    "creator": "Yan Krukau",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/8199637/"
+  },
+  "linguist-language": {
+    "title": "User-provided image",
+    "creator": "Provided by the user",
+    "license": "Used with permission",
+    "license_url": "",
+    "source": ""
+  },
+  "logistics-supply-chain": {
     "title": "User-provided image",
     "creator": "Provided by the user",
     "license": "Used with permission",
@@ -328,89 +982,47 @@
     "license_url": "",
     "source": ""
   },
-  "actuary": {
-    "title": "User-provided image",
-    "creator": "Provided by the user",
-    "license": "Used with permission",
-    "license_url": "",
-    "source": ""
-  },
-  "biomedical-engineer": {
-    "title": "User-provided image",
-    "creator": "Provided by the user",
-    "license": "Used with permission",
-    "license_url": "",
-    "source": ""
-  },
-  "risk-analyst-dashboard": {
-    "title": "User-provided image",
-    "creator": "Provided by the user",
-    "license": "Used with permission",
-    "license_url": "",
-    "source": ""
-  },
-  "statistician-analytics": {
-    "title": "User-provided image",
-    "creator": "Provided by the user",
-    "license": "Used with permission",
-    "license_url": "",
-    "source": ""
-  },
-  "data-scientist-analytics": {
-    "title": "User-provided image",
-    "creator": "Provided by the user",
-    "license": "Used with permission",
-    "license_url": "",
-    "source": ""
-  },
-  "chemist-laboratory-analyst": {
-    "title": "User-provided image",
-    "creator": "Provided by the user",
-    "license": "Used with permission",
-    "license_url": "",
-    "source": ""
-  },
-  "chemical-engineer-process": {
-    "title": "User-provided image",
-    "creator": "Provided by the user",
-    "license": "Used with permission",
-    "license_url": "",
-    "source": ""
-  },
-  "petroleum-engineer-refinery": {
-    "title": "User-provided image",
-    "creator": "Provided by the user",
-    "license": "Used with permission",
-    "license_url": "",
-    "source": ""
-  },
-  "geological-engineer-field": {
-    "title": "User-provided image",
-    "creator": "Provided by the user",
-    "license": "Used with permission",
-    "license_url": "",
-    "source": ""
-  },
-  "science-laboratory-technologist": {
-    "title": "User-provided image",
-    "creator": "Provided by the user",
-    "license": "Used with permission",
-    "license_url": "",
-    "source": ""
-  },
-  "meteorologist-climate-scientist": {
-    "title": "User-provided image",
-    "creator": "Provided by the user",
-    "license": "Used with permission",
-    "license_url": "",
-    "source": ""
-  },
   "market-woman": {
     "title": "File:Trader arranging pepper for sell.jpg",
     "creator": "Amuzujoe",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Trader_arranging_pepper_for_sell.jpg"
+  },
+  "marketing-officer": {
+    "title": "User-provided image",
+    "creator": "Provided by the user",
+    "license": "Used with permission",
+    "license_url": "",
+    "source": ""
+  },
+  "maths-board": {
+    "title": "Photo on Pexels",
+    "creator": "Yan Krukau",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/8197497/"
+  },
+  "maths-boy": {
+    "title": "Photo on Pexels",
+    "creator": "Max Fischer",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/5212359/"
+  },
+  "maths-lecturer": {
+    "title": "Photo on Pexels",
+    "creator": "cottonbro studio",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/6209801/"
+  },
+  "maths-woman": {
+    "title": "Photo on Pexels",
+    "creator": "Yan Krukau",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/8197533/"
   },
   "mechanic-car": {
     "title": "User-provided image",
@@ -426,6 +1038,13 @@
     "license_url": "",
     "source": ""
   },
+  "mechanic-smile": {
+    "title": "Photo on Pexels",
+    "creator": "Anna Kapustina",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/40658647/"
+  },
   "mechanical-engineer-fitter": {
     "title": "User-provided image",
     "creator": "Provided by the user",
@@ -433,10 +1052,10 @@
     "license_url": "",
     "source": ""
   },
-  "metallurgical-engineer": {
+  "medical-doctor": {
     "title": "User-provided image",
-    "creator": "Provided by the user",
-    "license": "Used with permission",
+    "creator": "User-provided",
+    "license": "Provided for use in this website",
     "license_url": "",
     "source": ""
   },
@@ -447,6 +1066,13 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Wiki_Loves_Africa_2023_0011_04.jpg"
   },
+  "metallurgical-engineer": {
+    "title": "User-provided image",
+    "creator": "Provided by the user",
+    "license": "Used with permission",
+    "license_url": "",
+    "source": ""
+  },
   "meteorologist": {
     "title": "File:Automatic weather station learning.jpg",
     "creator": "Mogi19",
@@ -454,12 +1080,33 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Automatic_weather_station_learning.jpg"
   },
+  "meteorologist-climate-scientist": {
+    "title": "User-provided image",
+    "creator": "Provided by the user",
+    "license": "Used with permission",
+    "license_url": "",
+    "source": ""
+  },
+  "microscope-woman": {
+    "title": "Photo on Pexels",
+    "creator": "Gustavo Fring",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/8770727/"
+  },
   "midwife": {
     "title": "File:US, Ghana midwives team up in maternity ward at African Lion 2025 (9047756).jpg",
     "creator": "U.S. Army photo by 1st Lt. Katherine Sibilla",
     "license": "Public domain",
     "license_url": "",
     "source": "https://commons.wikimedia.org/wiki/File:US,_Ghana_midwives_team_up_in_maternity_ward_at_African_Lion_2025_(9047756).jpg"
+  },
+  "midwife-care": {
+    "title": "User-provided image",
+    "creator": "User-provided",
+    "license": "Provided for use in this website",
+    "license_url": "",
+    "source": ""
   },
   "mine-engineers": {
     "title": "File:EITI NGGL AhafoMine 2008 006 B002.jpg",
@@ -475,6 +1122,13 @@
     "license_url": "",
     "source": ""
   },
+  "mobile-app-developer": {
+    "title": "User-provided image",
+    "creator": "User-provided",
+    "license": "Provided for use in this website",
+    "license_url": "",
+    "source": ""
+  },
   "money-trader": {
     "title": "2013_10_23_Economy_Barclays_Remittance_Money_Transfer_009",
     "creator": "AMISOM Public Information",
@@ -482,12 +1136,26 @@
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
     "source": "https://www.flickr.com/photos/61765479@N08/10470858325"
   },
-  "finance-officer": {
+  "network-engineer": {
     "title": "User-provided image",
-    "creator": "Provided by the user",
-    "license": "Used with permission",
+    "creator": "User-provided",
+    "license": "Provided for use in this website",
     "license_url": "",
     "source": ""
+  },
+  "newborn-mother": {
+    "title": "Photo on Pexels",
+    "creator": "Joaquin Reyes Ramos",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/41364112/"
+  },
+  "nurse-bedside": {
+    "title": "Photo on Pexels",
+    "creator": "RDNE Stock project",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/6129676/"
   },
   "nurse-bp": {
     "title": "File:Nurse attending to a patient.jpg",
@@ -510,12 +1178,40 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:A_Nigerian_Nurse_attending_to_a_patient1.jpg"
   },
+  "nurse-doctor": {
+    "title": "Photo on Pexels",
+    "creator": "RDNE Stock project",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/6129154/"
+  },
+  "nurse-drip": {
+    "title": "Photo on Pexels",
+    "creator": "RDNE Stock project",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/6129232/"
+  },
+  "nurse-file": {
+    "title": "Photo on Pexels",
+    "creator": "RDNE Stock project",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/6129194/"
+  },
   "nutrition-students": {
     "title": "User-provided image",
     "creator": "Provided by the user",
     "license": "Used with permission",
     "license_url": "",
     "source": ""
+  },
+  "office-desk": {
+    "title": "Photo on Pexels",
+    "creator": "RDNE Stock project",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/10376210/"
   },
   "office-woman-laptop": {
     "title": "File:Young & Dedicated Accountant at Work.jpg",
@@ -524,19 +1220,19 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Young_%26_Dedicated_Accountant_at_Work.jpg"
   },
-  "accountant": {
-    "title": "User-provided image",
-    "creator": "Provided by the user",
-    "license": "Used with permission",
-    "license_url": "",
-    "source": ""
-  },
   "optician-glasses": {
     "title": "File:A Ghanaian Optician Checking a finished pair of glasses.jpg",
     "creator": "Gkbediako",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:A_Ghanaian_Optician_Checking_a_finished_pair_of_glasses.jpg"
+  },
+  "petroleum-engineer-refinery": {
+    "title": "User-provided image",
+    "creator": "Provided by the user",
+    "license": "Used with permission",
+    "license_url": "",
+    "source": ""
   },
   "pharmacist": {
     "title": "User-provided image",
@@ -545,12 +1241,47 @@
     "license_url": "",
     "source": ""
   },
+  "phone-app": {
+    "title": "Photo on Pexels",
+    "creator": "Darlene Alderson",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/7971695/"
+  },
+  "phone-shopper": {
+    "title": "Photo on Pexels",
+    "creator": "Kindel Media",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/7007192/"
+  },
+  "photographer": {
+    "title": "User-provided image",
+    "creator": "Provided by the user",
+    "license": "Used with permission",
+    "license_url": "",
+    "source": ""
+  },
+  "physics-lab": {
+    "title": "Photo on Pexels",
+    "creator": "cottonbro studio",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/6208696/"
+  },
   "physio-adult": {
     "title": "User-provided image",
     "creator": "Provided by the user",
     "license": "Used with permission",
     "license_url": "",
     "source": ""
+  },
+  "physio-care": {
+    "title": "Photo on Pexels",
+    "creator": "Yan Krukau",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/5793895/"
   },
   "physio-child": {
     "title": "User-provided image",
@@ -559,7 +1290,63 @@
     "license_url": "",
     "source": ""
   },
+  "podcast-man": {
+    "title": "Photo on Pexels",
+    "creator": "cottonbro studio",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/6144023/"
+  },
   "policy-meeting": {
+    "title": "User-provided image",
+    "creator": "Provided by the user",
+    "license": "Used with permission",
+    "license_url": "",
+    "source": ""
+  },
+  "potter-hands": {
+    "title": "Photo on Pexels",
+    "creator": "Antoni Gonzalez",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/16272009/"
+  },
+  "potter-woman": {
+    "title": "Photo on Pexels",
+    "creator": "Umar Aliyu",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/33878980/"
+  },
+  "presenter": {
+    "title": "File:Wiki Loves Africa 2024 Ghana 066.jpg",
+    "creator": "Amuzujoe",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Wiki_Loves_Africa_2024_Ghana_066.jpg"
+  },
+  "presenter-man": {
+    "title": "File:DTIEastAfrica 5863.jpg",
+    "creator": "Tinaral",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:DTIEastAfrica_5863.jpg"
+  },
+  "press-interview": {
+    "title": "Photo on Pexels",
+    "creator": "Werner Pfennig",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/6950232/"
+  },
+  "procurement": {
+    "title": "User-provided image",
+    "creator": "Provided by the user",
+    "license": "Used with permission",
+    "license_url": "",
+    "source": ""
+  },
+  "project-operations-manager": {
     "title": "User-provided image",
     "creator": "Provided by the user",
     "license": "Used with permission",
@@ -573,42 +1360,7 @@
     "license_url": "",
     "source": ""
   },
-  "development-planner": {
-    "title": "User-provided image",
-    "creator": "Provided by the user",
-    "license": "Used with permission",
-    "license_url": "",
-    "source": ""
-  },
-  "photographer": {
-    "title": "User-provided image",
-    "creator": "Provided by the user",
-    "license": "Used with permission",
-    "license_url": "",
-    "source": ""
-  },
-  "presenter": {
-    "title": "File:Wiki Loves Africa 2024 Ghana 066.jpg",
-    "creator": "Amuzujoe",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Wiki_Loves_Africa_2024_Ghana_066.jpg"
-  },
-  "marketing-officer": {
-    "title": "User-provided image",
-    "creator": "Provided by the user",
-    "license": "Used with permission",
-    "license_url": "",
-    "source": ""
-  },
-  "presenter-man": {
-    "title": "File:DTIEastAfrica 5863.jpg",
-    "creator": "Tinaral",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:DTIEastAfrica_5863.jpg"
-  },
-  "human-resources": {
+  "public-relations": {
     "title": "User-provided image",
     "creator": "Provided by the user",
     "license": "Used with permission",
@@ -621,6 +1373,20 @@
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0/",
     "source": "https://www.flickr.com/photos/65880086@N06/8551828182"
+  },
+  "quantity-surveyor": {
+    "title": "User-provided image",
+    "creator": "Provided by the user",
+    "license": "Used with permission",
+    "license_url": "",
+    "source": ""
+  },
+  "radio-guest": {
+    "title": "Photo on Pexels",
+    "creator": "George Milton",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/6954181/"
   },
   "radiographer": {
     "title": "User-provided image",
@@ -636,6 +1402,20 @@
     "license_url": "",
     "source": ""
   },
+  "red-pipes": {
+    "title": "Photo on Pexels",
+    "creator": "Marianna Zuzanna",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/16442684/"
+  },
+  "registered-nurse": {
+    "title": "User-provided image",
+    "creator": "User-provided",
+    "license": "Provided for use in this website",
+    "license_url": "",
+    "source": ""
+  },
   "reporter-woman": {
     "title": "File:Femme journaliste reporter.jpg",
     "creator": "NZALLI MAMBOU Freddy",
@@ -643,7 +1423,28 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Femme_journaliste_reporter.jpg"
   },
-  "public-relations": {
+  "risk-analyst-dashboard": {
+    "title": "User-provided image",
+    "creator": "Provided by the user",
+    "license": "Used with permission",
+    "license_url": "",
+    "source": ""
+  },
+  "robot-kit": {
+    "title": "Photo on Pexels",
+    "creator": "Vanessa Loring",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/7869039/"
+  },
+  "robotics-bench": {
+    "title": "Photo on Pexels",
+    "creator": "Mikhail Nilov",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/9242218/"
+  },
+  "science-laboratory-technologist": {
     "title": "User-provided image",
     "creator": "Provided by the user",
     "license": "Used with permission",
@@ -664,12 +1465,33 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:A_female_African_fashion_designer_at_work.jpg"
   },
+  "seedlings": {
+    "title": "Photo on Pexels",
+    "creator": "David Kwasi Amuzu",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/35642595/"
+  },
   "shea-processing": {
     "title": "File:Groundnut paste processing in Northern Ghana 02.jpg",
     "creator": "Sir Amugi",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Groundnut_paste_processing_in_Northern_Ghana_02.jpg"
+  },
+  "shop-boy": {
+    "title": "Photo on Pexels",
+    "creator": "Muhammad-Taha Ibrahim",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/30019690/"
+  },
+  "shop-oranges": {
+    "title": "Photo on Pexels",
+    "creator": "Kampus Production",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/8475172/"
   },
   "shopkeeper": {
     "title": "National Colors",
@@ -678,13 +1500,6 @@
     "license_url": "https://creativecommons.org/licenses/by/2.0/",
     "source": "https://www.flickr.com/photos/88059007@N03/8116467119"
   },
-  "entrepreneur": {
-    "title": "User-provided image",
-    "creator": "Provided by the user",
-    "license": "Used with permission",
-    "license_url": "",
-    "source": ""
-  },
   "sign-interpreter": {
     "title": "File:DTIEastAfrica 5839.jpg",
     "creator": "Tinaral",
@@ -692,26 +1507,124 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:DTIEastAfrica_5839.jpg"
   },
-  "linguist-language": {
+  "singer": {
+    "title": "Photo on Pexels",
+    "creator": "Papa Yaw",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/3388899/"
+  },
+  "singer-woman": {
+    "title": "Photo on Pexels",
+    "creator": "Antoni Shkraba",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/8043846/"
+  },
+  "site-notes": {
+    "title": "Photo on Pexels",
+    "creator": "Kindel Media",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/8488034/"
+  },
+  "software-engineer": {
+    "title": "User-provided image",
+    "creator": "User-provided",
+    "license": "Provided for use in this website",
+    "license_url": "",
+    "source": ""
+  },
+  "solar-engineers": {
+    "title": "Photo on Pexels",
+    "creator": "Gustavo Fring",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/4254166/"
+  },
+  "solar-panels": {
+    "title": "Photo on Pexels",
+    "creator": "Los Muertos Crew",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/8853502/"
+  },
+  "speaker-mic": {
+    "title": "Photo on Pexels",
+    "creator": "Pavel Danilyuk",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/8761541/"
+  },
+  "speech-podium": {
+    "title": "Photo on Pexels",
+    "creator": "Mikhail Nilov",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/8847168/"
+  },
+  "stage-singer": {
+    "title": "Photo on Pexels",
+    "creator": "Antoni Shkraba",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/8043850/"
+  },
+  "startup-pitch": {
+    "title": "Photo on Pexels",
+    "creator": "RDNE Stock project",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/7413908/"
+  },
+  "statistician-analytics": {
     "title": "User-provided image",
     "creator": "Provided by the user",
     "license": "Used with permission",
     "license_url": "",
     "source": ""
   },
-  "translator": {
-    "title": "User-provided image",
-    "creator": "Provided by the user",
-    "license": "Used with permission",
-    "license_url": "",
-    "source": ""
+  "step-careers": {
+    "title": "Scientist using pipette in laboratory",
+    "creator": "CDC",
+    "license": "Unsplash License",
+    "license_url": "https://unsplash.com/license",
+    "source": "https://unsplash.com/photos/scientist-using-pipette-in-laboratory-_N7I1JyPYJw"
   },
-  "interpreter": {
-    "title": "User-provided image",
-    "creator": "Provided by the user",
-    "license": "Used with permission",
-    "license_url": "",
-    "source": ""
+  "step-discover": {
+    "title": "Boy writing on printer paper near girl",
+    "creator": "Santi Vedrí",
+    "license": "Unsplash License",
+    "license_url": "https://unsplash.com/license",
+    "source": "https://unsplash.com/photos/boy-writing-on-printer-paper-near-girl-O5EMzfdxedg"
+  },
+  "step-institutions": {
+    "title": "Students attentively listening in a lecture hall",
+    "creator": "Vitaly Gariev",
+    "license": "Unsplash License",
+    "license_url": "https://unsplash.com/license",
+    "source": "https://unsplash.com/photos/students-attentively-listening-in-a-lecture-hall-RDBb3JUdOnc"
+  },
+  "step-next": {
+    "title": "A man sitting at a desk talking to another man",
+    "creator": "Ninthgrid",
+    "license": "Unsplash License",
+    "license_url": "https://unsplash.com/license",
+    "source": "https://unsplash.com/photos/a-man-sitting-at-a-desk-talking-to-another-man-XzHAcQoxngk"
+  },
+  "step-scholarships": {
+    "title": "Smiling woman wearing academic dress and black academic hat",
+    "creator": "Felipe Gregate",
+    "license": "Unsplash License",
+    "license_url": "https://unsplash.com/license",
+    "source": "https://unsplash.com/photos/smiling-woman-wearing-academic-dress-and-black-academic-hat-Ph2KD5qr7VQ"
+  },
+  "street-tailor": {
+    "title": "Photo on Pexels",
+    "creator": "Lilyas Shots",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/40942129/"
   },
   "student-laptop": {
     "title": "Students & Laptop II",
@@ -720,12 +1633,40 @@
     "license_url": "https://creativecommons.org/licenses/by/2.0/",
     "source": "https://www.flickr.com/photos/47660417@N03/8164326747"
   },
+  "student-smile": {
+    "title": "Photo on Pexels",
+    "creator": "mickael ange konan",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/34526411/"
+  },
   "students-robotics": {
     "title": "RiSE 2015, Accra 1",
     "creator": "U.S. Embassy Ghana",
     "license": "Public domain",
     "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
     "source": "https://www.flickr.com/photos/76102799@N07/21923050462"
+  },
+  "students-uniform": {
+    "title": "Photo on Pexels",
+    "creator": "mickael ange konan",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/34526421/"
+  },
+  "study-friends": {
+    "title": "Photo on Pexels",
+    "creator": "Polina Tankilevitch",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/5234740/"
+  },
+  "study-pair": {
+    "title": "Photo on Pexels",
+    "creator": "Mikhail Nilov",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/9159064/"
   },
   "surveyor-road": {
     "title": "File:Surveyor on site.jpg",
@@ -741,26 +1682,19 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Surveyor_Performing_Engineering_Work_in_Nigeria.jpg"
   },
-  "land-surveyor": {
-    "title": "User-provided image",
-    "creator": "Provided by the user",
-    "license": "Used with permission",
-    "license_url": "",
-    "source": ""
+  "tablet-boy": {
+    "title": "Photo on Pexels",
+    "creator": "Marta Wave",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/6437607/"
   },
-  "quantity-surveyor": {
-    "title": "User-provided image",
-    "creator": "Provided by the user",
-    "license": "Used with permission",
-    "license_url": "",
-    "source": ""
-  },
-  "estate-surveyor": {
-    "title": "User-provided image",
-    "creator": "Provided by the user",
-    "license": "Used with permission",
-    "license_url": "",
-    "source": ""
+  "tablet-boys": {
+    "title": "Photo on Pexels",
+    "creator": "Antoni Shkraba",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/7970646/"
   },
   "tailor": {
     "title": "File:A Tailor Sewing Clothes in Her Shop.jpg",
@@ -776,12 +1710,54 @@
     "license_url": "https://creativecommons.org/licenses/by/2.0/",
     "source": "https://www.flickr.com/photos/47660417@N03/8164313635"
   },
+  "teacher-class": {
+    "title": "Photo on Pexels",
+    "creator": "Yan Krukau",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/8617940/"
+  },
+  "teacher-desk": {
+    "title": "Photo on Pexels",
+    "creator": "Yan Krukau",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/8617888/"
+  },
   "teacher-outdoor": {
     "title": "File:African teacher teaching under a tree.jpg",
     "creator": "Tamandani-Lungu",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:African_teacher_teaching_under_a_tree.jpg"
+  },
+  "team-huddle": {
+    "title": "Photo on Pexels",
+    "creator": "Laura Rincón",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/28652713/"
+  },
+  "team-meeting": {
+    "title": "Photo on Pexels",
+    "creator": "Mikhail Nilov",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/9301303/"
+  },
+  "team-present": {
+    "title": "Photo on Pexels",
+    "creator": "Edmond Dantès",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/8555605/"
+  },
+  "theatre-practice": {
+    "title": "Photo on Pexels",
+    "creator": "cottonbro studio",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/6896221/"
   },
   "tour-guide": {
     "title": "File:A tour guide in the Green House Ghana in Karimenga.jpg",
@@ -790,12 +1766,47 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:A_tour_guide_in_the_Green_House_Ghana_in_Karimenga.jpg"
   },
+  "translator": {
+    "title": "User-provided image",
+    "creator": "Provided by the user",
+    "license": "Used with permission",
+    "license_url": "",
+    "source": ""
+  },
   "tree-nursery": {
     "title": "User-provided image",
     "creator": "Provided by the user",
     "license": "Used with permission",
     "license_url": "",
     "source": ""
+  },
+  "truck-driver": {
+    "title": "Photo on Pexels",
+    "creator": "World Sikh Organization of Canada",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/14797994/"
+  },
+  "typist": {
+    "title": "Photo on Pexels",
+    "creator": "MART PRODUCTION",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/8872565/"
+  },
+  "urban-planner": {
+    "title": "User-provided image",
+    "creator": "Provided by the user",
+    "license": "Used with permission",
+    "license_url": "",
+    "source": ""
+  },
+  "vet-dog": {
+    "title": "Photo on Pexels",
+    "creator": "Tima Miroshnichenko",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/6234980/"
   },
   "vet-team": {
     "title": "User-provided image",
@@ -804,6 +1815,13 @@
     "license_url": "",
     "source": ""
   },
+  "video-editor": {
+    "title": "Photo on Pexels",
+    "creator": "Aesthos AR. Photography",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/17021253/"
+  },
   "videographer": {
     "title": "User-provided image",
     "creator": "Provided by the user",
@@ -811,26 +1829,19 @@
     "license_url": "",
     "source": ""
   },
+  "volunteers-read": {
+    "title": "Photo on Pexels",
+    "creator": "RDNE Stock project",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/6647025/"
+  },
   "warehouse": {
     "title": "File:JFC-UA to transfer ETU resupply mission to World Food Program 141126-A-CG673-003.jpg",
     "creator": "Sgt. Matthew Britton",
     "license": "Public domain",
     "license_url": "",
     "source": "https://commons.wikimedia.org/wiki/File:JFC-UA_to_transfer_ETU_resupply_mission_to_World_Food_Program_141126-A-CG673-003.jpg"
-  },
-  "logistics-supply-chain": {
-    "title": "User-provided image",
-    "creator": "Provided by the user",
-    "license": "Used with permission",
-    "license_url": "",
-    "source": ""
-  },
-  "procurement": {
-    "title": "User-provided image",
-    "creator": "Provided by the user",
-    "license": "Used with permission",
-    "license_url": "",
-    "source": ""
   },
   "water-pump": {
     "title": "User-provided image",
@@ -846,12 +1857,26 @@
     "license_url": "",
     "source": ""
   },
+  "weld-workshop": {
+    "title": "Photo on Pexels",
+    "creator": "Tima Miroshnichenko",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/5846247/"
+  },
   "welder": {
     "title": "File:Mechanic shop 01.jpg",
     "creator": "Amuzujoe",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Mechanic_shop_01.jpg"
+  },
+  "wheelchair-support": {
+    "title": "Photo on Pexels",
+    "creator": "Ivan S",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/8127504/"
   },
   "woman-drone": {
     "title": "File:Tech play.jpg",
@@ -867,13 +1892,6 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Unity_Dow_-_PopTech_2011.jpg"
   },
-  "project-operations-manager": {
-    "title": "User-provided image",
-    "creator": "Provided by the user",
-    "license": "Used with permission",
-    "license_url": "",
-    "source": ""
-  },
   "women-laptop": {
     "title": "File:Mariam and Uche, a statistician and a software developer in Lagos (8102029130).jpg",
     "creator": "DFID - UK Department for International Development",
@@ -881,161 +1899,25 @@
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Mariam_and_Uche,_a_statistician_and_a_software_developer_in_Lagos_(8102029130).jpg"
   },
+  "writing-notes": {
+    "title": "Photo on Pexels",
+    "creator": "R F",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/3059747/"
+  },
+  "young-dancers": {
+    "title": "Photo on Pexels",
+    "creator": "Candine Dufant",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/17453654/"
+  },
   "young-farmer": {
     "title": "File:Tomato farmer in his field.jpg",
     "creator": "AmyAbroad",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Tomato_farmer_in_his_field.jpg"
-  },
-  "agricultural-extension-officer": {
-    "title": "User-provided image",
-    "creator": "Provided by the user",
-    "license": "Used with permission",
-    "license_url": "",
-    "source": ""
-  },
-  "software-engineer": {
-    "title": "User-provided image",
-    "creator": "User-provided",
-    "license": "Provided for use in this website",
-    "license_url": "",
-    "source": ""
-  },
-  "data-analyst": {
-    "title": "User-provided image",
-    "creator": "User-provided",
-    "license": "Provided for use in this website",
-    "license_url": "",
-    "source": ""
-  },
-  "cybersecurity-analyst": {
-    "title": "User-provided image",
-    "creator": "User-provided",
-    "license": "Provided for use in this website",
-    "license_url": "",
-    "source": ""
-  },
-  "it-support-specialist": {
-    "title": "User-provided image",
-    "creator": "User-provided",
-    "license": "Provided for use in this website",
-    "license_url": "",
-    "source": ""
-  },
-  "mobile-app-developer": {
-    "title": "User-provided image",
-    "creator": "User-provided",
-    "license": "Provided for use in this website",
-    "license_url": "",
-    "source": ""
-  },
-  "network-engineer": {
-    "title": "User-provided image",
-    "creator": "User-provided",
-    "license": "Provided for use in this website",
-    "license_url": "",
-    "source": ""
-  },
-  "medical-doctor": {
-    "title": "User-provided image",
-    "creator": "User-provided",
-    "license": "Provided for use in this website",
-    "license_url": "",
-    "source": ""
-  },
-  "registered-nurse": {
-    "title": "User-provided image",
-    "creator": "User-provided",
-    "license": "Provided for use in this website",
-    "license_url": "",
-    "source": ""
-  },
-  "midwife-care": {
-    "title": "User-provided image",
-    "creator": "User-provided",
-    "license": "Provided for use in this website",
-    "license_url": "",
-    "source": ""
-  },
-  "basic-school-teacher": {
-    "title": "User-provided image",
-    "creator": "User-provided",
-    "license": "Provided for use in this website",
-    "license_url": "",
-    "source": ""
-  },
-  "guidance-counsellor": {
-    "title": "User-provided image",
-    "creator": "User-provided",
-    "license": "Provided for use in this website",
-    "license_url": "",
-    "source": ""
-  },
-  "community-social-worker": {
-    "title": "User-provided image",
-    "creator": "User-provided",
-    "license": "Provided for use in this website",
-    "license_url": "",
-    "source": ""
-  },
-  "economist-susan-athey": {
-    "title": "Economist Susan Athey 2020 01.jpg",
-    "creator": "Cmichel67",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Economist_Susan_Athey_2020_01.jpg",
-    "changes": "Resized to WebP without cropping."
-  },
-  "dentist-navy": {
-    "title": "A Navy dentist exames a patient at sea.jpg",
-    "creator": "MC3 Leonard Adams Jr. / U.S. Navy",
-    "license": "Public domain (U.S. government work)",
-    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:A_Navy_dentist_exames_a_patient_at_sea.jpg",
-    "changes": "Resized to WebP without cropping."
-  },
-  "lawyer-jackson": {
-    "title": "Ketanji Brown Jackson (robe photo).jpg",
-    "creator": "H2rty",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Ketanji_Brown_Jackson_(robe_photo).jpg",
-    "changes": "Resized to WebP without cropping."
-  },
-  "step-discover": {
-    "title": "Boy writing on printer paper near girl",
-    "creator": "Santi Vedrí",
-    "license": "Unsplash License",
-    "license_url": "https://unsplash.com/license",
-    "source": "https://unsplash.com/photos/boy-writing-on-printer-paper-near-girl-O5EMzfdxedg"
-  },
-  "step-careers": {
-    "title": "Scientist using pipette in laboratory",
-    "creator": "CDC",
-    "license": "Unsplash License",
-    "license_url": "https://unsplash.com/license",
-    "source": "https://unsplash.com/photos/scientist-using-pipette-in-laboratory-_N7I1JyPYJw"
-  },
-  "step-institutions": {
-    "title": "Students attentively listening in a lecture hall",
-    "creator": "Vitaly Gariev",
-    "license": "Unsplash License",
-    "license_url": "https://unsplash.com/license",
-    "source": "https://unsplash.com/photos/students-attentively-listening-in-a-lecture-hall-RDBb3JUdOnc"
-  },
-  "step-scholarships": {
-    "title": "Smiling woman wearing academic dress and black academic hat",
-    "creator": "Felipe Gregate",
-    "license": "Unsplash License",
-    "license_url": "https://unsplash.com/license",
-    "source": "https://unsplash.com/photos/smiling-woman-wearing-academic-dress-and-black-academic-hat-Ph2KD5qr7VQ"
-  },
-  "step-next": {
-    "title": "A man sitting at a desk talking to another man",
-    "creator": "Ninthgrid",
-    "license": "Unsplash License",
-    "license_url": "https://unsplash.com/license",
-    "source": "https://unsplash.com/photos/a-man-sitting-at-a-desk-talking-to-another-man-XzHAcQoxngk"
   }
 }

@@ -1,21 +1,14 @@
 import Icon from '../ui/Icon'
 
-const TONES = {
-  primary: 'bg-primary-container text-on-primary-container',
-  secondary: 'bg-secondary-container text-on-secondary-container',
-  tertiary: 'bg-tertiary-container text-on-tertiary-container',
-  error: 'bg-error-container text-on-error-container',
-}
-
 export default function DashboardStatCard({ icon, value, label, tone = 'primary' }) {
   return (
-    <div className="relative overflow-hidden bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/40 shadow-sm flex flex-col gap-5">
-      <div className={`w-11 h-11 rounded-xl flex items-center justify-center ${TONES[tone] ?? TONES.primary}`}>
-        <Icon name={icon} />
-      </div>
-      <div>
-        <p className="text-3xl md:text-4xl font-semibold tracking-tight tabular-nums text-on-surface break-words">{value}</p>
-        <p className="mt-2 text-sm font-medium text-on-surface-variant">{label}</p>
+    <div className="flex h-full flex-col gap-4 rounded-3xl border border-outline-variant/50 bg-white p-4 shadow-[0_8px_24px_rgba(20,35,26,0.06)] sm:p-6">
+      <span className={`flex h-12 w-12 items-center justify-center rounded-2xl ${tone === 'error' ? 'bg-error-container text-on-error-container' : 'bg-[#e3f0d6] text-primary'}`}>
+        <Icon name={icon} className="text-[26px]" />
+      </span>
+      <div className="mt-auto">
+        <p className="break-words text-[28px] font-bold leading-none tracking-tight text-[#14231a] tabular-nums sm:text-[36px]">{value}</p>
+        <p className="mt-2 text-[15px] font-medium leading-snug text-[#4a5142] sm:text-[16px]">{label}</p>
       </div>
     </div>
   )

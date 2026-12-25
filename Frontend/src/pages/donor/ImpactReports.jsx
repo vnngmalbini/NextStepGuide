@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import EmptyState from '../../components/ui/EmptyState'
+import ErrorState from '../../components/ui/ErrorState'
 import DashboardPageHeader from '../../components/dashboard/DashboardPageHeader'
 import ContentCard from '../../components/dashboard/ContentCard'
 import Modal from '../../components/ui/Modal'
@@ -21,16 +23,16 @@ export default function ImpactReports() {
   return (
     <>
       <DashboardPageHeader
-        title="Impact Reports"
-        description="See the measurable outcomes of your giving."
+        title="My impact"
+        description="See what your giving has done."
       />
 
       {loading ? (
         <ResourceGridSkeleton />
       ) : loadError ? (
-        <p className="text-error">{loadError}</p>
+        <ErrorState message={loadError} />
       ) : reports.length === 0 ? (
-        <p className="text-on-surface-variant">No impact reports published yet. Check back soon.</p>
+        <EmptyState photo="student-smile" title="No news yet" text="When your giving helps a student, you will read about it here." />
       ) : (
         <div className="grid auto-rows-fr grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {reports.map((item) => (
@@ -41,7 +43,7 @@ export default function ImpactReports() {
               subtitle={`Published ${new Date(item.published_at).toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' })}`}
               description={item.description}
               tag={item.tag}
-              actionLabel="Read Report"
+              actionLabel="Read it"
               onAction={() => setSelected(item)}
             />
           ))}

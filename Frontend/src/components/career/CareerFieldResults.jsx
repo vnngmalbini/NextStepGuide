@@ -1,5 +1,5 @@
 import { photoSources } from '../ui/PhotoHero'
-import { subjectPhoto } from '../../data/subjectPhotos'
+import { subjectPhotos } from '../../data/subjectPhotos'
 import SafeImage from '../ui/SafeImage'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -108,10 +108,10 @@ function RowCard({ to, icon, logo, photo, title, lines }) {
   )
 }
 
-const CourseCard = ({ course }) => (
+const CourseCard = ({ course, photo }) => (
   <RowCard
     to={`/courses/${course.id}`}
-    photo={subjectPhoto(course.title)}
+    photo={photo}
     title={course.title}
     lines={[
       course.institution?.name,
@@ -139,7 +139,7 @@ function ShortList({ items, all, className, render, noun }) {
   const visible = all ? items : items.slice(0, shown)
   return (
     <>
-      <ul className={className}>{visible.map(render)}</ul>
+      <ul className={className}>{visible.map((item, index) => render(item, index))}</ul>
       {visible.length < items.length && (
         <div className="mt-4 text-center">
           <button type="button" onClick={() => setShown((n) => n + 12)} className={secondaryButton}>Show more {noun}</button>
@@ -167,6 +167,8 @@ export default function CareerFieldResults({
   const institutions = take(careerPath.institutions ?? [])
   const careerTotal = careerPath.career_count ?? careerPath.careers?.length
   const courseTotal = careerPath.course_count ?? careerPath.courses?.length
+  const coursePhotos = subjectPhotos(courses.map((course) => course.title))
+
   return (
     <div className="space-y-10 text-left">
       {careerPath.qualification_required && (
@@ -216,7 +218,7 @@ export default function CareerFieldResults({
           {courses.length === 0 ? (
             <EmptyNote>We&apos;re still curating courses for this field. Check back soon.</EmptyNote>
           ) : (
-            <ShortList noun="courses" all={Boolean(limit)} items={courses} className={CARD_GRID} render={(course) => <CourseCard key={course.id} course={course} />} />
+            <ShortList noun="courses" all={Boolean(limit)} items={courses} className={CARD_GRID} render={(course, index) => <CourseCard key={course.id} course={course} photo={coursePhotos[index]} />} />
           )}
           {limit && <SeeAllLink to={fieldLink} shown={courses.length} total={courseTotal} noun="course" />}
         </section>

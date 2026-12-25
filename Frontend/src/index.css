@@ -213,39 +213,12 @@ textarea {
   }
 }
 
-/* Shared overview hero: restrained brand color, clear hierarchy, fluid layout. */
-.overview-header {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1.5rem;
-  padding: clamp(1.5rem, 3vw, 2.5rem);
-  padding-top: 11rem;
-  border: 1px solid #dce5d4;
-  border-radius: 1.875rem;
-  background:
-    linear-gradient(to top, #fafff6 calc(100% - 11rem), rgba(250, 255, 246, 0) calc(100% - 6rem)),
-    url('/images/careers/mentor-laptop-640.webp') center top / 100% 13rem no-repeat #fafff6;
-  background-size: auto, cover;
-}
-@media (min-width: 768px) {
-  .overview-header {
-    padding-top: clamp(1.5rem, 3vw, 2.5rem);
-    min-height: 15rem;
-    background:
-      linear-gradient(to right, #fafff6 48%, rgba(250, 255, 246, 0.75) 64%, rgba(250, 255, 246, 0) 82%),
-      url('/images/careers/mentor-laptop-640.webp') right 40% / 52% auto no-repeat #fafff6;
-  }
-}
-
 /* Career discovery: photographs retain enough context to communicate each choice. */
 .quiz-answer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .quiz-answer { min-width: 0; overflow: hidden; text-align: left; border: 1px solid #dde3d8; border-radius: 14px; background: #fff; transition: border-color .18s, box-shadow .18s; }
 .quiz-answer:hover { border-color: #75935d; box-shadow: 0 4px 14px #2036190d; }
-.quiz-answer-image { position: relative; display: flex; align-items: center; justify-content: center; height: 200px; padding: 10px; background: #f3f5f0; border-bottom: 1px solid #e5e9e0; }
-.quiz-answer-image img { display: block; width: 100%; height: 100%; max-height: 100%; object-fit: contain; object-position: center; border-radius: 6px; }
+.quiz-answer-image { position: relative; display: flex; align-items: center; justify-content: center; height: 200px; overflow: hidden; background: #dfe6d8; border-bottom: 1px solid #e5e9e0; }
+.quiz-answer-image img { display: block; width: 100%; height: 100%; max-width: none; max-height: 100%; object-fit: cover !important; object-position: 50% 30%; border-radius: 0; }
 .quiz-answer-letter { flex-shrink: 0; display: grid; place-items: center; width: 25px; height: 25px; border-radius: 7px; background: #ffffffed; color: #263b20; font-size: 13px; font-weight: 700; box-shadow: 0 1px 5px #00000015; }
 .quiz-answer-check { order: 3; flex-shrink: 0; display: grid; place-items: center; width: 25px; height: 25px; border-radius: 50%; color: #456231; background: #fffffff2; }
 .quiz-answer-label { display: flex; align-items: center; gap: 8px; padding: 12px; min-height: 76px; font-size: 15px; font-weight: 500; line-height: 1.5; color: #253720; }
@@ -291,6 +264,7 @@ textarea {
   .quiz-answer { position: relative; min-height: 84px; }
   .quiz-answer-image { width: 92px; flex-basis: 92px; }
   .quiz-answer-check { position: absolute; left: 6px; top: 6px; }
+  .quiz-answer:not(.quiz-answer-selected) .quiz-answer-check { display: none; }
 }
 
 /* Text-size classes on an icon also change its line height, which pushes it below
@@ -337,6 +311,10 @@ textarea[class*='border']:not([class*='border-error']):not(:focus) { border-colo
   .glass, .glass-bar { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .glass-dark { background: #14231a; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
+
+/* Soft arrival for a dashboard page. No fill mode, so it leaves no stacking context behind. */
+@media (prefers-reduced-motion: no-preference) { .page-enter { animation: page-enter 0.28s cubic-bezier(0.22, 1, 0.36, 1); } }
+@keyframes page-enter { from { opacity: 0; transform: translateY(8px); } }
 
 /* A row of choices that scrolls sideways on phones and wraps from tablets up. */
 .chip-row { display: flex; gap: 8px; overflow-x: auto; margin-inline: -16px; padding: 4px 16px; scrollbar-width: none; }

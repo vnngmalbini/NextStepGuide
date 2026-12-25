@@ -11,7 +11,7 @@ export default defineConfig({
   // many seconds (and can even force a full-page reload mid-fetch). Listing
   // it here makes Vite pre-bundle it at server startup instead.
   optimizeDeps: {
-    include: ['pdfjs-dist'],
+    include: ['pdfjs-dist/legacy/build/pdf.mjs'],
   },
   plugins: [
     react(),

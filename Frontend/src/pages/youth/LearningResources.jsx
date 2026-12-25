@@ -19,8 +19,8 @@ export default function LearningResources() {
   return (
     <>
       <DashboardPageHeader
-        title="Learning Resources"
-        description="Free courses and study materials to help you get ahead."
+        title="Free lessons"
+        description="Learn something new. It costs nothing."
       />
       {loading ? (
         <ResourceGridSkeleton />

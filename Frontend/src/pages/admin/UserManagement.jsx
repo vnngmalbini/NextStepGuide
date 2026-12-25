@@ -1,143 +1,68 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import DashboardPageHeader from '../../components/dashboard/DashboardPageHeader'
-import Icon from '../../components/ui/Icon'
-import { apiGet, apiPatch } from '../../services/apiClient'
-import { TableSkeleton } from '../../components/ui/Skeleton'
+import AdminList from '../../components/admin/AdminList'
+import { Badge, ConfirmDialog, RowButton } from '../../components/admin/AdminUi'
+import Avatar from '../../components/ui/Avatar'
+import { useAuth } from '../../context/AuthContext'
+import { useAdminList } from '../../hooks/useAdminList'
+import { apiPatch } from '../../services/apiClient'
 
-function displayName(user) {
+const ROLE_LABELS = { youth: 'Young person', counselor: 'Counsellor', donor: 'Sponsor', admin: 'Admin' }
+
+const FILTERS = [
+  { key: 'all', label: 'All' },
+  { key: 'youth', label: 'Young people', test: (u) => u.role === 'youth' },
+  { key: 'counselor', label: 'Counsellors', test: (u) => u.role === 'counselor' },
+  { key: 'donor', label: 'Sponsors', test: (u) => u.role === 'donor' },
+  { key: 'admin', label: 'Admins', test: (u) => u.role === 'admin' },
+  { key: 'off', label: 'Turned off', test: (u) => !u.is_active },
+]
+
+function nameOf(user) {
   const profile = user.youth_profile || user.counselor_profile || user.donor_profile
   return profile?.full_name || user.email
 }
 
-const ROLE_LABELS = {
-  youth: 'Youth',
-  counselor: 'Counselor',
-  donor: 'Donor',
-  admin: 'Admin',
-}
-
 export default function UserManagement() {
-  const [users, setUsers] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [loadError, setLoadError] = useState('')
-  const [search, setSearch] = useState('')
-  const [updatingId, setUpdatingId] = useState(null)
+  const { user: me } = useAuth()
+  const list = useAdminList('/users/')
+  const [ask, setAsk] = useState(null)
 
-  useEffect(() => {
-    apiGet('/users/')
-      .then((data) => setUsers(data.results ?? data))
-      .catch(() => setLoadError('Could not load users right now.'))
-      .finally(() => setLoading(false))
-  }, [])
-
-  const handleToggleActive = async (user) => {
-    setUpdatingId(user.id)
-    try {
-      const updated = await apiPatch(`/users/${user.id}/`, { is_active: !user.is_active })
-      setUsers((prev) => prev.map((u) => (u.id === user.id ? updated : u)))
-    } catch {
-      // leave the row unchanged if the update fails
-    } finally {
-      setUpdatingId(null)
-    }
+  function askToggle(user) {
+    const turnOff = user.is_active
+    setAsk({
+      title: turnOff ? 'Turn off this account?' : 'Turn this account back on?',
+      text: turnOff ? `${nameOf(user)} will not be able to log in. You can turn it back on later.` : `${nameOf(user)} will be able to log in again.`,
+      action: turnOff ? 'Turn off' : 'Turn on',
+      danger: turnOff,
+      onConfirm: async () => list.save(await apiPatch(`/users/${user.id}/`, { is_active: !turnOff })),
+    })
   }
-
-  const filteredUsers = users.filter((u) => {
-    const query = search.trim().toLowerCase()
-    if (!query) return true
-    return (
-      displayName(u).toLowerCase().includes(query) ||
-      u.email.toLowerCase().includes(query) ||
-      u.role.toLowerCase().includes(query)
-    )
-  })
 
   return (
     <>
-      <DashboardPageHeader
-        title="User Management"
-        description="View and manage every account on the platform."
+      <DashboardPageHeader title="Users" description="Everyone with an account." />
+      <AdminList
+        list={list}
+        noun="people"
+        emptyText="New accounts will show here."
+        searchLabel="Search by name or email"
+        searchText={(u) => [nameOf(u), u.email].join(' ')}
+        filters={FILTERS}
+        media={(u) => <Avatar name={nameOf(u)} />}
+        columns={[
+          { label: 'Name', render: nameOf },
+          { label: 'Email', render: (u) => u.email },
+          { label: 'Who they are', render: (u) => ROLE_LABELS[u.role] ?? u.role },
+          { label: 'Account', render: (u) => (u.is_active ? <Badge tone="good" icon="check_circle">On</Badge> : <Badge tone="bad" icon="block">Off</Badge>) },
+        ]}
+        actions={(u) => (u.email === me?.email ? <span className="px-2 py-2 text-[15px] text-[#4a5142]">This is you</span> : (
+          <RowButton tone={u.is_active ? 'danger' : 'plain'} icon={u.is_active ? 'block' : 'check_circle'} onClick={() => askToggle(u)} aria-label={`${u.is_active ? 'Turn off' : 'Turn on'} ${nameOf(u)}`}>
+            {u.is_active ? 'Turn off' : 'Turn on'}
+          </RowButton>
+        ))}
       />
-
-      <div className="bg-surface-container-lowest rounded-xl border border-outline-variant/40 shadow-sm overflow-hidden">
-        <div className="p-md border-b border-outline-variant/40">
-          <div className="relative max-w-sm">
-            <Icon name="search" className="absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-xl" />
-            <input
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search users by name, email, or role..."
-              className="w-full pl-10 pr-4 py-2 bg-surface border border-outline-variant rounded-full text-sm focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
-            />
-          </div>
-        </div>
-
-        <div className="overflow-x-auto">
-          <table className="w-full text-left">
-            <thead className="bg-surface-container-low border-b border-outline-variant/40 text-on-surface-variant font-label-md text-label-md">
-              <tr>
-                <th className="px-6 py-4">Name</th>
-                <th className="px-6 py-4">Email</th>
-                <th className="px-6 py-4">Role</th>
-                <th className="px-6 py-4">Status</th>
-                <th className="px-6 py-4 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-outline-variant/40">
-              {loading ? (
-                <tr>
-                  <td colSpan={5} className="px-6 py-10 text-center text-on-surface-variant">
-                    <TableSkeleton />
-                  </td>
-                </tr>
-              ) : loadError ? (
-                <tr>
-                  <td colSpan={5} className="px-6 py-10 text-center text-error">
-                    {loadError}
-                  </td>
-                </tr>
-              ) : filteredUsers.length === 0 ? (
-                <tr>
-                  <td colSpan={5} className="px-6 py-10 text-center text-on-surface-variant">
-                    No users match your search.
-                  </td>
-                </tr>
-              ) : (
-                filteredUsers.map((u) => (
-                  <tr key={u.id} className="hover:bg-surface-container transition-colors">
-                    <td className="px-6 py-4 font-label-md text-label-md text-on-surface">{displayName(u)}</td>
-                    <td className="px-6 py-4 text-on-surface-variant">{u.email}</td>
-                    <td className="px-6 py-4 text-on-surface-variant">{ROLE_LABELS[u.role] ?? u.role}</td>
-                    <td className="px-6 py-4">
-                      <span
-                        className={`px-3 py-1 rounded-full font-label-sm text-caption ${
-                          u.is_active
-                            ? 'bg-secondary-container text-on-secondary-container'
-                            : 'bg-error-container text-on-error-container'
-                        }`}
-                      >
-                        {u.is_active ? 'Active' : 'Inactive'}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4 text-right">
-                      <button
-                        onClick={() => handleToggleActive(u)}
-                        disabled={updatingId === u.id}
-                        className={`inline-flex items-center gap-1 px-3 py-2 rounded-full font-label-md text-label-md hover:opacity-70 transition-opacity disabled:opacity-50 ${
-                          u.is_active ? 'text-error bg-error-container/40' : 'text-primary bg-primary-container/40'
-                        }`}
-                      >
-                        {updatingId === u.id ? 'Updating…' : u.is_active ? 'Deactivate' : 'Activate'}
-                        <Icon name={u.is_active ? 'block' : 'check_circle'} className="text-[18px]" />
-                      </button>
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
-      </div>
+      <ConfirmDialog ask={ask} onClose={() => setAsk(null)} />
     </>
   )
 }

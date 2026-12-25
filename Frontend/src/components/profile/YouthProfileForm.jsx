@@ -130,6 +130,7 @@ export default function YouthProfileForm({
 
   const handleChange = (field) => (e) => {
     const value = e.target.value
+    setErrors((prev) => ({ ...prev, [field]: undefined }))
     setValues((prev) => {
       if (field === 'region' && value !== prev.region) {
         // District options depend on region - clear the stale selection.
@@ -205,11 +206,11 @@ export default function YouthProfileForm({
   }
 
   return (
-    <form className="space-y-md" onSubmit={handleSubmit} noValidate>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-md">
+    <form className="space-y-5" onSubmit={handleSubmit} noValidate>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <FormField
           id="dateOfBirth"
-          label="Date of Birth"
+          label="Date of birth"
           type="date"
           required
           value={values.dateOfBirth}
@@ -228,7 +229,7 @@ export default function YouthProfileForm({
         />
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-md">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <FormField
           id="region"
           label="Region"
@@ -247,14 +248,14 @@ export default function YouthProfileForm({
           onChange={handleChange('district')}
           error={errors.district}
           options={districts.map((d) => ({ value: d.name, label: d.name }))}
-          placeholder={values.region ? 'Type to search districts...' : 'Choose a region first'}
+          placeholder={values.region ? 'Type your district' : 'Choose a region first'}
           disabled={!values.region}
         />
       </div>
 
       <FormField
         id="educationLevel"
-        label="Education Level"
+        label="Class or level"
         type="select"
         required
         value={values.educationLevel}
@@ -268,7 +269,7 @@ export default function YouthProfileForm({
           {needsFreeTextInstitution(values.educationLevel) ? (
             <FormField
               id="customInstitutionName"
-              label="School Name"
+              label="School name"
               required
               value={values.customInstitutionName}
               onChange={handleChange('customInstitutionName')}
@@ -279,7 +280,7 @@ export default function YouthProfileForm({
             <>
               <Combobox
                 id="institution"
-                label={values.educationLevel === 'shs' ? 'SHS School' : 'Institution'}
+                label={values.educationLevel === 'shs' ? 'Your SHS' : 'Your school'}
                 required
                 value={values.institution}
                 onChange={handleChange('institution')}
@@ -288,13 +289,13 @@ export default function YouthProfileForm({
                   ...filteredInstitutions.map((inst) => ({ value: inst.id, label: inst.name })),
                   { value: OTHER_INSTITUTION, label: "Other (not listed, type your own)" },
                 ]}
-                placeholder={values.educationLevel === 'shs' ? 'Type to search SHS schools...' : 'Type to search institutions...'}
+                placeholder={values.educationLevel === 'shs' ? 'Type your school name' : 'Type a school name'}
               />
 
               {values.institution === OTHER_INSTITUTION && (
                 <FormField
                   id="customInstitutionName"
-                  label="Your Institution's Name"
+                  label="Name of your school"
                   required
                   value={values.customInstitutionName}
                   onChange={handleChange('customInstitutionName')}

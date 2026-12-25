@@ -9,17 +9,22 @@
 
 import { apiGet } from './apiClient'
 
+const ORDER_STATUS = { pending: 'Waiting', paid: 'Paid', processing: 'Being prepared', completed: 'Done', fulfilled: 'Done', failed: 'Did not go through', cancelled: 'Cancelled' }
+const DONATION_STATUS = { success: 'Paid', pending: 'Waiting', failed: 'Did not go through' }
+const ROLE_NAMES = { youth: 'young person', counselor: 'counsellor', donor: 'sponsor', admin: 'admin' }
+
+const ago = (n, unit) => `${n} ${unit}${n === 1 ? '' : 's'} ago`
+
 function timeAgo(dateString) {
   const diffMs = Date.now() - new Date(dateString).getTime()
   const minutes = Math.floor(diffMs / 60000)
   if (minutes < 1) return 'just now'
-  if (minutes < 60) return `${minutes}m ago`
+  if (minutes < 60) return ago(minutes, 'minute')
   const hours = Math.floor(minutes / 60)
-  if (hours < 24) return `${hours}h ago`
+  if (hours < 24) return ago(hours, 'hour')
   const days = Math.floor(hours / 24)
-  if (days < 7) return `${days}d ago`
-  const weeks = Math.floor(days / 7)
-  return `${weeks}w ago`
+  if (days < 7) return ago(days, 'day')
+  return ago(Math.floor(days / 7), 'week')
 }
 
 function displayName(user) {
@@ -52,28 +57,28 @@ async function fetchYouthSummary() {
     .sort((a, b) => new Date(a.scheduled_at) - new Date(b.scheduled_at))
 
   const stats = [
-    { label: 'Career Quizzes Taken', value: String(quizRes.count ?? quizResponses.length), icon: 'psychology', tone: 'primary' },
-    { label: 'Applications Submitted', value: String(formOrdersRes.count ?? formOrders.length), icon: 'assignment', tone: 'secondary' },
-    { label: 'Scholarships Available', value: String(scholarshipsRes.count ?? scholarships.length), icon: 'school', tone: 'tertiary' },
+    { label: 'Career quizzes done', value: String(quizRes.count ?? quizResponses.length), icon: 'psychology', tone: 'primary' },
+    { label: 'School forms ordered', value: String(formOrdersRes.count ?? formOrders.length), icon: 'assignment', tone: 'secondary' },
+    { label: 'Scholarships to look at', value: String(scholarshipsRes.count ?? scholarships.length), icon: 'school', tone: 'tertiary' },
   ]
 
   const quickActions = [
-    { label: 'Take Career Quiz', to: '/career-quiz', icon: 'psychology' },
-    { label: 'Talk to a counsellor', to: '/ai-chat', icon: 'smart_toy' },
-    { label: 'Browse Scholarships', to: '/scholarships', icon: 'school' },
+    { label: 'Look at schools', to: '/institutions', photo: 'step-institutions' },
+    { label: 'Talk to a counsellor', to: '/ai-chat', photo: 'step-next' },
+    { label: 'Find a scholarship', to: '/scholarships', photo: 'step-scholarships' },
   ]
 
   const quizActivity = quizResponses.map((q) => ({
-    title: 'Career discovery quiz completed',
-    detail: `${q.matches?.length ?? 0} career match${q.matches?.length === 1 ? '' : 'es'} generated`,
+    title: 'You did the career quiz',
+    detail: `${q.matches?.length ?? 0} job${q.matches?.length === 1 ? '' : 's'} that fit you`,
     time: timeAgo(q.submitted_at),
     icon: 'psychology',
     at: q.submitted_at,
   }))
 
   const orderActivity = formOrders.map((o) => ({
-    title: 'Application form order',
-    detail: `Status: ${o.status}`,
+    title: 'School form order',
+    detail: ORDER_STATUS[o.status] ?? o.status,
     time: timeAgo(o.created_at),
     icon: 'assignment_turned_in',
     at: o.created_at,
@@ -142,28 +147,28 @@ async function fetchDonorSummary() {
   })
 
   const stats = [
-    { label: 'Total Donated', value: `₵${totalDonated.toLocaleString()}`, icon: 'volunteer_activism', tone: 'primary' },
-    { label: 'Students Sponsored', value: String(sponsorshipsRes.count ?? sponsorships.length), icon: 'groups', tone: 'secondary' },
-    { label: 'Projects Supported', value: String(supportedProjects.size), icon: 'handshake', tone: 'tertiary' },
+    { label: 'You have given', value: `₵${totalDonated.toLocaleString()}`, icon: 'volunteer_activism', tone: 'primary' },
+    { label: 'Students helped', value: String(sponsorshipsRes.count ?? sponsorships.length), icon: 'groups', tone: 'secondary' },
+    { label: 'Projects supported', value: String(supportedProjects.size), icon: 'handshake', tone: 'tertiary' },
   ]
 
   const quickActions = [
-    { label: 'Make a Donation', to: '/donate', icon: 'volunteer_activism' },
-    { label: 'View Impact Reports', to: '/dashboard/donor/impact', icon: 'insights' },
-    { label: 'Sponsored Projects', to: '/dashboard/donor/projects', icon: 'handshake' },
+    { label: 'Give money', to: '/donate', photo: 'donations' },
+    { label: 'See my impact', to: '/dashboard/donor/impact', photo: 'student-smile' },
+    { label: 'Projects I support', to: '/dashboard/donor/projects', photo: 'teacher-class' },
   ]
 
   const donationActivity = donations.map((d) => ({
     title: d.project?.title || 'Donation',
-    detail: `₵${Number(d.amount).toLocaleString()}, ${d.status}`,
+    detail: `₵${Number(d.amount).toLocaleString()}, ${(DONATION_STATUS[d.status] ?? d.status).toLowerCase()}`,
     time: timeAgo(d.created_at),
     icon: 'volunteer_activism',
     at: d.created_at,
   }))
 
   const sponsorshipActivity = sponsorships.map((s) => ({
-    title: 'Sponsored a student application',
-    detail: `₵${Number(s.amount).toLocaleString()} funded`,
+    title: 'You paid for a school form',
+    detail: `₵${Number(s.amount).toLocaleString()} paid`,
     time: timeAgo(s.funded_at),
     icon: 'handshake',
     at: s.funded_at,
@@ -187,15 +192,15 @@ async function fetchAdminSummary() {
   const sponsorships = sponsorshipsRes.results ?? sponsorshipsRes
 
   const stats = [
-    { label: 'Total Users', value: String(usersRes.count ?? users.length), icon: 'group', tone: 'primary' },
-    { label: 'Institutions', value: String(institutionsRes.count ?? institutions.length), icon: 'account_balance', tone: 'secondary' },
-    { label: 'Help Requests', value: String(helpRequestsRes.count ?? (helpRequestsRes.results ?? helpRequestsRes).length), icon: 'support_agent', tone: 'tertiary' },
+    { label: 'People on the site', value: String(usersRes.count ?? users.length), icon: 'group', tone: 'primary' },
+    { label: 'Schools', value: String(institutionsRes.count ?? institutions.length), icon: 'account_balance', tone: 'secondary' },
+    { label: 'Questions asked', value: String(helpRequestsRes.count ?? (helpRequestsRes.results ?? helpRequestsRes).length), icon: 'support_agent', tone: 'tertiary' },
   ]
 
   const quickActions = [
-    { label: 'Manage Users', to: '/dashboard/admin/users', icon: 'manage_accounts' },
-    { label: 'Manage Institutions', to: '/dashboard/admin/institutions', icon: 'account_balance' },
-    { label: 'View Reports', to: '/dashboard/admin/reports', icon: 'analytics' },
+    { label: 'See all users', to: '/dashboard/admin/users', photo: 'study-friends' },
+    { label: 'Update schools', to: '/dashboard/admin/institutions', photo: 'step-institutions' },
+    { label: 'Answer questions', to: '/dashboard/admin/expert-desk', photo: 'step-next' },
   ]
 
   const recentUsers = [...users]
@@ -203,7 +208,7 @@ async function fetchAdminSummary() {
     .slice(0, 3)
     .map((u) => ({
       title: displayName(u),
-      detail: `New ${u.role} account`,
+      detail: `New ${ROLE_NAMES[u.role] ?? ''} account`,
       time: timeAgo(u.created_at),
       icon: 'person_add',
       at: u.created_at,
@@ -214,7 +219,7 @@ async function fetchAdminSummary() {
     .slice(0, 3)
     .map((i) => ({
       title: i.name,
-      detail: 'New institution added',
+      detail: 'New school added',
       time: timeAgo(i.created_at),
       icon: 'account_balance',
       at: i.created_at,
@@ -224,8 +229,8 @@ async function fetchAdminSummary() {
     .sort((a, b) => new Date(b.funded_at) - new Date(a.funded_at))
     .slice(0, 3)
     .map((s) => ({
-      title: s.donor_detail?.full_name || 'A donor',
-      detail: `Donated ₵${Number(s.amount).toLocaleString()}`,
+      title: s.donor_detail?.full_name || 'Someone',
+      detail: `Gave ₵${Number(s.amount).toLocaleString()}`,
       time: timeAgo(s.funded_at),
       icon: 'volunteer_activism',
       at: s.funded_at,

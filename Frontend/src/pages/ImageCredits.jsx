@@ -13,7 +13,7 @@ export default function ImageCredits() {
         Image credits
       </h1>
       <p className="mt-3 max-w-2xl text-body-md text-on-surface-variant">
-        The career photos on NextStepGuide are used under free licences from Wikimedia Commons and Openverse, or provided
+        The career photos on NextStepGuide are used under free licences from Pexels, Wikimedia Commons and Openverse, or provided
         with permission. Thank you to the photographers and contributors below. Photos were cropped and resized for this
         site.
       </p>

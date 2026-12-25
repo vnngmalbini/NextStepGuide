@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import EmptyState from '../../components/ui/EmptyState'
+import ErrorState from '../../components/ui/ErrorState'
+import { primaryButton } from '../../components/ui/buttonStyles'
 import DashboardPageHeader from '../../components/dashboard/DashboardPageHeader'
 import ContentCard from '../../components/dashboard/ContentCard'
 import Modal from '../../components/ui/Modal'
@@ -29,23 +32,18 @@ export default function SponsoredProjects() {
   return (
     <>
       <DashboardPageHeader
-        title="Sponsored Projects"
-        description="Projects you're currently funding or have completed."
+        title="Projects I support"
+        description="Where your money is helping."
       />
 
       {loading ? (
         <ResourceGridSkeleton />
       ) : loadError ? (
-        <p className="text-error">{loadError}</p>
+        <ErrorState message={loadError} />
       ) : projects.length === 0 ? (
-        <div className="bg-surface-container-lowest rounded-xl border border-outline-variant/40 shadow-sm p-xl text-center">
-          <p className="text-on-surface-variant mb-4">
-            You haven&apos;t directed a donation to a specific project yet.
-          </p>
-          <Link to="/donate" className="text-primary font-label-md text-label-md hover:underline">
-            Make a donation
-          </Link>
-        </div>
+        <EmptyState photo="teacher-class" title="No projects yet" text="When you give to a project, it will show here.">
+          <Link to="/donate" className={primaryButton}>Give money</Link>
+        </EmptyState>
       ) : (
         <div className="grid auto-rows-fr grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {projects.map((item) => (
@@ -55,8 +53,8 @@ export default function SponsoredProjects() {
               title={item.title}
               subtitle={[item.region, item.status].filter(Boolean).join(' · ')}
               description={item.description}
-              tag={item.status === 'active' ? 'Active' : 'Completed'}
-              actionLabel="View Project"
+              tag={item.status === 'active' ? 'Active' : 'Finished'}
+              actionLabel="See project"
               onAction={() => setSelected(item)}
             />
           ))}

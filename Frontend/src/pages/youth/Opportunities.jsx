@@ -19,8 +19,8 @@ export default function Opportunities() {
   return (
     <>
       <DashboardPageHeader
-        title="Opportunities"
-        description="Internships, fellowships, and competitions curated for you."
+        title="Internships and more"
+        description="Training, work and competitions you can join."
       />
       {loading ? (
         <ResourceGridSkeleton />

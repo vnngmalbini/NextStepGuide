@@ -1,27 +1,22 @@
 import Icon from '../ui/Icon'
 
-export default function ActivityFeed({ items = [], title = 'Recent Activity' }) {
+export default function ActivityFeed({ items = [], title = 'What happened lately' }) {
   return (
-    <div className="bg-surface-container-lowest p-5 md:p-6 rounded-2xl border border-outline-variant/30 shadow-sm h-full">
-      <h3 className="font-headline-md text-headline-md text-on-surface mb-md">{title}</h3>
-      {items.length === 0 ? (
-        <p className="font-body-md text-body-md text-on-surface-variant">Your latest updates will appear here as you use your dashboard.</p>
-      ) : (
-        <div className="divide-y divide-outline-variant/30">
+    <section className="h-full rounded-3xl border border-outline-variant/50 bg-white p-5 shadow-[0_8px_24px_rgba(20,35,26,0.06)] sm:p-6">
+      <h2 className="mb-3 text-[22px] font-bold tracking-tight text-[#14231a]">{title}</h2>
+      {items.length === 0 ? <p className="text-[16px] text-[#4a5142]">Nothing yet. New things will show here.</p> : (
+        <ul className="divide-y divide-[#e9ebe3]">
           {items.map((item, i) => (
-            <div key={i} className="flex gap-3 py-4 first:pt-0 last:pb-0">
-              <div className="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center shrink-0 text-primary"><Icon name={item.icon} className="text-[18px]" /></div>
+            <li key={i} className="flex gap-3.5 py-3.5 first:pt-0 last:pb-0">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#e3f0d6] text-primary"><Icon name={item.icon} className="text-[22px]" /></span>
               <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                  <p className="font-label-md text-label-md text-on-surface break-words">{item.title}</p>
-                  <span className="font-label-sm text-caption text-on-surface-variant shrink-0">{item.time}</span>
-                </div>
-                <p className="font-body-md text-body-md text-on-surface-variant mt-1 leading-6">{item.detail}</p>
+                <p className="break-words text-[16px] font-semibold leading-snug text-[#14231a]">{item.title}</p>
+                <p className="mt-0.5 break-words text-[15px] text-[#4a5142]">{item.detail} · {item.time}</p>
               </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
-    </div>
+    </section>
   )
 }

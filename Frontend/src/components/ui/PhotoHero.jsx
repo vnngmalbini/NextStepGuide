@@ -5,6 +5,7 @@ import { PHOTO_ALT } from '../../data/careerImages'
 const LARGE = {
   'agric-team': 1280, bookshop: 1280, 'computer-class': 1280, 'lab-students': 960, 'mentor-laptop': 1280,
   'teacher-outdoor': 1280, 'woman-speaker': 1280, 'women-laptop': 1280,
+  'library-study': 1280, 'students-uniform': 1280, 'study-friends': 1280,
 }
 const STEP_PHOTOS = ['step-careers', 'step-discover', 'step-institutions', 'step-next', 'step-scholarships']
 

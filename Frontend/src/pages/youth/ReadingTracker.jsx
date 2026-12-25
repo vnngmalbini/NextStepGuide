@@ -167,7 +167,7 @@ export default function ReadingTracker() {
         <div className="max-w-2xl">
           <p className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-primary">Reading tracker</p>
           <h1 className="font-headline-lg text-[32px] font-bold leading-[1.1] tracking-[-0.02em] text-[#1a2614] md:text-[40px]">
-            Your reading life
+            My reading
           </h1>
           <p className="mt-3 text-[15px] leading-relaxed text-on-surface-variant">
             Track what you're reading, reflect on what you finish, and grow your library.

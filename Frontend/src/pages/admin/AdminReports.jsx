@@ -1,12 +1,15 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import Icon from '../../components/ui/Icon'
-import { apiGet } from '../../services/apiClient'
+import ErrorState from '../../components/ui/ErrorState'
+import DashboardPageHeader from '../../components/dashboard/DashboardPageHeader'
+import DashboardStatCard from '../../components/dashboard/DashboardStatCard'
+import { fetchAll } from '../../services/fetchAll'
 import { TableSkeleton } from '../../components/ui/Skeleton'
 
 const ROLE_META = {
-  youth: 'Youth',
-  counselor: 'Counselors',
-  donor: 'Donors',
+  youth: 'Young people',
+  counselor: 'Counsellors',
+  donor: 'Sponsors',
   admin: 'Admins',
 }
 
@@ -21,28 +24,8 @@ function lastSixMonths() {
   })
 }
 
-// /users/ is paginated; the report needs every account, not the first page.
-async function fetchAllUsers() {
-  const all = []
-  for (let page = 1; ; page++) {
-    const data = await apiGet(`/users/?page=${page}`)
-    if (!data.results) return data
-    all.push(...data.results)
-    if (!data.next) return all
-  }
-}
-
 function joinAnd(items) {
   return items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`
-}
-
-function StatTile({ label, value, dark = false }) {
-  return (
-    <div className={`rounded-2xl border p-5 ${dark ? 'border-[#1a2614] bg-[#1a2614] text-white' : 'border-[#e3e5dc] bg-white text-[#1a2614]'}`}>
-      <p className={`text-sm ${dark ? 'text-white/80' : 'text-on-surface-variant'}`}>{label}</p>
-      <p className="mt-2 font-headline-lg text-[36px] font-bold leading-none">{value}</p>
-    </div>
-  )
 }
 
 function SignupChart({ months }) {
@@ -53,7 +36,7 @@ function SignupChart({ months }) {
 
   return (
     <div className="flex gap-3">
-      <div className="flex h-56 flex-col justify-between pb-6 text-right text-[13px] text-on-surface-variant" aria-hidden="true">
+      <div className="flex h-56 flex-col justify-between pb-6 text-right text-[14px] text-on-surface-variant" aria-hidden="true">
         {ticks.map((t) => (
           <span key={t} className="-translate-y-1/2 leading-none first:translate-y-0 last:translate-y-0">
             {t}
@@ -74,14 +57,15 @@ function SignupChart({ months }) {
           {months.map((m) => (
             <li key={m.label} className="flex h-full flex-1 flex-col items-center justify-end">
               <div className="flex h-[calc(100%-1.5rem)] w-full flex-col items-center justify-end">
-                <span className="mb-1 text-[13px] font-semibold text-[#1a2614]">{m.count}</span>
-                <div
-                  className="w-full max-w-[64px] rounded-t-md bg-[#2d5a0e] transition-[height] duration-500"
+                                <div
+                  className="relative w-full max-w-[64px] rounded-t-md bg-[#2d5a0e] transition-[height] duration-500"
                   style={{ height: `${(m.count / top) * 100}%` }}
-                  title={`${m.count} new ${m.count === 1 ? 'user' : 'users'} in ${m.longLabel}`}
-                />
+                  title={`${m.count} ${m.count === 1 ? 'person' : 'people'} joined in ${m.longLabel}`}
+                >
+                  <span className="absolute inset-x-0 bottom-full mb-1 text-center text-[14px] font-semibold leading-none text-[#1a2614]">{m.count}</span>
+                </div>
               </div>
-              <span className="mt-2 h-4 text-xs text-on-surface-variant">
+              <span className="mt-2 h-4 text-[14px] text-on-surface-variant">
                 {m.label}
                 {m.current && '*'}
               </span>
@@ -96,14 +80,17 @@ function SignupChart({ months }) {
 export default function AdminReports() {
   const [users, setUsers] = useState([])
   const [loading, setLoading] = useState(true)
-  const [loadError, setLoadError] = useState('')
+  const [loadError, setLoadError] = useState(false)
 
-  useEffect(() => {
-    fetchAllUsers()
+  const load = useCallback(() => {
+    setLoading(true)
+    setLoadError(false)
+    fetchAll('/users/')
       .then(setUsers)
-      .catch(() => setLoadError('Could not load report data right now.'))
+      .catch(() => setLoadError(true))
       .finally(() => setLoading(false))
   }, [])
+  useEffect(load, [load])
 
   const months = useMemo(() => {
     return lastSixMonths().map(({ year, month, current }) => ({
@@ -134,61 +121,54 @@ export default function AdminReports() {
   const windowTotal = months.reduce((sum, m) => sum + m.count, 0)
   const peak = Math.max(...months.map((m) => m.count))
   const peakMonths = peak > 0 ? months.filter((m) => m.count === peak).map((m) => m.longLabel) : []
-  const youthPct = roles.find((r) => r.label === 'Youth')?.pct ?? 0
+  const youthPct = roles.find((r) => r.label === ROLE_META.youth)?.pct ?? 0
   const rangeLabel = `${months[0].label} to ${thisMonth.label} ${new Date().getFullYear()}`
 
   return (
     <>
-      <header className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="font-headline-lg text-[32px] font-bold leading-tight tracking-[-0.02em] text-[#1a2614] md:text-[36px]">
-            Reports &amp; Analytics
-          </h1>
-          <p className="mt-1 text-[15px] text-on-surface-variant">Platform-wide growth and usage trends.</p>
-        </div>
-        <span className="inline-flex w-fit items-center gap-2 rounded-xl border border-[#dfe2d8] bg-white px-4 py-2.5 text-sm font-medium text-[#1a2614]">
-          <Icon name="calendar_today" className="text-[17px]" />
-          {rangeLabel}
-        </span>
-      </header>
+      <DashboardPageHeader
+        title="Reports"
+        description="How the site is growing."
+        action={<span className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-outline-variant bg-white px-5 text-[16px] font-semibold text-[#14231a]"><Icon name="calendar_today" className="text-[20px] text-primary" />{rangeLabel}</span>}
+      />
 
       {loading ? (
         <TableSkeleton className="my-10" />
       ) : loadError ? (
-        <p className="py-10 text-center text-error">{loadError}</p>
+        <ErrorState title="We couldn't load the reports" message="Check your internet and try again." onRetry={load} />
       ) : (
         <>
-          <section className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
-            <StatTile dark label="Total users" value={total.toLocaleString()} />
-            <StatTile label={`New in ${lastMonth.longLabel}`} value={lastMonth.count.toLocaleString()} />
-            <StatTile label={`New in ${thisMonth.longLabel} so far`} value={thisMonth.count.toLocaleString()} />
-            <StatTile label="Youth share of users" value={`${youthPct}%`} />
+          <section className="mb-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            <DashboardStatCard icon="groups" label="People on the site" value={total.toLocaleString()} />
+            <DashboardStatCard icon="person_add" label={`Joined in ${thisMonth.longLabel} so far`} value={thisMonth.count.toLocaleString()} />
+            <DashboardStatCard icon="calendar_today" label={`Joined in ${lastMonth.longLabel}`} value={lastMonth.count.toLocaleString()} />
+            <DashboardStatCard icon="school" label="Are young people" value={`${youthPct}%`} />
           </section>
 
           <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
-            <section className="rounded-2xl border border-[#e3e5dc] bg-white p-6">
-              <h2 className="font-headline-md text-[20px] font-semibold text-[#1a2614]">New sign-ups per month</h2>
-              <p className="mt-0.5 text-sm text-on-surface-variant">
-                {windowTotal} {windowTotal === 1 ? 'sign-up' : 'sign-ups'} since {months[0].longLabel}
+            <section className="rounded-3xl border border-outline-variant/50 bg-white p-5 shadow-[0_8px_24px_rgba(20,35,26,0.05)] sm:p-6">
+              <h2 className="font-headline-md text-[22px] font-bold text-[#1a2614]">People who joined each month</h2>
+              <p className="mt-0.5 text-[15px] text-on-surface-variant">
+                {windowTotal} {windowTotal === 1 ? 'person' : 'people'} since {months[0].longLabel}
                 {peakMonths.length > 0 && peakMonths.length < 6 && ` · most in ${joinAnd(peakMonths)}`}
               </p>
               <div className="mt-6">
                 <SignupChart months={months} />
               </div>
-              <p className="mt-3 text-xs text-on-surface-variant">* {thisMonth.longLabel} is still in progress.</p>
+              <p className="mt-3 text-[14px] text-on-surface-variant">* {thisMonth.longLabel} is not finished yet.</p>
             </section>
 
-            <section className="rounded-2xl border border-[#e3e5dc] bg-white p-6">
-              <h2 className="font-headline-md text-[20px] font-semibold text-[#1a2614]">Users by role</h2>
-              <p className="mt-0.5 text-sm text-on-surface-variant">
-                {total} {total === 1 ? 'user' : 'users'} in total
+            <section className="rounded-3xl border border-outline-variant/50 bg-white p-5 shadow-[0_8px_24px_rgba(20,35,26,0.05)] sm:p-6">
+              <h2 className="font-headline-md text-[22px] font-bold text-[#1a2614]">Who is here</h2>
+              <p className="mt-0.5 text-[15px] text-on-surface-variant">
+                {total} {total === 1 ? 'person' : 'people'} in total
               </p>
               <ul className="mt-6 space-y-5">
                 {roles.map((row) => (
                   <li key={row.label}>
-                    <div className="mb-1.5 flex items-baseline justify-between text-[15px]">
+                    <div className="mb-1.5 flex items-baseline justify-between text-[16px]">
                       <span className="font-medium text-[#1a2614]">{row.label}</span>
-                      <span className="text-sm text-on-surface-variant">
+                      <span className="text-[15px] text-on-surface-variant">
                         <span className="font-semibold text-[#1a2614]">{row.value.toLocaleString()}</span> · {row.pct}%
                       </span>
                     </div>

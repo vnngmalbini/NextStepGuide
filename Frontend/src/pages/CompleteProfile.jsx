@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
-import SideNav from '../components/layout/SideNav'
+import AuthShell from '../components/auth/AuthShell'
+import { AuthAlert } from '../components/auth/AuthUi'
+import { SIGN_UP_STEPS } from '../components/auth/signUpSteps'
 import { useAuth } from '../context/AuthContext'
 import { getDashboardMetaForUser } from '../config/dashboardNav'
 import { submitProfile, toSnakeCasePayload } from '../services/profileService'
@@ -10,9 +12,9 @@ import CounselorProfileForm from '../components/profile/CounselorProfileForm'
 import DonorProfileForm from '../components/profile/DonorProfileForm'
 
 const ROLE_META = {
-  youth: { label: 'Young Person', Form: YouthProfileForm },
-  counselor: { label: 'Counsellor', Form: CounselorProfileForm },
-  donor: { label: 'Donor', Form: DonorProfileForm },
+  youth: { Form: YouthProfileForm, photo: 'students-uniform', focus: '60% 30%', subtitle: 'This helps us show the right schools for you.' },
+  counselor: { Form: CounselorProfileForm, photo: 'step-next', focus: '25% 35%', subtitle: 'Tell us where you work.' },
+  donor: { Form: DonorProfileForm, photo: 'donations', focus: '55% 35%', subtitle: 'Tell us who is giving.' },
 }
 
 const GENERIC_ERROR = 'Something went wrong while saving your profile. Please try again.'
@@ -78,7 +80,7 @@ export default function CompleteProfile() {
   if (user?.profileComplete) return <Navigate to={getDashboardMetaForUser(user)?.basePath ?? '/'} replace />
 
   const meta = ROLE_META[role] ?? ROLE_META.youth
-  const { Form, label } = meta
+  const { Form, photo, focus, subtitle } = meta
 
   async function handleSubmit(values) {
     setStatus('submitting')
@@ -113,51 +115,31 @@ export default function CompleteProfile() {
   }
 
   return (
-    <>
-      <SideNav>
-        <div className="bg-background text-on-background min-h-screen flex flex-col">
-          <main className="flex-grow flex items-center justify-center px-margin-mobile py-lg md:py-xl">
-            <div className="w-full max-w-2xl">
-              <div
-                className="w-full bg-surface-container-lowest p-lg md:p-xl rounded-xl border border-outline-variant/30"
-                style={{ boxShadow: '0px 4px 20px rgba(13, 31, 8, 0.05)' }}
-              >
-                <div className="mb-lg">
-                  <div className="inline-flex items-center gap-2 px-4 py-2 bg-secondary-container/30 text-on-secondary-container rounded-full w-fit mb-3">
-                    <span className="material-symbols-outlined text-[18px]">badge</span>
-                    <span className="font-label-lg text-label-lg">{label} Profile</span>
-                  </div>
-                  <h1 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-xs">
-                    Complete Your Profile
-                  </h1>
-                  <p className="font-body-md text-body-md text-on-surface-variant">
-                    Just a few more details so we can personalize NextStepGuide for you.
-                  </p>
-                </div>
-
-                {status === 'error' && (
-                  <div className="mb-md p-md rounded-lg bg-error-container flex items-start gap-2">
-                    <span className="material-symbols-outlined text-on-error-container text-[20px]">error</span>
-                    <div className="font-body-md text-body-md text-on-error-container space-y-xs">
-                      {errorMessages.map((message) => (
-                        <p key={message}>{message}</p>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                <Form
-                  onSubmit={handleSubmit}
-                  submitting={status === 'submitting'}
-                  institutions={institutions}
-                  submitLabel={isRegistrationFlow ? 'Save Profile and Continue' : 'Save Profile'}
-                  deferInstitutionCreation={isRegistrationFlow}
-                />
-              </div>
-            </div>
-          </main>
+    <AuthShell
+      wide
+      photo={photo}
+      focus={focus}
+      caption="Almost there."
+      title="A few more details"
+      subtitle={subtitle}
+      step={isRegistrationFlow ? 2 : undefined}
+      steps={isRegistrationFlow ? SIGN_UP_STEPS : undefined}
+      onBack={isRegistrationFlow ? () => navigate('/signup', { state: { registration } }) : undefined}
+    >
+      {status === 'error' && (
+        <div className="mb-5">
+          <AuthAlert tone="error" icon="error">
+            {errorMessages.map((message) => <p key={message}>{message}</p>)}
+          </AuthAlert>
         </div>
-      </SideNav>
-    </>
+      )}
+      <Form
+        onSubmit={handleSubmit}
+        submitting={status === 'submitting'}
+        institutions={institutions}
+        submitLabel={isRegistrationFlow ? 'Create my account' : 'Save and continue'}
+        deferInstitutionCreation={isRegistrationFlow}
+      />
+    </AuthShell>
   )
 }

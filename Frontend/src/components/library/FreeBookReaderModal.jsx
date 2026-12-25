@@ -1,5 +1,6 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import Icon from '../ui/Icon'
+import { useAuth } from '../../context/AuthContext'
 import DownloadPdfButton from './DownloadPdfButton'
 import { downloadFreeBookPdf, fetchMyFreeBookProgress, trackFreeBookProgress } from '../../services/libraryService'
 
@@ -20,6 +21,10 @@ function LoadingBook() {
 }
 
 export default function FreeBookReaderModal({ book, onClose }) {
+  // Only students have a saved place in a book; everyone else can still read.
+  const { user } = useAuth()
+  const savesProgress = user?.role === 'youth'
+  const closeRef = useRef(null)
   const [pdfData, setPdfData] = useState(null)
   const [initialPage, setInitialPage] = useState(1)
   const [error, setError] = useState('')
@@ -38,7 +43,7 @@ export default function FreeBookReaderModal({ book, onClose }) {
     setPdfData(null)
     setError('')
 
-    Promise.all([downloadFreeBookPdf(book.id), fetchMyFreeBookProgress(book.id)])
+    Promise.all([downloadFreeBookPdf(book.id), savesProgress ? fetchMyFreeBookProgress(book.id).catch(() => null) : null])
       .then(async ([blob, existing]) => {
         if (cancelled) return
         setInitialPage(existing?.current_page || 1)
@@ -46,17 +51,17 @@ export default function FreeBookReaderModal({ book, onClose }) {
         setPdfData(new Uint8Array(await blob.arrayBuffer()))
       })
       .catch(() => {
-        if (!cancelled) setError("Couldn't load this book right now. Please try again in a moment.")
+        if (!cancelled) setError('We could not open this book. Check your internet and try again.')
       })
 
     return () => {
       cancelled = true
     }
-  }, [book.id])
+  }, [book.id, savesProgress])
 
   const flushProgress = () => {
     if (saveTimerRef.current) clearTimeout(saveTimerRef.current)
-    if (latestProgressRef.current) {
+    if (savesProgress && latestProgressRef.current) {
       const { currentPage, totalPages } = latestProgressRef.current
       trackFreeBookProgress(book.id, currentPage, totalPages).catch(() => {})
     }
@@ -68,6 +73,7 @@ export default function FreeBookReaderModal({ book, onClose }) {
 
   const handlePageChange = (currentPage, totalPages) => {
     setProgressPercent(Math.round((100 * currentPage) / totalPages))
+    if (!savesProgress) return
     latestProgressRef.current = { currentPage, totalPages }
     if (saveTimerRef.current) clearTimeout(saveTimerRef.current)
     saveTimerRef.current = setTimeout(() => {
@@ -80,34 +86,42 @@ export default function FreeBookReaderModal({ book, onClose }) {
     onClose()
   }
 
+  // Escape closes the book, and the page behind it stays still.
+  const closeHandler = useRef(handleClose)
+  closeHandler.current = handleClose
+  useEffect(() => {
+    const opener = document.activeElement
+    const { overflow } = document.body.style
+    document.body.style.overflow = 'hidden'
+    closeRef.current?.focus()
+    const onKey = (event) => event.key === 'Escape' && closeHandler.current()
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = overflow
+      window.removeEventListener('keydown', onKey)
+      opener?.focus?.()
+    }
+  }, [])
+
   return (
-    <div className="fixed inset-0 z-[100] bg-black/40 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
-      <div className="bg-surface-container-lowest rounded-2xl shadow-2xl w-full h-full flex flex-col border border-outline-variant/30">
-        <div className="flex items-start justify-between gap-4 px-lg pt-lg pb-md border-b border-outline-variant/20 shrink-0">
-          <div>
-            <p className="font-label-sm text-caption text-tertiary uppercase tracking-wide mb-1 flex items-center gap-1.5">
-              <Icon name="public" className="text-[14px]" />
-              Free &amp; Public Domain
-              {progressPercent !== null && (
-                <span className="text-on-surface-variant normal-case tracking-normal">· {progressPercent}% read</span>
-              )}
+    <div role="dialog" aria-modal="true" aria-label={`Reading ${book.title}`} className="fixed inset-0 z-[100] flex items-center justify-center bg-black/45 backdrop-blur-sm sm:p-6">
+      <div className="flex h-[100dvh] w-full max-w-4xl flex-col overflow-hidden bg-white shadow-2xl sm:h-full sm:rounded-3xl">
+        <div className="flex shrink-0 items-center gap-3 border-b border-outline-variant/40 px-3 py-2.5 sm:px-6 sm:py-4">
+          <button ref={closeRef} type="button" onClick={handleClose} aria-label="Close book" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-outline-variant bg-white text-[#14231a]">
+            <Icon name="close" className="text-[24px]" />
+          </button>
+          <div className="min-w-0 flex-1">
+            <h2 className="truncate text-[17px] font-bold text-[#14231a] sm:text-[20px]">{book.title}</h2>
+            <p className="truncate text-[14px] text-on-surface-variant">
+              {book.author}{progressPercent !== null && ` · ${progressPercent}% read`}
             </p>
-            <h3 className="font-headline-sm text-headline-sm text-on-surface">{book.title}</h3>
-            <p className="font-label-md text-label-md text-on-surface-variant">{book.author}</p>
           </div>
-          <div className="flex items-center gap-2 shrink-0">
-            <DownloadPdfButton
-              book={book}
-              className="px-3 py-2 rounded-full flex items-center gap-1.5 border border-outline-variant text-on-surface-variant font-label-sm text-caption hover:bg-surface-container transition-colors disabled:opacity-60"
-            />
-            <button
-              onClick={handleClose}
-              className="p-2 text-on-surface-variant hover:text-error transition-colors"
-              aria-label="Close"
-            >
-              <Icon name="close" />
-            </button>
-          </div>
+          <DownloadPdfButton
+            book={{ ...book, kind: 'free_book' }}
+            label="Save"
+            icon="download"
+            className="flex h-11 shrink-0 items-center gap-1.5 rounded-full border border-outline-variant px-4 text-[15px] font-semibold text-[#14231a] disabled:opacity-60"
+          />
         </div>
 
         <div className="flex-1 min-h-0 bg-surface-container">

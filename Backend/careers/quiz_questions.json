@@ -8,31 +8,31 @@
           "icon": "query_stats",
           "title": "Numbers and Maths",
           "trait": "TECH",
-          "image": "statistician-analytics"
+          "image": "maths-boy"
         },
         {
           "icon": "groups",
           "title": "Learning about people and the world around us",
           "trait": "PEOPLE",
-          "image": "basic-school-teacher"
+          "image": "kids-uniform"
         },
         {
           "icon": "palette",
           "title": "Art and Creative Writing",
           "trait": "CREATIVE",
-          "image": "artist-canvas"
+          "image": "draw-together"
         },
         {
           "icon": "trending_up",
           "title": "Learning about money and trading",
           "trait": "BUSINESS",
-          "image": "finance-officer"
+          "image": "shop-boy"
         },
         {
           "icon": "handyman",
           "title": "Making and building things",
           "trait": "PRACTICAL",
-          "image": "building-construction-technician"
+          "image": "blocks"
         }
       ]
     },
@@ -44,31 +44,31 @@
           "icon": "query_stats",
           "title": "Playing with numbers, puzzles, or games on a computer/phone",
           "trait": "TECH",
-          "image": "mobile-app-developer"
+          "image": "tablet-boys"
         },
         {
           "icon": "groups",
           "title": "Playing and helping my friends",
           "trait": "PEOPLE",
-          "image": "community-social-worker"
+          "image": "football"
         },
         {
           "icon": "palette",
           "title": "Drawing, singing, or telling stories",
           "trait": "CREATIVE",
-          "image": "artist-canvas"
+          "image": "girl-dance"
         },
         {
           "icon": "trending_up",
           "title": "Playing \"shop\" or organizing games for my friends",
           "trait": "BUSINESS",
-          "image": "entrepreneur"
+          "image": "shop-oranges"
         },
         {
           "icon": "handyman",
           "title": "Building things with blocks or fixing toys",
           "trait": "PRACTICAL",
-          "image": "mechanic-car"
+          "image": "robot-kit"
         }
       ]
     },
@@ -80,25 +80,25 @@
           "icon": "query_stats",
           "title": "I love numbers and solving number puzzles",
           "trait": "TECH",
-          "image": "data-analyst"
+          "image": "chess-friends"
         },
         {
           "icon": "groups",
           "title": "I don't mind them, but I prefer talking to people",
           "trait": "PEOPLE",
-          "image": "community-meeting"
+          "image": "pupils-laptop"
         },
         {
           "icon": "palette",
           "title": "I prefer drawing pictures to counting numbers",
           "trait": "CREATIVE",
-          "image": "graphics-designer"
+          "image": "colour-pencils"
         },
         {
           "icon": "trending_up",
           "title": "I like counting money and \"buying and selling\" games",
           "trait": "BUSINESS",
-          "image": "accountant"
+          "image": "coins-jar"
         },
         {
           "icon": "handyman",
@@ -117,31 +117,31 @@
           "icon": "query_stats",
           "title": "I love finding out how things work",
           "trait": "TECH",
-          "image": "science-laboratory-technologist"
+          "image": "kid-science"
         },
         {
           "icon": "groups",
           "title": "I enjoy learning about people, animals, and plants",
           "trait": "PEOPLE",
-          "image": "vet-team"
+          "image": "girl-garden"
         },
         {
           "icon": "palette",
           "title": "I enjoy imagining and creating new things",
           "trait": "CREATIVE",
-          "image": "fashion-designer"
+          "image": "artist-canvas"
         },
         {
           "icon": "trending_up",
           "title": "I enjoy learning how businesses work",
           "trait": "BUSINESS",
-          "image": "entrepreneur"
+          "image": "market-woman"
         },
         {
           "icon": "handyman",
           "title": "I enjoy taking things apart and putting them back together",
           "trait": "PRACTICAL",
-          "image": "mechanic-engine"
+          "image": "bike-repair"
         }
       ]
     },
@@ -153,31 +153,31 @@
           "icon": "query_stats",
           "title": "I prefer solving problems on my own",
           "trait": "TECH",
-          "image": "software-engineer"
+          "image": "tablet-boy"
         },
         {
           "icon": "groups",
           "title": "Yes, I love helping and caring for others",
           "trait": "PEOPLE",
-          "image": "registered-nurse"
+          "image": "family-cook"
         },
         {
           "icon": "palette",
           "title": "I like making things that make people happy",
           "trait": "CREATIVE",
-          "image": "photographer"
+          "image": "singer"
         },
         {
           "icon": "trending_up",
           "title": "I like organizing and leading my friends",
           "trait": "BUSINESS",
-          "image": "project-operations-manager"
+          "image": "team-huddle"
         },
         {
           "icon": "handyman",
           "title": "I like helping by building or fixing things for people",
           "trait": "PRACTICAL",
-          "image": "mechanical-engineer-fitter"
+          "image": "carpenter"
         }
       ]
     },
@@ -189,31 +189,31 @@
           "icon": "query_stats",
           "title": "Not really, I prefer working things out",
           "trait": "TECH",
-          "image": "data-analyst"
+          "image": "physics-lab"
         },
         {
           "icon": "groups",
           "title": "I enjoy creative activities with my friends",
           "trait": "PEOPLE",
-          "image": "guidance-counsellor"
+          "image": "young-dancers"
         },
         {
           "icon": "palette",
           "title": "Yes! I love drawing, painting, and making up stories",
           "trait": "CREATIVE",
-          "image": "artist-canvas"
+          "image": "girl-drawing"
         },
         {
           "icon": "trending_up",
           "title": "I like designing posters for my \"shop\" or games",
           "trait": "BUSINESS",
-          "image": "graphics-designer"
+          "image": "ideas-board"
         },
         {
           "icon": "handyman",
           "title": "I like creating things with my hands, like models",
           "trait": "PRACTICAL",
-          "image": "building-construction-technician"
+          "image": "potter-hands"
         }
       ]
     },
@@ -225,31 +225,31 @@
           "icon": "query_stats",
           "title": "Yes, I love exploring how apps and games work",
           "trait": "TECH",
-          "image": "mobile-app-developer"
+          "image": "student-laptop"
         },
         {
           "icon": "groups",
           "title": "I like using them to chat with family and friends",
           "trait": "PEOPLE",
-          "image": "public-relations"
+          "image": "family-tablet"
         },
         {
           "icon": "palette",
           "title": "I like using them to draw or make videos",
           "trait": "CREATIVE",
-          "image": "videographer"
+          "image": "photographer"
         },
         {
           "icon": "trending_up",
           "title": "I like using them to play trading or business games",
           "trait": "BUSINESS",
-          "image": "actuary"
+          "image": "phone-shopper"
         },
         {
           "icon": "handyman",
           "title": "I prefer playing outside and building things",
           "trait": "PRACTICAL",
-          "image": "tree-nursery"
+          "image": "kids-outside"
         }
       ]
     },
@@ -262,31 +262,31 @@
           "icon": "query_stats",
           "title": "I prefer figuring things out quietly by myself",
           "trait": "TECH",
-          "image": "chemist-laboratory-analyst"
+          "image": "library-laptop"
         },
         {
           "icon": "groups",
           "title": "I enjoy talking and being kind to everyone",
           "trait": "PEOPLE",
-          "image": "medical-doctor"
+          "image": "kids-seesaw"
         },
         {
           "icon": "palette",
           "title": "I enjoy performing, singing, or acting in front of others",
           "trait": "CREATIVE",
-          "image": "journalist-interview"
+          "image": "stage-singer"
         },
         {
           "icon": "trending_up",
           "title": "Yes, I love being the leader and organizing my friends",
           "trait": "BUSINESS",
-          "image": "lawyers-group"
+          "image": "students-uniform"
         },
         {
           "icon": "handyman",
           "title": "I prefer showing people how to build or make things",
           "trait": "PRACTICAL",
-          "image": "civil-engineer"
+          "image": "blocks-dad"
         }
       ]
     }
@@ -300,31 +300,31 @@
           "icon": "query_stats",
           "title": "Mathematics, ICT, or Integrated Science",
           "trait": "TECH",
-          "image": "mobile-app-developer"
+          "image": "maths-boy"
         },
         {
           "icon": "groups",
           "title": "Social Studies or Religious & Moral Education",
           "trait": "PEOPLE",
-          "image": "historian-heritage"
+          "image": "kids-hands-up"
         },
         {
           "icon": "palette",
           "title": "English, Creative Arts, or French",
           "trait": "CREATIVE",
-          "image": "translator"
+          "image": "draw-together"
         },
         {
           "icon": "trending_up",
           "title": "Business or Career Technology (trade-focused)",
           "trait": "BUSINESS",
-          "image": "finance-officer"
+          "image": "shop-boy"
         },
         {
           "icon": "handyman",
           "title": "Basic Design & Technology (BDT) or Pre-Technical Skills",
           "trait": "PRACTICAL",
-          "image": "building-construction-technician"
+          "image": "robot-kit"
         }
       ]
     },
@@ -336,31 +336,31 @@
           "icon": "query_stats",
           "title": "Solving puzzles or exploring how gadgets and apps work",
           "trait": "TECH",
-          "image": "it-support-specialist"
+          "image": "tablet-boys"
         },
         {
           "icon": "groups",
           "title": "Helping and spending time with friends and family",
           "trait": "PEOPLE",
-          "image": "community-social-worker"
+          "image": "family-cook"
         },
         {
           "icon": "palette",
           "title": "Drawing, singing, or telling stories",
           "trait": "CREATIVE",
-          "image": "artist-canvas"
+          "image": "singer-woman"
         },
         {
           "icon": "trending_up",
           "title": "Organizing games or small trading with friends",
           "trait": "BUSINESS",
-          "image": "entrepreneur"
+          "image": "football"
         },
         {
           "icon": "handyman",
           "title": "Building, repairing, or making things with your hands",
           "trait": "PRACTICAL",
-          "image": "mechanic-car"
+          "image": "bike-repair"
         }
       ]
     },
@@ -372,31 +372,31 @@
           "icon": "query_stats",
           "title": "Working with numbers and logical thinking",
           "trait": "TECH",
-          "image": "statistician-analytics"
+          "image": "chess"
         },
         {
           "icon": "groups",
           "title": "Listening to and caring for people",
           "trait": "PEOPLE",
-          "image": "registered-nurse"
+          "image": "nurse-drip"
         },
         {
           "icon": "palette",
           "title": "Imagination and creativity",
           "trait": "CREATIVE",
-          "image": "fashion-designer"
+          "image": "potter-hands"
         },
         {
           "icon": "trending_up",
           "title": "Leading and convincing others",
           "trait": "BUSINESS",
-          "image": "public-relations"
+          "image": "speaker-mic"
         },
         {
           "icon": "handyman",
           "title": "Using your hands to make or fix things",
           "trait": "PRACTICAL",
-          "image": "mechanical-engineer-fitter"
+          "image": "carpenter"
         }
       ]
     },
@@ -409,31 +409,31 @@
           "icon": "query_stats",
           "title": "Think it through step by step",
           "trait": "TECH",
-          "image": "software-engineer"
+          "image": "maths-board"
         },
         {
           "icon": "groups",
           "title": "Talk to someone about it and ask for help",
           "trait": "PEOPLE",
-          "image": "guidance-counsellor"
+          "image": "study-pair"
         },
         {
           "icon": "palette",
           "title": "Come up with a new, creative idea",
           "trait": "CREATIVE",
-          "image": "graphics-designer"
+          "image": "ideas-board"
         },
         {
           "icon": "trending_up",
           "title": "Take charge and decide quickly",
           "trait": "BUSINESS",
-          "image": "policy-meeting"
+          "image": "team-meeting"
         },
         {
           "icon": "handyman",
           "title": "Try it out with your hands until it works",
           "trait": "PRACTICAL",
-          "image": "electrical-engineer"
+          "image": "robotics-bench"
         }
       ]
     },
@@ -445,31 +445,31 @@
           "icon": "query_stats",
           "title": "I love exploring how they work",
           "trait": "TECH",
-          "image": "cybersecurity-analyst"
+          "image": "dev-desktop"
         },
         {
           "icon": "groups",
           "title": "I like using them to connect with people",
           "trait": "PEOPLE",
-          "image": "public-relations"
+          "image": "friends-phone"
         },
         {
           "icon": "palette",
           "title": "I like using them to create art, music, or videos",
           "trait": "CREATIVE",
-          "image": "videographer"
+          "image": "video-editor"
         },
         {
           "icon": "trending_up",
           "title": "I like using them for business or selling things",
           "trait": "BUSINESS",
-          "image": "accountant"
+          "image": "phone-shopper"
         },
         {
           "icon": "handyman",
           "title": "I prefer working with real tools and machines",
           "trait": "PRACTICAL",
-          "image": "mechanic-engine"
+          "image": "drill-wood"
         }
       ]
     },
@@ -482,31 +482,31 @@
           "icon": "query_stats",
           "title": "The one who figures out the tricky part",
           "trait": "TECH",
-          "image": "data-analyst"
+          "image": "physics-lab"
         },
         {
           "icon": "groups",
           "title": "The peacemaker who keeps everyone happy",
           "trait": "PEOPLE",
-          "image": "basic-school-teacher"
+          "image": "friends-laugh"
         },
         {
           "icon": "palette",
           "title": "The one with creative ideas for how it should look",
           "trait": "CREATIVE",
-          "image": "graphics-designer"
+          "image": "artist-canvas"
         },
         {
           "icon": "trending_up",
           "title": "The leader who organizes the group",
           "trait": "BUSINESS",
-          "image": "project-operations-manager"
+          "image": "team-present"
         },
         {
           "icon": "handyman",
           "title": "The one who builds or puts things together",
           "trait": "PRACTICAL",
-          "image": "construction-manager"
+          "image": "construction"
         }
       ]
     },
@@ -518,25 +518,25 @@
           "icon": "query_stats",
           "title": "I enjoy them a lot",
           "trait": "TECH",
-          "image": "chemist-laboratory-analyst"
+          "image": "kid-science"
         },
         {
           "icon": "groups",
           "title": "I prefer subjects about people and society",
           "trait": "PEOPLE",
-          "image": "community-meeting"
+          "image": "students-uniform"
         },
         {
           "icon": "palette",
           "title": "I prefer subjects where I can be creative",
           "trait": "CREATIVE",
-          "image": "photographer"
+          "image": "guitar"
         },
         {
           "icon": "trending_up",
           "title": "I prefer subjects about money and business",
           "trait": "BUSINESS",
-          "image": "finance-officer"
+          "image": "ledger-check"
         },
         {
           "icon": "handyman",
@@ -557,14 +557,14 @@
           "title": "Build, repair, or operate equipment",
           "trait": "PRACTICAL",
           "riasec": "R",
-          "image": "aircraft-tech"
+          "image": "bike-repair"
         },
         {
           "icon": "query_stats",
           "title": "Investigate why something works",
           "trait": "TECH",
           "riasec": "I",
-          "image": "science-laboratory-technologist"
+          "image": "physics-lab"
         },
         {
           "icon": "palette",
@@ -578,21 +578,21 @@
           "title": "Teach, support, or care for someone",
           "trait": "PEOPLE",
           "riasec": "S",
-          "image": "registered-nurse"
+          "image": "teacher-desk"
         },
         {
           "icon": "trending_up",
           "title": "Persuade people or lead a project",
           "trait": "BUSINESS",
           "riasec": "E",
-          "image": "project-operations-manager"
+          "image": "team-meeting"
         },
         {
           "icon": "list_alt",
           "title": "Organize records or check details accurately",
           "trait": "BUSINESS",
           "riasec": "C",
-          "image": "accountant"
+          "image": "desk-computer"
         }
       ]
     },
@@ -605,42 +605,42 @@
           "title": "How can a machine or structure be improved?",
           "trait": "PRACTICAL",
           "riasec": "R",
-          "image": "civil-engineer"
+          "image": "mechanic-smile"
         },
         {
           "icon": "query_stats",
           "title": "Why does a scientific or mathematical pattern occur?",
           "trait": "TECH",
           "riasec": "I",
-          "image": "statistician-analytics"
+          "image": "maths-board"
         },
         {
           "icon": "palette",
           "title": "How could an idea be expressed in a new way?",
           "trait": "CREATIVE",
           "riasec": "A",
-          "image": "graphics-designer"
+          "image": "potter-hands"
         },
         {
           "icon": "groups",
           "title": "How can people learn, heal, or work better together?",
           "trait": "PEOPLE",
           "riasec": "S",
-          "image": "guidance-counsellor"
+          "image": "library-study"
         },
         {
           "icon": "trending_up",
           "title": "How could an idea attract support or customers?",
           "trait": "BUSINESS",
           "riasec": "E",
-          "image": "marketing-officer"
+          "image": "shop-oranges"
         },
         {
           "icon": "list_alt",
           "title": "How can information be arranged and checked?",
           "trait": "BUSINESS",
           "riasec": "C",
-          "image": "data-analyst"
+          "image": "ledger-check"
         }
       ]
     },
@@ -653,42 +653,42 @@
           "title": "A useful object or system that works well",
           "trait": "PRACTICAL",
           "riasec": "R",
-          "image": "mechanical-engineer-fitter"
+          "image": "carpenter"
         },
         {
           "icon": "query_stats",
           "title": "A reliable answer to a difficult question",
           "trait": "TECH",
           "riasec": "I",
-          "image": "data-scientist-analytics"
+          "image": "chemist-flask"
         },
         {
           "icon": "palette",
           "title": "An original piece of creative work",
           "trait": "CREATIVE",
           "riasec": "A",
-          "image": "fashion-designer"
+          "image": "dancers"
         },
         {
           "icon": "groups",
           "title": "Someone becoming healthier, safer, or more confident",
           "trait": "PEOPLE",
           "riasec": "S",
-          "image": "physio-adult"
+          "image": "physio-care"
         },
         {
           "icon": "trending_up",
           "title": "A team or organisation achieving an ambitious goal",
           "trait": "BUSINESS",
           "riasec": "E",
-          "image": "entrepreneur"
+          "image": "team-present"
         },
         {
           "icon": "list_alt",
           "title": "A clear, accurate, well-organized result",
           "trait": "BUSINESS",
           "riasec": "C",
-          "image": "finance-officer"
+          "image": "banker-calculator"
         }
       ]
     },
@@ -702,42 +702,42 @@
           "title": "Test a practical solution and improve it",
           "trait": "PRACTICAL",
           "riasec": "R",
-          "image": "electrical-engineer"
+          "image": "solar-panels"
         },
         {
           "icon": "query_stats",
           "title": "Gather evidence and analyse the cause",
           "trait": "TECH",
           "riasec": "I",
-          "image": "water-sampling"
+          "image": "microscope-woman"
         },
         {
           "icon": "palette",
           "title": "Generate several imaginative possibilities",
           "trait": "CREATIVE",
           "riasec": "A",
-          "image": "artist-canvas"
+          "image": "ideas-board"
         },
         {
           "icon": "groups",
           "title": "Listen to people and help them agree",
           "trait": "PEOPLE",
           "riasec": "S",
-          "image": "community-social-worker"
+          "image": "counselling-talk"
         },
         {
           "icon": "trending_up",
           "title": "Take initiative and make a decision",
           "trait": "BUSINESS",
           "riasec": "E",
-          "image": "policy-meeting"
+          "image": "speaker-mic"
         },
         {
           "icon": "list_alt",
           "title": "Follow a process and check each step",
           "trait": "BUSINESS",
           "riasec": "C",
-          "image": "procurement"
+          "image": "site-notes"
         }
       ]
     },
@@ -751,42 +751,42 @@
           "title": "Make, fix, or assemble something",
           "trait": "PRACTICAL",
           "riasec": "R",
-          "image": "mechanic-car"
+          "image": "drill-wood"
         },
         {
           "icon": "query_stats",
           "title": "Read, research, or solve a challenging puzzle",
           "trait": "TECH",
           "riasec": "I",
-          "image": "software-engineer"
+          "image": "chess"
         },
         {
           "icon": "palette",
           "title": "Write, draw, design, or make music",
           "trait": "CREATIVE",
           "riasec": "A",
-          "image": "graphics-designer"
+          "image": "guitar"
         },
         {
           "icon": "groups",
           "title": "Volunteer, coach, or help someone learn",
           "trait": "PEOPLE",
           "riasec": "S",
-          "image": "basic-school-teacher"
+          "image": "donations"
         },
         {
           "icon": "trending_up",
           "title": "Plan an event or bring people together",
           "trait": "BUSINESS",
           "riasec": "E",
-          "image": "public-relations"
+          "image": "flipchart-lead"
         },
         {
           "icon": "list_alt",
           "title": "Sort, plan, or manage information",
           "trait": "BUSINESS",
           "riasec": "C",
-          "image": "data-analyst"
+          "image": "calendar-plan"
         }
       ]
     },
@@ -800,42 +800,42 @@
           "title": "Workshop, site, farm, or outdoor setting",
           "trait": "PRACTICAL",
           "riasec": "R",
-          "image": "agricultural-engineer"
+          "image": "greenhouse-man"
         },
         {
           "icon": "query_stats",
           "title": "Laboratory, research room, or technical workspace",
           "trait": "TECH",
           "riasec": "I",
-          "image": "chemist-laboratory-analyst"
+          "image": "lab-pair"
         },
         {
           "icon": "palette",
           "title": "Studio, theatre, or media workspace",
           "trait": "CREATIVE",
           "riasec": "A",
-          "image": "film-crew"
+          "image": "theatre-practice"
         },
         {
           "icon": "groups",
           "title": "School, clinic, or community centre",
           "trait": "PEOPLE",
           "riasec": "S",
-          "image": "medical-doctor"
+          "image": "doctor-consult"
         },
         {
           "icon": "trending_up",
           "title": "Business, sales, or leadership environment",
           "trait": "BUSINESS",
           "riasec": "E",
-          "image": "entrepreneur"
+          "image": "handshake"
         },
         {
           "icon": "list_alt",
           "title": "Office where records and schedules are managed",
           "trait": "BUSINESS",
           "riasec": "C",
-          "image": "public-administrator"
+          "image": "office-desk"
         }
       ]
     },
@@ -849,7 +849,7 @@
           "title": "Making or improving something people can use",
           "trait": "PRACTICAL",
           "riasec": "R",
-          "image": "civil-engineer"
+          "image": "street-tailor"
         },
         {
           "icon": "query_stats",
@@ -863,28 +863,28 @@
           "title": "Giving people a new idea or creative experience",
           "trait": "CREATIVE",
           "riasec": "A",
-          "image": "photographer"
+          "image": "singer"
         },
         {
           "icon": "groups",
           "title": "Helping people grow, recover, or succeed",
           "trait": "PEOPLE",
           "riasec": "S",
-          "image": "midwife-care"
+          "image": "class-alphabet"
         },
         {
           "icon": "trending_up",
           "title": "Creating opportunity or leading positive change",
           "trait": "BUSINESS",
           "riasec": "E",
-          "image": "development-planner"
+          "image": "speech-podium"
         },
         {
           "icon": "list_alt",
           "title": "Making an organisation more reliable and efficient",
           "trait": "BUSINESS",
           "riasec": "C",
-          "image": "logistics-supply-chain"
+          "image": "procurement"
         }
       ]
     },
@@ -904,35 +904,35 @@
           "title": "Analysing information and drawing conclusions",
           "trait": "TECH",
           "riasec": "I",
-          "image": "statistician-analytics"
+          "image": "chart-board"
         },
         {
           "icon": "palette",
           "title": "Imagining and expressing original ideas",
           "trait": "CREATIVE",
           "riasec": "A",
-          "image": "fashion-designer"
+          "image": "writing-notes"
         },
         {
           "icon": "groups",
           "title": "Communicating, teaching, and encouraging people",
           "trait": "PEOPLE",
           "riasec": "S",
-          "image": "guidance-counsellor"
+          "image": "teacher-class"
         },
         {
           "icon": "trending_up",
           "title": "Leading, negotiating, and making decisions",
           "trait": "BUSINESS",
           "riasec": "E",
-          "image": "lawyers-group"
+          "image": "press-interview"
         },
         {
           "icon": "list_alt",
           "title": "Recording, checking, and arranging information",
           "trait": "BUSINESS",
           "riasec": "C",
-          "image": "risk-analyst-dashboard"
+          "image": "archive-reader"
         }
       ]
     },
@@ -953,35 +953,35 @@
           "title": "Researching, testing, or explaining how things work",
           "trait": "TECH",
           "riasec": "I",
-          "image": "food-processing"
+          "image": "library-read"
         },
         {
           "icon": "palette",
           "title": "Writing, designing, performing, or producing media",
           "trait": "CREATIVE",
           "riasec": "A",
-          "image": "videographer"
+          "image": "radio-guest"
         },
         {
           "icon": "groups",
           "title": "Counselling, teaching, caring, or supporting others",
           "trait": "PEOPLE",
           "riasec": "S",
-          "image": "physio-child"
+          "image": "nurse-file"
         },
         {
           "icon": "trending_up",
           "title": "Selling ideas, managing people, or starting a venture",
           "trait": "BUSINESS",
           "riasec": "E",
-          "image": "entrepreneur"
+          "image": "startup-pitch"
         },
         {
           "icon": "list_alt",
           "title": "Planning budgets, schedules, or administrative systems",
           "trait": "BUSINESS",
           "riasec": "C",
-          "image": "actuary"
+          "image": "accountant"
         }
       ]
     }

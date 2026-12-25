@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import DashboardStatCard from '../../components/dashboard/DashboardStatCard'
 import DashboardPageHeader from '../../components/dashboard/DashboardPageHeader'
 import Icon from '../../components/ui/Icon'
 import { apiGet } from '../../services/apiClient'
@@ -69,40 +70,27 @@ export default function CounselorReports() {
 
   return (
     <>
-      <div className="mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-end">
         <DashboardPageHeader
-          title="Reports & Insights"
-          description={`A concise view of performance and wellbeing data for ${report.assigned_youth_count} assigned ${report.assigned_youth_count === 1 ? 'student' : 'students'}.`}
+          title="Reports"
+          description="How your students are doing. Last 30 days."
         />
-        <div className="flex items-center gap-2 rounded-full border border-outline-variant/40 bg-surface-container-lowest px-4 py-2 text-xs font-bold text-on-surface-variant">
-          <Icon name="schedule" className="text-base text-primary" />
-          Last 30 days
-        </div>
-      </div>
 
-      <section className="mb-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
-        {[
-          ['groups', report.assigned_youth_count, 'Assigned students', 'text-primary', 'bg-primary-container'],
-          ['school', report.subject_averages.length, 'Subjects tracked', 'text-secondary', 'bg-secondary-container'],
-          ['grade', averageSubjectScore !== null ? averageSubjectScore.toFixed(1) : '-', 'Average score', 'text-tertiary', 'bg-tertiary-container'],
-          ['warning', totalRiskIndicators, 'Risk indicators', 'text-error', 'bg-error-container'],
-        ].map(([icon, value, label, iconColor, iconBackground]) => (
-          <div key={label} className="rounded-2xl border border-outline-variant/30 bg-surface-container-lowest p-4 shadow-sm sm:p-5">
-            <div className={`mb-4 flex h-10 w-10 items-center justify-center rounded-xl ${iconBackground} ${iconColor}`}><Icon name={icon} /></div>
-            <p className="text-2xl font-bold text-on-surface sm:text-3xl">{value}</p>
-            <p className="mt-1 text-xs font-bold uppercase tracking-wider text-on-surface-variant">{label}</p>
-          </div>
-        ))}
+
+      <section className="mb-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <DashboardStatCard icon="groups" value={report.assigned_youth_count} label="My students" />
+        <DashboardStatCard icon="menu_book" value={report.subject_averages.length} label="Subjects with marks" />
+        <DashboardStatCard icon="star" value={averageSubjectScore !== null ? averageSubjectScore.toFixed(1) : '–'} label="Average mark" />
+        <DashboardStatCard icon="warning" value={totalRiskIndicators} label="Warning signs" tone={totalRiskIndicators ? 'error' : 'primary'} />
       </section>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <section className="rounded-2xl border border-outline-variant/30 bg-surface-container-lowest p-5 shadow-sm lg:col-span-7 md:p-6">
+        <section className="rounded-3xl border border-outline-variant/50 bg-white p-5 shadow-sm lg:col-span-7 md:p-6">
           <div className="mb-5 flex items-start justify-between gap-3">
-            <div><p className="text-xs font-bold uppercase tracking-wider text-primary">Academic performance</p><h3 className="mt-1 font-headline-md text-headline-md font-bold text-on-surface">Subject score averages</h3></div>
+            <div><h2 className="mt-1 font-headline-md text-headline-md font-bold text-on-surface">Marks by subject</h2></div>
             <Icon name="bar_chart" className="text-primary" />
           </div>
           {report.subject_averages.length === 0 ? (
-            <EmptyState icon="bar_chart" title="No academic data yet" description="Subject averages will appear here after academic records are logged." />
+            <EmptyState icon="bar_chart" title="No marks yet" description="Marks you add for a student will show here." />
           ) : (
             <div className="space-y-5">
               {report.subject_averages.map((row) => (
@@ -123,13 +111,13 @@ export default function CounselorReports() {
           )}
         </section>
 
-        <section className="rounded-2xl border border-outline-variant/30 bg-surface-container-lowest p-5 shadow-sm lg:col-span-5 md:p-6">
+        <section className="rounded-3xl border border-outline-variant/50 bg-white p-5 shadow-sm lg:col-span-5 md:p-6">
           <div className="mb-5 flex items-start justify-between gap-3">
-            <div><p className="text-xs font-bold uppercase tracking-wider text-error">Student wellbeing</p><h3 className="mt-1 font-headline-md text-headline-md font-bold text-on-surface">Risk indicators</h3></div>
+            <div><h2 className="mt-1 font-headline-md text-headline-md font-bold text-on-surface">Warning signs</h2></div>
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-error-container text-error"><Icon name="shield" /></span>
           </div>
             {report.risk_indicator_categories.length === 0 ? (
-              <EmptyState icon="shield" title="No indicators recorded" description="Recorded indicators will be grouped here for quick review." />
+              <EmptyState icon="shield" title="No warning signs" description="Signs you write down will show here." />
             ) : (
               <div className="space-y-3">
                 {report.risk_indicator_categories.map((row) => (
@@ -147,12 +135,12 @@ export default function CounselorReports() {
             )}
         </section>
 
-        <section className="rounded-2xl border border-outline-variant/30 bg-surface-container-lowest p-5 shadow-sm lg:col-span-12 md:p-6">
+        <section className="rounded-3xl border border-outline-variant/50 bg-white p-5 shadow-sm lg:col-span-12 md:p-6">
           <div className="mb-5 flex flex-col justify-between gap-4 md:flex-row md:items-center">
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-primary">Attendance trend</p>
-              <h3 className="mt-1 font-headline-md text-headline-md font-bold text-on-surface">Last 30 days</h3>
-              <p className="mt-1 text-sm text-on-surface-variant">Daily attendance rate across your assigned students</p>
+              
+              <h2 className="mt-1 font-headline-md text-headline-md font-bold text-on-surface">In school each day</h2>
+              <p className="mt-1 text-sm text-on-surface-variant">How many of your students were in school</p>
             </div>
             {report.attendance_by_day.length > 0 && (
               <div className="flex items-center gap-2 text-[13px] font-label-sm text-on-surface-variant">
@@ -167,7 +155,7 @@ export default function CounselorReports() {
             )}
           </div>
           {report.attendance_by_day.length === 0 ? (
-            <EmptyState icon="calendar_month" title="No attendance data yet" description="Daily attendance activity will appear here once records are logged." />
+            <EmptyState icon="calendar_month" title="No attendance yet" description="Days you mark for a student will show here." />
           ) : (
             <div className="overflow-x-auto">
               <div className="flex min-w-max gap-2 rounded-xl bg-surface-container-low p-4 pb-3">
@@ -186,8 +174,8 @@ export default function CounselorReports() {
           )}
         </section>
 
-        <section className="rounded-2xl border border-outline-variant/30 bg-surface-container-lowest p-5 shadow-sm lg:col-span-12 md:p-6">
-          <div className="mb-5 flex items-center justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-wider text-primary">Latest entries</p><h3 className="mt-1 font-headline-md text-headline-md font-bold text-on-surface">Recent academic records</h3></div><Icon name="history_edu" className="text-primary" /></div>
+        <section className="rounded-3xl border border-outline-variant/50 bg-white p-5 shadow-sm lg:col-span-12 md:p-6">
+          <div className="mb-5 flex items-center justify-between gap-3"><div><h2 className="mt-1 font-headline-md text-headline-md font-bold text-on-surface">Newest marks</h2></div><Icon name="history_edu" className="text-primary" /></div>
           {report.recent_academic_records.length === 0 ? (
             <EmptyState icon="history_edu" title="No recent records" description="New academic records will be listed here for quick access." />
           ) : (

@@ -1,135 +1,160 @@
 import { useEffect, useRef, useState } from 'react'
-import * as pdfjsLib from 'pdfjs-dist'
+// The "legacy" build also runs on older Android phones and iPhones, where the
+// default build fails to open any book.
+import * as pdfjsLib from 'pdfjs-dist/legacy/build/pdf.mjs'
+import workerUrl from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?worker&url'
 import Icon from '../ui/Icon'
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
-  'pdfjs-dist/build/pdf.worker.min.mjs',
-  import.meta.url,
-).toString()
+pdfjsLib.GlobalWorkerOptions.workerSrc = workerUrl
+
+const TEXT_SIZES = [16, 18, 20, 23, 26]
+const SIZE_KEY = 'nextstepguide_reader_size'
+
+function savedSize() {
+  try {
+    const index = Number(localStorage.getItem(SIZE_KEY) ?? 1)
+    return TEXT_SIZES[index] ? index : 1
+  } catch {
+    return 1
+  }
+}
+
+// Our PDFs (Backend/library/pdf_export.py) indent the first line of each
+// paragraph and put the page number at the foot, so lines can be joined back
+// into paragraphs that wrap to fit any screen.
+async function readPage(pdf, number) {
+  const page = await pdf.getPage(number)
+  const { items } = await page.getTextContent()
+  const lines = []
+  for (const item of items) {
+    if (!item.str) continue
+    const [, , , , x, y] = item.transform
+    const last = lines.at(-1)
+    if (last && Math.abs(last.y - y) < 2) last.text += item.str
+    else lines.push({ x, y, text: item.str })
+  }
+  const body = lines.filter((line) => line.text.trim() && !(line.y < 60 && /^\D{0,8}\d+$/.test(line.text.trim())))
+  const left = Math.min(...body.map((line) => line.x))
+  const paragraphs = []
+  body.forEach((line, index) => {
+    const gap = index ? body[index - 1].y - line.y : 0
+    if (!index || line.x > left + 10 || gap > 20) paragraphs.push(line.text.trim())
+    else paragraphs[paragraphs.length - 1] += ` ${line.text.trim()}`
+  })
+  return paragraphs
+}
 
 /**
- * Renders a PDF one page at a time onto a canvas we control (instead of an
- * <iframe>, which hands the PDF to the browser's own viewer and gives us no
- * way to know which page is on screen). Page navigation here is what lets
- * FreeBookReaderModal report automatic reading progress.
+ * Shows a book one page at a time as real text, so it fits a small phone, can
+ * be made bigger, and works with a screen reader. Turning pages here is what
+ * lets FreeBookReaderModal save reading progress.
  */
 export default function PdfReader({ data, initialPage = 1, onPageChange }) {
-  const containerRef = useRef(null)
-  const canvasRef = useRef(null)
-  const pdfDocRef = useRef(null)
-  const renderTaskRef = useRef(null)
-  const [numPages, setNumPages] = useState(0)
+  const scrollRef = useRef(null)
+  const [pdf, setPdf] = useState(null)
   const [pageNum, setPageNum] = useState(initialPage)
-  const [containerWidth, setContainerWidth] = useState(0)
+  const [page, setPage] = useState({ number: 0, paragraphs: [] })
+  const [size, setSize] = useState(savedSize)
   const [error, setError] = useState('')
+  const numPages = pdf?.numPages ?? 0
 
   useEffect(() => {
     let cancelled = false
-    // pdf.js transfers (detaches) the buffer it's given to its worker, so a
-    // shared `data` reference can't survive a second getDocument() call -
-    // React StrictMode's double-invoke of this effect hits that exactly.
-    // Handing it a copy keeps the caller's buffer intact either way.
-    pdfjsLib
-      .getDocument({ data: data.slice() })
-      .promise.then((pdf) => {
+    // pdf.js takes over the buffer it is given, so hand it a copy.
+    const task = pdfjsLib.getDocument({ data: data.slice() })
+    task.promise
+      .then((doc) => {
         if (cancelled) return
-        pdfDocRef.current = pdf
-        setNumPages(pdf.numPages)
-        setPageNum(Math.min(Math.max(initialPage, 1), pdf.numPages))
+        setPageNum(Math.min(Math.max(initialPage, 1), doc.numPages))
+        setPdf(doc)
       })
       .catch(() => {
-        if (!cancelled) setError('Could not open this book right now.')
+        if (!cancelled) setError('We could not open this book. You can still save it to your phone.')
       })
     return () => {
       cancelled = true
-      pdfDocRef.current?.destroy()
+      task.destroy()
     }
-    // Only ever load `data` once per mount - initialPage is just the
-    // starting point, not something that should reload the document.
+    // initialPage is only the starting point; it must not reload the book.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data])
 
   useEffect(() => {
-    if (!containerRef.current) return
-    const observer = new ResizeObserver((entries) => {
-      const width = entries[0]?.contentRect.width
-      if (width) setContainerWidth(width)
-    })
-    observer.observe(containerRef.current)
-    return () => observer.disconnect()
-  }, [])
-
-  useEffect(() => {
-    const pdf = pdfDocRef.current
-    const canvas = canvasRef.current
-    if (!pdf || !canvas || !containerWidth) return
-
+    if (!pdf) return
     let cancelled = false
-    pdf.getPage(pageNum).then((page) => {
-      if (cancelled) return
-      const unscaledWidth = page.getViewport({ scale: 1 }).width
-      const scale = Math.min(2, (containerWidth - 32) / unscaledWidth)
-      const viewport = page.getViewport({ scale })
-      const outputScale = window.devicePixelRatio || 1
-
-      canvas.width = Math.floor(viewport.width * outputScale)
-      canvas.height = Math.floor(viewport.height * outputScale)
-      canvas.style.width = `${viewport.width}px`
-      canvas.style.height = `${viewport.height}px`
-
-      renderTaskRef.current?.cancel()
-      const task = page.render({
-        canvasContext: canvas.getContext('2d'),
-        viewport,
-        transform: outputScale !== 1 ? [outputScale, 0, 0, outputScale, 0, 0] : null,
+    readPage(pdf, pageNum)
+      .then((paragraphs) => {
+        if (cancelled) return
+        setPage({ number: pageNum, paragraphs })
+        scrollRef.current?.scrollTo(0, 0)
       })
-      renderTaskRef.current = task
-      task.promise.catch(() => {})
-    })
+      .catch(() => {
+        if (!cancelled) setError('We could not open this page. Please close the book and try again.')
+      })
     return () => {
       cancelled = true
     }
-    // `numPages` flips from 0 once getDocument() resolves - it has to be a
-    // dependency here too, not just pageNum/containerWidth. pdfDocRef is a
-    // ref, so populating it doesn't trigger this effect on its own, and
-    // when initialPage is 1 (the common case) setPageNum(1) on load is a
-    // same-value no-op that never changes `pageNum` either. Without
-    // `numPages` here, the very first open renders nothing until something
-    // else (e.g. turning a page) happens to change pageNum/containerWidth.
-  }, [pageNum, containerWidth, numPages])
+  }, [pdf, pageNum])
 
   useEffect(() => {
     if (numPages > 0) onPageChange?.(pageNum, numPages)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pageNum, numPages])
 
-  if (error) return <p className="text-error text-center py-xl">{error}</p>
+  useEffect(() => {
+    if (!numPages) return
+    const onKey = (event) => {
+      if (event.key === 'ArrowLeft') setPageNum((p) => Math.max(1, p - 1))
+      if (event.key === 'ArrowRight') setPageNum((p) => Math.min(numPages, p + 1))
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [numPages])
+
+  function changeSize(step) {
+    const next = Math.min(TEXT_SIZES.length - 1, Math.max(0, size + step))
+    setSize(next)
+    try {
+      localStorage.setItem(SIZE_KEY, String(next))
+    } catch {
+      // Private browsing: the size just isn't remembered.
+    }
+  }
+
+  if (error) return <p role="alert" className="px-6 py-16 text-center text-[17px] text-error">{error}</p>
+
+  const sizeButton = 'flex h-11 w-11 items-center justify-center rounded-full border border-outline-variant bg-white font-semibold text-[#14231a] disabled:opacity-35'
 
   return (
-    <div className="flex flex-col h-full">
-      <div ref={containerRef} className="flex-1 min-h-0 overflow-y-auto flex items-start justify-center p-4">
-        <canvas ref={canvasRef} className="shadow-lg rounded bg-white max-w-full" />
+    <div className="flex h-full flex-col">
+      <div ref={scrollRef} tabIndex={0} aria-label="Book page" className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-[#fdfcf7] !outline-none">
+        <div
+          data-book-page={page.number}
+          className={`mx-auto max-w-[680px] px-6 py-8 font-serif leading-[1.7] text-[#22291f] sm:px-10 sm:py-12 ${page.number === 1 ? 'pt-[18vh] text-center' : ''}`}
+          style={{ fontSize: TEXT_SIZES[size] }}
+        >
+          {page.number === 0 && <p className="text-center text-on-surface-variant">Opening…</p>}
+          {page.paragraphs.map((text, index) => (
+            <p key={index} className={page.number === 1 && index === 0 ? 'mb-3 text-[1.7em] font-bold leading-tight' : 'mb-[1em]'}>{text}</p>
+          ))}
+        </div>
       </div>
-      <div className="flex items-center justify-center gap-4 py-3 border-t border-outline-variant/20 shrink-0">
-        <button
-          onClick={() => setPageNum((p) => Math.max(1, p - 1))}
-          disabled={pageNum <= 1}
-          aria-label="Previous page"
-          className="p-2 rounded-full hover:bg-surface-container disabled:opacity-30 transition-colors"
-        >
-          <Icon name="chevron_left" />
-        </button>
-        <span className="font-label-md text-label-md text-on-surface-variant tabular-nums">
-          Page {pageNum} of {numPages || '…'}
+      <div className="flex shrink-0 items-center justify-between gap-2 border-t border-outline-variant/40 bg-white px-3 py-2.5 sm:px-6">
+        <div className="flex gap-1.5" role="group" aria-label="Text size">
+          <button type="button" onClick={() => changeSize(-1)} disabled={size === 0} aria-label="Smaller text" className={`${sizeButton} text-[15px]`}>A−</button>
+          <button type="button" onClick={() => changeSize(1)} disabled={size === TEXT_SIZES.length - 1} aria-label="Bigger text" className={`${sizeButton} text-[19px]`}>A+</button>
+        </div>
+        <span aria-live="polite" className="text-[14px] tabular-nums text-on-surface-variant">
+          <span className="max-sm:sr-only">Page </span>{pageNum} of {numPages || '…'}
         </span>
-        <button
-          onClick={() => setPageNum((p) => Math.min(numPages, p + 1))}
-          disabled={pageNum >= numPages}
-          aria-label="Next page"
-          className="p-2 rounded-full hover:bg-surface-container disabled:opacity-30 transition-colors"
-        >
-          <Icon name="chevron_right" />
-        </button>
+        <div className="flex gap-1.5">
+          <button type="button" onClick={() => setPageNum((p) => Math.max(1, p - 1))} disabled={pageNum <= 1} aria-label="Previous page" className={sizeButton}>
+            <Icon name="arrow_back" className="text-[22px]" />
+          </button>
+          <button type="button" onClick={() => setPageNum((p) => Math.min(numPages, p + 1))} disabled={pageNum >= numPages} className="flex h-11 items-center gap-1.5 rounded-full bg-primary px-5 text-[16px] font-semibold text-white disabled:opacity-35">
+            Next <Icon name="arrow_forward" className="text-[20px]" />
+          </button>
+        </div>
       </div>
     </div>
   )

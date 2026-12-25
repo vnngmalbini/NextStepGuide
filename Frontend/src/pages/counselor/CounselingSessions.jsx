@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import EmptyState from '../../components/ui/EmptyState'
 import DashboardPageHeader from '../../components/dashboard/DashboardPageHeader'
 import Icon from '../../components/ui/Icon'
 import { apiGet, apiPatch, apiPost, ApiError } from '../../services/apiClient'
@@ -100,15 +101,15 @@ export default function CounselingSessions() {
   return (
     <>
       <DashboardPageHeader
-        title="Counseling Sessions"
-        description="Upcoming and past sessions with your assigned youth."
+        title="Meetings"
+        description="Meetings with your students."
         action={
           <button
             onClick={() => setIsModalOpen(true)}
             className="bg-primary text-on-primary font-label-md text-label-md px-6 py-3 rounded-full flex items-center gap-2 hover:shadow-lg active:scale-95 transition-all w-fit"
           >
             <Icon name="add" />
-            Schedule Session
+            Plan a meeting
           </button>
         }
       />
@@ -118,9 +119,7 @@ export default function CounselingSessions() {
       ) : loadError ? (
         <p className="text-error">{loadError}</p>
       ) : sessions.length === 0 ? (
-        <div className="bg-surface-container-lowest rounded-xl border border-outline-variant/40 shadow-sm p-xl text-center">
-          <p className="text-on-surface-variant">No sessions scheduled yet.</p>
-        </div>
+        <EmptyState photo="step-next" title="No meetings yet" text="Plan a meeting with one of your students." />
       ) : (
         <div className="bg-surface-container-lowest rounded-xl border border-outline-variant/40 shadow-sm overflow-hidden">
           <div className="overflow-x-auto">
@@ -169,7 +168,7 @@ export default function CounselingSessions() {
         >
           <div className="bg-surface-container-lowest w-full max-w-lg rounded-2xl shadow-xl overflow-hidden">
             <div className="p-md border-b border-outline-variant/40 flex justify-between items-center bg-surface-container-high">
-              <h3 className="font-headline-md text-headline-md text-primary">Schedule Session</h3>
+              <h3 className="font-headline-md text-headline-md text-primary">Plan a meeting</h3>
               <button className="text-on-surface-variant hover:text-primary transition-colors" onClick={closeModal}>
                 <Icon name="close" />
               </button>
@@ -232,7 +231,7 @@ export default function CounselingSessions() {
                   disabled={submitting || youthList.length === 0}
                   className="flex-1 py-3 bg-primary text-on-primary font-bold rounded-full hover:bg-primary-container hover:text-on-primary-container transition-all active:scale-95 disabled:opacity-60"
                 >
-                  {submitting ? 'Scheduling…' : 'Schedule Session'}
+                  {submitting ? 'Scheduling…' : 'Plan a meeting'}
                 </button>
                 <button
                   type="button"

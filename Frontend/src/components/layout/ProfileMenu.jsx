@@ -1,21 +1,11 @@
-import SafeImage from '../ui/SafeImage'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import Icon from '../ui/Icon'
+import Avatar from '../ui/Avatar'
 
 const PANEL_WIDTH = 224
 const VIEWPORT_MARGIN = 8
-
-function initialsFor(name) {
-  if (!name) return '?'
-  return name
-    .split(' ')
-    .map((part) => part[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase()
-}
 
 /**
  * Account menu, collapsed into a single dropdown trigger: Profile and
@@ -24,11 +14,6 @@ function initialsFor(name) {
  * that only ever apply to "my account". Panel is portaled and positioned
  * from the trigger's live bounding rect so it can't be clipped the way the
  * old notification dropdown was.
- *
- * `variant="navbar"` (default) is the compact pill used in the top header -
- * panel opens downward below it. `variant="sidebar"` is the full-width block
- * row used in the mobile nav's stacked menu - panel opens upward, since
- * that trigger sits at the bottom of the list.
  */
 export default function ProfileMenu({
   displayName,
@@ -37,8 +22,6 @@ export default function ProfileMenu({
   profilePath,
   settingsPath,
   onLogout,
-  onNavigate,
-  variant = 'navbar',
 }) {
   const [open, setOpen] = useState(false)
   const [panelPos, setPanelPos] = useState(null)
@@ -51,8 +34,15 @@ export default function ProfileMenu({
       if (panelRef.current?.contains(e.target)) return
       setOpen(false)
     }
+    function handleEscape(e) {
+      if (e.key === 'Escape') setOpen(false)
+    }
     document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
+    document.addEventListener('keydown', handleEscape)
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+      document.removeEventListener('keydown', handleEscape)
+    }
   }, [])
 
   useEffect(() => {
@@ -61,16 +51,8 @@ export default function ProfileMenu({
     const updatePosition = () => {
       const rect = buttonRef.current?.getBoundingClientRect()
       if (!rect) return
-      // Sidebar trigger is a wide block row: align the panel to its left
-      // edge. Navbar trigger is a small pill: align to its right edge so
-      // the panel doesn't hang out past the header on the right.
-      const rawLeft = variant === 'sidebar' ? rect.left : rect.right - PANEL_WIDTH
-      const left = Math.min(Math.max(rawLeft, VIEWPORT_MARGIN), window.innerWidth - PANEL_WIDTH - VIEWPORT_MARGIN)
-      setPanelPos(
-        variant === 'sidebar'
-          ? { bottom: window.innerHeight - rect.top + 8, left }
-          : { top: rect.bottom + 8, left },
-      )
+      const left = Math.min(Math.max(rect.right - PANEL_WIDTH, VIEWPORT_MARGIN), window.innerWidth - PANEL_WIDTH - VIEWPORT_MARGIN)
+      setPanelPos({ top: rect.bottom + 8, left })
     }
 
     updatePosition()
@@ -80,90 +62,39 @@ export default function ProfileMenu({
       window.removeEventListener('resize', updatePosition)
       window.removeEventListener('scroll', updatePosition, true)
     }
-  }, [open, variant])
+  }, [open])
 
   const close = () => setOpen(false)
 
-  const handleItemClick = () => {
-    close()
-    onNavigate?.()
-  }
-
   const handleLogoutClick = () => {
     close()
-    onNavigate?.()
     onLogout()
   }
+
+  const rowClass = 'flex min-h-12 w-full items-center gap-3 rounded-xl px-3 text-left text-[16px] font-medium'
 
   return (
     <>
       <button
         ref={buttonRef}
+        type="button"
         onClick={() => setOpen((v) => !v)}
-        aria-haspopup="menu"
         aria-expanded={open}
-        className={
-          variant === 'sidebar'
-            ? 'w-full flex items-center gap-3 px-sm py-3 rounded-xl hover:bg-surface-container transition-colors text-left'
-            : 'flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-full hover:bg-surface-container transition-colors text-left'
-        }
+        className="flex items-center gap-2.5 rounded-full py-1 pl-1 pr-2 text-left transition-colors hover:bg-[#eef3e6]"
       >
-        {profilePicture ? (
-          <SafeImage
-            src={profilePicture}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            className={`${variant === 'sidebar' ? 'w-10 h-10' : 'w-8 h-8'} rounded-lg bg-surface-container-low object-contain shrink-0`}
-          />
-        ) : (
-          <div
-            className={`${variant === 'sidebar' ? 'w-10 h-10' : 'w-8 h-8 text-caption'} rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-label-md shrink-0`}
-          >
-            {initialsFor(displayName)}
-          </div>
-        )}
-        <div className={`min-w-0 ${variant === 'sidebar' ? 'flex-1' : 'hidden sm:block'}`}>
-          <p className="font-label-md text-label-md text-on-surface truncate">{displayName}</p>
-          <p className="font-label-sm text-caption text-on-surface-variant">{roleLabel}</p>
-        </div>
+        <Avatar name={displayName} src={profilePicture} size="sm" />
+        <span className="min-w-0 max-w-[180px]">
+          <span className="block truncate text-[16px] font-semibold leading-tight text-[#14231a]">{displayName}</span>
+          <span className="block text-[14px] leading-tight text-[#4a5142]">{roleLabel}</span>
+        </span>
+        <Icon name="expand_more" className={`text-[22px] text-[#4a5142] transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
       </button>
 
       {open && panelPos && createPortal(
-        <div
-          ref={panelRef}
-          style={{
-            position: 'fixed',
-            ...(variant === 'sidebar' ? { bottom: panelPos.bottom } : { top: panelPos.top }),
-            left: panelPos.left,
-            width: PANEL_WIDTH,
-          }}
-          className="py-1 bg-surface-container-lowest rounded-xl shadow-2xl border border-outline-variant/30 z-50"
-        >
-          <Link
-            to={profilePath}
-            onClick={handleItemClick}
-            className="flex items-center gap-3 px-4 py-2.5 text-on-surface hover:bg-surface-container transition-colors font-label-md text-label-md"
-          >
-            <Icon name="person" />
-            Profile
-          </Link>
-          <Link
-            to={settingsPath}
-            onClick={handleItemClick}
-            className="flex items-center gap-3 px-4 py-2.5 text-on-surface hover:bg-surface-container transition-colors font-label-md text-label-md"
-          >
-            <Icon name="settings" />
-            Settings
-          </Link>
-          <div className="my-1 border-t border-outline-variant/30" />
-          <button
-            onClick={handleLogoutClick}
-            className="w-full flex items-center gap-3 px-4 py-2.5 text-error hover:bg-surface-container transition-colors font-label-md text-label-md text-left"
-          >
-            <Icon name="logout" className="scale-x-[-1]" />
-            Log Out
-          </button>
+        <div ref={panelRef} style={{ position: 'fixed', top: panelPos.top, left: panelPos.left, width: PANEL_WIDTH }} className="z-50 animate-scale-in rounded-[22px] border border-[#e3e5dc] bg-white p-2 shadow-2xl">
+          {profilePath && <Link to={profilePath} onClick={close} className={`${rowClass} text-[#14231a] hover:bg-[#f2f5ec]`}><Icon name="person" className="text-[22px] text-primary" /> Profile</Link>}
+          <Link to={settingsPath} onClick={close} className={`${rowClass} text-[#14231a] hover:bg-[#f2f5ec]`}><Icon name="settings" className="text-[22px] text-primary" /> Settings</Link>
+          <button type="button" onClick={handleLogoutClick} className={`${rowClass} text-error hover:bg-[#fdecea]`}><Icon name="logout" className="text-[22px]" /> Log out</button>
         </div>,
         document.body,
       )}

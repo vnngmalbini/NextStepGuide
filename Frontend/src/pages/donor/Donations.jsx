@@ -26,8 +26,8 @@ export default function Donations() {
   return (
     <>
       <DashboardPageHeader
-        title="Donations"
-        description="Your giving history and a quick way to make a new donation."
+        title="My donations"
+        description="What you have given so far."
         action={
           <Link
             to="/donate"
